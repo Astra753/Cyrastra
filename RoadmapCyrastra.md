@@ -1,0 +1,226 @@
+# RoadmapCyrastra.md
+
+**Срез:** 16 декабря 2026  
+**Текущая стадия:** архитектурная спецификация и консолидация; переход к закрытию ядра ещё не завершён.  
+**Главный принцип:** сначала закрыть противоречия в ядре языка и контрактах компилятора, затем реализовывать минимальный vertical slice; не расширять периферию раньше времени.
+
+## 1. Карта проекта
+
+```text
+Cyrastra
+├── Language Core
+│   ├── Lexer / Parser / Grammar
+│   ├── AST / Semantic Analysis
+│   ├── Type System / Inference
+│   ├── Traits / Generics / Coherence / GAT
+│   ├── Ownership / Borrow Checker / Lifetimes / Drop
+│   └── Control Flow / Errors / Async semantics
+├── Compiler
+│   ├── Frontend
+│   ├── Cyrastra IR
+│   ├── Optimization
+│   ├── Backend Interface
+│   └── LLVM Backend (first)
+├── Runtime
+│   ├── Memory / Allocators / GC
+│   ├── Task / Thread / Scheduler
+│   ├── Event Loop / Async I/O
+│   ├── Startup / Bootstrap / Shutdown
+│   └── Dynamic Loader / Modules
+├── ABI & Interoperability
+│   ├── Type Layout / Calling Convention
+│   ├── FFI ABI
+│   ├── Bridge (C/C++/Python/Rust/Java/C#/JS)
+│   └── Plugin System
+├── Build & Toolchain
+│   ├── cyrastra CLI / cyrastra.toml / lockfile
+│   ├── Incremental Build / Cache
+│   ├── Linker / Artifacts
+│   ├── Workspace / Package Manager
+│   └── LLVM / SDK / Toolchain Management
+├── Standard Library
+│   ├── System APIs
+│   ├── JSON / CSV / XML / TOML / etc.
+│   └── Networking / Files / Process / Memory
+├── Platform
+│   ├── Windows / Linux / macOS
+│   ├── Android / iOS / WASM
+│   └── Capabilities / HAL
+└── Application Ecosystem
+    ├── GUI / Application Framework
+    ├── .cyui / .cystyle
+    ├── GUI Designer
+    ├── Diagnostics / Testing / IDE / LSP
+    └── Security / Compatibility / Observability
+```
+
+## 2. Статусные определения
+
+| Статус | Значение |
+|---|---|
+| Documented | Описано в одном или нескольких документах |
+| Draft / Proposed | Предложено, но не утверждено |
+| Accepted | Явно принято владельцем проекта |
+| Implemented | Есть рабочая реализация в коде |
+| Tested | Подтверждено тестами/conformance suite |
+| Open | Требует решения |
+| Needs Source Verification | Не сверено с полным исходником |
+
+Нельзя считать задачу выполненной только потому, что соответствующий документ существует.
+
+## 3. Текущее состояние по направлениям
+
+| Направление | Документировано | Утверждено | Реализовано | Основной долг |
+|---|---|---|---|---|
+| Vision / naming | Да | Имя Cyrastra и общая цель — да | — | Проверка имени юридически не завершена |
+| Grammar / Parser | Частично/широко | Частично | Не подтверждено | Единая EBNF/PEG и тесты |
+| Type System | Широко | Частично | Не подтверждено | Закрыть numeric/dynamic/SIMD/alias semantics |
+| Traits / Generics | Широко | Частично | Не подтверждено | Coherence, GAT, specialization policy |
+| Ownership / Lifetime | Широко | Частично | Не подтверждено | Borrow checker formalization и conformance tests |
+| Cyrastra IR | Реестр/архитектурное описание | Не подтверждено полностью | Не подтверждено | Полная спецификация IR и verifier |
+| LLVM Backend | Архитектурный выбор | LLVM first — да | Не подтверждено | Lowering contract, ABI tests |
+| Runtime | Широко описан | Частично | Не подтверждено | Minimal runtime and task model |
+| Async I/O / Event Loop | Draft v0.1 в истории | Нет | Нет подтверждения | Восстановить оригинал; согласовать cancellation/backends |
+| Self-hosting | Draft v0.1 в истории | Нет | Нет | Stage 0 bootstrap plan |
+| ABI / FFI / Bridge | Широко описано | Частично | Не подтверждено | Unified ABI and interop matrix |
+| Build / Package Manager | Широко описано | UX требования зафиксированы | Не подтверждено | Reproducible build and simple output contract |
+| Standard Library / Data | Широко описано | JSON/CSV support requested | Не подтверждено | API contracts and serialization semantics |
+| GUI / UI Markup | Есть спецификации/реестр | Не подтверждено полностью | Не подтверждено | Core UI contract and `.cyui` grammar |
+| Diagnostics / IDE / Testing | Широко описано | Частично | Не подтверждено | Diagnostic model and executable tests |
+
+## 4. Приоритеты
+
+### P0 — блокирующие задачи ядра
+
+| ID | Задача | Зависимости | Критерий готовности |
+|---|---|---|---|
+| P0-01 | Канонический реестр документов, ID, версий и статусов | Все существующие документы | Один registry; нет дублирующихся ID; каждому документу присвоен источник и статус |
+| P0-02 | Grammar Completion | Lexer/Parser, generics, async, control flow | Единая грамматика; все спорные production решены; parser tests |
+| P0-03 | Core Type Semantics | Grammar, Type System, LLVM lowering | Решены aliases, overflow, conversions, Float, dynamic, tuple/Void/Never, SIMD |
+| P0-04 | Ownership & Borrow Checker | Type System, CFG, closures, async, Drop | Формальные правила move/borrow/NLL/reborrow/pinning/partial move/cancellation |
+| P0-05 | Trait & Generic Coherence | Grammar, Type Inference, GAT, ABI | Утверждены orphan/overlap/blanket/specialization/negative/auto traits |
+| P0-06 | Type Layout + Smart Passing + ABI | Types, Ownership, FFI | Semantic vs Physical Passing; layout/calling convention/error ABI едины |
+| P0-07 | Frontend → Cyrastra IR contract | Grammar, semantics, ownership | Typed AST/HIR/IR boundaries; verifier; diagnostics; deterministic lowering |
+| P0-08 | LLVM Backend conformance | IR, ABI, target model | Минимальный backend проходит IR/ABI/conformance tests |
+| P0-09 | Architecture Decision Registry / ADR | P0-01 | Каждое архитектурное решение имеет ID, статус, rationale и links |
+
+Рекомендуемый порядок: P0-01 → P0-02 → P0-03 → P0-04/P0-05 (частично параллельно) → P0-06 → P0-07 → P0-08. P0-09 ведётся непрерывно, начиная с P0-01.
+
+### P1 — минимально работающий компилятор и Runtime
+
+| ID | Задача | Зависимости | Критерий готовности |
+|---|---|---|---|
+| P1-01 | Compiler vertical slice | P0-02/03/06/07/08 | Исходник → diagnostics → typed IR → LLVM → object/executable |
+| P1-02 | Minimal Runtime & Startup | P0-06, P1-01 | Entry point, main, memory, panic/error path, shutdown |
+| P1-03 | Linker / Artifact Metadata | P0-06, P1-01, P1-02 | Формат артефактов и линковка проверены на одной платформе |
+| P1-04 | Build CLI & manifest | P1-01 | `cyrastra`, `cyrastra.toml`, `cyrastra.lock`; один основной файл в `build/`; внутренности в `.cyrastra/` |
+| P1-05 | Incremental Build | P1-04 | Fingerprints, invalidation, cache correctness tests |
+| P1-06 | Diagnostics / Test Harness | P1-01 | Structured diagnostics, golden tests, compiler regression suite |
+| P1-07 | Minimal allocator / ownership runtime | P0-04, P1-02 | Drop/cleanup invariants; allocator interface and tests |
+| P1-08 | Task / Thread / Scheduler contracts | P0-04, P1-02 | Task != Thread; deterministic lifecycle/cancellation contract |
+| P1-09 | Async I/O & Event Loop | P1-08, P1-02 | Event Loop separate from Scheduler; backend conformance; cancellation tests |
+
+### P2 — экосистема после стабилизации ядра
+
+- Standard Library expansion: files, networking, process, memory, JSON, CSV, XML, TOML and serialization.
+- FFI and Bridge: initially C ABI, then Python and other language adapters.
+- Workspace, package registry, publishing and dependency security.
+- Cross-platform SDK/HAL, Android/iOS/WASM.
+- GUI framework, `.cyui`, `.cystyle`, GUI Designer.
+- Plugin system, hot reload, dynamic modules.
+- IDE/LSP, debugger, profiler, observability and advanced diagnostics.
+- Self-hosting Stage 1 and Stage 2 after compiler/IR/ABI stabilization.
+
+## 5. Self-hosting milestone plan
+
+| Этап | Смысл | Входные условия | Критерий готовности |
+|---|---|---|---|
+| Stage 0 | Bootstrap compiler written in an external implementation language | Minimal language core and LLVM pipeline | Reproducible build of a small Cyrastra compiler |
+| Stage 1 | Compiler implementation written in Cyrastra, built by Stage 0 | Stable enough language/runtime/FFI | Stage 0 compiles Stage 1 compiler; tests pass |
+| Stage 2 | Cyrastra compiler rebuilds itself | Stage 1 stable | Repeated bootstrap builds satisfy defined equivalence/reproducibility checks |
+
+Bootstrap trust model, comparison policy, compiler versioning and IR compatibility remain Open.
+
+## 6. Аудит коллизий и исправления документации
+
+| ID | Наблюдение | Риск | Действие |
+|---|---|---|---|
+| AUD-01 | Титул v1.2, footer v1.1 | Неясно, какая редакция нормативная | Установить единый version field; обновить колонтитулы и changelog |
+| AUD-02 | Реестр заявляет 82 записи, таблица содержит 101 строку данных | Ненадёжный inventory | Пересчитать, классифицировать документы и синхронизировать число |
+| AUD-03 | ID `58326` используется более одного раза | Ссылки могут вести не к тому документу | Выдать canonical IDs после сверки ссылок |
+| AUD-04 | ID `82741` используется более одного раза | То же | Проверить исходные IDs и переименовать только через миграцию |
+| AUD-05 | Есть документы без ID / с неподтверждённым ID | Потеря трассируемости | Ввести стабильный ID registry |
+| AUD-06 | Два файла v1.2 идентичны | Ложное впечатление двух редакций | Пометить один как duplicate; оставить один canonical |
+| AUD-07 | Реестр и полные исходники не совпадают по доступности | Краткие описания могут быть приняты за спецификации | Source verification каждого WritingBlock |
+| AUD-08 | `Int` и `Long` оба обозначают Int64 | Избыточный alias и неоднозначность API | Решить alias policy |
+| AUD-09 | Event Loop / Scheduler / Executor / ThreadPool пересекаются по ответственности | Архитектурная неоднозначность | Зафиксировать отдельные контракты и ownership |
+| AUD-10 | Runtime Bootstrap, Artifact Metadata, Linker, Loader и Package Manifest описаны раздельно | Несовместимые форматы/идентификаторы | Единый artifact/package/runtime metadata contract |
+| AUD-11 | Async cancellation, Drop и borrow lifetimes требуют общей модели | Возможные use-after-free/cleanup ошибки | Cross-spec semantics + cancellation tests |
+| AUD-12 | Smart Passing, Type Layout, ABI и FFI должны совпадать | ABI instability | Единый source of truth и conformance tests |
+
+## 7. Карта зависимостей (критический путь)
+
+```text
+Canonical Registry / ADR
+          |
+          v
+   Grammar Completion
+          |
+          v
+   Core Type Semantics
+       /       \
+      v         v
+ Ownership    Traits/Generics
+      \         /
+       v       v
+ Type Layout + Smart Passing + ABI
+          |
+          v
+ Frontend / Typed AST / Cyrastra IR
+          |
+          v
+      LLVM Backend
+          |
+          v
+ Compiler Vertical Slice
+          |
+          v
+ Runtime Startup + Linker + Artifacts
+          |
+          v
+ Build CLI + Incremental Build
+          |
+          v
+ Task/Scheduler + Async I/O
+          |
+          v
+ Stage 1 Self-hosting
+          |
+          v
+ Stage 2 Self-hosting
+```
+
+## 8. Definition of Done для каждого архитектурного блока
+
+- [ ] Назначение и границы подсистемы определены.
+- [ ] Термины и имена согласованы с каноническим glossary.
+- [ ] Нет дублирования ответственности с соседними подсистемами.
+- [ ] Все входы/выходы и инварианты формализованы.
+- [ ] Связанные документы и зависимости перечислены.
+- [ ] Открытые решения зарегистрированы с ID и статусом.
+- [ ] Ошибки и диагностики описаны.
+- [ ] Conformance tests и негативные тесты перечислены.
+- [ ] Статус `Documented / Accepted / Implemented / Tested` выставлен раздельно.
+- [ ] Источник и версия каждого утверждения прослеживаются.
+
+## 9. Ближайшая рекомендуемая последовательность
+
+1. **P0-01:** пересобрать единый реестр документов, IDs и статусов.
+2. **P0-02:** закрыть грамматику языка целиком, не добавляя новые синтаксические возможности до завершения прохода.
+3. **P0-03:** утвердить базовую семантику типов и арифметики.
+4. **P0-04/P0-05:** провести совместный проход Ownership/Borrow Checker и Traits/Generics.
+5. **P0-06:** согласовать Type Layout, Smart Passing, Calling Convention и FFI ABI.
+6. **P0-07/P0-08:** формализовать Cyrastra IR и LLVM lowering.
+7. Только затем перейти к P1 compiler vertical slice.
+
+**Текущий статус:** архитектура описана достаточно широко для систематизации, но ядро пока нельзя считать полностью согласованным или реализованным. Следующий шаг — P0-01 и затем последовательное закрытие P0.
