@@ -1,0 +1,21 @@
+
+# Build output
+/build/
+/target/
+/dist/
+
+# Cyrastra internal files
+/.cyrastra/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
