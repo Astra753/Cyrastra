@@ -435,7 +435,7 @@ All decisions below remain Open.
 3. Align semantic fact and analysis cache validity with CYR-DOC-0085 and CYR-DOC-0092.
 4. Define IDE/LSP request supersession and stale diagnostic handling with CYR-DOC-0011.
 5. Define task cancellation and cleanup with the project concurrency/runtime contracts.
-6. Turn isolation, incremental invalidation, and multi-project requirements into executable tests in CYR-DOC-0087.
+6. Implement executable isolation, incremental invalidation, and multi-project tests from the CYR-DOC-0087 v0.2 conformance draft.
 7. Implement session orchestration only after identity, cache, and concurrency contracts are reviewed and approved.
 
 ## 22. Changelog and recovery record
