@@ -228,3 +228,21 @@ Canonical Registry / ADR
 7. Только затем перейти к P1 compiler vertical slice.
 
 **Текущий статус:** архитектура описана достаточно широко для систематизации, но ядро пока нельзя считать полностью согласованным или реализованным. Следующий шаг — P0-01B (Source Verification), затем последовательное закрытие P0.
+
+
+## Documentation recovery and continuity
+
+**Priority:** P0  
+**Status:** Active — owner decision recorded 2026-12-19.
+
+- [x] Establish a canonical repository policy for documentation provenance, persistence, versioning, and recovery.
+- [x] Record owner-declared loss for unavailable originals in the Source Verification Matrix.
+- [ ] Complete source disposition for all 101 Canonical IDs without blanket-changing unverified records.
+- [ ] Decide whether each missing specification requires a standalone replacement, a merged successor, or a narrower supplement.
+- [ ] Create new editions for `CYR-DOC-0074`, `CYR-DOC-0083–0096`, Self-Hosting & Compiler Bootstrap, and Async I/O & Event Loop.
+- [ ] Link every replacement to its predecessor, dependencies, Registry entry, History entry, and relevant conformance tests.
+- [ ] Reconcile DOCX v1.2 and Markdown archive metadata; generate future exports from canonical repository sources.
+- [ ] Establish and verify an independent repository backup outside the chat/Library context.
+- [ ] Add a documentation release snapshot/tag after each reviewed milestone.
+
+The governing procedure is [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md). Do not mark the project-wide audit complete until source disposition and cross-document consistency checks are complete.
