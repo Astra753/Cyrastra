@@ -298,3 +298,15 @@ The full archive text survives, but independent original WritingBlock/file prove
 - CYR-DOC-0104 — docs/specifications/CYR-DOC-0104_Generic_Functions_Monomorphization.md.
 
 Their lifecycle remains Draft / Proposed. No architectural approval is implied. Registry and Source Verification Matrix now contain the three new Canonical IDs. Remaining work: resolve grammar/type-system dependencies, compare overlaps with parent specifications, and define conformance tests.
+
+
+## 14. Source disposition snapshot after extraction
+
+The Source Verification Matrix now contains 101 original registry records plus three additional archive-derived records. The 101 original records are classified as follows:
+- 78 — Unverified;
+- 8 — Partial / Missing;
+- 15 — Lost — Owner Declared.
+
+The three additional records CYR-DOC-0102–0104 have status Partial — archive text available. This is a separate provenance category and must not be added to the 101-record historical denominator.
+
+The [Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md) defines the dependency-ordered reconstruction waves and acceptance gates. The audit remains open.
