@@ -385,3 +385,8 @@ Created [CYR-DOC-0091 v0.2 — IR Control Flow Graph & Dominance Analysis](speci
 ## 2026-12-19 — Recovery update: CYR-DOC-0094 v0.2
 
 A new Draft / Proposed edition of CYR-DOC-0094, IR Type System & Layout Semantics, has been created. The owner-declared lost v0.1 is not represented as recovered. The draft establishes the proposed IR type identity and layout contract, target layout environment boundary, verifier obligations, and cache invalidation requirements; TYPE-001…TYPE-030 remain Open. Available cross-spec review found no direct contradiction, but the result is provisional because source type/layout originals and receiver contracts CYR-DOC-0092/0093/0095/0096 remain incomplete. Registry, Source Verification Matrix, Recovery Plan, specification index, History, and Roadmap were updated. No implementation or test completion is claimed.
+
+
+## 2026-12-19 — Recovery update: CYR-DOC-0095 v0.2
+
+A new Draft / Proposed edition of CYR-DOC-0095, IR Calling Convention & Function ABI, has been created. The owner-declared lost v0.1 is not represented as recovered. The draft establishes the logical-signature/physical-ABI boundary, call-site model, parameter/result classification responsibilities, hidden parameter rules, caller/callee obligations, FFI/variadic/unwind/tail-call boundaries, Smart Passing integration, ABI validation, and cache validity. ABI-001…ABI-034 remain Open. Available cross-spec review found no direct contradiction, but the result is provisional because full source ABI originals and receiver contracts CYR-DOC-0092/0093/0096 remain incomplete. Registry, Source Verification Matrix, Recovery Plan, specification index, History, and Roadmap were updated. No implementation or interoperability test completion is claimed.
