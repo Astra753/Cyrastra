@@ -456,4 +456,11 @@ The registry/source matrix marks CYR-DOC-0039/0040/0041/0042/0044/0064/0065/0066
 
 Created [CYR-DOC-0105 v0.2 — Self-Hosting & Compiler Bootstrap](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Stage 0/1/2 responsibilities, host/target separation, bootstrap dependency graph, language-subset gates, IR/toolchain provenance, reproducibility and stage comparison, bootstrap trust, promotion gates, recovery, and separation from runtime process startup. SH-001…SH-024 remain Open. Provisional review against available 0085/0086/0088/0089/0096 and registry summaries found no direct contradiction; source-level build/toolchain/runtime dependencies remain Unverified. No compiler stage or bootstrap chain is implemented or claimed.
 
-**Recovery progress:** 16 of 17 planned core recovery documents are drafted; 1 remains: Async I/O & Event Loop (new edition).
+**Recovery progress:** 17 of 17 planned core recovery documents are drafted. CYR-DOC-0102–0106 remain separately tracked archive-derived/new-edition documents as appropriate.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0106 v0.2
+
+Created [CYR-DOC-0106 v0.2 — Async I/O & Event Loop](specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Event Loop/Scheduler/Executor/ThreadPool authority boundaries, readiness/completion abstraction, I/O operation lifecycle, Task integration, cancellation races, ownership/lifetime/Pin/Drop obligations, blocking I/O, fairness/backpressure, platform providers, startup/shutdown, and conformance. AIO-001…AIO-032 remain Open. Provisional review against archive summaries and available 0083/0085/0086/0088/0091/0095/0096 contracts found no direct contradiction; source-level runtime/concurrency/FFI dependencies remain Unverified or Partial / Missing. No implementation or passing platform tests are claimed.
+
+**Recovery progress:** 17 of 17 planned core recovery documents are drafted. This closes the drafting denominator only; source reconciliation, owner review, decision closure, implementation, and conformance remain outstanding.

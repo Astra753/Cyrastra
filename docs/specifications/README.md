@@ -65,3 +65,5 @@ CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direc
 - [CYR-DOC-0074 — Smart Passing Formal Semantics v0.2](CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md) — new edition from surviving archive summaries and current contracts; v0.1 owner-declared lost; Draft / Proposed. SP-001…SP-032 remain Open; no package implementation or passing conformance suite is claimed.
 
 - [CYR-DOC-0105 — Self-Hosting & Compiler Bootstrap v0.2](CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) — new edition from surviving Stage 0/1/2 archive summary and current build/compiler contracts; v0.1 owner-declared lost; Draft / Proposed. SH-001…SH-024 remain Open; no bootstrap implementation is claimed.
+
+- [CYR-DOC-0106 — Async I/O & Event Loop v0.2](CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md) — new edition from surviving archive architecture summary and current runtime/IR contracts; v0.1 owner-declared lost; Draft / Proposed. AIO-001…AIO-032 remain Open; no Event Loop or platform backend implementation is claimed.

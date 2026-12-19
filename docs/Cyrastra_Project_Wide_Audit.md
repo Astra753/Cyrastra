@@ -561,3 +561,10 @@ The registry/source matrix marks CYR-DOC-0039/0040/0041/0042/0044/0064/0065/0066
 Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md`. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. It defines Stage 0/1/2 responsibilities, host/target separation, bootstrap dependency graph, compiler language-subset gates, IR/toolchain provenance, reproducibility and stage comparison, bootstrap trust, stage promotion, failure recovery, and the boundary with runtime/process bootstrap. SH-001…SH-024 remain Open. Provisional cross-review found no direct contradiction in available material; full build/toolchain/runtime source reconciliation remains open. No compiler stage, bootstrap chain, or passing tests are established.
 
 **Recovery progress:** 16/17 core documents drafted; Async I/O & Event Loop remains.
+
+
+## 2026-12-19 — CYR-DOC-0106 v0.2 Async I/O & Event Loop
+
+Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md`. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Event Loop/Scheduler/Executor/ThreadPool boundaries, readiness/completion abstraction, I/O operation lifecycle, Task integration, cancellation and cleanup, ownership/lifetime/Pin/Drop, blocking I/O, fairness/backpressure, platform abstraction, startup/shutdown, and conformance. AIO-001…AIO-032 remain Open. Provisional review found no direct contradiction in available material; runtime/concurrency/FFI originals remain Unverified or Partial / Missing. No Event Loop, I/O backend, scheduler implementation, or passing platform tests are claimed.
+
+**Recovery progress:** 17/17 planned core recovery documents are drafted. This is document-drafting completion only, not approval, source verification, implementation, or conformance completion.

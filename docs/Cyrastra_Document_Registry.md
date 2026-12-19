@@ -186,3 +186,5 @@ These records were added after identifying complete Draft / Proposed sections 16
 **Важно:** Canonical ID в этом файле — предложенная нормализация реестра. Она не изменяет Legacy ID внутри исходных спецификаций и не утверждает архитектурные решения.
 
 | CYR-DOC-0105 | 105 | [Cyrastra Self-Hosting & Compiler Bootstrap Specification v0.2](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) (new edition; v0.1 lost) | — | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving stage summary and current build/compiler contracts | Draft / Proposed | Not established |
+
+| CYR-DOC-0106 | 106 | [Cyrastra Async I/O & Event Loop Specification v0.2](specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md) (new edition; v0.1 lost) | — | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving architecture summary and current runtime/IR contracts | Draft / Proposed | Not established |

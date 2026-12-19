@@ -314,3 +314,8 @@ Completed a preliminary dependency/authority audit and task map for Self-Hosting
 ## 2026-12-19 — CYR-DOC-0105 v0.2 created
 
 Created a new Draft / Proposed edition of Self-Hosting & Compiler Bootstrap, assigned canonical ID CYR-DOC-0105. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. It formalizes Stage 0/1/2, host/target separation, bootstrap dependency graph, language subset gates, IR/toolchain provenance, reproducibility/comparison, trust, stage promotion, failure recovery, and the boundary with runtime process startup. SH-001…SH-024 remain Open. The Stage 0 implementation language remains undecided. No compiler stage or bootstrap implementation is established. Core recovery progress: 16/17; Async I/O & Event Loop remains.
+
+
+## 2026-12-19 — CYR-DOC-0106 v0.2 created
+
+Created a new Draft / Proposed edition of Async I/O & Event Loop, assigned canonical ID CYR-DOC-0106. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. It formalizes Event Loop/Scheduler/Executor/ThreadPool boundaries, readiness/completion abstraction, I/O operation lifecycle, Task integration, cancellation races, ownership/lifetime/Pin/Drop, blocking I/O, fairness/backpressure, platform backends, startup/shutdown, and conformance. AIO-001…AIO-032 remain Open. No runtime or platform implementation is established. The 17/17 recovery denominator is now drafted; source verification, approval, decision closure, implementation, and conformance remain separate work.
