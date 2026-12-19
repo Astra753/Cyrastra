@@ -343,10 +343,10 @@ This edition has been checked against the surviving integration material and CYR
 
 ### Required follow-up
 
-- CYR-DOC-0085 must define pass dependency and fact invalidation.
-- CYR-DOC-0087 must turn the conformance requirements into executable test architecture.
-- CYR-DOC-0088 must define the exact Typed AST/Frontend IR → Cyrastra IR boundary.
-- CYR-DOC-0089–0095 must define the receiving IR value, memory, CFG, type, alias, and ABI contracts.
+- CYR-DOC-0085 v0.2 now drafts pass dependencies and fact invalidation; reconcile interfaces and close FRONT decisions.
+- CYR-DOC-0087 v0.2 now defines frontend conformance architecture; executable fixtures and oracle implementations remain to be built.
+- CYR-DOC-0088 v0.2 now drafts the Typed AST/Frontend IR → Cyrastra IR boundary; reconcile it with the accepted semantic contracts.
+- CYR-DOC-0089–0095 v0.2 drafts now cover the receiving IR value, memory, CFG, type/layout, alias, and ABI contracts; cross-document review and decision closure remain open.
 - CYR-DOC-0083 must remain the single authority for Place and borrow-checking semantics.
 
 ## 20. Changelog and recovery record
