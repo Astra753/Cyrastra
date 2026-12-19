@@ -257,3 +257,17 @@ The governing procedure is [Cyrastra Documentation Continuity & Source Preservat
 - [ ] Reconcile GAT with Trait Objects, Ownership/Lifetimes and projection normalization.
 - [ ] Reconcile Generic Functions/Monomorphization with ABI, incremental compilation and code generation.
 - [ ] Define conformance tests and explicit acceptance decisions for all three specifications.
+
+
+## Specification Recovery Plan
+
+The ordered reconstruction programme is maintained in [Cyrastra Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md). It sequences the missing compiler contracts by dependency rather than registry number and defines exit gates for each wave.
+
+Current source inventory after the archive-section extraction:
+- 101 original registry records remain under source verification.
+- 15 original records are classified Lost — Owner Declared (CYR-DOC-0074 and CYR-DOC-0083–0096).
+- 8 original records remain Partial / Missing.
+- 78 original records remain Unverified.
+- 3 additional archive-derived standalone records (CYR-DOC-0102–0104) preserve full Draft / Proposed sections; they are not lost originals.
+
+These counts describe source disposition, not design approval or implementation status.
