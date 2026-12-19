@@ -295,3 +295,10 @@ These counts describe source disposition, not design approval or implementation 
 - Scope now records AST/Resolved AST/Typed AST/Frontend IR boundaries, source provenance, identity domains, error/recovery nodes, and Place/ownership/CFG handoff.
 - TAST-001…TAST-018 remain Open; no implementation or test completion is claimed.
 - Next dependency-sensitive contract in Wave A: CYR-DOC-0088 Frontend–IR Boundary & Lowering Contract. CYR-DOC-0085/0087 remain required for pass orchestration and conformance.
+
+## Documentation recovery update — 2026-12-19
+
+- **CYR-DOC-0088 v0.2 — Frontend–IR Boundary & Lowering Contract:** Draft / Proposed created in `docs/specifications/`; v0.1 remains owner-declared lost.
+- The draft formalizes lowering preconditions and semantic preservation for types, evaluation order, CFG/divergence, Place/ownership/Drop, calls, generics/traits, async, Smart Passing, and source provenance.
+- LOWER-001…LOWER-018 remain Open; no implementation or test completion is claimed.
+- Next dependency-sensitive contract: **CYR-DOC-0089 — IR Core Instruction Set & Value Model**, the receiving representation contract needed to make lowering outputs precise.
