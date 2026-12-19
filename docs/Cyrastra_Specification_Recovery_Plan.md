@@ -308,3 +308,14 @@ The draft defines frontend stage/pass responsibilities, dependency ordering, sem
 **Wave B status:** CYR-DOC-0093, CYR-DOC-0092, and CYR-DOC-0085 are drafted. Next: CYR-DOC-0086 — Compiler Context, Compilation Session & Multi-Project Compilation, followed by CYR-DOC-0087.
 
 **Recovery progress:** 12 of 17 planned core recovery documents are complete; 5 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0086 v0.2
+
+Created [CYR-DOC-0086 v0.2 — Compiler Context, Compilation Session & Multi-Project Compilation](specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.2.md) as a new Draft / Proposed edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+The draft defines compiler process/context/session boundaries, snapshot and identity domains, project/unit/workspace isolation, session state ownership and lifecycle, dependency tracking, incremental reuse, cache validity, parallel execution, cancellation, diagnostics attribution, and artifact publication. SESSION-001…SESSION-028 remain Open. Provisional cross-spec review against available CYR-DOC-0084/0085/0088/0092 material found no direct contradiction; this is provisional consistency, not a compatibility proof. No implementation or passing tests are claimed.
+
+**Wave B status:** CYR-DOC-0093, CYR-DOC-0092, CYR-DOC-0085, and CYR-DOC-0086 are drafted. Next: CYR-DOC-0087 — Frontend Pipeline Conformance & Verification.
+
+**Recovery progress:** 13 of 17 planned core recovery documents are complete; 4 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
