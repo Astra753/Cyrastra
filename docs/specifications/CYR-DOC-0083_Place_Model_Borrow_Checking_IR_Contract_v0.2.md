@@ -409,6 +409,11 @@ No downstream specification may redefine source-level ownership semantics. If tw
 | PLACE-018 | IR verifier placement and transformation invalidation | Open |
 | PLACE-019 | Diagnostic mapping for CYR5101–CYR5112 | Open |
 | PLACE-020 | Incremental compilation cache validity for Place/Borrow facts | Open |
+| PLACE-021 | Distinguish a Class handle Place from the allocation/object Places reached through aliases | Open |
+| PLACE-022 | Define when field-sensitive disjointness remains valid across Class aliases and interior-mutability boundaries | Open |
+| PLACE-023 | Define the ownership/alias evidence required for dereference projections through safe references vs raw pointers | Open |
+| PLACE-024 | Define how Drop obligations are represented for partially moved aggregates with custom Drop or invariant-bearing fields | Open |
+| PLACE-025 | Define the exact semantic facts and proof dependencies that must survive each IR transformation | Open |
 
 ## 15. Conformance requirements
 
@@ -447,3 +452,43 @@ Implementation status remains **Not established** until source code and executab
 
 - **v0.1:** Original standalone specification declared lost by the project owner on 2026-12-19. Its exact text is not available and is not reconstructed here.
 - **v0.2:** New edition authored from surviving master-archive summaries and related ownership/IR integration sections. It consolidates the shared Place, Projection, Move Path, Borrow Fact, Drop Obligation and IR boundary contracts while preserving unresolved decisions as Open/Proposed.
+
+
+## 18. Cross-specification review — 2026-12-19
+
+This section records a review against the surviving consolidated archive text. It is an evidence-limited consistency review, not a claim that the full original specifications have been recovered or that implementation has been verified.
+
+### 18.1 Evidence reviewed
+
+| Source | Available evidence | Review result |
+|---|---|---|
+| CYR-DOC-0027 Ownership & Lifetime | Master archive §32, Phase 1 | Consistent at the level of Move/Copy, borrowing exclusivity, lifetime non-extension, field-sensitive borrowing proposal, partial move and Drop obligations |
+| Ownership & Lifetime Phase 2 | Master archive §34 | Consistent with CFG Place Paths, conservative dynamic-index overlap, NLL, reborrowing, loop analysis, Pinning and cleanup as proposed concepts |
+| CYR-DOC-0026 Control Flow & Execution | Master archive §36 integration table and CFG references | Compatible: Control Flow supplies CFG/merge/loop/suspension facts; exact CFG node/edge schema remains owned elsewhere |
+| CYR-DOC-0004 Cyrastra IR | Master archive §36 and integration invariants | Compatible at boundary level: IR must preserve type, control flow, ownership effects and source mapping; exact instruction/metadata representation remains unresolved |
+| CYR-DOC-0050 Pointer Provenance / Memory Model | Summary-level references only in available archive material | Not fully verifiable; raw pointer, provenance and unsafe alias details remain explicitly delegated |
+| CYR-DOC-0076 Type Layout | Summary-level references and ownership/layout interactions | Not fully verifiable; field disjointness must remain conditional on approved layout guarantees |
+| CYR-DOC-0090–0095 | Recovery-plan records and cross-reference summaries | New dependency contracts are not yet authored; no claim of full compatibility is made |
+
+### 18.2 Consistency findings
+
+- **CF-0083-01 — Ownership authority:** Consistent. The existing ownership material states that ownership checking precedes IR lowering and that backend/Smart Passing cannot redefine ownership semantics.
+- **CF-0083-02 — Move and initialization:** Consistent. Move transfers ownership and Drop responsibility; moved-from storage is unavailable until valid reinitialization. Partial-move eligibility remains open.
+- **CF-0083-03 — Borrowing and NLL:** Consistent at the conceptual level. Shared/mutable exclusivity, non-extended owner lifetime, CFG-based NLL and reborrow restrictions align. Exact algorithms remain open.
+- **CF-0083-04 — CFG integration:** Consistent. The integration audit explicitly requires Control Flow to provide CFG, merge, exit and suspension facts to Ownership Analysis.
+- **CF-0083-05 — Drop obligations:** Consistent as an invariant. Exactly-once cleanup and transfer on Move align with the existing ownership integration invariant; concrete partial-field cleanup and exceptional-path semantics remain open.
+- **CF-0083-06 — IR preservation:** Consistent at the contract level. The integration audit requires preservation of types, control flow, ownership and source mapping. Exact metadata and verifier rules remain open.
+
+### 18.3 Gaps requiring explicit decisions
+
+- **GAP-0083-01 — Class handle vs object Place:** Existing ownership notes distinguish Class reference identity from Struct value semantics. This specification must distinguish the local Place containing a Class handle from dereferenced object storage and aliases to that allocation. See PLACE-021.
+- **GAP-0083-02 — Field-sensitive borrowing through aliases:** Distinct field identifiers alone are insufficient when two roots may reach the same Class allocation or interior-mutability boundary. Disjointness requires valid object-identity and layout evidence. See PLACE-022.
+- **GAP-0083-03 — Dereference provenance:** Safe-reference dereferences and raw-pointer dereferences must not share an assumed proof model. See PLACE-023.
+- **GAP-0083-04 — Partial Move and custom Drop:** Existing source material leaves partial move and Drop order partly Proposed/Open. The eligibility matrix and cleanup representation must be resolved before treating the rule as normative. See PLACE-024.
+- **GAP-0083-05 — IR transformation preservation:** The IR must retain equivalent proofs/facts or invalidate dependent analyses when a transformation changes their premises. See PLACE-025 and CYR-DOC-0092.
+
+### 18.4 Review disposition
+
+No direct contradiction was established between the v0.2 draft and the surviving archive evidence reviewed above. This is a **provisional consistency result**, not proof of full specification compatibility: the complete originals for several dependent documents are unavailable, and the relevant IR, pointer-provenance and layout contracts are not yet independently formalized.
+
+The v0.2 document remains Draft / Proposed. PLACE-001…PLACE-025 remain open unless separately resolved and accepted by the project owner.
