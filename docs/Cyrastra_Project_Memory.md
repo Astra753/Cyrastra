@@ -36,7 +36,7 @@ Do not claim that Cyrastra is faster, safer, or simpler than established languag
 | Errors | Result/Option direction | Exact error and panic semantics require consistency audit |
 | Compiler IR | Dedicated Cyrastra IR | Full IR specification/verifier not confirmed complete |
 | Backend | LLVM as first backend | Backend interface should not make LLVM part of language semantics |
-| Smart Passing | Separate semantic passing from physical machine-level passing | Must preserve ownership, copy semantics, values, and lifetimes |
+| Smart Passing | Separate semantic passing from physical machine-level passing; implemented as an internal, separately maintained package bundled with the compiler | Must preserve ownership, copy semantics, values, and lifetimes; package API and pipeline boundary remain to be specified |
 | Concurrency | Task distinct from Thread; async task does not imply a new OS thread | Scheduler, cancellation, and FFI integration need formal contracts |
 | Interoperability | FFI/ABI plus Cyrastra Bridge | Do not imply universal automatic library conversion |
 | Syntax | Clean and readable; semicolons optional in documented direction | Canonical grammar is not yet closed |
@@ -51,6 +51,10 @@ Do not claim that Cyrastra is faster, safer, or simpler than established languag
 - Semantic Passing defines language-level value, ownership, borrowing, and lifetime behavior.
 - Physical Passing is selected by the compiler: registers, stack, indirect passing, temporary materialization, direct construction, and copy/move elision.
 - Physical optimization must not change semantic guarantees.
+
+**Accepted architecture decision (2026-12-19):** Smart Passing is an internal Cyrastra system package with its own codebase and API. It is developed and tested as a separate unit but shipped together with the compiler; end users do not install or manage it separately. The compiler remains the source of truth for language semantics and validates that the package's physical passing plan preserves the semantic contract.
+
+**Not yet specified:** exact package boundary/API, input and output data contracts, pipeline placement, internal linking/loading model, compatibility/version policy, diagnostics, and conformance suite. These must be resolved after source verification of the related specifications.
 
 ### Hybrid Memory Management
 
