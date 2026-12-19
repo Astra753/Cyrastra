@@ -186,3 +186,16 @@ The recovery programme is not complete until:
 - The receiving IR contracts CYR-DOC-0089…0095 and executable conformance strategy remain to be authored.
 
 **Next in Wave A:** CYR-DOC-0089 — IR Core Instruction Set & Value Model. This is the receiving contract required to make the lowering output structurally precise.
+
+## Recovery progress — 2026-12-19: CYR-DOC-0089
+
+**Completed draft:** [CYR-DOC-0089 v0.2 — IR Core Instruction Set & Value Model](specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.2.md).
+
+- Original v0.1 remains `Lost — Owner Declared`; v0.2 is a new edition, not a reconstruction.
+- Source basis: surviving registry summary for entry 89 and master archive integration material in §§36 and 38.
+- Defined the proposed module/function/block containment model, SSA values, block arguments, instruction/terminator roles, effect boundary, operation families, provenance, and structural verifier requirements.
+- Deliberately did not freeze concrete opcode spellings, memory semantics, CFG/dominance, type layout, or ABI; those belong to receiving specifications.
+- Cross-spec review against CYR-DOC-0083, 0084, and 0088 v0.2 found no direct contradiction in available material. Compatibility remains provisional.
+- Added IR-001…IR-018 as Open decisions.
+
+**Next in Wave A:** CYR-DOC-0090 — IR Memory, Addressing & Pointer Semantics. This is required to define the memory operations and pointer/address distinctions that the core value model intentionally leaves to a dedicated contract.
