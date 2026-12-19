@@ -199,3 +199,18 @@ The recovery programme is not complete until:
 - Added IR-001…IR-018 as Open decisions.
 
 **Next in Wave A:** CYR-DOC-0090 — IR Memory, Addressing & Pointer Semantics. This is required to define the memory operations and pointer/address distinctions that the core value model intentionally leaves to a dedicated contract.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0090 v0.2
+
+A new edition of CYR-DOC-0090, IR Memory, Addressing & Pointer Semantics, has been created at `docs/specifications/CYR-DOC-0090_IR_Memory_Addressing_Pointer_Semantics_v0.2.md`.
+
+- The v0.1 original remains `Lost — Owner Declared`; v0.2 is not represented as a recovered original.
+- Source basis is the surviving registry summary, Source Verification Matrix, and integration constraints recorded for master archive §§36, 38 and 39.
+- The draft distinguishes SSA Value, Place, Address, Pointer, and Memory Object; defines proposed contracts for address derivation, provenance, loads/stores, permissions, alignment, address spaces, alias evidence, and transformation invalidation.
+- MEM-001…MEM-024 remain Open.
+- Atomic/volatile/fence semantics are deliberately not invented and remain Open.
+- Cross-spec review against CYR-DOC-0083, 0084, 0088 and 0089 found no direct contradiction in available material. This is provisional consistency only; full pointer-provenance, layout, CFG, alias, ABI, and runtime contracts remain dependencies.
+- Implementation and conformance tests are not established.
+
+**Next in Wave A:** CYR-DOC-0091 — IR CFG & Dominance Analysis.
