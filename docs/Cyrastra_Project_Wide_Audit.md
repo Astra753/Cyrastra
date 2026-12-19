@@ -281,3 +281,20 @@ Cyrastra не лишился всего мастер-документа: в те
 5. Считать Documentation Continuity Policy обязательным процессом для всех последующих изменений.
 
 **Аудит остаётся открытым.** Это решение закрывает вопрос о бесконечном поиске перечисленных оригиналов, но не закрывает Source Verification и междокументный технический аудит.
+
+
+## 13. Source disposition: unregistered archive sections 16, 22 and 24
+
+A targeted inspection of docs/Cyrastra_Final_Documents.md established that sections 16, 22 and 24 contain complete Draft / Proposed specification text:
+- §16 — Generic Constraints & Where Clauses Semantics;
+- §22 — Generic Associated Types & Associated Type Semantics;
+- §24 — Generic Functions & Monomorphization Semantics.
+
+These are not the same as registry entries №16, №22 and №24. The numeric collision is between master-archive section numbering and the original registry's row numbering, not proof that the content belongs to those existing records.
+
+The full archive text survives, but independent original WritingBlock/file provenance is not confirmed. Therefore these sources are **Partial — archive text available**, not Lost. To preserve the text without falsely claiming recovery, standalone archive-derived records were created:
+- CYR-DOC-0102 — docs/specifications/CYR-DOC-0102_Generic_Constraints_Where_Clauses.md;
+- CYR-DOC-0103 — docs/specifications/CYR-DOC-0103_Generic_Associated_Types.md;
+- CYR-DOC-0104 — docs/specifications/CYR-DOC-0104_Generic_Functions_Monomorphization.md.
+
+Their lifecycle remains Draft / Proposed. No architectural approval is implied. Registry and Source Verification Matrix now contain the three new Canonical IDs. Remaining work: resolve grammar/type-system dependencies, compare overlaps with parent specifications, and define conformance tests.
