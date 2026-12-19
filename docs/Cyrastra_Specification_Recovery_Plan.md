@@ -263,3 +263,15 @@ Created [CYR-DOC-0095 v0.2 — IR Calling Convention & Function ABI](specificati
 - Implementation and passing conformance tests are not established.
 
 **Next in Wave A:** CYR-DOC-0096 — IR Instruction Selection & Machine Code Generation. CYR-DOC-0092 and 0093 remain required analysis dependencies and will be addressed in their planned Wave B order.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0096 v0.2
+
+Created [CYR-DOC-0096 v0.2 — IR Instruction Selection & Machine Code Generation](specifications/CYR-DOC-0096_IR_Instruction_Selection_Machine_Code_Generation_v0.2.md) as a new edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+- The draft defines backend input/target identity, instruction selection and coverage, target legalization, Machine IR boundary, register classes/constraints, register allocation and spills, memory and CFG lowering, ABI integration, frame construction, atomics/volatile, runtime helpers, machine transformations, object-emission boundary, reproducibility/cache dependencies, verifier requirements, and CODEGEN-001…CODEGEN-034.
+- CODEGEN-001…CODEGEN-034 remain Open. No target architecture, machine opcode set, register allocator, object format, linker, or supported-target matrix is approved by this draft.
+- Provisional cross-spec review against CYR-DOC-0083, 0089, 0090, 0091, 0094 and 0095 found no direct contradiction in available material. CYR-DOC-0092/0093, complete target ABI profiles, target description, and LLVM compatibility contracts remain dependencies.
+- LLVM remains the selected first backend, but this draft does not make LLVM-specific constructs normative Cyrastra IR semantics. No backend implementation or passing conformance suite is established.
+
+**Wave A status:** the planned core IR recovery documents through CYR-DOC-0096 have been drafted as new editions where required. Continue with Wave B in dependency order: CYR-DOC-0093 (Alias Analysis & Memory Dependence), then CYR-DOC-0092 (IR Optimization Framework & Pass Manager), followed by frontend orchestration/conformance documents 0085–0087. Existing CYR-DOC-0088 is already present and should not be recreated.
