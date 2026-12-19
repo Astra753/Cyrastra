@@ -25,3 +25,8 @@ All three remain **Draft / Proposed**. These files preserve available archive te
 - [Document Registry](../Cyrastra_Document_Registry.md)
 - [Source Verification Matrix](../Cyrastra_Source_Verification_Matrix.md)
 - [Documentation Continuity Policy](../Cyrastra_Documentation_Continuity_Policy.md)
+
+
+### Review status
+
+CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direct contradiction was found in the surviving Ownership & Lifetime and Core Semantics Integration archive evidence. The review is not a full compatibility proof; PLACE-001…PLACE-025 remain open and dependent Pointer Provenance, Type Layout, CFG and IR contracts still require formalization.
