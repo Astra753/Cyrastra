@@ -404,8 +404,8 @@ Before this document can be considered stable:
 1. Review CFG-001…CFG-022 and record explicit owner decisions.
 2. Compare against the complete CYR-DOC-0026 source if available; otherwise recover or author its missing semantic contract under its own lifecycle.
 3. Reconcile exceptional, cleanup, panic, cancellation, and suspension edges with runtime and async specifications.
-4. Define the concrete terminator/edge schema with CYR-DOC-0089.
-5. Define analysis versioning, preservation, and invalidation with CYR-DOC-0092.
+4. Reconcile the concrete terminator/edge schema with the existing CYR-DOC-0089 v0.2 draft.
+5. Reconcile analysis versioning, preservation, and invalidation with the existing CYR-DOC-0092 v0.2 draft.
 6. Reconcile alias and memory-dataflow dependencies with CYR-DOC-0090 and CYR-DOC-0093.
 7. Add reference CFGs and executable tests for reachability, dominance, post-dominance, loops, and graph mutation.
 8. Verify that ownership, borrow, initialization, and Drop analyses consume the same CFG contract.
