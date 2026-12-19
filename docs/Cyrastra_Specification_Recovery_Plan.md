@@ -159,3 +159,17 @@ The recovery programme is not complete until:
 - [x] Add PLACE-021…PLACE-025 for Class aliasing, field-sensitive borrow evidence, dereference provenance, partial Move/custom Drop, and IR proof preservation.
 - [ ] Obtain/author the dependent Pointer Provenance, Type Layout, CFG and IR contracts before claiming full compatibility.
 - [ ] Resolve PLACE-001…PLACE-025 with explicit owner decisions.
+
+## Recovery progress — 2026-12-19: CYR-DOC-0084
+
+**Completed draft:** [CYR-DOC-0084 v0.2 — Typed AST & Frontend IR](specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md).
+
+- Original v0.1 remains `Lost — Owner Declared`; v0.2 is a new edition, not a reconstruction.
+- Source basis: surviving registry summary for entry 84 and master-archive integration material in §§36 and 38.
+- Defined proposed authority boundaries for AST, Resolved AST, Typed AST, Frontend IR, and Cyrastra IR.
+- Added identity/provenance requirements for nodes, symbols, types, transformed nodes, and diagnostics.
+- Established that Place identity and ownership facts are referenced from their owning contracts; CYR-DOC-0083 remains the sole Place/borrow authority.
+- Recorded TAST-001…TAST-018 as Open decisions.
+- Cross-specification result: no direct contradiction found in available material; provisional consistency only.
+
+**Next in Wave A:** CYR-DOC-0088 Frontend–IR Boundary & Lowering Contract, after confirming the receiving IR requirements and preserving the dependency order. CYR-DOC-0085 and CYR-DOC-0087 remain subsequent frontend pass/conformance work; do not treat this draft as proof that the pipeline is implemented.
