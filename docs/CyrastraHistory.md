@@ -213,3 +213,11 @@
 Основание: реестровое резюме и мастер-архив §§36 и 38. Формализованы preconditions lowering, authority boundaries, сохранение типов, evaluation order, CFG/divergence, Place/ownership/borrow/Drop, calls, generics/traits, async, Smart Passing, source provenance и invalidation semantic facts. Добавлены LOWER-001…LOWER-018.
 
 Проверка по CYR-DOC-0083 v0.2 и CYR-DOC-0084 v0.2 не выявила прямых противоречий в доступных материалах; результат provisional. Реализация и тесты не подтверждены.
+
+## 2026-12-19 — CYR-DOC-0089 IR Core Instruction Set & Value Model v0.2
+
+Создана новая редакция `CYR-DOC-0089 v0.2` в `docs/specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.2.md`. Оригинал v0.1 остаётся `Lost — Owner Declared`; v0.2 не является реконструкцией.
+
+Основание: реестровое резюме записи 89 и интеграционные сведения мастер-архива §§36 и 38. Определены Draft / Proposed контракты IR module/function/block, SSA values, block arguments, instruction/terminator, effect boundary, operation families, provenance и structural verifier. Конкретный opcode inventory, memory/pointer semantics, CFG/dominance, type layout и ABI оставлены владельцам отдельных спецификаций.
+
+Проведена provisional cross-spec review с CYR-DOC-0083, 0084 и 0088 v0.2; прямых противоречий в доступных материалах не выявлено. Добавлены IR-001…IR-018. Реализация и тестирование не подтверждены.
