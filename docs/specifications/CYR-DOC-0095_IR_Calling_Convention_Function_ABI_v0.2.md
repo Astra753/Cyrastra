@@ -462,7 +462,7 @@ All decisions below remain Open:
 
 ## 24. Required follow-up
 
-1. Author CYR-DOC-0096 and define how target legalization and machine code generation consume ABI-lowered signatures.
+1. Reconcile how target legalization and machine code generation consume ABI-lowered signatures with the existing CYR-DOC-0096 v0.2 draft.
 2. Reconcile this draft with the full source-level Calling Convention & Function ABI and Runtime ABI originals when available.
 3. Define at least one concrete target ABI profile before claiming executable interoperability.
 4. Integrate ABI classification with CYR-DOC-0092/0093 analysis preservation and CYR-DOC-0094 layout/cache validity.
