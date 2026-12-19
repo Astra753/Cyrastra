@@ -1,0 +1,188 @@
+# Cyrastra — Project Memory and Working Context
+
+**Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
+**Current source branch:** `develop`  
+**Project stage:** Specification consolidation and architecture planning. A working compiler/runtime implementation has not been confirmed.  
+**Status:** Working project memory; it is not itself a normative language specification.
+
+## 1. Project identity
+
+- Project name: **Cyrastra**. Do not use the former working name Nexus.
+- Cyrastra is a separate programming-language project. Do not mix it with the user's separate game project.
+- Core direction: a general-purpose, performance-first programming language.
+- Working tagline: **Performance without compromise.**
+- Working principle: **A programmer should control the program, not fight the language.**
+- The tagline and concise positioning statement are proposals until explicitly approved.
+
+## 2. Why the project exists
+
+Cyrastra aims to combine:
+
+1. Efficient native execution.
+2. Memory safety and explicit safety boundaries.
+3. Readable, predictable syntax.
+4. Low-level control when required.
+5. Practical interoperability with existing libraries and platform APIs.
+
+Do not claim that Cyrastra is faster, safer, or simpler than established languages until an implementation and reproducible evidence exist.
+
+## 3. Core design direction
+
+| Area | Current project direction | Important qualification |
+|---|---|---|
+| Typing | Static typing by default; inference where appropriate | Exact inference and conversion rules require formalization |
+| Memory | Ownership/borrowing plus a planned hybrid managed-memory path | Interactions and safety contracts remain to be closed |
+| Generics | Static generics with monomorphization | Coherence, specialization, and object-safety questions remain |
+| Errors | Result/Option direction | Exact error and panic semantics require consistency audit |
+| Compiler IR | Dedicated Cyrastra IR | Full IR specification/verifier not confirmed complete |
+| Backend | LLVM as first backend | Backend interface should not make LLVM part of language semantics |
+| Smart Passing | Separate semantic passing from physical machine-level passing | Must preserve ownership, copy semantics, values, and lifetimes |
+| Concurrency | Task distinct from Thread; async task does not imply a new OS thread | Scheduler, cancellation, and FFI integration need formal contracts |
+| Interoperability | FFI/ABI plus Cyrastra Bridge | Do not imply universal automatic library conversion |
+| Syntax | Clean and readable; semicolons optional in documented direction | Canonical grammar is not yet closed |
+| Build | `cyrastra`, `cyrastra.toml`, `cyrastra.lock`; incremental builds; clean output layout | Build system implementation not confirmed |
+| GUI | GUI framework, `.cyui`, `.cystyle`, GUI Designer | Ecosystem direction, not a first compiler milestone |
+| Self-hosting | Stage 0 → Stage 1 → Stage 2 bootstrap plan | Long-term goal, not implemented |
+
+## 4. Distinctive mechanisms to preserve in discussions
+
+### Smart Passing
+
+- Semantic Passing defines language-level value, ownership, borrowing, and lifetime behavior.
+- Physical Passing is selected by the compiler: registers, stack, indirect passing, temporary materialization, direct construction, and copy/move elision.
+- Physical optimization must not change semantic guarantees.
+
+### Hybrid Memory Management
+
+The documented design vocabulary includes Owned, Reference, Mutable Reference, Shared, AtomicShared, Managed, and Pointer/Unsafe. Atomic reference counting does not make the referenced object thread-safe. Managed memory, cycles, async lifetimes, pinning, destruction, and FFI interactions require explicit rules.
+
+### Cyrastra Bridge
+
+The documented Bridge model names three mechanisms:
+
+1. Native Binding.
+2. Source Translation.
+3. Compatibility Runtime.
+
+Target languages listed in project material: C, C++, Python, Rust, Java, C#, JavaScript. Treat this as intended compatibility scope. It is not evidence that arbitrary foreign-language libraries can already be imported, translated, or run.
+
+### Cyrastra IR
+
+The project intends a dedicated intermediate representation between frontend semantics and code-generation backends. LLVM is the first planned backend, not the definition of the language itself.
+
+### Task and Thread
+
+Task is a logical unit of asynchronous work; Thread is an execution resource. An async task is not automatically a new operating-system thread.
+
+## 5. Naming and developer workflow
+
+- CLI: `cyrastra`
+- Project manifest: `cyrastra.toml`
+- Lockfile: `cyrastra.lock`
+- Intermediate representation: **Cyrastra IR**
+- Main executable output: `build/`
+- Internal build artifacts: `.cyrastra/`
+- Incremental compilation should be enabled by default.
+- Ordinary builds should avoid exposing many intermediate artifacts.
+- Full rebuild must remain available.
+
+## 6. Interoperability boundaries
+
+Keep these concepts distinct:
+
+- **ABI:** binary calling and data-layout contract.
+- **FFI:** language-level interface to foreign functions and data.
+- **Native Binding:** explicit binding to an existing native interface.
+- **Source Translation:** conversion of supported source constructs under defined constraints.
+- **Compatibility Runtime:** runtime support needed by a selected foreign-language environment.
+- **Plugin System:** extension/loading model; not synonymous with FFI or Bridge.
+
+Do not describe Source Translation as a universal converter. Do not conflate compiler toolchain management with automatic translation of foreign-language libraries.
+
+## 7. Repository and document authority
+
+Repository: `https://github.com/Astra753/Cyrastra`
+
+- `develop` is the current documentation source of truth.
+- `main` is the protected stable branch.
+- `ai/arena` is experimental and may lag behind `develop`.
+- The canonical document registry currently has 101 entries.
+- Canonical IDs are `CYR-DOC-0001` through `CYR-DOC-0101`.
+- Legacy ID collisions identified in the registry: `58326`, `59382`, and `92741`. The ID `82741` is not a collision.
+- Registry presence does not prove that the full original exists, that a design is accepted, or that a feature is implemented.
+- The consolidated archive is a working snapshot; some source texts still require verification.
+- Do not reconstruct missing WritingBlock originals as if they were recovered.
+
+### Current documentation follow-up
+
+- PR #1, `docs: add canonical document registry to README`, was open and not merged at the last confirmed check.
+- README should list the registry and the philosophy/project-memory documents.
+- P0-01B source verification of all 101 records remains open.
+- The DOCX archive has a version mismatch (title v1.2, footer v1.1) and a stale historical count of 82 despite 101 registry entries. Do not silently rewrite the original source file.
+
+## 8. Required engineering workflow
+
+Before starting any major architecture block:
+
+1. Audit all relevant existing specifications and dependencies.
+2. Identify contradictions, missing definitions, duplicated responsibilities, and terminology drift.
+3. Build a prioritized task map with dependencies and measurable completion criteria.
+4. Separate statuses: Documented, Proposed/Draft, Accepted, Implemented, Tested, Verified, Open.
+5. Only then draft or revise a new specification.
+
+Do not automatically start the next specification without the audit and task map. Maintain rough task checklists and explicit definitions of done.
+
+### Current priority
+
+Complete **P0-01B — Source Verification of all 101 registry entries** before beginning Grammar Completion.
+
+For every registry entry, record:
+
+- Canonical ID, source row, title, and legacy ID.
+- Whether an independent original source exists.
+- Exact source location and version/date.
+- Completeness: full original, partial text, summary only, title/record only, or unavailable.
+- Source verification status and unresolved notes.
+
+After that, proceed with cross-document consistency work and a task map for Grammar Completion. Do not treat archive summaries as complete specifications.
+
+## 9. Critical path (high level)
+
+1. Canonical registry and source verification.
+2. Grammar and parser completion.
+3. Core type semantics.
+4. Ownership, lifetime, and borrow checker.
+5. Traits, generics, and coherence.
+6. Type layout, Smart Passing, ABI, and FFI.
+7. Frontend-to-Cyrastra-IR contract and IR verifier.
+8. LLVM backend and conformance tests.
+9. Minimal compiler vertical slice.
+10. Minimal runtime, startup, linker, and artifacts.
+11. CLI, manifest, lockfile, incremental build.
+12. Runtime concurrency and async I/O.
+13. Broader standard library, Bridge, GUI, platform support, and tooling.
+14. Self-hosting Stage 1 and Stage 2.
+
+This is a dependency-oriented outline, not a claim that earlier items are implemented.
+
+## 10. Self-hosting plan
+
+- **Stage 0:** initial compiler implemented in an external implementation language.
+- **Stage 1:** compiler implementation written in Cyrastra and built by Stage 0.
+- **Stage 2:** Cyrastra compiler rebuilds itself, with defined bootstrap reproducibility checks.
+
+Self-hosting is a long-term milestone. Bootstrap trust, compiler equivalence, and reproducibility policies remain open.
+
+## 11. Experimental AI workflow note
+
+Preserve the exact project note **Astra 6.3 — Arena AI**. The repository has an experimental `ai/arena` branch, but the exact role and contribution of Astra 6.3 have not been independently confirmed in the reviewed project documents. Do not invent capabilities, decisions, or results for it.
+
+## 12. Working rules for future sessions
+
+- Continue from `develop` unless the project owner specifies another branch.
+- Inspect current repository state before editing.
+- Never assume an open PR is merged.
+- Never claim a file or feature was updated unless the operation succeeded and was verified.
+- Keep technical claims tied to source documents or implementation evidence.
+- Mark proposals as proposals; do not silently convert them into accepted decisions.
+- Keep Cyrastra separate from unrelated user projects.
