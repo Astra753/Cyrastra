@@ -159,7 +159,7 @@ Bootstrap trust model, comparison policy, compiler versioning and IR compatibili
 | AUD-09 | Event Loop / Scheduler / Executor / ThreadPool пересекаются по ответственности | Архитектурная неоднозначность | Зафиксировать отдельные контракты и ownership |
 | AUD-10 | Runtime Bootstrap, Artifact Metadata, Linker, Loader и Package Manifest описаны раздельно | Несовместимые форматы/идентификаторы | Единый artifact/package/runtime metadata contract |
 | AUD-11 | Async cancellation, Drop и borrow lifetimes требуют общей модели | Возможные use-after-free/cleanup ошибки | Cross-spec semantics + cancellation tests |
-| AUD-12 | Smart Passing, Type Layout, ABI и FFI должны совпадать | ABI instability | Единый source of truth и conformance tests |
+| AUD-14 | Smart Passing, Type Layout, ABI и FFI должны совпадать | ABI instability | Единый source of truth и conformance tests |
 
 ## 7. Карта зависимостей (критический путь)
 
