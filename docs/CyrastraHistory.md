@@ -116,7 +116,7 @@
   - `92741`: №24 Architecture Consistency Audit v0.1 и №31 Architecture Consistency Audit v0.2.
 - `82741` встречается только в №10 Debugger & Profiling и не является коллизией.
 - Canonical ID обеспечивает однозначность записей, но не меняет Legacy ID в оригиналах. Source verification, Design status и Implementation status независимы; наличие записи не доказывает принятие решения или реализацию.
-- Полная построчная сверка всех оригинальных WritingBlock-спецификаций ещё не выполнена; это отдельная задача P0-02.
+- Полная построчная сверка всех оригинальных WritingBlock-спецификаций ещё не выполнена; это отдельная задача P0-01B (Source Verification).
 
 ### 8.3 Семантические коллизии и пробелы
 - Type system: `Int`/`Long` дублируют друг друга как `Int64`; требуется решение об alias policy.
