@@ -364,3 +364,14 @@ A new edition of CYR-DOC-0089, IR Core Instruction Set & Value Model, has been c
 - IR-001…IR-018 remain Open; implementation and tests are not established.
 
 The project-wide audit remains open.
+
+
+## 20. Recovery progress — CYR-DOC-0090 v0.2 (2026-12-19)
+
+A new edition of CYR-DOC-0090, IR Memory, Addressing & Pointer Semantics, has been created at `docs/specifications/CYR-DOC-0090_IR_Memory_Addressing_Pointer_Semantics_v0.2.md`.
+
+- The v0.1 original remains Lost — Owner Declared; v0.2 is a new edition, not a reconstruction.
+- The draft distinguishes SSA Value, Place, Address, Pointer, and Memory Object; it proposes contracts for address derivation, provenance, loads/stores, permissions, alignment, address spaces, alias evidence, and invalidation.
+- MEM-001…MEM-024 remain Open. Atomic/volatile/fence semantics are deliberately left unresolved.
+- Review against CYR-DOC-0083, 0084, 0088 and 0089 found no direct contradiction in available material. This is provisional consistency only; full dependent specifications and implementation evidence remain unavailable.
+- Registry, Source Verification Matrix, Recovery Plan, and specification index were updated. The project-wide audit remains open.
