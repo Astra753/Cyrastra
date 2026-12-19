@@ -336,3 +336,13 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Reconcile with source Type Semantics/Type Layout, CYR-DOC-0092/0093/0095/0096; add executable verifier and cross-target layout conformance tests.
 
 **Recovery-plan orientation:** 7 of 17 planned core recovery documents are complete; 10 remain. CYR-DOC-0094 is the seventh completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+
+
+### Documentation recovery — CYR-DOC-0095 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0095 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define logical/physical signature separation, call-site model, parameter/result classification boundaries, hidden parameters, caller/callee obligations, and Smart Passing/ABI authority boundary.
+- [x] Record ABI-001…ABI-034 as Open decisions and provisional cross-spec review.
+- [ ] Resolve target ABI profiles, parameter/return classification, stack/register rules, varargs, FFI, unwind, tail calls, and ABI versioning.
+- [ ] Integrate with CYR-DOC-0092/0093/0094/0096 and add executable caller/callee interoperability and cross-target tests.
+
+**Recovery-plan orientation:** 8 of 17 planned core recovery documents are complete; 9 remain. CYR-DOC-0095 is the eighth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
