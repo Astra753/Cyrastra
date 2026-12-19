@@ -302,3 +302,10 @@ These counts describe source disposition, not design approval or implementation 
 - The draft formalizes lowering preconditions and semantic preservation for types, evaluation order, CFG/divergence, Place/ownership/Drop, calls, generics/traits, async, Smart Passing, and source provenance.
 - LOWER-001…LOWER-018 remain Open; no implementation or test completion is claimed.
 - Next dependency-sensitive contract: **CYR-DOC-0089 — IR Core Instruction Set & Value Model**, the receiving representation contract needed to make lowering outputs precise.
+
+## Documentation recovery update — 2026-12-19
+
+- **CYR-DOC-0089 v0.2 — IR Core Instruction Set & Value Model:** Draft / Proposed created in `docs/specifications/`; v0.1 remains owner-declared lost.
+- Defined proposed SSA/value/block-argument/instruction/terminator/effect boundaries and structural verifier requirements.
+- IR-001…IR-018 remain Open; no implementation or test completion is claimed.
+- Next dependency-sensitive contract: **CYR-DOC-0090 — IR Memory, Addressing & Pointer Semantics**.
