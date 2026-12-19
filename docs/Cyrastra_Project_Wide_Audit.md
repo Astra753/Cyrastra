@@ -326,3 +326,16 @@ The [Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md) defin
 Сверка с доступными материалами Ownership & Lifetime Phase 1/2 и Core Semantics Integration Audit завершена на уровне доступных выдержек. Прямых противоречий не выявлено. Выявлены и зарегистрированы дополнительные gaps: Class handle/object identity, field-sensitive borrowing through aliases, dereference provenance, partial Move with custom Drop, and IR proof preservation/invalidation (PLACE-021…PLACE-025).
 
 Ограничение: Pointer Provenance, Type Layout, CFG и IR contracts пока доступны не как полные независимые нормативные документы. Поэтому результат классифицирован как **provisional consistency**, не как полная совместимость или approval. CYR-DOC-0083 остаётся Draft / Proposed.
+
+## 17. Recovery progress — CYR-DOC-0084 v0.2 (2026-12-19)
+
+A new edition of CYR-DOC-0084, Typed AST & Frontend Intermediate Representation, has been created at `docs/specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md`.
+
+- The v0.1 original remains `Lost — Owner Declared`; v0.2 is not represented as a recovered original.
+- Source basis is limited to the surviving registry summary and integration material in master archive §§36 and 38.
+- The draft formalizes representation-stage authority, node/symbol/type identity, source provenance, recovery nodes, Place/ownership fact references, CFG metadata, and the separation between Frontend IR and Cyrastra IR.
+- CYR-DOC-0083 remains the single Place/borrow authority.
+- TAST-001…TAST-018 are Open decisions.
+- Cross-spec review found no direct contradiction in the available material. This is provisional consistency only; full dependent specifications and implementation evidence remain unavailable.
+
+The project-wide audit remains open.
