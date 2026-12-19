@@ -239,3 +239,15 @@ Created [CYR-DOC-0094 v0.2 — IR Type System & Layout Semantics](specifications
 - Implementation and passing conformance tests are not established.
 
 **Next in Wave A:** CYR-DOC-0095 — IR Calling Convention & Function ABI. CYR-DOC-0092 and 0093 remain required analysis dependencies and will be addressed in their planned Wave B order.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0095 v0.2
+
+Created [CYR-DOC-0095 v0.2 — IR Calling Convention & Function ABI](specifications/CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md) as a new edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+- The draft separates logical IR function signatures from ABI-lowered physical signatures; defines direct/indirect calls, parameter/result classification boundaries, hidden parameters, caller/callee obligations, aggregate coercion, variadic/FFI boundaries, tail-call constraints, unwind behavior, Smart Passing integration, ABI validation, and cache dependencies.
+- ABI-001…ABI-034 remain Open. No concrete target ABI, register assignment, stack layout, varargs policy, FFI promise, or ABI stability guarantee is approved.
+- Cross-spec review against available CYR-DOC-0083, 0089, 0090, 0094 and surviving ABI summaries found no direct contradiction. This is provisional consistency only; CYR-DOC-0092/0093/0096 and complete source ABI originals remain outstanding.
+- Implementation and passing interoperability tests are not established.
+
+**Next in Wave A:** CYR-DOC-0096 — IR Instruction Selection & Machine Code Generation. CYR-DOC-0092 and 0093 remain required analysis dependencies and will be addressed in their planned Wave B order.
