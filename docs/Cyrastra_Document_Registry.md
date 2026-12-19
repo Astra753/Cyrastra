@@ -109,7 +109,7 @@
 | CYR-DOC-0071 | 71 | Cyrastra Architecture Decision Consolidation Specification v0.1 | 49286 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0072 | 72 | Cyrastra Language Grammar Completion Specification v0.1 | 58326 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0073 | 73 | Cyrastra Type Inference & Trait Resolution Specification v0.1 | 72941 | Specification | Unverified | Not established | Not established |
-| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0075 | 75 | Cyrastra Calling Convention & Function ABI Specification v0.1 | 93651 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0076 | 76 | Cyrastra Type Layout & Data Representation Specification v0.1 | 62839 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0077 | 77 | Cyrastra Struct, Class & Object Model Specification v0.1 | 59271 | Specification | Unverified | Not established | Not established |
@@ -118,20 +118,20 @@
 | CYR-DOC-0080 | 80 | Cyrastra Trait Objects & Dynamic Dispatch Specification v0.1 | 48162 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Specification | Unverified | Not established | Not established |
-| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Specification | Partial / Missing | Not established | Not established |
-| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0097 | 97 | Cyrastra Linker, Symbol Resolution & Binary Linking Specification v0.1 | 94101 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0098 | 98 | Cyrastra Executable Format, Runtime Bootstrap & Program Startup Specification v0.1 | 94102 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0099 | 99 | Cyrastra Binary Format & Artifact Metadata Specification v0.1 | 94103 | Specification | Unverified | Not established | Not established |
