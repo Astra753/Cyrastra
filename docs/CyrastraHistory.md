@@ -192,3 +192,8 @@
 Новая редакция оформлена как Draft / Proposed и не считается восстановлением оригинала или утверждением всех описанных правил. В неё включены рабочие контракты Place/Projection, overlap, access kinds, initialization/Move Paths, Borrow Facts, NLL/reborrow, Drop obligations, CFG, ownership-checked IR и verifier requirements. Открытые решения PLACE-001…PLACE-020 требуют отдельного рассмотрения.
 
 Файл: [CYR-DOC-0083 v0.2](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md). Изменения внесены в рабочую ветку аудита; develop/main не изменялись.
+
+
+## Cross-specification review of CYR-DOC-0083 v0.2 — 19 декабря 2026
+
+Проведена сверка с доступными разделами Ownership & Lifetime Phase 1/2 и Core Semantics Integration Audit. Прямых противоречий в просмотренных материалах не обнаружено; результат предварительный, так как полные исходники ряда зависимых спецификаций недоступны. В CYR-DOC-0083 добавлен §18 с evidence matrix, consistency findings и пятью дополнительными открытыми вопросами PLACE-021…PLACE-025. Документ остаётся Draft / Proposed.
