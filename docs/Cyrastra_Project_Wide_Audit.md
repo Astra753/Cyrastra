@@ -310,3 +310,12 @@ The Source Verification Matrix now contains 101 original registry records plus t
 The three additional records CYR-DOC-0102–0104 have status Partial — archive text available. This is a separate provenance category and must not be added to the 101-record historical denominator.
 
 The [Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md) defines the dependency-ordered reconstruction waves and acceptance gates. The audit remains open.
+
+
+## 15. CYR-DOC-0083 v0.2 — первый восстановительный документ Wave A
+
+Создана новая редакция `CYR-DOC-0083 v0.2` после проверки сохранившихся разделов master archive v1.2 (§§32, 34, 36) и registry summary. Оригинал v0.1 остаётся Lost — Owner Declared; v0.2 не является восстановлением исходного текста.
+
+Документ формирует Draft / Proposed контракт для Place/Projection, overlap, access kinds, initialization and Move Paths, Borrow Facts, NLL/reborrowing, Drop obligations, CFG integration, ownership-checked IR boundary, verifier requirements и conformance suite. Он явно отделяет источники истины и оставляет PLACE-001…PLACE-020 открытыми.
+
+Следующая обязательная работа — междокументная сверка и закрытие зависимостей, а не объявление документа Accepted. Registry, Source Verification Matrix, Recovery Plan, Roadmap и History обновлены.
