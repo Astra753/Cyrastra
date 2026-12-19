@@ -25,7 +25,17 @@
 
 Политика ведения и восстановления документации: [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md).
 
-## Матрица 101 записи
+## Дополнительные записи, выявленные при аудите незарегистрированных разделов
+
+Проверка мастер-архива установила, что разделы 16, 22 и 24 содержат полные Draft / Proposed тексты, а не только summaries. Самостоятельные WritingBlock-оригиналы не подтверждены. Чтобы не потерять сохранившееся содержание, текст выделен в отдельные archive-derived файлы с новой трассируемостью; это не объявляется восстановлением исходных WritingBlocks.
+
+| Canonical ID | № | Документ | Источник | Source status | Принятая обработка |
+|---|---:|---|---|---|---|
+| CYR-DOC-0102 | 102 | Generic Constraints & Where Clauses Semantics v0.1 | Master archive §16 | Partial — archive text available | Извлечён в самостоятельный файл с provenance; Draft / Proposed сохранён |
+| CYR-DOC-0103 | 103 | Generic Associated Types & Associated Type Semantics v0.1 | Master archive §22 | Partial — archive text available | Извлечён в самостоятельный файл с provenance; Draft / Proposed сохранён |
+| CYR-DOC-0104 | 104 | Generic Functions & Monomorphization Semantics v0.1 | Master archive §24 | Partial — archive text available | Извлечён в самостоятельный файл с provenance; Draft / Proposed сохранён |
+
+## Матрица 101 исходной записи
 
 | Canonical ID | № | Документ | Legacy ID | Source status в Registry | Доступное свидетельство на 2026-12-19 |
 |---|---:|---|---:|---|---|
