@@ -23,6 +23,9 @@ Cyrastra/
 ├── docs/
 │   ├── CyrastraHistory.md
 │   ├── Cyrastra_Final_Documents.md
+│   ├── Cyrastra_Document_Registry.md
+│   ├── Cyrastra_Philosophy_and_Positioning.md
+│   ├── Cyrastra_Project_Memory.md
 │   └── RoadmapCyrastra.md
 └── README.md
 ```
@@ -35,6 +38,9 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 
 ## Documentation
 
+- [Project Philosophy and Positioning](docs/Cyrastra_Philosophy_and_Positioning.md) — why Cyrastra exists, its design pillars, and intended differentiators.
+- [Project Memory and Working Context](docs/Cyrastra_Project_Memory.md) — concise project context, design direction, status distinctions, and required workflow.
+- [Canonical Document Registry](docs/Cyrastra_Document_Registry.md) — document IDs and separate source/design/implementation status.
 - [Project History](docs/CyrastraHistory.md)
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
 - [Development Roadmap](docs/RoadmapCyrastra.md)
