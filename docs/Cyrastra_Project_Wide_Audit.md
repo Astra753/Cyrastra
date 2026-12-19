@@ -69,7 +69,7 @@
 
 ### 3.4 Personal Library
 
-В текущем доступном Library listing каталог `/Cyrastra` содержит:
+Предыдущая инвентаризация Library каталога `/Cyrastra` фиксировала следующие объекты (полный текущий listing в этой сессии не подтверждён):
 - `Cyrastra_Document_Registry.md`;
 - `Cyrastra_Final_Documents.md`;
 - `CyrastraHistory.md`;
