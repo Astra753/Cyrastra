@@ -232,7 +232,26 @@ Library History и Roadmap действительно являются боле�
 9. Источники синхронизированы либо явно помечены как historical snapshots.
 10. Отсутствующие оригиналы не маскируются реконструкциями.
 
-## 11. Текущий вывод
+## 11. Сквозная task map
+
+| Task ID | Приоритет | Работа | Зависимости | Definition of Done | Статус |
+|---|---|---|---|---|---|
+| PWA-T01 | P0 | Инвентаризация GitHub, Library, Project attachments, branches и PR | — | Все доступные хранилища и ветки перечислены; текущая структура и ограничения доступа зафиксированы | **Completed — Phase 1** |
+| PWA-T02 | P0 | Source disposition для всех 101 записей | PWA-T01 | Для каждой записи определены источник, версия, полнота, provenance и фактическая доступность | In Progress |
+| PWA-T03 | P0 | Поиск/восстановление отсутствующих оригиналов | PWA-T02 | Проверены №74, №83–96, Self-Hosting, Async I/O и исторические snapshots; отсутствующие помечены без выдуманной реконструкции | Open |
+| PWA-T04 | P0 | Классификация незарегистрированных блоков | PWA-T02 | Для §§16, 22, 24 и Part II решено: отдельный документ, supplement или новая запись реестра | Open |
+| PWA-T05 | P1 | Синхронизация master DOCX, Markdown, Library и GitHub | PWA-T01 | Назначен canonical source; исторические snapshots имеют дату/статус; stale metadata исправлена или помечена | Open |
+| PWA-T06 | P1 | Нормализация идентификаторов документов и аудитов | PWA-T02 | Разрешены Legacy ID collisions и повторный AUD2-010; ссылки трассируются без потери истории | Open |
+| PWA-T07 | P0 | Core Language: grammar, lexer/parser, types, inference, traits/generics | PWA-T02–T04 | Нет неразрешённых конфликтов в нормативной грамматике и базовой семантике; оставшиеся Open items перечислены | Open |
+| PWA-T08 | P0 | Ownership, memory model, Drop, concurrency и async | PWA-T02–T04 | Согласованы ownership/lifetime/GC/unsafe/Pin/Drop/cancellation/Task-Thread контракты | Open |
+| PWA-T09 | P0 | Frontend, Cyrastra IR, optimizer и backend | PWA-T02–T04 | Есть проверяемые контракты AST→IR→backend, verifier rules и единая ответственность за анализы | Open |
+| PWA-T10 | P0 | ABI, FFI, Bridge и Plugin System | PWA-T07–T09 | Разделены internal/public ABI, ownership transfer, callback lifetime, interop и trust/isolation boundaries | Open |
+| PWA-T11 | P1 | Build, linker, artifacts, loader и module lifecycle | PWA-T05, PWA-T09, PWA-T10 | Устранены дубли ответственности; согласованы symbol, artifact, dependency, module identity и lifecycle contracts | Open |
+| PWA-T12 | P2 | Standard Library, OS APIs, GUI/UI и developer tooling | PWA-T07–T11 | Для каждого блока есть scope, API owner, platform matrix и conformance/acceptance criteria | Open |
+| PWA-T13 | P1 | Decision status, ADR и registry governance | PWA-T02–T12 | Каждое архитектурное решение имеет ID, статус, rationale, owner и affected documents | Open |
+| PWA-T14 | P1 | Audit closeout и обновление Roadmap | PWA-T01–T13 | Выпущены итоговый audit report, unresolved risk register, dependency graph и новый приоритетный roadmap | Open |
+
+## 12. Текущий вывод
 
 Cyrastra не лишился всего мастер-документа: в текущем Project context доступны две идентичные по извлечённому тексту копии DOCX v1.2. Однако обнаружена реальная фрагментация источников: Library archive содержит старый вариант на 82 записи, GitHub develop — обновлённый вариант на 101 запись; History и Roadmap также имеют более старые Library snapshots. Для части документов (особенно №83–96 и Smart Passing v0.1) самостоятельные оригиналы в доступных источниках не обнаружены.
 
