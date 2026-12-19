@@ -290,3 +290,8 @@ Created a new Draft / Proposed edition of CYR-DOC-0087, Frontend Pipeline Confor
 ## Smart Passing status clarification — 2026-12-19
 
 The project-level architecture for Smart Passing as a separate internal system package is accepted. This does not establish that a separate package codebase or implementation already exists. Its detailed API, Physical Passing Plan schema, pipeline placement, semantic authority boundaries, compiler validator, evidence handoff, and conformance suite remain Open. CYR-DOC-0093 v0.2 was clarified so its wording does not imply implementation evidence.
+
+
+## 2026-12-19 — Smart Passing pre-authoring audit
+
+Completed a preliminary dependency/authority audit and task map for CYR-DOC-0074 v0.2. Confirmed boundaries: Smart Passing selects physical passing only; ownership/Copy/Move/Borrow/Drop remain language/compiler semantics; Place/Borrow, memory provenance, alias evidence, type layout, ABI, optimizer, and backend each retain separate authority. Risks include Copy Elision versus observable Copy/Drop semantics, indirect passing versus provenance/lifetime, stale alias/escape evidence, ABI/backend legalization, FFI, async/cancellation, and cleanup. SP-AUD-01…SP-AUD-08 are tracked in the Specification Recovery Plan. Older source-level documents 0027/0050/0051/0075/0076/0043 require source reconciliation; no final Smart Passing strategy has been selected.

@@ -325,3 +325,43 @@ The draft defines compiler process/context/session boundaries, snapshot and iden
 Created [CYR-DOC-0087 v0.2 — Frontend Pipeline Conformance & Verification](specifications/CYR-DOC-0087_Frontend_Pipeline_Conformance_Verification_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The draft defines frontend conformance levels, fixture metadata, pass/stage/transition/integration/session tests, structural and semantic oracles, diagnostic attribution, differential/property/metamorphic/fuzz testing, fact invalidation, determinism, regression lifecycle, and lowering-boundary checks. FPC-001…FPC-025 remain Open. Provisional review against available 0084/0085/0086/0088/0092/0093 material found no direct contradiction. Full source reconciliation and executable fixtures remain outstanding; no implementation or passing conformance suite is claimed.
 
 **Recovery progress:** 14 of 17 planned core recovery documents are complete; 3 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
+
+
+### CYR-DOC-0074 pre-authoring audit and task map — 2026-12-19
+
+**Status:** preliminary dependency/authority audit completed from the available repository editions and surviving master-archive summaries. This is sufficient to map the work, but not a full source-verification sign-off for older specifications whose independent originals remain Unverified or summary-only.
+
+#### Confirmed architectural boundaries
+
+1. Language/compiler semantics own the logical passing mode. Smart Passing may select a physical representation only; it cannot change Copy/Move/Borrow meaning, ownership, lifetime, alias permissions, observable Drop behavior, or evaluation semantics.
+2. CYR-DOC-0083 owns Place/Projection, move/initialization, borrow facts, and Drop obligations. Smart Passing consumes these facts; it does not create or weaken them.
+3. CYR-DOC-0090 owns IR memory/address/pointer/provenance semantics. A physical indirect strategy cannot invent pointer provenance, extend lifetime, or imply unique access.
+4. CYR-DOC-0093 owns alias/Mod-Ref evidence. Unknown or invalid evidence is conservative and cannot be promoted to NoAlias by Smart Passing.
+5. CYR-DOC-0094 and source-level CYR-DOC-0076 own layout facts; CYR-DOC-0095 and source-level CYR-DOC-0075 own ABI classification. Physical plans must satisfy both independently.
+6. CYR-DOC-0092 owns optimization-pass validity/preservation; CYR-DOC-0096 owns backend legalization/code generation. Smart Passing cannot bypass either boundary.
+7. Smart Passing's separate internal-package architecture is accepted, but a separate package codebase/implementation is not established. API, Physical Passing Plan schema, pipeline placement, evidence handoff, compiler validator, and conformance suite remain Open.
+
+#### Risks requiring explicit treatment
+
+- Copy Elision must not erase observable Copy/Move/Drop semantics or change source-level identity guarantees.
+- Register/stack/indirect passing must not change logical parameter modes, aliasing, pointer provenance, or lifetime.
+- Temporary materialization and direct construction must preserve initialization and cleanup obligations.
+- Escape-analysis evidence must be scoped, attributable, conservative, and invalidated when dependencies change.
+- ABI legality and target/backend capability are independent constraints; a preferred strategy may be rejected even when semantically safe.
+- FFI, variadic calls, async suspension, cancellation, panic/unwind, and Drop cleanup require explicit boundaries rather than assumed support.
+- Optimizer transformations and incremental caches must invalidate or revalidate affected Physical Passing Plans.
+
+#### Ordered task map
+
+| Task | Priority | Dependencies | Readiness criterion |
+|---|---|---|---|
+| SP-AUD-01: Reconcile source-level ownership/Copy/Move/Drop rules | P0 | CYR-DOC-0027; archive §5; CYR-DOC-0083 | Every semantic passing mode traces to one authoritative rule; unresolved Copy/Drop behavior stays Open |
+| SP-AUD-02: Reconcile pointer/provenance/alias evidence | P0 | CYR-DOC-0050/0051 summaries; CYR-DOC-0090/0093 | Evidence classes, scope, unknown state, and invalidation are explicit |
+| SP-AUD-03: Reconcile type layout and ABI constraints | P0 | CYR-DOC-0075/0076 summaries; CYR-DOC-0094/0095 | Logical signature, layout, target ABI, and physical classification have non-overlapping authority |
+| SP-AUD-04: Define Smart Passing package boundary and pipeline placement | P0 | CYR-DOC-0088/0092/0096; accepted package decision | Inputs/outputs and compiler validation authority are explicit; no implementation claim |
+| SP-AUD-05: Define Physical Passing Plan data model | P0 | SP-AUD-01…04 | Plan binds logical operation, chosen physical strategy, evidence, target context, and dependency fingerprint |
+| SP-AUD-06: Define legal strategies and fallback behavior | P0 | SP-AUD-01…05 | Each strategy has preconditions, semantic/ABI constraints, rejection conditions, and semantics-preserving fallback |
+| SP-AUD-07: Define preservation/invalidation lifecycle | P0 | CYR-DOC-0092/0093/0095/0096 | Stale plans cannot survive changed IR, alias, layout, ABI, or target facts |
+| SP-AUD-08: Define conformance and failure model | P0 | CYR-DOC-0087; all prior tasks | Positive/negative tests cover semantic equivalence, ABI legality, invalid evidence, fallback, and invalidation |
+
+**Do not begin normative strategy selection until SP-AUD-01…04 have been reconciled.** The new v0.2 may record unresolved choices as Open; it must not silently decide them from archive summaries.
