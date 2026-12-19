@@ -2,7 +2,7 @@
 
 **Дата первичной инвентаризации:** 2026-12-19  
 **Основа:** `docs/Cyrastra_Document_Registry.md` из `develop`, мастер-DOCX v1.2 из файлов текущего проекта, Markdown-архив в GitHub и доступная Personal Library.  
-**Статус:** предварительная матрица доказательств; это не завершённая Source Verification.
+**Статус:** обновлена решением владельца от 2026-12-19; Source Verification продолжается.
 
 ## Как читать матрицу
 
@@ -11,6 +11,17 @@
 - Полный текст в мастер-DOCX не равен подтверждённому самостоятельному WritingBlock-оригиналу.
 - Резюме в реестре или сводном архиве не считается заменой оригинала.
 - Для отсутствующих оригиналов запрещено выдавать реконструированный текст за восстановленный. Новая редакция должна иметь новую версию и явную историю происхождения.
+
+## Решение владельца от 2026-12-19: классификация недоступных оригиналов
+
+Владелец проекта распорядился считать ранее созданные, но не обнаруженные оригиналы утраченными и создавать новые редакции, связанные с актуальной документацией. Для перечисленных ниже источников применяется статус **Lost — Owner Declared**. Это операционная классификация по решению владельца, а не утверждение, что проверены все мыслимые внешние резервные копии.
+
+- **CYR-DOC-0074 v0.1 — Smart Passing Formal Semantics:** оригинал v0.1 считается утраченным. Новая v0.2 создаётся с нуля по сохранившимся сводкам и принятым решениям; это не восстановление v0.1.
+- **CYR-DOC-0083–0096:** самостоятельные оригиналы считаются утраченными; в мастер-архиве сохранились только краткие реестровые summaries. Для каждого документа требуется новая полноценная редакция либо обоснованное решение о слиянии/разделении ответственности.
+- **Self-Hosting & Compiler Bootstrap v0.1** и **Async I/O & Event Loop v0.1:** прежние полные оригиналы считаются утраченными; в Part II доступны только summaries. Создать новые редакции с явной provenance.
+- **Исторические DOCX v0.1–v1.1:** прежние экспортные snapshots считаются недоступными/утраченными для целей текущего аудита. DOCX v1.2 остаётся доступным Project attachment; две копии совпадают по извлечённому тексту.
+
+Важно: это решение не переводит автоматически все 101 записи реестра в Lost. Для остальных записей Source Verification сохраняет фактический статус до отдельного решения по конкретному источнику.
 
 ## Матрица 101 записи
 
@@ -89,7 +100,7 @@
 | CYR-DOC-0071 | 71 | Cyrastra Architecture Decision Consolidation Specification v0.1 | 49286 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0072 | 72 | Cyrastra Language Grammar Completion Specification v0.1 | 58326 | Unverified | Мастер-документ §27: подробный grammar resolution pass; отдельный оригинал не подтверждён |
 | CYR-DOC-0073 | 73 | Cyrastra Type Inference & Trait Resolution Specification v0.1 | 72941 | Unverified | Возможная связь с §§16/22/24; точное соответствие записи и отдельных дополнений не установлено |
-| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Unverified | Оригинал v0.1 не найден; владелец проекта ранее сообщил, что он вероятно потерян при переносе памяти/очистке Library; §5/§32.10 содержат только сводные положения |
+| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Lost — Owner Declared | Оригинал v0.1 признан утраченным владельцем проекта; §5/§32.10 содержат только сводные положения; новая v0.2 не является восстановлением v0.1 |
 | CYR-DOC-0075 | 75 | Cyrastra Calling Convention & Function ABI Specification v0.1 | 93651 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0076 | 76 | Cyrastra Type Layout & Data Representation Specification v0.1 | 62839 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0077 | 77 | Cyrastra Struct, Class & Object Model Specification v0.1 | 59271 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
@@ -98,20 +109,20 @@
 | CYR-DOC-0080 | 80 | Cyrastra Trait Objects & Dynamic Dispatch Specification v0.1 | 48162 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Unverified | Мастер-документ §20: подробный Trait Composition / Supertrait текст |
 | CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Unverified | Мастер-документ §18: подробный Trait Coherence текст |
-| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
 | CYR-DOC-0097 | 97 | Cyrastra Linker, Symbol Resolution & Binary Linking Specification v0.1 | 94101 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §40; отдельный оригинал не подтверждён |
 | CYR-DOC-0098 | 98 | Cyrastra Executable Format, Runtime Bootstrap & Program Startup Specification v0.1 | 94102 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §41; отдельный оригинал не подтверждён |
 | CYR-DOC-0099 | 99 | Cyrastra Binary Format & Artifact Metadata Specification v0.1 | 94103 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §42; отдельный оригинал не подтверждён |
