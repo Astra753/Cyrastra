@@ -22,6 +22,7 @@
 Cyrastra/
 ├── docs/
 │   ├── CyrastraHistory.md
+│   ├── Cyrastra_Document_Registry.md
 │   ├── Cyrastra_Final_Documents.md
 │   └── RoadmapCyrastra.md
 └── README.md
@@ -36,8 +37,11 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 ## Documentation
 
 - [Project History](docs/CyrastraHistory.md)
+- [Document Registry](docs/Cyrastra_Document_Registry.md) — canonical document IDs, legacy IDs, source-verification state, and design/implementation status.
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
 - [Development Roadmap](docs/RoadmapCyrastra.md)
+
+The registry currently contains 101 canonical entries. Its source-verification field is tracked separately from design approval and implementation status; an entry in the registry does not by itself mean that a specification has been fully verified or implemented.
 
 ## License
 
