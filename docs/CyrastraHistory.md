@@ -183,3 +183,12 @@
 Самостоятельные исходные WritingBlock-файлы не подтверждены. Поэтому source status указан как Partial — archive text available; provenance явно указывает на мастер-архив v1.2. Все три документа остаются Draft / Proposed и не считаются принятыми решениями.
 
 Реестр расширен с 101 до 104 записей. Добавлены отдельный индекс спецификаций и [Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md), который задаёт зависимый порядок создания новых редакций для утраченных спецификаций. Эти изменения выполнены в рабочей ветке аудита и включены в PR #4; develop/main не изменялись.
+
+
+## CYR-DOC-0083 v0.2 — новая редакция Place Model — 19 декабря 2026
+
+Оригинал Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 (CYR-DOC-0083) остаётся утраченным по решению владельца. Создана новая редакция v0.2 на основании сохранившихся материалов мастер-архива v1.2: Ownership & Lifetime Resolution Phase 1 (§32), Phase 2 (§34), Core Semantics Integration Audit (§36) и реестрового summary.
+
+Новая редакция оформлена как Draft / Proposed и не считается восстановлением оригинала или утверждением всех описанных правил. В неё включены рабочие контракты Place/Projection, overlap, access kinds, initialization/Move Paths, Borrow Facts, NLL/reborrow, Drop obligations, CFG, ownership-checked IR и verifier requirements. Открытые решения PLACE-001…PLACE-020 требуют отдельного рассмотрения.
+
+Файл: [CYR-DOC-0083 v0.2](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md). Изменения внесены в рабочую ветку аудита; develop/main не изменялись.
