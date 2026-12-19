@@ -1,0 +1,240 @@
+# Cyrastra — Project-Wide Documentation Audit
+
+**Дата среза:** 2026-12-19  
+**Проверяемая ветка:** `develop`  
+**Статус:** Phase 1 — repository, artifact and source-provenance inventory; audit remains open.  
+**Назначение:** сквозная проверка документационного корпуса Cyrastra, поиск утраченных/неполных оригиналов, расхождений между хранилищами, дублей, неучтённых документов и междокументных конфликтов.
+
+## 1. Цель и границы
+
+Аудит охватывает:
+- GitHub repository `Astra753/Cyrastra`: `main`, `develop`, доступные рабочие ветки, PR и историю;
+- Project conversation files, включая исходные DOCX-вложения;
+- доступную Personal Library, включая каталог `/Cyrastra`;
+- реестр `CYR-DOC-0001…CYR-DOC-0101`;
+- сводный мастер-документ и его Markdown-перенос;
+- History, Roadmap, README и существующие архитектурные аудиты.
+
+Аудит **не может** подтвердить отсутствие документов во всех прошлых чатах, старых WritingBlocks, внешних хранилищах или резервных копиях, к которым текущий контекст не имеет доступа. Поэтому формулировка «не найден в доступных источниках» предпочтительнее безусловного «утрачен».
+
+## 2. Методика и статус доказательств
+
+Каждый документ проверяется по независимым осям:
+
+1. **Artifact existence** — существует ли файл/исходный блок.
+2. **Provenance** — известны ли источник, дата, авторство и путь.
+3. **Completeness** — полный оригинал, частичный текст, summary, только запись реестра или unavailable.
+4. **Version integrity** — совпадают ли версии между DOCX, Markdown, Library и GitHub.
+5. **Design status** — Proposed / Draft / Open / Accepted / Superseded.
+6. **Implementation status** — Not established / Implemented / Tested / Verified.
+7. **Cross-document consistency** — нет ли противоречий, дублирующих контрактов и пробелов ответственности.
+
+Статусы нельзя смешивать. Наличие текста не доказывает принятие решения; Accepted не доказывает реализацию; summary не доказывает наличие оригинала.
+
+## 3. Инвентаризация хранилищ
+
+### 3.1 GitHub: develop
+
+На проверенном commit `414adfa863251e722ba66b8ee2ab26bef16898c5` дерево содержит:
+- `.github/PULL_REQUEST_TEMPLATE.md`;
+- `.gitignore`;
+- `CONTRIBUTING.md`;
+- `README.md`;
+- `docs/CyrastraHistory.md`;
+- `docs/Cyrastra_Document_Registry.md`;
+- `docs/Cyrastra_Final_Documents.md`;
+- `docs/RoadmapCyrastra.md`.
+
+Ветка не содержит `src/`, реализацию компилятора/Runtime, тестовый набор или CI workflow. Это соответствует документированному состоянию проекта как стадии спецификации, но означает, что реализация и тестирование технических контрактов репозиторием пока не подтверждены.
+
+### 3.2 GitHub: branches and PRs
+
+Обнаружены ветки:
+- `main`;
+- `develop`;
+- `ai/arena`;
+- `docs/add-document-registry-to-readme`;
+- `docs/cyrastra-vision-and-project-memory`;
+- `docs/smart-passing-internal-package-audit`.
+
+`develop` опережает `main` на 15 commits и не отстаёт от него. `main` и `ai/arena` указывают на исходный импортный commit; в `ai/arena` отдельная реализация языка не обнаружена.
+
+На момент аудита открыты три PR:
+- PR #1 — добавление ссылки на реестр в README;
+- PR #2 — Philosophy and Positioning + Project Memory;
+- PR #3 — Smart Passing Architecture Audit + Technical Register.
+
+Документы из этих PR не являются частью `develop`, пока PR не объединены. Необходимо проверять их актуальность и не считать их содержимое автоматически утверждённым. В частности, Project Memory в PR #2 содержит формулировку «implemented as an internal package» о Smart Passing; это следует заменить на «architected/designed as», поскольку реализация пакета не подтверждена.
+
+### 3.3 Project conversation files
+
+В текущем проектном контексте доступны:
+- `Cyrastra_Full_Technical_Documentation_v1.2.docx`;
+- `Cyrastra_Full_Technical_Documentation_v1.2(1).docx`;
+- импортированные/сгенерированные Markdown-копии History, Roadmap и Final Documents.
+
+Оба DOCX имеют размер 102,676 байт. Полный извлечённый текст обоих файлов совпадает на всех 3,314 строках; второй файл является дубликатом по извлечённому содержимому, а не новой редакцией. DOCX содержит 63 страницы и 45 пронумерованных разделов.
+
+DOCX имеет метаданные версии, требующие нормализации:
+- титульная страница: «Сводная редакция 1.2»;
+- повторяющийся footer: «Версия 1.1 • 15 декабря 2026».
+
+### 3.4 Personal Library
+
+В текущем доступном Library listing каталог `/Cyrastra` содержит:
+- `Cyrastra_Document_Registry.md`;
+- `Cyrastra_Final_Documents.md`;
+- `CyrastraHistory.md`;
+- `RoadmapCyrastra.md`;
+- четыре изображения `image.webp`, `image(1).webp`, `image(2).webp`, `image(3).webp`.
+
+DOCX v1.2 и более ранние DOCX v0.1–v1.1 в текущем Library listing не обнаружены. При этом две копии DOCX v1.2 доступны как Project conversation attachments. Следовательно, мастер-DOCX сейчас доступен в проектном контексте, но не подтверждён как сохранённый объект Personal Library.
+
+## 4. Сверка версий между хранилищами
+
+| Артефакт | Personal Library | GitHub develop | Результат |
+|---|---|---|---|
+| Final Documents Markdown | 1,941 строка; в §14 указано 82 записи | 1,943 строки; в §14 указана 101 запись | Library-копия устарела на 19 реестровых записей |
+| Document Registry | 101 запись | 101 запись | Содержимое совпадает, кроме завершающего перевода строки |
+| History | срез 16 декабря 2026, 154 строки | срез 19 декабря 2026, 157 строк | Library-копия устарела |
+| Roadmap | срез 16 декабря 2026, 226 строк | срез 19 декабря 2026, 231 строк | Library-копия устарела |
+
+Разница 82 → 101 объясняется добавлением 19 записей:
+- §39 мастер-документа добавляет записи №83–96 (14 записей);
+- §§40–44 описывают пять новых спецификаций №97–101.
+
+Это объясняет арифметику, но не делает старую Library-копию актуальной. В дальнейшем следует определить один канонический источник и формальную процедуру синхронизации.
+
+## 5. Состояние реестра
+
+В `Cyrastra_Document_Registry.md` числится 101 запись:
+- 79 — `Unverified`;
+- 22 — `Partial / Missing`;
+- 96 — Design status `Not established`;
+- 3 — `Open / preliminary`;
+- 1 — `Proposed`;
+- 1 — `Draft`;
+- Implementation status для всех 101 записей — `Not established`.
+
+Следствие: первичная инвентаризация существует, но P0-01B — полная Source Verification всех 101 записей — не завершена. `Unverified` не равен `Lost`; для каждой записи нужно установить фактический тип доступного источника.
+
+Подробная построчная матрица: [Cyrastra_Source_Verification_Matrix.md](Cyrastra_Source_Verification_Matrix.md).
+
+## 6. Подтверждённые находки
+
+| ID | Приоритет | Находка | Статус / действие |
+|---|---|---|---|
+| PWA-001 | P0 | Два DOCX v1.2 — дубликаты по полному извлечённому тексту | Сохранить одну каноническую архивную копию; вторую пометить как duplicate, не считать новой редакцией |
+| PWA-002 | P0 | Library Markdown-архив содержит 82 записи, GitHub develop — 101 | Синхронизировать хранилища после утверждения canonical source |
+| PWA-003 | P0 | 79 записей Unverified и 22 Partial/Missing | Выполнить построчную Source Verification 101 записей |
+| PWA-004 | P0 | Записи №83–96 существуют в реестре, но §39 содержит только summaries | Найти оригиналы или оставить Missing; не реконструировать под видом восстановления |
+| PWA-005 | P0 | §§16, 22, 24 содержат отдельные подробные спецификационные блоки без однозначной отдельной записи реестра | Решить: отдельные документы, supplements или новые Canonical ID |
+| PWA-006 | P1 | В §38 два разных findings используют ID `AUD2-010` | Развести идентификаторы; сохранить исторические ссылки |
+| PWA-007 | P1 | Три группы Legacy ID collisions: 58326, 59382, 92741 | Canonical ID уже устраняет неоднозначность реестра; миграцию ссылок вести контролируемо |
+| PWA-008 | P1 | PR #1, #2 и #3 открыты; дополнительные документы существуют только в отдельных ветках | Сверить, обновить и объединить/закрыть PR по отдельному решению |
+| PWA-009 | P1 | README в develop не индексирует Registry и другие новые документы | Обновить после согласования PR и структуры документации |
+| PWA-010 | P1 | History/Roadmap/Archive в Library расходятся с develop | Установить правило синхронизации и дату актуальности каждого snapshot |
+| PWA-011 | P1 | Project Memory в PR #2 описывает Smart Passing как implemented, хотя реализация не подтверждена | Исправить терминологию до merge |
+| PWA-012 | P1 | Исходный DOCX v1.2 доступен в Project attachments, но отсутствует в текущем Library listing | Закрепить каноническую архивную копию и её checksum в устойчивом хранилище |
+
+## 7. Структурные пробелы и потенциальные дубли ответственности
+
+Ниже — не доказанные противоречия, а пары/группы, требующие сравнения полных текстов и определения единого владельца контракта:
+
+- №1 Technical Language Specification ↔ №57 Architecture Master Specification.
+- №28 Concurrency & Memory Model ↔ №29 supplementary sections 7–17.
+- №43 Runtime ABI ↔ №75 Calling Convention & Function ABI ↔ №95 IR Calling Convention & Function ABI.
+- №44 Runtime Bootstrap & Process Lifecycle ↔ №98 Executable Format / Runtime Bootstrap / Program Startup.
+- №60 Linker & Binary Artifact Model ↔ №97 Linker / Symbol Resolution / Binary Linking ↔ №99 Binary Format & Artifact Metadata.
+- №61 Dynamic Library Loading & Module Runtime ↔ №100 Runtime Loader & Dynamic Module Loading ↔ №101 Module System & Runtime Reflection.
+- №27 Ownership & Lifetime ↔ №83 Place Model & Borrow Checking IR Contract.
+- №4 Cyrastra IR ↔ №84 Typed AST/Frontend IR ↔ №88 Frontend–IR Boundary ↔ №89 IR Core Instruction Set.
+- №14 Compiler Optimization ↔ №92 IR Optimization Framework.
+- №16 Compiler Validation Infrastructure ↔ №87 Frontend Pipeline Conformance.
+- №13 Cross-Platform & ABI ↔ №67 SDK/Platform Toolchain ↔ №68 Capabilities ↔ №69 HAL.
+
+Для каждой группы необходимо определить: distinct scope, parent/supplement relation, normative authority, supersession, shared interfaces and tests.
+
+## 8. Существующие архитектурные аудиты: подтверждённые P0 gaps
+
+Мастер-документ уже содержит два полезных интеграционных прохода:
+- §36 Core Semantics Integration Audit — Phase 1;
+- §38 Architecture Consistency & Completion Audit — Phase 2.
+
+Они не проверяют исходный код и не являются построчной сверкой всех WritingBlock-оригиналов. Их подтверждённые незакрытые области:
+- canonical grammar и parser conformance;
+- Place/Projection model;
+- numeric conversions, literal inference и overload ranking;
+- Option/Result и propagation `?`;
+- CFG contract для await/spawn/loops/diverging expressions;
+- partial initialization/move и Drop Glue;
+- async suspension, Pin, cancellation cleanup;
+- Typed AST → Cyrastra IR boundary и verifier;
+- ownership/lifetime/FFI callbacks;
+- ABI/layout consistency;
+- linker/artifact/runtime-loader/module lifecycle boundaries.
+
+Эти пункты должны войти в общий cross-document audit, а не дублироваться как новые независимые задачи без сверки с текущим Roadmap.
+
+## 9. Предлагаемые этапы сквозного аудита
+
+### Phase A — Source Inventory and Recovery (P0)
+- [ ] Зафиксировать все доступные файлы, attachments, Library objects, GitHub branches and PRs.
+- [ ] Для 101 записей определить первичный источник, версию, полноту и местонахождение.
+- [ ] Найти исторические v0.1–v1.1 snapshots либо отметить их как unavailable in accessible sources.
+- [ ] Найти WritingBlock originals для №74, №83–96 и дополнительных разделов.
+- [ ] Сохранить checksums и provenance для каждого найденного оригинала.
+
+### Phase B — Registry and Document Identity (P0)
+- [ ] Сверить все 101 Canonical ID с реальными источниками.
+- [ ] Разрешить 3 Legacy ID collisions без потери истории.
+- [ ] Зарегистрировать или классифицировать §§16, 22, 24.
+- [ ] Проверить duplicate titles, superseded versions и duplicate responsibilities.
+- [ ] Добавить в реестр source path, source version, provenance, completeness и canonical status.
+
+### Phase C — Domain-by-Domain Consistency (P0)
+- [ ] Language grammar, lexer, parser, AST.
+- [ ] Types, inference, traits, generics, coherence.
+- [ ] Ownership, borrowing, lifetime, Place, initialization, Drop, Pin.
+- [ ] Cyrastra IR, lowering, verifier, alias/effect/memory model.
+- [ ] Type layout, calling convention, ABI, FFI, Bridge, plugins.
+- [ ] Runtime, memory management, concurrency, scheduler, async I/O.
+- [ ] Build, package manager, toolchain, linker, artifact metadata, loader, modules.
+- [ ] Standard Library, OS APIs, data APIs.
+- [ ] GUI, UI Markup, Designer.
+- [ ] Diagnostics, testing, security, debugger, profiler, IDE/LSP.
+
+### Phase D — Decision and Status Audit (P0/P1)
+- [ ] Для каждого решения определить Documented / Proposed / Accepted / Rejected / Superseded.
+- [ ] Отдельно фиксировать Implemented / Tested / Verified только при наличии доказательств.
+- [ ] Установить authority map для пересекающихся документов.
+- [ ] Вести ADR и единый changelog.
+
+### Phase E — Consolidation and Closeout (P1)
+- [ ] Утвердить canonical source location and version policy.
+- [ ] Синхронизировать Library, GitHub and Project attachments.
+- [ ] Создать отдельные файлы спецификаций только после source verification.
+- [ ] Обновить README и документный индекс.
+- [ ] Закрыть аудит с остаточным списком Open items и новым dependency/task map.
+
+## 10. Критерии завершения сквозного аудита
+
+Аудит может быть помечен Complete только если:
+1. Все 101 записи имеют source disposition: verified original / partial original / summary only / registry only / unavailable.
+2. Все найденные оригиналы имеют provenance, version/date и checksum.
+3. Каждая запись сопоставлена с разделами мастер-документа и отдельными файлами.
+4. Все unregistered sections и duplicate/overlap groups классифицированы.
+5. Все Legacy ID и audit finding ID collisions устранены или имеют документированное решение.
+6. Все междокументные конфликты имеют ID, владельца, приоритет и disposition.
+7. Все Accepted решения отделены от Proposed/Open.
+8. Существуют единый dependency graph и приоритетная task map.
+9. Источники синхронизированы либо явно помечены как historical snapshots.
+10. Отсутствующие оригиналы не маскируются реконструкциями.
+
+## 11. Текущий вывод
+
+Cyrastra не лишился всего мастер-документа: в текущем Project context доступны две идентичные по извлечённому тексту копии DOCX v1.2. Однако обнаружена реальная фрагментация источников: Library archive содержит старый вариант на 82 записи, GitHub develop — обновлённый вариант на 101 запись; History и Roadmap также имеют более старые Library snapshots. Для части документов (особенно №83–96 и Smart Passing v0.1) самостоятельные оригиналы в доступных источниках не обнаружены.
+
+Поэтому риск потери касается не только Smart Passing: нужна полная Source Verification всех 101 записей и отдельная проверка незарегистрированных блоков. Ни один отсутствующий текст не следует восстанавливать как будто он найден.
+
+**Следующее действие:** продолжить Phase A/B с полной построчной Source Verification и классификацией источников; только после этого переходить к полному cross-document consistency pass.
