@@ -8,8 +8,8 @@
 
 ## Сводка
 
-- Записей в исходной таблице: **101**.
-- Canonical ID назначены последовательно: `CYR-DOC-0001`–`CYR-DOC-0101`.
+- Записей в реестре: **104** (101 исходных записей + 3 archive-derived standalone specifications).
+- Canonical ID назначены последовательно: `CYR-DOC-0001`–`CYR-DOC-0104`.
 - Legacy ID сохранены без изменения.
 - 3 группы повторяющихся Legacy ID обнаружены.
 - Статус реализации для всех записей: **Not established** — исходный реестр сам по себе не подтверждает реализацию или тестирование.
@@ -138,6 +138,16 @@
 | CYR-DOC-0100 | 100 | Cyrastra Runtime Loader & Dynamic Module Loading Specification v0.1 | 94104 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0101 | 101 | Cyrastra Module System & Runtime Reflection Specification v0.1 | 94105 | Specification | Unverified | Not established | Not established |
 
+## Дополнительно зарегистрированные archive-derived specifications
+
+| Canonical ID | № | Документ | Legacy ID | Type | Source verification | Design status | Implementation status |
+|---|---:|---|---:|---|---|---|---|
+| CYR-DOC-0102 | 102 | Cyrastra Generic Constraints & Where Clauses Semantics Specification v0.1 | — | Specification | Partial — archive text available | Draft / Proposed | Not established |
+| CYR-DOC-0103 | 103 | Cyrastra Generic Associated Types & Associated Type Semantics Specification v0.1 | — | Specification | Partial — archive text available | Draft / Proposed | Not established |
+| CYR-DOC-0104 | 104 | Cyrastra Generic Functions & Monomorphization Semantics Specification v0.1 | — | Specification | Partial — archive text available | Draft / Proposed | Not established |
+
+These records were added after identifying complete Draft / Proposed sections 16, 22, and 24 in the master archive. Standalone files preserve the archived text with explicit provenance; the original independent WritingBlock/file was not confirmed. These are not replacements for lost originals and are not Accepted specifications.
+
 ## Коллизии Legacy ID
 
 | Legacy ID | Записи |
@@ -159,7 +169,8 @@
 - **№33:** Decision Record имеет статус Proposed.
 - **№34:** Compatibility Matrix имеет статус Draft.
 - **№70:** инвентаризация статусов не доказывает реализацию.
-- **№83–96:** полный текст требует сверки с оригиналами перед verbatim-консолидацией.
+- **№83–96:** owner-declared lost; only short summaries survive. New editions or scope-merger decisions are required.
+- **Sections 16, 22, 24 of the master archive:** complete Draft / Proposed text survives; standalone archive-derived records CYR-DOC-0102–0104 now preserve it with provenance.
 - Для остальных записей `Unverified` означает, что в рамках этого реестра не выполнена отдельная проверка полного оригинала.
 
 ## Рекомендуемое дальнейшее ведение
