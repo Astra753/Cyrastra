@@ -356,7 +356,7 @@ These counts describe source disposition, not design approval or implementation 
 - [x] Draft CYR-DOC-0092 v0.2 and CYR-DOC-0093 v0.2; originals v0.1 remain Lost — Owner Declared.
 - [ ] Reconcile optimization and alias contracts with CYR-DOC-0014, language/runtime semantics, target ABI profiles, and Smart Passing; implement backend verifier and executable per-target conformance tests.
 
-**Recovery-plan orientation:** 12 of 17 planned core recovery documents are complete; 5 remain. CYR-DOC-0085 is the twelfth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+**Recovery-plan orientation:** 13 of 17 planned core recovery documents are complete; 4 remain. CYR-DOC-0086 is the thirteenth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
 
 
 ### Documentation recovery — CYR-DOC-0093 (2026-12-19)
@@ -384,6 +384,16 @@ These counts describe source disposition, not design approval or implementation 
 - [x] Define frontend stages, pass contracts, semantic fact ownership, representation transitions, invalidation, error recovery, verification barriers, and lowering handoff.
 - [x] Record FRONT-001…FRONT-025 as Open decisions and provisional cross-spec review.
 - [ ] Reconcile exact semantic-stage ordering with full type/control-flow/ownership specifications.
-- [ ] Define compilation snapshot and incremental dependency ownership in CYR-DOC-0086; executable frontend conformance in CYR-DOC-0087.
+- [x] Draft CYR-DOC-0086 v0.2 for compiler context, session/snapshot identity, project isolation, cache validity, cancellation, and artifact publication; original v0.1 remains Lost — Owner Declared.
+- [ ] Finalize snapshot/cache schemas and session APIs; define executable frontend conformance in CYR-DOC-0087.
 
 **Recovery-plan orientation:** 12 of 17 planned core recovery documents are complete; 5 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
+
+
+### Documentation recovery — CYR-DOC-0086 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0086 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define context/session/snapshot identity, multi-project isolation, state ownership, incremental dependencies, cache validity, concurrency, cancellation, diagnostics, and artifact publication.
+- [x] Record SESSION-001…SESSION-028 as Open decisions and provisional cross-spec review.
+- [ ] Finalize project graph ownership with CYR-DOC-0007, IDE supersession with CYR-DOC-0011, and executable conformance with CYR-DOC-0087.
+
+**Recovery-plan orientation:** 13 of 17 planned core recovery documents are complete; 4 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
