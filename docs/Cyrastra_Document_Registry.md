@@ -1,0 +1,167 @@
+# Cyrastra — реестр документов
+
+**Целевая ветка:** `develop`  
+**Источник:** `docs/Cyrastra_Final_Documents.md`, реестр из 101 записи.  
+**Назначение:** единая идентификация документов и раздельный учёт происхождения, статуса проектирования и реализации.
+
+> Это рабочий реестр, построенный по таблице архива. Наличие записи не доказывает, что полный оригинал доступен, решение принято или функциональность реализована.
+
+## Сводка
+
+- Записей в исходной таблице: **101**.
+- Canonical ID назначены последовательно: `CYR-DOC-0001`–`CYR-DOC-0101`.
+- Legacy ID сохранены без изменения.
+- 3 группы повторяющихся Legacy ID обнаружены.
+- Статус реализации для всех записей: **Not established** — исходный реестр сам по себе не подтверждает реализацию или тестирование.
+
+## Правила
+
+1. Canonical ID уникален, неизменяем и никогда не переиспользуется.
+2. Legacy ID сохраняется дословно. `—` означает, что ID в источнике отсутствует.
+3. Source verification, Design status и Implementation status — независимые поля.
+4. `Verified` допустим только после сверки полного оригинала; строка в архивном реестре недостаточна.
+5. `Accepted` требует явного утверждения владельцем проекта.
+6. `Implemented` и `Tested` требуют подтверждения реализации и тестов.
+7. Audit finding IDs (например, `AUD2-001`) не являются идентификаторами документов.
+
+## Основной реестр
+
+| Canonical ID | № источника | Документ | Legacy ID | Type | Source verification | Design status | Implementation status |
+|---|---:|---|---:|---|---|---|---|
+| CYR-DOC-0001 | 1 | Техническая спецификация языка Cyrastra v1.0 | 73184 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0002 | 2 | Lexer & Parser Specification v0.1 | 84621 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0003 | 3 | Semantic Analysis Specification v0.1 | 59317 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0004 | 4 | Cyrastra IR Specification v0.1 | 61482 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0005 | 5 | Runtime Specification v0.1 | 83164 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0006 | 6 | Standard Library Specification v0.1 | 93618 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0007 | 7 | Package Manager & Build System Specification v0.1 | 59274 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0008 | 8 | Diagnostics & Error Handling Specification v0.2 | 68421 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0009 | 9 | Testing & Quality Assurance Specification v0.1 | 75291 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0010 | 10 | Debugger & Profiling Specification v0.1 | 82741 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0011 | 11 | IDE & Language Server Specification v0.1 | 41963 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0012 | 12 | Security & Safety Specification v0.1 | 58326 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0013 | 13 | Cross-Platform & ABI Specification v0.1 | 62481 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0014 | 14 | Compiler Optimization Specification v0.1 | 73519 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0015 | 15 | FFI & Native Interoperability Specification v0.1 | 72539 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0016 | 16 | Compiler Validation & Testing Infrastructure Specification v0.1 | 85317 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0017 | 17 | Cyrastra Compatibility & Versioning Specification v0.1 | 64827 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0018 | 18 | Cyrastra Build & Deployment Specification v0.1 | — | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0019 | 19 | Cyrastra Bridge & Foreign Language Compatibility Specification v0.1 | 48216 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0020 | 20 | Cyrastra Plugin System Specification v0.1 | 59283 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0021 | 21 | Cyrastra GUI & Application Framework Specification v0.1 | 63815 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0022 | 22 | Cyrastra UI Markup Language Specification v0.1 | 71386 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0023 | 23 | Cyrastra GUI Designer Specification v0.1 | 86429 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0024 | 24 | Cyrastra Architecture Consistency Audit v0.1 | 92741 | Audit / Review | Partial / Missing | Open / preliminary | Not established |
+| CYR-DOC-0025 | 25 | Cyrastra Type Semantics Specification v0.1 | 74629 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0026 | 26 | Cyrastra Control Flow & Execution Semantics Specification v0.1 | 81537 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0027 | 27 | Cyrastra Ownership & Lifetime Semantics Specification v0.1 | 52941 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0028 | 28 | Cyrastra Concurrency & Memory Model Specification v0.1 | — | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0029 | 29 | Concurrency & Memory Model — дополнительные разделы 7–17 | 46291 | Supplement | Unverified | Not established | Not established |
+| CYR-DOC-0030 | 30 | Cyrastra FFI Concurrency & Thread Safety Specification v0.1 | 58314 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0031 | 31 | Cyrastra Architecture Consistency Audit v0.2 | 92741 | Audit / Review | Partial / Missing | Open / preliminary | Not established |
+| CYR-DOC-0032 | 32 | Cyrastra Concurrency–FFI Integration Specification v0.1 | 73916 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0033 | 33 | Cyrastra Concurrency–FFI Integration Decision Record v0.1 | 82643 | Decision Record | Partial / Missing | Proposed | Not established |
+| CYR-DOC-0034 | 34 | Cyrastra Ownership–Concurrency–Runtime–FFI Compatibility Matrix v0.1 | 64183 | Specification | Partial / Missing | Draft | Not established |
+| CYR-DOC-0035 | 35 | Cyrastra Send & Sync Semantics Specification v0.1 | 74826 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0036 | 36 | Cyrastra Atomic Operations & Memory Ordering Specification v0.1 | 39175 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0037 | 37 | Cyrastra Synchronization Primitives Specification v0.1 | 56382 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0038 | 38 | Cyrastra Channels & Message Passing Specification v0.1 | 68427 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0039 | 39 | Cyrastra Task Groups & Structured Concurrency Specification v0.1 | 59216 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0040 | 40 | Cyrastra Threading & Scheduler Specification v0.1 | 73582 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0041 | 41 | Cyrastra Runtime Architecture & Lifecycle Specification v0.2 | 63842 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0042 | 42 | Cyrastra Runtime API & Standard Library Integration Specification v0.1 | 49271 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0043 | 43 | Cyrastra Runtime ABI & Internal Interface Specification v0.1 | 57420 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0044 | 44 | Cyrastra Runtime Bootstrap & Process Lifecycle Specification v0.1 | 68135 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0045 | 45 | Cyrastra Process & Environment API Specification v0.1 | 68435 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0046 | 46 | Cyrastra Filesystem & Path Semantics Specification v0.1 | 59248 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0047 | 47 | Cyrastra Memory-Mapped Files & Virtual Memory API Specification v0.1 | 73952 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0048 | 48 | Cyrastra Memory Manager & Allocation Strategy Specification v0.1 | 82615 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0049 | 49 | Cyrastra Memory Safety & Runtime Verification Specification v0.1 | 85362 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0050 | 50 | Cyrastra Memory Model & Pointer Provenance Specification v0.1 | 93642 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0051 | 51 | Cyrastra Unsafe Code & Safety Contracts Specification v0.1 | 47291 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0052 | 52 | Cyrastra Memory Testing & Sanitizer Integration Specification v0.1 | 59382 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0053 | 53 | Cyrastra Runtime Diagnostics & Crash Reporting Specification v0.1 | 61847 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0054 | 54 | Cyrastra Logging & Observability Specification v0.1 | 72416 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0055 | 55 | Cyrastra Configuration & Environment Management Specification v0.1 | 83519 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0056 | 56 | Cyrastra Application Lifecycle & Service Management Specification v0.1 | 58371 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0057 | 57 | Cyrastra Architecture Master Specification v0.1 | 59364 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0058 | 58 | Cyrastra Application Hosting & Multi-Instance Runtime Specification v0.1 | 62741 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0059 | 59 | Cyrastra Incremental Compilation & Build Cache Specification v0.1 | 91462 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0060 | 60 | Cyrastra Linker & Binary Artifact Model Specification v0.1 | 83619 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0061 | 61 | Cyrastra Dynamic Library Loading & Module Runtime Specification v0.1 | 59238 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0062 | 62 | Cyrastra Hot Reload & Live Code Update Specification v0.1 | 73928 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0063 | 63 | Cyrastra Workspace & Monorepo Management Specification v0.1 | 83527 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0064 | 64 | Cyrastra Build Orchestration & Task Graph Specification v0.1 | 92753 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0065 | 65 | Cyrastra Build Reproducibility & Deterministic Compilation Specification v0.1 | 58319 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0066 | 66 | Cyrastra Compiler Toolchain Management Specification v0.1 | 49263 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0067 | 67 | Cyrastra SDK & Platform Toolchain Integration Specification v0.1 | 62841 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0068 | 68 | Cyrastra Platform Capabilities & Feature Detection Specification v0.1 | 73915 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0069 | 69 | Cyrastra Hardware Abstraction Layer (HAL) Specification v0.1 | 82736 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0070 | 70 | Cyrastra Project Status & Architecture Gap Analysis Audit v0.1 | 93617 | Audit / Review | Partial / Missing | Open / preliminary | Not established |
+| CYR-DOC-0071 | 71 | Cyrastra Architecture Decision Consolidation Specification v0.1 | 49286 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0072 | 72 | Cyrastra Language Grammar Completion Specification v0.1 | 58326 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0073 | 73 | Cyrastra Type Inference & Trait Resolution Specification v0.1 | 72941 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0075 | 75 | Cyrastra Calling Convention & Function ABI Specification v0.1 | 93651 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0076 | 76 | Cyrastra Type Layout & Data Representation Specification v0.1 | 62839 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0077 | 77 | Cyrastra Struct, Class & Object Model Specification v0.1 | 59271 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0078 | 78 | Cyrastra Constructors & Initialization Semantics Specification v0.1 | 73951 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0079 | 79 | Cyrastra Methods, Receivers & Method Dispatch Specification v0.1 | 82641 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0080 | 80 | Cyrastra Trait Objects & Dynamic Dispatch Specification v0.1 | 48162 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Specification | Partial / Missing | Not established | Not established |
+| CYR-DOC-0097 | 97 | Cyrastra Linker, Symbol Resolution & Binary Linking Specification v0.1 | 94101 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0098 | 98 | Cyrastra Executable Format, Runtime Bootstrap & Program Startup Specification v0.1 | 94102 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0099 | 99 | Cyrastra Binary Format & Artifact Metadata Specification v0.1 | 94103 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0100 | 100 | Cyrastra Runtime Loader & Dynamic Module Loading Specification v0.1 | 94104 | Specification | Unverified | Not established | Not established |
+| CYR-DOC-0101 | 101 | Cyrastra Module System & Runtime Reflection Specification v0.1 | 94105 | Specification | Unverified | Not established | Not established |
+
+## Коллизии Legacy ID
+
+| Legacy ID | Записи |
+|---|---|
+| 58326 | №12 — Security & Safety; №72 — Language Grammar Completion |
+| 59382 | №52 — Memory Testing & Sanitizer Integration; №81 — Trait Composition & Supertrait Semantics |
+| 92741 | №24 — Architecture Consistency Audit v0.1; №31 — Architecture Consistency Audit v0.2 |
+
+`82741` встречается только в записи №10 и **не является коллизией**.
+
+Коллизии Legacy ID не исправляются переименованием исходных документов в этом реестре. Canonical ID обеспечивает однозначную идентичность, Legacy ID сохраняется для трассируемости.
+
+## Ограничения источника и follow-up
+
+- **№18:** предложение; исходный WritingBlock не подтверждён.
+- **№24 и №31:** предварительные аудиты, не построчная проверка всех оригиналов.
+- **№28:** первоначальный документ неполон; Legacy ID отсутствует.
+- **№30:** полный текст FFI Concurrency & Thread Safety не подтверждён.
+- **№33:** Decision Record имеет статус Proposed.
+- **№34:** Compatibility Matrix имеет статус Draft.
+- **№70:** инвентаризация статусов не доказывает реализацию.
+- **№83–96:** полный текст требует сверки с оригиналами перед verbatim-консолидацией.
+- Для остальных записей `Unverified` означает, что в рамках этого реестра не выполнена отдельная проверка полного оригинала.
+
+## Рекомендуемое дальнейшее ведение
+
+1. Проверить доступность полного оригинала каждой записи и обновить Source verification.
+2. Разрешить три группы коллизий Legacy ID отдельными решениями, не теряя исторической трассируемости.
+3. Проставить Design status только по явным решениям владельца проекта.
+4. Проставлять Implementation status только по результатам реализации и проверок.
+5. Добавлять зависимости между документами после сверки их содержания.
+
+---
+
+**Важно:** Canonical ID в этом файле — предложенная нормализация реестра. Она не изменяет Legacy ID внутри исходных спецификаций и не утверждает архитектурные решения.
