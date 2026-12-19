@@ -17,6 +17,7 @@ Cyrastra
 │   └── Control Flow / Errors / Async semantics
 ├── Compiler
 │   ├── Frontend
+│   ├── Smart Passing Package (internal, bundled)
 │   ├── Cyrastra IR
 │   ├── Optimization
 │   ├── Backend Interface
@@ -101,11 +102,12 @@ Cyrastra
 | P0-04 | Ownership & Borrow Checker | Type System, CFG, closures, async, Drop | Формальные правила move/borrow/NLL/reborrow/pinning/partial move/cancellation |
 | P0-05 | Trait & Generic Coherence | Grammar, Type Inference, GAT, ABI | Утверждены orphan/overlap/blanket/specialization/negative/auto traits |
 | P0-06 | Type Layout + Smart Passing + ABI | Types, Ownership, FFI | Semantic vs Physical Passing; layout/calling convention/error ABI едины |
+| P0-06A | Smart Passing internal package boundary and API | P0-04, P0-06; CYR-DOC-0074/0075/0076 and frontend/IR contracts | Defined package responsibility, inputs/outputs, pipeline placement, compiler validation, compatibility policy, and conformance criteria; package remains bundled with compiler |
 | P0-07 | Frontend → Cyrastra IR contract | Grammar, semantics, ownership | Typed AST/HIR/IR boundaries; verifier; diagnostics; deterministic lowering |
 | P0-08 | LLVM Backend conformance | IR, ABI, target model | Минимальный backend проходит IR/ABI/conformance tests |
 | P0-09 | Architecture Decision Registry / ADR | P0-01 | Каждое архитектурное решение имеет ID, статус, rationale и links |
 
-Рекомендуемый порядок: P0-01 → P0-02 → P0-03 → P0-04/P0-05 (частично параллельно) → P0-06 → P0-07 → P0-08. P0-09 ведётся непрерывно, начиная с P0-01.
+Рекомендуемый порядок: P0-01 → P0-02 → P0-03 → P0-04/P0-05 (частично параллельно) → P0-06 → P0-06A → P0-07 → P0-08. P0-09 ведётся непрерывно, начиная с P0-01.
 
 ### P1 — минимально работающий компилятор и Runtime
 
@@ -177,6 +179,9 @@ Canonical Registry / ADR
       \         /
        v       v
  Type Layout + Smart Passing + ABI
+          |
+          v
+ Smart Passing Internal Package Contract
           |
           v
  Frontend / Typed AST / Cyrastra IR
