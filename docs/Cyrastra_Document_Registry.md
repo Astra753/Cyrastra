@@ -119,7 +119,7 @@
 | CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0083 | 83 | [Cyrastra Place Model & Borrow Checking IR Contract Specification v0.2](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md) (new edition; v0.1 lost) | 94110 | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving summaries | Draft / Proposed | Not established |
-| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0084 | 84 | [Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.2](specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md) (new edition; v0.1 lost) | 94111 | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving archive summaries and integration material | Draft / Proposed | Not established |
 | CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Specification | Lost — Owner Declared | Not established | Not established |
