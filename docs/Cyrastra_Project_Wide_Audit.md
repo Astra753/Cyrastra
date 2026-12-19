@@ -554,3 +554,10 @@ Provisional cross-review against archive summaries and CYR-DOC-0083/0087/0090/00
 ### D. Source verification limitations
 
 The registry/source matrix marks CYR-DOC-0039/0040/0041/0042/0044/0064/0065/0066/0067/0098 as Unverified or summary-only; CYR-DOC-0028/0030/0033/0034 as Partial / Missing. CYR-DOC-0083/0088/0091/0095/0096 are new Draft / Proposed editions and preserve unresolved async/runtime/ABI contracts. Full original source reconciliation remains required. No runtime, event loop, scheduler, compiler bootstrap, or self-hosting implementation is established by these documents.
+
+
+## 2026-12-19 — CYR-DOC-0105 v0.2 Self-Hosting & Compiler Bootstrap
+
+Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md`. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. It defines Stage 0/1/2 responsibilities, host/target separation, bootstrap dependency graph, compiler language-subset gates, IR/toolchain provenance, reproducibility and stage comparison, bootstrap trust, stage promotion, failure recovery, and the boundary with runtime/process bootstrap. SH-001…SH-024 remain Open. Provisional cross-review found no direct contradiction in available material; full build/toolchain/runtime source reconciliation remains open. No compiler stage, bootstrap chain, or passing tests are established.
+
+**Recovery progress:** 16/17 core documents drafted; Async I/O & Event Loop remains.

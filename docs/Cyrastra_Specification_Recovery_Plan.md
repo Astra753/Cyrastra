@@ -318,7 +318,7 @@ The draft defines compiler process/context/session boundaries, snapshot and iden
 
 **Wave B status:** CYR-DOC-0093, CYR-DOC-0092, CYR-DOC-0085, CYR-DOC-0086, and CYR-DOC-0087 are drafted. The next planned core recovery document is CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics, a cross-cutting contract depending on Place/Borrow, memory/pointer, alias, optimizer, type/layout, ABI, and code-generation specifications.
 
-**Recovery progress:** 15 of 17 planned core recovery documents are drafted; 2 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
+**Recovery progress:** 16 of 17 planned core recovery documents are drafted; 1 remains. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
 
 ## Recovery progress — 2026-12-19: CYR-DOC-0087 v0.2
 
@@ -450,3 +450,10 @@ Created [CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics](specifications/CY
 ### D. Source verification limitations
 
 The registry/source matrix marks CYR-DOC-0039/0040/0041/0042/0044/0064/0065/0066/0067/0098 as Unverified or summary-only; CYR-DOC-0028/0030/0033/0034 as Partial / Missing. CYR-DOC-0083/0088/0091/0095/0096 are new Draft / Proposed editions and preserve unresolved async/runtime/ABI contracts. Full original source reconciliation remains required. No runtime, event loop, scheduler, compiler bootstrap, or self-hosting implementation is established by these documents.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0105 v0.2
+
+Created [CYR-DOC-0105 v0.2 — Self-Hosting & Compiler Bootstrap](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Stage 0/1/2 responsibilities, host/target separation, bootstrap dependency graph, language-subset gates, IR/toolchain provenance, reproducibility and stage comparison, bootstrap trust, promotion gates, recovery, and separation from runtime process startup. SH-001…SH-024 remain Open. Provisional review against available 0085/0086/0088/0089/0096 and registry summaries found no direct contradiction; source-level build/toolchain/runtime dependencies remain Unverified. No compiler stage or bootstrap chain is implemented or claimed.
+
+**Recovery progress:** 16 of 17 planned core recovery documents are drafted; 1 remains: Async I/O & Event Loop (new edition).

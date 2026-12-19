@@ -431,3 +431,10 @@ SP-001…SP-032 остаются Open. Исходные CYR-DOC-0027/0050/0051/0
 **Async I/O:** Event Loop отделён от Scheduler, Executor и ThreadPool; readiness/completion abstraction остаётся открытой; Task lifecycle, cancellation, cleanup, blocking I/O, fairness, backpressure, shutdown и platform matrix требуют сверки с Runtime/Concurrency/Ownership/ABI.
 
 Подробные задачи SH-AUD-01…07 и AIO-AUD-01…07, зависимости и критерии готовности внесены в Specification Recovery Plan и Project-Wide Audit. До создания каждой новой редакции сохраняем открытые решения и не объявляем реализацию.
+
+
+## 13. Self-Hosting & Compiler Bootstrap — CYR-DOC-0105 v0.2 — 19 декабря 2026
+
+Создана новая редакция CYR-DOC-0105 v0.2. Оригинал v0.1 остаётся Lost — Owner Declared; v0.2 не является восстановлением. Формализованы Stage 0/1/2, host/target separation, bootstrap dependency graph, language subset gates, IR/toolchain provenance, reproducibility/comparison, trust model, promotion gates и recovery. Язык Stage 0 не выбран. SH-001…SH-024 остаются Open. Самохостинг и работающий bootstrap chain не заявляются.
+
+**Прогресс:** 16/17; остался Async I/O & Event Loop.
