@@ -277,3 +277,16 @@ Created a new Draft / Proposed edition of CYR-DOC-0086, Compiler Context, Compil
 ## 2026-12-19 — CYR-DOC-0087 v0.2 created
 
 Created a new Draft / Proposed edition of CYR-DOC-0087, Frontend Pipeline Conformance & Verification. Original v0.1 remains Lost — Owner Declared; v0.2 is a new edition, not a reconstruction. The document defines frontend-specific conformance levels, fixture identity/provenance, pass/stage/representation-transition/integration tests, semantic and structural oracles, diagnostic attribution, differential/property/metamorphic/fuzz testing, fact invalidation, session isolation, determinism, regression lifecycle, and checked lowering handoff. FPC-001…FPC-025 remain Open. Provisional review against CYR-DOC-0084/0085/0086/0088/0092/0093 found no direct contradiction in available material; full source reconciliation and executable tests remain outstanding. No implementation or passing conformance suite is claimed.
+
+
+## GitHub branch and AI-development context — 2026-12-19
+
+- Canonical repository: `https://github.com/Astra753/Cyrastra`.
+- `develop` is the integration branch; `main` is protected; `ai/arena` is the experimental AI-assisted development branch.
+- Preserve the exact project reference: **Astra 6.3 in arena ai**.
+- The association with `ai/arena` is recorded, but Astra capability in that branch is unverified. Do not claim that Astra 6.3 is installed, available, or operational without direct repository/runtime evidence.
+- Documentation work proceeds on named task branches and is reviewed through PRs. Do not merge a PR without the owner's explicit instruction.
+
+## Smart Passing status clarification — 2026-12-19
+
+The project-level architecture for Smart Passing as a separate internal system package is accepted. This does not establish that a separate package codebase or implementation already exists. Its detailed API, Physical Passing Plan schema, pipeline placement, semantic authority boundaries, compiler validator, evidence handoff, and conformance suite remain Open. CYR-DOC-0093 v0.2 was clarified so its wording does not imply implementation evidence.

@@ -420,3 +420,10 @@ A new Draft / Proposed edition of CYR-DOC-0086, Compiler Context, Compilation Se
 ## 2026-12-19 — Follow-up after CYR-DOC-0087 v0.2
 
 Repository review on the documentation working branch confirmed CYR-DOC-0087 as the next missing Wave B specification. Existing 0084/0085/0086/0088/0092/0093 contracts and the archive registry summary were reviewed for scope and authority overlap. A new v0.2 edition was authored with frontend-specific fixture, oracle, stage/pass, invalidation, session, and lowering-boundary conformance requirements. Original v0.1 remains Lost — Owner Declared. No direct contradiction was identified in available material; this is provisional consistency only. Full-source reconciliation for CYR-DOC-0002/0003/0008/0009/0011/0016 and executable test evidence remain open. Recovery progress is 14/17; the audit remains open.
+
+
+## 2026-12-19 — Smart Passing package-status precision
+
+A follow-up consistency check found that CYR-DOC-0093 v0.2 described Smart Passing as an internal package "with its own codebase", which could be read as evidence that the package implementation already exists. This is stronger than the verified project state. The wording was corrected: the separate internal-package architecture is accepted, but a separate package codebase/implementation is not established. The API, Physical Passing Plan format, pipeline placement, authority contract, compiler validator, and conformance suite remain Open. This preserves the distinction between an accepted architecture and implemented software.
+
+The repository context must preserve the exact phrase **Astra 6.3 in arena ai**. The associated branch is `ai/arena`; Astra capability in that branch is unverified and must not be reported as available or tested without new evidence.

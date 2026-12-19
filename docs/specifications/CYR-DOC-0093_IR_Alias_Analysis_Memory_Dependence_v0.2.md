@@ -353,7 +353,7 @@ These examples do not assert that any such optimization is implemented or curren
 
 ## 14. Smart Passing integration
 
-Smart Passing is an internal system package with its own codebase and independently testable boundary, shipped together with the Cyrastra compiler. Its architecture is accepted at project level; its detailed API and physical linkage remain open.
+The accepted project-level architecture specifies Smart Passing as a separate internal system package with an independently testable boundary, intended to ship with the Cyrastra compiler. The existence of a separate package codebase or an implementation is not established by the available repository evidence. Its detailed API, Physical Passing Plan format, compiler validation interface, pipeline placement, and physical linkage remain open.
 
 For Smart Passing:
 - semantic ownership/borrow/move/copy meaning remains authoritative in the compiler and language contracts;
