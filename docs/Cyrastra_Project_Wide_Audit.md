@@ -88,7 +88,7 @@ DOCX имеет метаданные версии, требующие норма
 - `RoadmapCyrastra.md`;
 - четыре изображения `image.webp`, `image(1).webp`, `image(2).webp`, `image(3).webp`.
 
-DOCX v1.2 и более ранние DOCX v0.1–v1.1 в текущем Library listing не обнаружены. При этом две копии DOCX v1.2 доступны как Project conversation attachments. Следовательно, мастер-DOCX сейчас доступен в проектном контексте, но не подтверждён как сохранённый объект Personal Library.
+DOCX v1.2 и более ранние DOCX v0.1–v1.1 в текущем Library listing не обнаружены. При этом две копии DOCX v1.2 доступны как Project conversation attachments. Следовательно, мастер-DOCX сейчас доступен в проектном контексте, но не подтверждён как сохранённый объект Personal Library. History утверждает, что v0.1–v1.1 ранее были найдены в Library; это историческое свидетельство не совпадает с текущей инвентаризацией и требует отдельного поиска.
 
 ## 4. Сверка версий между хранилищами
 
@@ -134,6 +134,9 @@ Library History и Roadmap действительно являются боле�
 | PWA-010 | P1 | History/Roadmap/Archive в Library расходятся с develop | Установить правило синхронизации и дату актуальности каждого snapshot |
 | PWA-011 | P1 | Project Memory в PR #2 описывает Smart Passing как implemented, хотя реализация не подтверждена | Исправить терминологию до merge |
 | PWA-012 | P1 | Исходный DOCX v1.2 доступен в Project attachments, но отсутствует в текущем Library listing | Закрепить каноническую архивную копию и её checksum в устойчивом хранилище |
+| PWA-013 | P0 | Self-Hosting & Compiler Bootstrap v0.1 и Async I/O & Event Loop v0.1 представлены в Part II только summaries; полные WritingBlock originals не найдены | Найти исходные блоки; иначе зарегистрировать как unavailable и создавать новые редакции только с новым provenance |
+| PWA-014 | P0 | CYR-DOC-0074 Smart Passing v0.1 ранее самим владельцем проекта обозначен как вероятно потерянный при переносе памяти/очистке Library | Считать Original presumed lost до обнаружения; v0.2 создавать как новую редакцию, не как восстановленный текст |
+| PWA-015 | P1 | History сообщает, что snapshots v0.1–v1.1 были найдены в Library, но в текущем доступном Library listing их нет | Повторно найти архивные версии или пометить unavailable in accessible sources; не строить историю изменений по догадке |
 
 ## 7. Структурные пробелы и потенциальные дубли ответственности
 
