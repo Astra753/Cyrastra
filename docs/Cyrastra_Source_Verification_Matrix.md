@@ -1,0 +1,141 @@
+# Cyrastra — Source Verification Matrix
+
+**Дата первичной инвентаризации:** 2026-12-19  
+**Основа:** `docs/Cyrastra_Document_Registry.md` из `develop`, мастер-DOCX v1.2 из файлов текущего проекта, Markdown-архив в GitHub и доступная Personal Library.  
+**Статус:** предварительная матрица доказательств; это не завершённая Source Verification.
+
+## Как читать матрицу
+
+- **Unverified** не означает «утрачен». Это означает, что независимый полный оригинал ещё не сверен.
+- **Partial / Missing** означает, что текущий реестр уже фиксирует неполноту или отсутствие подтверждённого полного источника.
+- Полный текст в мастер-DOCX не равен подтверждённому самостоятельному WritingBlock-оригиналу.
+- Резюме в реестре или сводном архиве не считается заменой оригинала.
+- Для отсутствующих оригиналов запрещено выдавать реконструированный текст за восстановленный. Новая редакция должна иметь новую версию и явную историю происхождения.
+
+## Матрица 101 записи
+
+| Canonical ID | № | Документ | Legacy ID | Source status в Registry | Доступное свидетельство на 2026-12-19 |
+|---|---:|---|---:|---|---|
+| CYR-DOC-0001 | 1 | Техническая спецификация языка Cyrastra v1.0 | 73184 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0002 | 2 | Lexer & Parser Specification v0.1 | 84621 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0003 | 3 | Semantic Analysis Specification v0.1 | 59317 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0004 | 4 | Cyrastra IR Specification v0.1 | 61482 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0005 | 5 | Runtime Specification v0.1 | 83164 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0006 | 6 | Standard Library Specification v0.1 | 93618 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0007 | 7 | Package Manager & Build System Specification v0.1 | 59274 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0008 | 8 | Diagnostics & Error Handling Specification v0.2 | 68421 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0009 | 9 | Testing & Quality Assurance Specification v0.1 | 75291 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0010 | 10 | Debugger & Profiling Specification v0.1 | 82741 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0011 | 11 | IDE & Language Server Specification v0.1 | 41963 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0012 | 12 | Security & Safety Specification v0.1 | 58326 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0013 | 13 | Cross-Platform & ABI Specification v0.1 | 62481 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0014 | 14 | Compiler Optimization Specification v0.1 | 73519 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0015 | 15 | FFI & Native Interoperability Specification v0.1 | 72539 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0016 | 16 | Compiler Validation & Testing Infrastructure Specification v0.1 | 85317 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0017 | 17 | Cyrastra Compatibility & Versioning Specification v0.1 | 64827 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0018 | 18 | Cyrastra Build & Deployment Specification v0.1 | — | Partial / Missing | В реестре помечен Partial/Missing; WritingBlock не подтверждён |
+| CYR-DOC-0019 | 19 | Cyrastra Bridge & Foreign Language Compatibility Specification v0.1 | 48216 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0020 | 20 | Cyrastra Plugin System Specification v0.1 | 59283 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0021 | 21 | Cyrastra GUI & Application Framework Specification v0.1 | 63815 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0022 | 22 | Cyrastra UI Markup Language Specification v0.1 | 71386 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0023 | 23 | Cyrastra GUI Designer Specification v0.1 | 86429 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0024 | 24 | Cyrastra Architecture Consistency Audit v0.1 | 92741 | Partial / Missing | Аудитный материал §§36/38; точная привязка версий v0.1/v0.2 требует проверки |
+| CYR-DOC-0025 | 25 | Cyrastra Type Semantics Specification v0.1 | 74629 | Unverified | Мастер-документ §30: подробный resolution pass; исходник отдельной спецификации не подтверждён |
+| CYR-DOC-0026 | 26 | Cyrastra Control Flow & Execution Semantics Specification v0.1 | 81537 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0027 | 27 | Cyrastra Ownership & Lifetime Semantics Specification v0.1 | 52941 | Unverified | Мастер-документ §§32/34: подробные ownership/lifetime resolution passes; исходник отдельно не подтверждён |
+| CYR-DOC-0028 | 28 | Cyrastra Concurrency & Memory Model Specification v0.1 | — | Partial / Missing | Первоначальный документ неполон; §7 содержит только сводное описание |
+| CYR-DOC-0029 | 29 | Concurrency & Memory Model — дополнительные разделы 7–17 | 46291 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0030 | 30 | Cyrastra FFI Concurrency & Thread Safety Specification v0.1 | 58314 | Partial / Missing | Partial/Missing; полный FFI concurrency/thread-safety текст не подтверждён |
+| CYR-DOC-0031 | 31 | Cyrastra Architecture Consistency Audit v0.2 | 92741 | Partial / Missing | Мастер-документ §38: audit phase 2; точная привязка версии требует проверки |
+| CYR-DOC-0032 | 32 | Cyrastra Concurrency–FFI Integration Specification v0.1 | 73916 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0033 | 33 | Cyrastra Concurrency–FFI Integration Decision Record v0.1 | 82643 | Partial / Missing | Partial/Missing; decision record имеет Proposed статус |
+| CYR-DOC-0034 | 34 | Cyrastra Ownership–Concurrency–Runtime–FFI Compatibility Matrix v0.1 | 64183 | Partial / Missing | Partial/Missing; compatibility matrix имеет Draft статус |
+| CYR-DOC-0035 | 35 | Cyrastra Send & Sync Semantics Specification v0.1 | 74826 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0036 | 36 | Cyrastra Atomic Operations & Memory Ordering Specification v0.1 | 39175 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0037 | 37 | Cyrastra Synchronization Primitives Specification v0.1 | 56382 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0038 | 38 | Cyrastra Channels & Message Passing Specification v0.1 | 68427 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0039 | 39 | Cyrastra Task Groups & Structured Concurrency Specification v0.1 | 59216 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0040 | 40 | Cyrastra Threading & Scheduler Specification v0.1 | 73582 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0041 | 41 | Cyrastra Runtime Architecture & Lifecycle Specification v0.2 | 63842 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0042 | 42 | Cyrastra Runtime API & Standard Library Integration Specification v0.1 | 49271 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0043 | 43 | Cyrastra Runtime ABI & Internal Interface Specification v0.1 | 57420 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0044 | 44 | Cyrastra Runtime Bootstrap & Process Lifecycle Specification v0.1 | 68135 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0045 | 45 | Cyrastra Process & Environment API Specification v0.1 | 68435 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0046 | 46 | Cyrastra Filesystem & Path Semantics Specification v0.1 | 59248 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0047 | 47 | Cyrastra Memory-Mapped Files & Virtual Memory API Specification v0.1 | 73952 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0048 | 48 | Cyrastra Memory Manager & Allocation Strategy Specification v0.1 | 82615 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0049 | 49 | Cyrastra Memory Safety & Runtime Verification Specification v0.1 | 85362 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0050 | 50 | Cyrastra Memory Model & Pointer Provenance Specification v0.1 | 93642 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0051 | 51 | Cyrastra Unsafe Code & Safety Contracts Specification v0.1 | 47291 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0052 | 52 | Cyrastra Memory Testing & Sanitizer Integration Specification v0.1 | 59382 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0053 | 53 | Cyrastra Runtime Diagnostics & Crash Reporting Specification v0.1 | 61847 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0054 | 54 | Cyrastra Logging & Observability Specification v0.1 | 72416 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0055 | 55 | Cyrastra Configuration & Environment Management Specification v0.1 | 83519 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0056 | 56 | Cyrastra Application Lifecycle & Service Management Specification v0.1 | 58371 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0057 | 57 | Cyrastra Architecture Master Specification v0.1 | 59364 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0058 | 58 | Cyrastra Application Hosting & Multi-Instance Runtime Specification v0.1 | 62741 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0059 | 59 | Cyrastra Incremental Compilation & Build Cache Specification v0.1 | 91462 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0060 | 60 | Cyrastra Linker & Binary Artifact Model Specification v0.1 | 83619 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0061 | 61 | Cyrastra Dynamic Library Loading & Module Runtime Specification v0.1 | 59238 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0062 | 62 | Cyrastra Hot Reload & Live Code Update Specification v0.1 | 73928 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0063 | 63 | Cyrastra Workspace & Monorepo Management Specification v0.1 | 83527 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0064 | 64 | Cyrastra Build Orchestration & Task Graph Specification v0.1 | 92753 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0065 | 65 | Cyrastra Build Reproducibility & Deterministic Compilation Specification v0.1 | 58319 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0066 | 66 | Cyrastra Compiler Toolchain Management Specification v0.1 | 49263 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0067 | 67 | Cyrastra SDK & Platform Toolchain Integration Specification v0.1 | 62841 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0068 | 68 | Cyrastra Platform Capabilities & Feature Detection Specification v0.1 | 73915 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0069 | 69 | Cyrastra Hardware Abstraction Layer (HAL) Specification v0.1 | 82736 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0070 | 70 | Cyrastra Project Status & Architecture Gap Analysis Audit v0.1 | 93617 | Partial / Missing | Мастер-документ §25 и §38 содержат audit summaries; исходный аудит отдельно не подтверждён |
+| CYR-DOC-0071 | 71 | Cyrastra Architecture Decision Consolidation Specification v0.1 | 49286 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0072 | 72 | Cyrastra Language Grammar Completion Specification v0.1 | 58326 | Unverified | Мастер-документ §27: подробный grammar resolution pass; отдельный оригинал не подтверждён |
+| CYR-DOC-0073 | 73 | Cyrastra Type Inference & Trait Resolution Specification v0.1 | 72941 | Unverified | Возможная связь с §§16/22/24; точное соответствие записи и отдельных дополнений не установлено |
+| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Unverified | Оригинал v0.1 не найден в доступных источниках; §5/§32.10 содержат только сводные положения |
+| CYR-DOC-0075 | 75 | Cyrastra Calling Convention & Function ABI Specification v0.1 | 93651 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0076 | 76 | Cyrastra Type Layout & Data Representation Specification v0.1 | 62839 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0077 | 77 | Cyrastra Struct, Class & Object Model Specification v0.1 | 59271 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0078 | 78 | Cyrastra Constructors & Initialization Semantics Specification v0.1 | 73951 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0079 | 79 | Cyrastra Methods, Receivers & Method Dispatch Specification v0.1 | 82641 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0080 | 80 | Cyrastra Trait Objects & Dynamic Dispatch Specification v0.1 | 48162 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Unverified | Мастер-документ §20: подробный Trait Composition / Supertrait текст |
+| CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Unverified | Мастер-документ §18: подробный Trait Coherence текст |
+| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Partial / Missing | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0097 | 97 | Cyrastra Linker, Symbol Resolution & Binary Linking Specification v0.1 | 94101 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §40; отдельный оригинал не подтверждён |
+| CYR-DOC-0098 | 98 | Cyrastra Executable Format, Runtime Bootstrap & Program Startup Specification v0.1 | 94102 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §41; отдельный оригинал не подтверждён |
+| CYR-DOC-0099 | 99 | Cyrastra Binary Format & Artifact Metadata Specification v0.1 | 94103 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §42; отдельный оригинал не подтверждён |
+| CYR-DOC-0100 | 100 | Cyrastra Runtime Loader & Dynamic Module Loading Specification v0.1 | 94104 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §43; отдельный оригинал не подтверждён |
+| CYR-DOC-0101 | 101 | Cyrastra Module System & Runtime Reflection Specification v0.1 | 94105 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §44; отдельный оригинал не подтверждён |
+
+## Специальные наблюдения
+
+1. **CYR-DOC-0074 / запись №74 — Smart Passing Formal Semantics v0.1:** оригинал не обнаружен в доступном GitHub/Library/Project corpus. В предыдущем аудите он был классифицирован как предположительно утраченный; это не доказательство окончательной утраты. Сохранились сводные положения в мастер-документе.
+2. **Записи №83–96:** раздел 39 мастер-документа содержит только краткие реестровые описания и прямо требует сверки оригиналов. Полные исходные тексты в текущем корпусе не обнаружены.
+3. **Записи №97–101:** соответствующие draft-тексты присутствуют в разделах 40–44 мастер-DOCX и Markdown-архива. Самостоятельные WritingBlock-оригиналы отдельно не подтверждены.
+4. **Дополнительные разделы без однозначной отдельной записи:** §16 Generic Constraints & Where Clauses, §22 Generic Associated Types, §24 Generic Functions & Monomorphization. Требуется решить, являются ли они отдельными документами, дополнениями к другим документам или должны получить собственные Canonical ID.
+5. **Исторические редакции v0.1–v1.1:** упомянуты в History как ранее обнаруженные, но отсутствуют в текущем доступном Library listing. Их нельзя считать доступными для сравнения до повторного обнаружения.
+
+## Следующий этап проверки
+
+Для каждой записи необходимо добавить:
+- точный первичный источник и его идентификатор;
+- имя файла / WritingBlock / чат / дату создания;
+- версию и дату последнего изменения;
+- полноту: full original / partial original / summary only / registry entry only / unavailable;
+- сравнение с мастер-DOCX и Markdown-архивом;
+- конфликты версий и дублирование ответственности;
+- решение: retain / supersede / merge as supplement / recover / recreate as new revision;
+- проверяющего и дату проверки.
+
+**Ни одна запись не получает статус Verified только на основании наличия строки в реестре или сводного архива.**
