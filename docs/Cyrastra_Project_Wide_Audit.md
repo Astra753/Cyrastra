@@ -59,12 +59,7 @@
 
 `develop` опережает `main` на 15 commits и не отстаёт от него. `main` и `ai/arena` указывают на исходный импортный commit; в `ai/arena` отдельная реализация языка не обнаружена.
 
-На момент аудита открыты три PR:
-- PR #1 — добавление ссылки на реестр в README;
-- PR #2 — Philosophy and Positioning + Project Memory;
-- PR #3 — Smart Passing Architecture Audit + Technical Register.
-
-Документы из этих PR не являются частью `develop`, пока PR не объединены. Необходимо проверять их актуальность и не считать их содержимое автоматически утверждённым. В частности, Project Memory в PR #2 содержит формулировку «implemented as an internal package» о Smart Passing; это следует заменить на «architected/designed as», поскольку реализация пакета не подтверждена.
+На исходном срезе `develop` были открыты PR #1–#3. В ходе продолжения аудита создан PR #4 — Documentation continuity and recovery (ветка `docs/project-wide-documentation-audit`), содержащий 29 файлов: реестр на 106 записей, Source Verification Matrix, Recovery Plan, 17 core recovery drafts и синхронизированные проектные документы. PR #1–#4 остаются отдельными от `develop`, пока не объединены. Состояние PR и head SHA необходимо перепроверять перед каждым новым аудитным срезом. Историческая формулировка Project Memory в PR #2 о Smart Passing как implemented должна быть исправлена: принята архитектура отдельного внутреннего пакета, но реализация не установлена.
 
 ### 3.3 Project conversation files
 
@@ -129,13 +124,13 @@ Library History и Roadmap действительно являются боле�
 | PWA-005 | P0 | §§16, 22, 24 содержат отдельные подробные спецификационные блоки без однозначной отдельной записи реестра | Решить: отдельные документы, supplements или новые Canonical ID |
 | PWA-006 | P1 | В §38 два разных findings используют ID `AUD2-010` | Развести идентификаторы; сохранить исторические ссылки |
 | PWA-007 | P1 | Три группы Legacy ID collisions: 58326, 59382, 92741 | Canonical ID уже устраняет неоднозначность реестра; миграцию ссылок вести контролируемо |
-| PWA-008 | P1 | PR #1, #2 и #3 открыты; дополнительные документы существуют только в отдельных ветках | Сверить, обновить и объединить/закрыть PR по отдельному решению |
+| PWA-008 | P1 | PR #1–#4 открыты; изменения находятся в отдельных ветках и не входят в `develop` | Сверить PR и их актуальность; merge — только по отдельному решению владельца |
 | PWA-009 | P1 | README в develop не индексирует Registry и другие новые документы | Обновить после согласования PR и структуры документации |
 | PWA-010 | P1 | History/Roadmap/Archive в Library расходятся с develop | Установить правило синхронизации и дату актуальности каждого snapshot |
-| PWA-011 | P1 | Project Memory в PR #2 описывает Smart Passing как implemented, хотя реализация не подтверждена | Исправить терминологию до merge |
+| PWA-011 | P1 | Историческая формулировка Project Memory в PR #2 описывает Smart Passing как implemented, хотя реализация не подтверждена | Исправить терминологию до merge; PR #4 уже фиксирует accepted architecture / implementation not established |
 | PWA-012 | P1 | Исходный DOCX v1.2 доступен в Project attachments, но отсутствует в текущем Library listing | Закрепить каноническую архивную копию и её checksum в устойчивом хранилище |
-| PWA-013 | P0 | Self-Hosting & Compiler Bootstrap v0.1 и Async I/O & Event Loop v0.1 представлены в Part II только summaries; полные WritingBlock originals не найдены | Найти исходные блоки; иначе зарегистрировать как unavailable и создавать новые редакции только с новым provenance |
-| PWA-014 | P0 | CYR-DOC-0074 Smart Passing v0.1 ранее самим владельцем проекта обозначен как вероятно потерянный при переносе памяти/очистке Library | Считать Original presumed lost до обнаружения; v0.2 создавать как новую редакцию, не как восстановленный текст |
+| PWA-013 | P0 | Полные оригиналы Self-Hosting v0.1 и Async I/O v0.1 не найдены; владелец объявил их утраченными | Статус `Lost — Owner Declared`; новые редакции `0105 v0.2` и `0106 v0.2` созданы, но требуют source reconciliation и owner review |
+| PWA-014 | P0 | CYR-DOC-0074 v0.1 объявлен владельцем утраченным | Статус `Lost — Owner Declared`; новая редакция `0074 v0.2` создана, не является восстановлением; 32 решения остаются Open |
 | PWA-015 | P1 | History сообщает, что snapshots v0.1–v1.1 были найдены в Library, но в текущем доступном Library listing их нет | Повторно найти архивные версии или пометить unavailable in accessible sources; не строить историю изменений по догадке |
 
 ## 7. Структурные пробелы и потенциальные дубли ответственности
