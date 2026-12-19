@@ -43,3 +43,5 @@ CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direc
 
 
 - [CYR-DOC-0094 — IR Type System & Layout Semantics v0.2](CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md) — new edition from surviving registry and integration summaries; v0.1 owner-declared lost; Draft / Proposed. TYPE-001…TYPE-030 remain Open; cross-spec review is provisional.
+
+- [CYR-DOC-0095 — IR Calling Convention & Function ABI v0.2](CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md) — new edition from surviving registry and integration summaries; v0.1 owner-declared lost; Draft / Proposed. ABI-001…ABI-034 remain Open; cross-spec review is provisional.
