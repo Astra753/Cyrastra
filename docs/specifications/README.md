@@ -37,3 +37,4 @@ CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direc
 
 - [CYR-DOC-0089 — IR Core Instruction Set & Value Model v0.2](CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.2.md) — new edition from surviving registry summary and integration audit; v0.1 owner-declared lost; Draft / Proposed.
 \n- [CYR-DOC-0090 — IR Memory, Addressing & Pointer Semantics v0.2](CYR-DOC-0090_IR_Memory_Addressing_Pointer_Semantics_v0.2.md) — new edition from surviving registry/integration summaries; v0.1 owner-declared lost; Draft / Proposed.\n
+- [CYR-DOC-0091 — IR Control Flow Graph & Dominance Analysis v0.2](CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md) — new edition from surviving registry/integration summaries; v0.1 owner-declared lost; Draft / Proposed.
