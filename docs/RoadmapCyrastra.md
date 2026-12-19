@@ -279,3 +279,12 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Owner review of PLACE-001…PLACE-020.
 - [ ] Cross-specification reconciliation with Ownership, Control Flow, Pointer Provenance and IR.
 - [ ] Conformance tests and verifier contract.
+
+
+### CYR-DOC-0083 cross-specification review — 2026-12-19
+
+- [x] Compare against surviving Ownership & Lifetime Phase 1/2 and Core Semantics Integration Audit.
+- [x] Record provisional result: no direct contradiction found in reviewed evidence.
+- [x] Record evidence limitations and PLACE-021…PLACE-025.
+- [ ] Formalize dependent Pointer Provenance, Type Layout, CFG and IR contracts.
+- [ ] Close PLACE-001…PLACE-025 before approval.
