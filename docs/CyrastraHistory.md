@@ -237,3 +237,8 @@ A new edition of CYR-DOC-0090, IR Memory, Addressing & Pointer Semantics, has be
 ## Recovery progress — CYR-DOC-0091 v0.2 (2026-12-19)
 
 Created [CYR-DOC-0091 v0.2 — IR Control Flow Graph & Dominance Analysis](specifications/CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md) as a new edition. The v0.1 original remains Lost — Owner Declared; this is not a reconstruction. The draft covers CFG structure, reachability, dominance, post-dominance, loops, exceptional/cleanup/suspension flow, verifier obligations, and invalidation. CFG-001…CFG-022 remain Open. Cross-spec review against CYR-DOC-0083, 0084, 0088, 0089 and 0090 is provisional; no direct contradiction was found in the available material. No implementation or passing tests are claimed.
+
+
+## 2026-12-19 — CYR-DOC-0094 v0.2 created
+
+Created a new Draft / Proposed edition of CYR-DOC-0094, IR Type System & Layout Semantics. The v0.1 original remains Lost — Owner Declared; the new edition is not a reconstruction. The document defines the IR type identity model, type well-formedness, logical type/layout separation, target layout environment, size/alignment/aggregate layout boundaries, layout caching/invalidation, verifier requirements, and cross-specification authority. TYPE-001…TYPE-030 remain Open. Provisional review against available CYR-DOC-0083/0084/0088/0089/0090/0091 material found no direct contradiction; this is not a complete compatibility proof. Registry, source matrix, recovery plan, and specification index were updated. Implementation is not established.
