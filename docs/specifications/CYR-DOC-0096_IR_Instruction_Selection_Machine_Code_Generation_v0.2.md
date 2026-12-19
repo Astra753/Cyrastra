@@ -451,7 +451,7 @@ All decisions below remain Open:
 
 ## 27. Required follow-up
 
-1. Complete Wave B contracts CYR-DOC-0092 and 0093 before claiming optimization/alias-sensitive codegen legality is fully specified.
+1. Review and reconcile the existing Wave B drafts CYR-DOC-0092 and 0093 before claiming optimization/alias-sensitive codegen legality is fully specified.
 2. Reconcile CYR-DOC-0095 with full source ABI specifications and create target ABI profiles.
 3. Finalize the IR operation/effect inventory and verifier requirements in CYR-DOC-0089/0090/0091/0094.
 4. Define the Target Description schema and initial target support matrix.
