@@ -286,3 +286,14 @@ The draft defines conservative alias outcomes, memory-location/range evidence, M
 **Wave B status:** CYR-DOC-0093 is drafted. Next: CYR-DOC-0092 — IR Optimization Framework & Pass Manager. After 0092, continue with CYR-DOC-0085, 0086, and 0087.
 
 **Recovery progress:** 10 of 17 planned core recovery documents are complete; 7 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0092 v0.2
+
+Created [CYR-DOC-0092 v0.2 — IR Optimization Framework & Pass Manager](specifications/CYR-DOC-0092_IR_Optimization_Framework_Pass_Manager_v0.2.md) as a new Draft / Proposed edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+The draft defines pass descriptors and scopes, pipeline ordering, analysis dependencies and validity, preservation/invalidation, transformation legality, verifier integration, determinism, parallel execution boundaries, diagnostics, caching, and backend/Smart Passing authority boundaries. OPT-001…OPT-030 remain Open. Cross-spec review against available CYR-DOC-0083/0088/0089/0090/0091/0093/0094/0095/0096 material found no direct contradiction; this is provisional consistency, not a compatibility proof. No implementation or passing tests are claimed.
+
+**Wave B status:** CYR-DOC-0093 and CYR-DOC-0092 are drafted. Next: CYR-DOC-0085 — Frontend Pass Manager & Semantic Pipeline, followed by CYR-DOC-0086 and CYR-DOC-0087.
+
+**Recovery progress:** 11 of 17 planned core recovery documents are complete; 6 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
