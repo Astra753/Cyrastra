@@ -227,3 +227,15 @@ A new edition of CYR-DOC-0091, IR Control Flow Graph & Dominance Analysis, has b
 - Implementation and conformance tests are not established.
 
 **Next in Wave A:** CYR-DOC-0094 — IR Type System & Layout Semantics. CYR-DOC-0092 and 0093 remain required analysis dependencies and will be addressed in their planned Wave B order.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0094 v0.2
+
+Created [CYR-DOC-0094 v0.2 — IR Type System & Layout Semantics](specifications/CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md) as a new edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+- The draft defines IR type identity/categories, well-formedness, recursive and opaque types, type equality/canonicalization boundaries, logical type versus representation, layout environments, size/alignment/aggregate layout, zero-sized and dynamically sized types, layout query/cache validity, and verifier/conformance requirements.
+- TYPE-001…TYPE-030 remain Open. No primitive inventory, aggregate ABI, target data-layout schema, or physical calling convention is approved by this draft.
+- Cross-spec review against CYR-DOC-0083, 0084, 0088, 0089, 0090 and 0091 found no direct contradiction in available material. This is provisional consistency only; CYR-DOC-0092/0093/0095/0096 and full source-level type/layout originals remain outstanding.
+- Implementation and passing conformance tests are not established.
+
+**Next in Wave A:** CYR-DOC-0095 — IR Calling Convention & Function ABI. CYR-DOC-0092 and 0093 remain required analysis dependencies and will be addressed in their planned Wave B order.
