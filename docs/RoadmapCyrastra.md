@@ -288,3 +288,10 @@ These counts describe source disposition, not design approval or implementation 
 - [x] Record evidence limitations and PLACE-021…PLACE-025.
 - [ ] Formalize dependent Pointer Provenance, Type Layout, CFG and IR contracts.
 - [ ] Close PLACE-001…PLACE-025 before approval.
+
+## Documentation recovery update — 2026-12-19
+
+- **CYR-DOC-0084 v0.2 — Typed AST & Frontend IR:** Draft / Proposed created in `docs/specifications/`; v0.1 remains owner-declared lost.
+- Scope now records AST/Resolved AST/Typed AST/Frontend IR boundaries, source provenance, identity domains, error/recovery nodes, and Place/ownership/CFG handoff.
+- TAST-001…TAST-018 remain Open; no implementation or test completion is claimed.
+- Next dependency-sensitive contract in Wave A: CYR-DOC-0088 Frontend–IR Boundary & Lowering Contract. CYR-DOC-0085/0087 remain required for pass orchestration and conformance.
