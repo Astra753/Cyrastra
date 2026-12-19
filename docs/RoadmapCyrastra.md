@@ -356,7 +356,7 @@ These counts describe source disposition, not design approval or implementation 
 - [x] Draft CYR-DOC-0092 v0.2 and CYR-DOC-0093 v0.2; originals v0.1 remain Lost — Owner Declared.
 - [ ] Reconcile optimization and alias contracts with CYR-DOC-0014, language/runtime semantics, target ABI profiles, and Smart Passing; implement backend verifier and executable per-target conformance tests.
 
-**Recovery-plan orientation:** 11 of 17 planned core recovery documents are complete; 6 remain. CYR-DOC-0092 is the eleventh completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+**Recovery-plan orientation:** 12 of 17 planned core recovery documents are complete; 5 remain. CYR-DOC-0085 is the twelfth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
 
 
 ### Documentation recovery — CYR-DOC-0093 (2026-12-19)
@@ -377,3 +377,13 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Define executable pass-manager and transformation conformance tests before claiming implementation readiness.
 
 **Recovery-plan orientation:** 11 of 17 planned core recovery documents are complete; 6 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
+
+
+### Documentation recovery — CYR-DOC-0085 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0085 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define frontend stages, pass contracts, semantic fact ownership, representation transitions, invalidation, error recovery, verification barriers, and lowering handoff.
+- [x] Record FRONT-001…FRONT-025 as Open decisions and provisional cross-spec review.
+- [ ] Reconcile exact semantic-stage ordering with full type/control-flow/ownership specifications.
+- [ ] Define compilation snapshot and incremental dependency ownership in CYR-DOC-0086; executable frontend conformance in CYR-DOC-0087.
+
+**Recovery-plan orientation:** 12 of 17 planned core recovery documents are complete; 5 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
