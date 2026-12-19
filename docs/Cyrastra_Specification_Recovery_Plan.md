@@ -297,3 +297,14 @@ The draft defines pass descriptors and scopes, pipeline ordering, analysis depen
 **Wave B status:** CYR-DOC-0093 and CYR-DOC-0092 are drafted. Next: CYR-DOC-0085 — Frontend Pass Manager & Semantic Pipeline, followed by CYR-DOC-0086 and CYR-DOC-0087.
 
 **Recovery progress:** 11 of 17 planned core recovery documents are complete; 6 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0085 v0.2
+
+Created [CYR-DOC-0085 v0.2 — Frontend Pass Manager & Semantic Pipeline](specifications/CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md) as a new Draft / Proposed edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+The draft defines frontend stage/pass responsibilities, dependency ordering, semantic fact ownership, representation transitions, metadata preservation/invalidation, error recovery, verification barriers, incremental compilation boundaries, diagnostics, and lowering handoff. FRONT-001…FRONT-025 remain Open. Provisional cross-spec review against available CYR-DOC-0083/0084/0088/0089/0092 material found no direct contradiction; this is provisional consistency, not a compatibility proof. No implementation or passing tests are claimed.
+
+**Wave B status:** CYR-DOC-0093, CYR-DOC-0092, and CYR-DOC-0085 are drafted. Next: CYR-DOC-0086 — Compiler Context, Compilation Session & Multi-Project Compilation, followed by CYR-DOC-0087.
+
+**Recovery progress:** 12 of 17 planned core recovery documents are complete; 5 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
