@@ -428,8 +428,8 @@ Before this document can be considered stable:
 1. Review MEM-001…MEM-024 and assign explicit Accepted/Rejected/Deferred decisions.
 2. Compare the new draft with the complete CYR-DOC-0050 and CYR-DOC-0051 sources if they become available; otherwise author or update those contracts under their own recovery process.
 3. Reconcile Place-to-object/range mapping with CYR-DOC-0083, including PLACE-021…PLACE-025.
-4. Define the concrete memory operation inventory and effect descriptors with CYR-DOC-0089.
-5. Define CFG, alias, layout, ABI, and optimization dependencies with CYR-DOC-0091…0096.
+4. Reconcile the concrete memory-operation inventory and effect descriptors with the existing CYR-DOC-0089 v0.2 draft.
+5. Reconcile CFG, alias, layout, ABI, and optimization dependencies with the existing CYR-DOC-0091…0096 v0.2 drafts.
 6. Specify verifier checks and evidence invalidation behavior.
 7. Create executable conformance tests for provenance, aliasing, bounds, alignment, mutability, object lifetime, safe/unsafe access, and transformation preservation.
 
