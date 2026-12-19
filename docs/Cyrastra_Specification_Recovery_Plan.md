@@ -150,3 +150,12 @@ The recovery programme is not complete until:
 - [ ] Reconcile all Open decisions PLACE-001…PLACE-020 with Type, Ownership, Control Flow, Pointer Provenance and IR specifications.
 - [ ] Review and accept/reject each Proposed rule explicitly.
 - [ ] Define executable conformance tests and verifier checks.
+
+
+### Cross-specification review gate — CYR-DOC-0083
+
+- [x] Compare v0.2 against surviving Ownership & Lifetime Phase 1/2 and Core Semantics Integration Audit evidence.
+- [x] Record provisional consistency findings and evidence limitations in CYR-DOC-0083 §18.
+- [x] Add PLACE-021…PLACE-025 for Class aliasing, field-sensitive borrow evidence, dereference provenance, partial Move/custom Drop, and IR proof preservation.
+- [ ] Obtain/author the dependent Pointer Provenance, Type Layout, CFG and IR contracts before claiming full compatibility.
+- [ ] Resolve PLACE-001…PLACE-025 with explicit owner decisions.
