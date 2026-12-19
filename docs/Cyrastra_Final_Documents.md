@@ -135,7 +135,7 @@ Cyrastra.GUI: Application, Window, UI Tree, Widgets, Layout, Styling, Events, In
 
 # 14. Реестр всех известных спецификаций
 
-Всего записей: 82. Описания отражают только содержание, подтверждаемое доступными заметками. Статус большинства документов — Draft/Proposed или Needs Source Verification.
+Всего записей: 101. Описания отражают только содержание, подтверждаемое доступными заметками. Статус большинства документов — Draft/Proposed или Needs Source Verification.
 
 | № | Название | ID | Содержание / примечание |
 | --- | --- | --- | --- |
@@ -1511,6 +1511,7 @@ v1.1 — добавлен Core Semantics Integration Audit Phase 1: Frontend sta
 | --- | --- | --- | --- |
 | AUD2-001 | P0 | Коллизия ID 58326: Security & Safety и Language Grammar Completion. | Назначить один новый уникальный ID; обновить ссылки и реестр. |
 | AUD2-002 | P0 | Коллизия ID 59382: Memory Testing & Sanitizer Integration и Trait Composition & Supertrait Semantics. | Назначить один новый уникальный ID; проверить ссылки. |
+| AUD2-010 | P0 | Коллизия ID 92741: Architecture Consistency Audit v0.1 (№24) и v0.2 (№31). | Сохранить оба Legacy ID для трассируемости; использовать Canonical ID и выполнить контролируемую миграцию ссылок только после сверки оригиналов. |
 | AUD2-003 | P0 | Grammar, Lexer/Parser и поздние grammar resolutions не сведены в единую нормативную грамматику. | Сформировать canonical grammar и parser conformance suite. |
 | AUD2-004 | P0 | Семантика типов, layout и ABI имеют открытые решения по overflow, conversions, Void/Never, dynamic и SIMD. | Утвердить нормативную матрицу типов и ABI layout. |
 | AUD2-005 | P0 | Ownership, borrow checker, async suspension, Pinning, Drop и FFI callbacks ещё содержат Open items. | Закрыть lifetime/async/FFI safety contract и реализовать verifier tests. |
