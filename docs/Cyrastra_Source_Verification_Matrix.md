@@ -121,7 +121,7 @@
 | CYR-DOC-0080 | 80 | Cyrastra Trait Objects & Dynamic Dispatch Specification v0.1 | 48162 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Unverified | Мастер-документ §20: подробный Trait Composition / Supertrait текст |
 | CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Unverified | Мастер-документ §18: подробный Trait Coherence текст |
-| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.2 (new edition) | 94110 | Lost — Owner Declared (v0.1); v0.2 created | Original v0.1: only registry summary survived; v0.2 authored from archive §§32, 34, 36 and related contracts; not a recovered original |
 | CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
 | CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
 | CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
@@ -164,3 +164,10 @@
 - проверяющего и дату проверки.
 
 **Ни одна запись не получает статус Verified только на основании наличия строки в реестре или сводного архива.**
+
+
+## Обновление по CYR-DOC-0083 — 2026-12-19
+
+Создана новая редакция [CYR-DOC-0083 v0.2](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md). Оригинал v0.1 остаётся Lost — Owner Declared; новая редакция не меняет исторический source disposition.
+
+Основания v0.2: master archive v1.2 §§32, 34, 36 и реестровое summary CYR-DOC-0083. Новая редакция консолидирует Place/Projection, overlap, access kinds, initialization/move state, Borrow Facts, NLL/reborrow, Drop obligations, CFG integration, ownership-checked IR boundary, verifier requirements и conformance categories. Все неутверждённые правила явно помечены Proposed/Open. Source verification для v0.2: archive-derived from surviving summaries; no original recovery claim.
