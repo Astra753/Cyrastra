@@ -146,6 +146,15 @@
 | CYR-DOC-0103 | 103 | Cyrastra Generic Associated Types & Associated Type Semantics Specification v0.1 | — | Specification | Partial — archive text available | Draft / Proposed | Not established |
 | CYR-DOC-0104 | 104 | Cyrastra Generic Functions & Monomorphization Semantics Specification v0.1 | — | Specification | Partial — archive text available | Draft / Proposed | Not established |
 
+## Дополнительно зарегистрированные новые редакции
+
+| Canonical ID | № | Документ | Legacy ID | Type | Source verification | Design status | Implementation status |
+|---|---:|---|---:|---|---|---|---|
+| CYR-DOC-0105 | 105 | [Cyrastra Self-Hosting & Compiler Bootstrap Specification v0.2](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) (new edition; v0.1 lost) | — | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving stage summary and current build/compiler contracts | Draft / Proposed | Not established |
+| CYR-DOC-0106 | 106 | [Cyrastra Async I/O & Event Loop Specification v0.2](specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md) (new edition; v0.1 lost) | — | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving architecture summary and current runtime/IR contracts | Draft / Proposed | Not established |
+
+Эти документы являются новыми редакциями двух owner-declared lost originals. Они не относятся к archive-derived extraction sections 16/22/24 и не доказывают наличие реализации.
+
 These records were added after identifying complete Draft / Proposed sections 16, 22, and 24 in the master archive. Standalone files preserve the archived text with explicit provenance; the original independent WritingBlock/file was not confirmed. These are not replacements for lost originals and are not Accepted specifications.
 
 ## Коллизии Legacy ID
@@ -185,6 +194,4 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 **Важно:** Canonical ID в этом файле — предложенная нормализация реестра. Она не изменяет Legacy ID внутри исходных спецификаций и не утверждает архитектурные решения.
 
-| CYR-DOC-0105 | 105 | [Cyrastra Self-Hosting & Compiler Bootstrap Specification v0.2](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) (new edition; v0.1 lost) | — | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving stage summary and current build/compiler contracts | Draft / Proposed | Not established |
 
-| CYR-DOC-0106 | 106 | [Cyrastra Async I/O & Event Loop Specification v0.2](specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md) (new edition; v0.1 lost) | — | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving architecture summary and current runtime/IR contracts | Draft / Proposed | Not established |

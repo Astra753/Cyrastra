@@ -34,6 +34,8 @@
 | CYR-DOC-0102 | 102 | Generic Constraints & Where Clauses Semantics v0.1 | Master archive §16 | Partial — archive text available | Извлечён в самостоятельный файл с provenance; Draft / Proposed сохранён |
 | CYR-DOC-0103 | 103 | Generic Associated Types & Associated Type Semantics v0.1 | Master archive §22 | Partial — archive text available | Извлечён в самостоятельный файл с provenance; Draft / Proposed сохранён |
 | CYR-DOC-0104 | 104 | Generic Functions & Monomorphization Semantics v0.1 | Master archive §24 | Partial — archive text available | Извлечён в самостоятельный файл с provenance; Draft / Proposed сохранён |
+| CYR-DOC-0105 | 105 | Self-Hosting & Compiler Bootstrap v0.1 | Master archive Part II (Stage 0/1/2 summary) | Lost — Owner Declared (v0.1); v0.2 authored from summary/current contracts | New edition; not a reconstruction; Draft / Proposed; no bootstrap implementation evidence |
+| CYR-DOC-0106 | 106 | Async I/O & Event Loop v0.1 | Master archive Part II (Event Loop/Scheduler and readiness/completion summary) | Lost — Owner Declared (v0.1); v0.2 authored from summary/current contracts | New edition; not a reconstruction; Draft / Proposed; no runtime implementation evidence |
 
 ## Матрица 101 исходной записи
 
