@@ -478,7 +478,7 @@ Reviewed against the available v0.2 drafts and repository records for CYR-DOC-00
 
 ## 20. Required follow-up
 
-1. Author CYR-DOC-0092 and reconcile its pass-manager and analysis-preservation model with §12.
+1. Reconcile this specification with the existing CYR-DOC-0092 v0.2 pass-manager and analysis-preservation draft, especially §12.
 2. Reconcile this specification with the full CYR-DOC-0090 and CYR-DOC-0094 contracts after their open decisions are reviewed.
 3. Define the language-level provenance and concurrency contracts required for sound memory reasoning.
 4. Define the compiler/Smart Passing evidence handoff and validation API.
