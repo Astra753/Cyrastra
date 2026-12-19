@@ -356,3 +356,13 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Complete CYR-DOC-0092/0093 and target ABI profiles; implement backend verifier and executable per-target conformance tests.
 
 **Recovery-plan orientation:** 9 of 17 planned core recovery documents are complete; 8 remain. CYR-DOC-0096 is the ninth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+
+
+### Documentation recovery — CYR-DOC-0093 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0093 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define conservative alias outcomes, location/range evidence, Mod/Ref, memory dependence, call/escape reasoning, CFG scope, and evidence invalidation.
+- [x] Record ALIAS-001…ALIAS-028 as Open decisions and provisional cross-spec review.
+- [ ] Define the alias query/evidence schema, object identity, range model, effect summaries, path-sensitive joins, and Memory SSA/dependence representation.
+- [ ] Reconcile with CYR-DOC-0092, language provenance/concurrency contracts, and Smart Passing v0.2; add executable alias and dependence conformance tests.
+
+**Recovery-plan orientation:** 10 of 17 planned core recovery documents are complete; 7 remain. CYR-DOC-0093 is the tenth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
