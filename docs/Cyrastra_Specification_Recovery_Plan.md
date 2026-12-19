@@ -214,3 +214,16 @@ A new edition of CYR-DOC-0090, IR Memory, Addressing & Pointer Semantics, has be
 - Implementation and conformance tests are not established.
 
 **Next in Wave A:** CYR-DOC-0091 — IR CFG & Dominance Analysis.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0091 v0.2
+
+A new edition of CYR-DOC-0091, IR Control Flow Graph & Dominance Analysis, has been created at `docs/specifications/CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md`.
+
+- The v0.1 original remains `Lost — Owner Declared`; v0.2 is not a reconstruction.
+- The draft defines proposed contracts for CFG structure, reachability, dominance, post-dominance, dominance frontiers, loops, exceptional/cleanup/suspension flow, and analysis invalidation.
+- CFG-001…CFG-022 remain Open. Exceptional, cleanup, and async edge semantics have not been invented.
+- Cross-spec review against CYR-DOC-0083, 0084, 0088, 0089 and 0090 found no direct contradiction in available material. This is provisional consistency only.
+- Implementation and conformance tests are not established.
+
+**Next in Wave A:** CYR-DOC-0094 — IR Type System & Layout Semantics. CYR-DOC-0092 and 0093 remain required analysis dependencies and will be addressed in their planned Wave B order.
