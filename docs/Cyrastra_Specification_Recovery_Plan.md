@@ -173,3 +173,16 @@ The recovery programme is not complete until:
 - Cross-specification result: no direct contradiction found in available material; provisional consistency only.
 
 **Next in Wave A:** CYR-DOC-0088 Frontend–IR Boundary & Lowering Contract, after confirming the receiving IR requirements and preserving the dependency order. CYR-DOC-0085 and CYR-DOC-0087 remain subsequent frontend pass/conformance work; do not treat this draft as proof that the pipeline is implemented.
+
+## Recovery progress — 2026-12-19: CYR-DOC-0088
+
+**Completed draft:** [CYR-DOC-0088 v0.2 — Frontend–IR Boundary & Lowering Contract](specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md).
+
+- Original v0.1 remains `Lost — Owner Declared`; v0.2 is a new edition, not a reconstruction.
+- Source basis: surviving registry summary and master archive §§36 and 38.
+- Formalized lowering preconditions, authority boundaries, semantic preservation invariants, construct-level obligations, Smart Passing integration, source provenance, and fact preservation/recomputation/invalidation.
+- Recorded the archive's CSI-INV-001…010 as explicit requirements and added LOWER-001…LOWER-018 as Open decisions.
+- Cross-specification review against CYR-DOC-0083 v0.2 and CYR-DOC-0084 v0.2 found no direct contradiction in available evidence; provisional consistency only.
+- The receiving IR contracts CYR-DOC-0089…0095 and executable conformance strategy remain to be authored.
+
+**Next in Wave A:** CYR-DOC-0089 — IR Core Instruction Set & Value Model. This is the receiving contract required to make the lowering output structurally precise.
