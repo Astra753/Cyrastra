@@ -39,6 +39,7 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Document Registry](docs/Cyrastra_Document_Registry.md)
 - [Documentation Continuity Policy](docs/Cyrastra_Documentation_Continuity_Policy.md)
 - [Project-Wide Audit](docs/Cyrastra_Project_Wide_Audit.md)
+- [Specification Recovery Plan](docs/Cyrastra_Specification_Recovery_Plan.md)
 - [Source Verification Matrix](docs/Cyrastra_Source_Verification_Matrix.md)
 - [Specifications](docs/specifications/)
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
