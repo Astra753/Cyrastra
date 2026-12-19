@@ -399,24 +399,19 @@ These counts describe source disposition, not design approval or implementation 
 **Recovery-plan orientation:** 13 of 17 planned core recovery documents are complete; 4 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
 
 
-## 9. Обновление документационного восстановления — 19 декабря 2026
+## 9. Исторический checkpoint — 19 декабря 2026 (заменён разделом 11)
 
-- **Основной план:** 14 из 17 документов подготовлены; 3 остаются: CYR-DOC-0074 v0.2 Smart Passing Formal Semantics, Self-Hosting & Compiler Bootstrap (новая редакция), Async I/O & Event Loop (новая редакция).
-- **Последний документ:** CYR-DOC-0087 v0.2 — Frontend Pipeline Conformance & Verification. Оригинал v0.1 остаётся Lost — Owner Declared; новая редакция Draft / Proposed.
-- **Следующий шаг:** общий dependency/authority audit перед CYR-DOC-0074 v0.2. Проверить стыки с Place/Borrow, memory/pointer provenance, alias analysis, optimizer, type layout, ABI, codegen и LLVM boundary; затем составить карту открытых решений и тестовых критериев.
-- Ни одна из 14 редакций не подтверждает реализацию компилятора или прохождение conformance tests.
+На момент этой записи было подготовлено 14 из 17 документов. Последним был CYR-DOC-0087 v0.2; Smart Passing ещё ожидал dependency audit. Этот checkpoint сохранён для истории и больше не отражает текущий статус.
 
+## 10. Предварительный task map для CYR-DOC-0074 v0.2 — завершён 19 декабря 2026
 
-## 10. Предварительный task map для CYR-DOC-0074 v0.2 — 19 декабря 2026
+SP-AUD-01…SP-AUD-08 были использованы как карта предварительного аудита. Аудит подтвердил границы authority: Smart Passing выбирает только Physical Passing; ownership/Copy/Move/Borrow/Drop остаются семантикой языка; Place/Borrow, provenance, alias evidence, layout, ABI, optimizer и backend сохраняют собственных владельцев.
 
-Перед созданием Smart Passing Formal Semantics необходимо закрыть предварительные зависимости SP-AUD-01…SP-AUD-08 из Specification Recovery Plan. Критические границы: Smart Passing выбирает только Physical Passing; ownership/Copy/Move/Borrow/Drop остаются семантической властью языка и компилятора; alias/provenance evidence должен быть проверяемым и инвалидируемым; layout и ABI ограничивают физическую стратегию независимо; optimizer и backend не могут принимать устаревшие планы.
-
-**Блокирующие сверки:** CYR-DOC-0027, 0050, 0051, 0075, 0076 и 0043 доступны пока как реестровые/архивные summaries или требуют полной source verification. CYR-DOC-0083, 0090, 0092, 0093, 0094, 0095 и 0096 доступны как новые Draft / Proposed редакции; их Open decisions остаются открытыми. Поэтому следующий документ должен сохранять эти неопределённости, а не превращать их в принятые правила.
-
+Сверка исходных CYR-DOC-0027, 0050, 0051, 0075, 0076 и 0043 не завершена: их статусы остаются Unverified. Поэтому CYR-DOC-0074 v0.2 сохраняет связанные вопросы открытыми, а не принимает отсутствующие правила за утверждённые.
 
 ## 11. Smart Passing — CYR-DOC-0074 v0.2 — 19 декабря 2026
 
-<badge>15/17 документов подготовлено</badge>
+**15/17 документов подготовлено**
 
 Создана новая редакция CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics. Оригинал v0.1 остаётся Lost — Owner Declared; новая редакция не является восстановлением оригинала.
 
