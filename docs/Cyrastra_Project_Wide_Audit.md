@@ -415,3 +415,8 @@ A new Draft / Proposed edition of CYR-DOC-0085, Frontend Pass Manager & Semantic
 ## 2026-12-19 — Recovery update: CYR-DOC-0086 v0.2
 
 A new Draft / Proposed edition of CYR-DOC-0086, Compiler Context, Compilation Session & Multi-Project Compilation, has been created. The owner-declared lost v0.1 is not represented as recovered. The draft defines compiler process/context/session boundaries, snapshot and identity domains, project isolation, session state ownership, incremental dependency tracking, cache validity, parallel execution, cancellation, diagnostic attribution, and artifact publication. SESSION-001…SESSION-028 remain Open. Available cross-spec review found no direct contradiction, but the result is provisional: package/build, diagnostics, IDE, concurrency, and executable conformance contracts remain incomplete. Registry, Source Verification Matrix, Recovery Plan, specification index, History, and Roadmap were updated. No session implementation or passing conformance tests are claimed.
+
+
+## 2026-12-19 — Follow-up after CYR-DOC-0087 v0.2
+
+Repository review on the documentation working branch confirmed CYR-DOC-0087 as the next missing Wave B specification. Existing 0084/0085/0086/0088/0092/0093 contracts and the archive registry summary were reviewed for scope and authority overlap. A new v0.2 edition was authored with frontend-specific fixture, oracle, stage/pass, invalidation, session, and lowering-boundary conformance requirements. Original v0.1 remains Lost — Owner Declared. No direct contradiction was identified in available material; this is provisional consistency only. Full-source reconciliation for CYR-DOC-0002/0003/0008/0009/0011/0016 and executable test evidence remain open. Recovery progress is 14/17; the audit remains open.

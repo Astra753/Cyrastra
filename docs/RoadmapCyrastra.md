@@ -397,3 +397,11 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Finalize project graph ownership with CYR-DOC-0007, IDE supersession with CYR-DOC-0011, and executable conformance with CYR-DOC-0087.
 
 **Recovery-plan orientation:** 13 of 17 planned core recovery documents are complete; 4 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
+
+
+## 9. Обновление документационного восстановления — 19 декабря 2026
+
+- **Основной план:** 14 из 17 документов подготовлены; 3 остаются: CYR-DOC-0074 v0.2 Smart Passing Formal Semantics, Self-Hosting & Compiler Bootstrap (новая редакция), Async I/O & Event Loop (новая редакция).
+- **Последний документ:** CYR-DOC-0087 v0.2 — Frontend Pipeline Conformance & Verification. Оригинал v0.1 остаётся Lost — Owner Declared; новая редакция Draft / Proposed.
+- **Следующий шаг:** общий dependency/authority audit перед CYR-DOC-0074 v0.2. Проверить стыки с Place/Borrow, memory/pointer provenance, alias analysis, optimizer, type layout, ABI, codegen и LLVM boundary; затем составить карту открытых решений и тестовых критериев.
+- Ни одна из 14 редакций не подтверждает реализацию компилятора или прохождение conformance tests.

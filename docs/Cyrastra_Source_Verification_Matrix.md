@@ -180,3 +180,8 @@
 **Результат:** прямых противоречий в проверенных материалах не выявлено. Это предварительная согласованность на уровне доступных выдержек, а не доказательство полной совместимости: полные оригиналы нескольких зависимых документов отсутствуют, а отдельные IR/Pointer/Layout контракты ещё предстоит формализовать.
 
 Новые открытые вопросы: PLACE-021…PLACE-025 — Class handle vs object Place; field-sensitive borrowing through aliases; dereference provenance; partial Move with custom Drop; preservation/invalidation of proof dependencies across IR transformations. Подробный результат записан в §18 документа CYR-DOC-0083 v0.2.
+
+
+## Update — CYR-DOC-0087 v0.2 — 2026-12-19
+
+The independent original CYR-DOC-0087 v0.1 remains **Lost — Owner Declared**. A new standalone edition was created at `docs/specifications/CYR-DOC-0087_Frontend_Pipeline_Conformance_Verification_v0.2.md`. This does not change the source status of v0.1 and is not a recovered copy. Provenance is the surviving registry summary, master archive v1.2, and available frontend/session/lowering contracts. The new edition remains Draft / Proposed; FPC-001…FPC-025 remain Open. Implementation and passing conformance tests are not established.
