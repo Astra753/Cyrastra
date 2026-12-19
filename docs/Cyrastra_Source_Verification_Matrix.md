@@ -89,7 +89,7 @@
 | CYR-DOC-0071 | 71 | Cyrastra Architecture Decision Consolidation Specification v0.1 | 49286 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0072 | 72 | Cyrastra Language Grammar Completion Specification v0.1 | 58326 | Unverified | Мастер-документ §27: подробный grammar resolution pass; отдельный оригинал не подтверждён |
 | CYR-DOC-0073 | 73 | Cyrastra Type Inference & Trait Resolution Specification v0.1 | 72941 | Unverified | Возможная связь с §§16/22/24; точное соответствие записи и отдельных дополнений не установлено |
-| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Unverified | Оригинал v0.1 не найден в доступных источниках; §5/§32.10 содержат только сводные положения |
+| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Unverified | Оригинал v0.1 не найден; владелец проекта ранее сообщил, что он вероятно потерян при переносе памяти/очистке Library; §5/§32.10 содержат только сводные положения |
 | CYR-DOC-0075 | 75 | Cyrastra Calling Convention & Function ABI Specification v0.1 | 93651 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0076 | 76 | Cyrastra Type Layout & Data Representation Specification v0.1 | 62839 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0077 | 77 | Cyrastra Struct, Class & Object Model Specification v0.1 | 59271 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
@@ -125,6 +125,8 @@
 3. **Записи №97–101:** соответствующие draft-тексты присутствуют в разделах 40–44 мастер-DOCX и Markdown-архива. Самостоятельные WritingBlock-оригиналы отдельно не подтверждены.
 4. **Дополнительные разделы без однозначной отдельной записи:** §16 Generic Constraints & Where Clauses, §22 Generic Associated Types, §24 Generic Functions & Monomorphization. Требуется решить, являются ли они отдельными документами, дополнениями к другим документам или должны получить собственные Canonical ID.
 5. **Исторические редакции v0.1–v1.1:** упомянуты в History как ранее обнаруженные, но отсутствуют в текущем доступном Library listing. Их нельзя считать доступными для сравнения до повторного обнаружения.
+6. **Self-Hosting & Compiler Bootstrap v0.1** и **Async I/O & Event Loop v0.1:** в Part II мастер-архива есть только summaries; полные WritingBlock originals не подтверждены.
+7. **Дополнительные разделы §§16, 22, 24:** содержат самостоятельные спецификационные блоки, но не имеют однозначного соответствия отдельным строкам реестра.
 
 ## Следующий этап проверки
 
