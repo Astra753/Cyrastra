@@ -319,3 +319,10 @@ The [Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md) defin
 Документ формирует Draft / Proposed контракт для Place/Projection, overlap, access kinds, initialization and Move Paths, Borrow Facts, NLL/reborrowing, Drop obligations, CFG integration, ownership-checked IR boundary, verifier requirements и conformance suite. Он явно отделяет источники истины и оставляет PLACE-001…PLACE-020 открытыми.
 
 Следующая обязательная работа — междокументная сверка и закрытие зависимостей, а не объявление документа Accepted. Registry, Source Verification Matrix, Recovery Plan, Roadmap и History обновлены.
+
+
+## 16. Cross-specification review: CYR-DOC-0083 v0.2
+
+Сверка с доступными материалами Ownership & Lifetime Phase 1/2 и Core Semantics Integration Audit завершена на уровне доступных выдержек. Прямых противоречий не выявлено. Выявлены и зарегистрированы дополнительные gaps: Class handle/object identity, field-sensitive borrowing through aliases, dereference provenance, partial Move with custom Drop, and IR proof preservation/invalidation (PLACE-021…PLACE-025).
+
+Ограничение: Pointer Provenance, Type Layout, CFG и IR contracts пока доступны не как полные независимые нормативные документы. Поэтому результат классифицирован как **provisional consistency**, не как полная совместимость или approval. CYR-DOC-0083 остаётся Draft / Proposed.
