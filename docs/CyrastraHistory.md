@@ -169,3 +169,17 @@
 Статус `Lost — Owner Declared` является операционной классификацией по решению владельца, а не доказательством отсутствия любых копий во всех внешних резервных хранилищах. Новые документы обязаны указывать provenance и не должны выдаваться за восстановленные оригиналы.
 
 Принята [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md). GitHub repository является каноническим долговременным источником документации; Registry, History и Roadmap должны обновляться вместе с содержательными изменениями.
+
+
+## Archive-section preservation and Canonical ID expansion — 19 декабря 2026
+
+При проверке незарегистрированных разделов мастер-архива обнаружено, что §16 (Generic Constraints & Where Clauses), §22 (Generic Associated Types) и §24 (Generic Functions & Monomorphization) содержат полные Draft / Proposed тексты. Они не совпадают по смыслу с одноимёнными номерами исходных строк реестра.
+
+Чтобы сохранить эти материалы независимо от мастер-архива, тексты извлечены в отдельные archive-derived документы:
+- CYR-DOC-0102 — Generic Constraints & Where Clauses;
+- CYR-DOC-0103 — Generic Associated Types;
+- CYR-DOC-0104 — Generic Functions & Monomorphization.
+
+Самостоятельные исходные WritingBlock-файлы не подтверждены. Поэтому source status указан как Partial — archive text available; provenance явно указывает на мастер-архив v1.2. Все три документа остаются Draft / Proposed и не считаются принятыми решениями.
+
+Реестр расширен с 101 до 104 записей. Добавлены отдельный индекс спецификаций и [Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md), который задаёт зависимый порядок создания новых редакций для утраченных спецификаций. Эти изменения выполнены в рабочей ветке аудита и включены в PR #4; develop/main не изменялись.
