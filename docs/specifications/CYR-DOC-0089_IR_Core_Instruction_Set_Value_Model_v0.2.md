@@ -391,11 +391,11 @@ These are future conformance requirements, not evidence that an implementation o
 
 ## 18. Required follow-up
 
-1. **CYR-DOC-0090** must define memory objects, addresses, pointer provenance, load/store, alias-relevant and atomic/volatile semantics.
-2. **CYR-DOC-0091** must define CFG, dominance, reachability, post-dominance, loops, and control dependence.
-3. **CYR-DOC-0094** must define IR types, type identity, layout, alignment, and source-to-IR type mapping.
-4. **CYR-DOC-0095** must define call/return ABI and physical parameter/result classification.
-5. **CYR-DOC-0092** must define optimization pass contracts, effect-aware legality, and analysis preservation/invalidation.
+1. **CYR-DOC-0090 v0.2** now drafts memory objects, addresses, pointer provenance, and memory operations; reconcile atomic/volatile authority with source memory/concurrency specifications.
+2. **CYR-DOC-0091 v0.2** now drafts CFG, dominance, reachability, post-dominance, loops, and control dependence; close terminator/edge schema decisions.
+3. **CYR-DOC-0094 v0.2** now drafts IR types and layout; reconcile source-to-IR mapping and target-aware validation.
+4. **CYR-DOC-0095 v0.2** now drafts call/return ABI and parameter/result classification; validate against concrete target ABI profiles.
+5. **CYR-DOC-0092 v0.2** now drafts optimization pass contracts and analysis preservation/invalidation; reconcile shared analysis interfaces.
 6. **CYR-DOC-0088** remains the lowering contract; it must not be treated as an opcode or memory-semantics specification.
 7. **CYR-DOC-0083** remains the single authority for Place and borrow-checking semantics.
 
