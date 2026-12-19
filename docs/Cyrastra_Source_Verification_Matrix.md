@@ -171,3 +171,12 @@
 Создана новая редакция [CYR-DOC-0083 v0.2](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md). Оригинал v0.1 остаётся Lost — Owner Declared; новая редакция не меняет исторический source disposition.
 
 Основания v0.2: master archive v1.2 §§32, 34, 36 и реестровое summary CYR-DOC-0083. Новая редакция консолидирует Place/Projection, overlap, access kinds, initialization/move state, Borrow Facts, NLL/reborrow, Drop obligations, CFG integration, ownership-checked IR boundary, verifier requirements и conformance categories. Все неутверждённые правила явно помечены Proposed/Open. Source verification для v0.2: archive-derived from surviving summaries; no original recovery claim.
+
+
+## Cross-specification review: CYR-DOC-0083 v0.2 — 2026-12-19
+
+Проведена сверка новой редакции с доступными выдержками Ownership & Lifetime Phase 1 (§32), Phase 2 (§34), Core Semantics Integration Audit (§36), а также summary по Control Flow, Cyrastra IR, Pointer Provenance и Type Layout.
+
+**Результат:** прямых противоречий в проверенных материалах не выявлено. Это предварительная согласованность на уровне доступных выдержек, а не доказательство полной совместимости: полные оригиналы нескольких зависимых документов отсутствуют, а отдельные IR/Pointer/Layout контракты ещё предстоит формализовать.
+
+Новые открытые вопросы: PLACE-021…PLACE-025 — Class handle vs object Place; field-sensitive borrowing through aliases; dereference provenance; partial Move with custom Drop; preservation/invalidation of proof dependencies across IR transformations. Подробный результат записан в §18 документа CYR-DOC-0083 v0.2.
