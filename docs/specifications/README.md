@@ -2,6 +2,14 @@
 
 This directory contains standalone specification files with explicit Canonical IDs and provenance.
 
+## Reconstructed/new editions
+
+| Canonical ID | Document | Version | Source/provenance |
+|---|---|---:|---|
+| CYR-DOC-0083 | [Place Model & Borrow Checking IR Contract](CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md) | 0.2 | New edition based on archive §§32, 34, 36 and registry summary; original v0.1 remains Lost — Owner Declared |
+
+This edition is Draft / Proposed and requires cross-specification review.
+
 ## Archive-derived specifications
 
 | Canonical ID | Document | Version | Source |
