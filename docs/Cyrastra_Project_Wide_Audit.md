@@ -339,3 +339,15 @@ A new edition of CYR-DOC-0084, Typed AST & Frontend Intermediate Representation,
 - Cross-spec review found no direct contradiction in the available material. This is provisional consistency only; full dependent specifications and implementation evidence remain unavailable.
 
 The project-wide audit remains open.
+
+## 18. Recovery progress — CYR-DOC-0088 v0.2 (2026-12-19)
+
+A new edition of CYR-DOC-0088, Frontend–IR Boundary & Lowering Contract, has been created at `docs/specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md`.
+
+- The v0.1 original remains `Lost — Owner Declared`; v0.2 is not represented as a recovered original.
+- Source basis is the surviving registry summary and master archive integration material in §§36 and 38.
+- The draft formalizes lowering preconditions, authority boundaries, type/evaluation/CFG/ownership/Drop preservation, calls, generics/traits, async, Smart Passing, provenance, and fact invalidation.
+- It records CSI-INV-001…010 as integration requirements and adds LOWER-001…LOWER-018 as Open decisions.
+- Cross-spec review against CYR-DOC-0083 v0.2 and CYR-DOC-0084 v0.2 found no direct contradiction in available material. This is provisional consistency only; receiving IR contracts and implementation evidence remain unavailable.
+
+The project-wide audit remains open.
