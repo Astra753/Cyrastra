@@ -42,7 +42,7 @@ The order below follows semantic and compiler-pipeline dependencies, not the num
 
 ### Wave A — Core semantic and IR contracts (P0)
 
-1. **CYR-DOC-0083 — Place Model & Borrow Checking IR Contract.** Define Place, Projection, move paths, borrow facts, reborrowing, NLL evidence, and the boundary between semantic analysis and IR.
+1. **CYR-DOC-0083 — Place Model & Borrow Checking IR Contract.** New edition v0.2 created from surviving archive summaries on 2026-12-19; original v0.1 remains Lost — Owner Declared. v0.2 defines the working Place/Projection, Move Path, Borrow Fact, Drop Obligation, CFG and ownership-checked IR contract. Review and decision closure remain required.
 2. **CYR-DOC-0084 — Typed AST & Frontend IR.** Define typed frontend representation, identity, source locations, type/ownership annotations, and invariants.
 3. **CYR-DOC-0088 — Frontend–IR Boundary & Lowering Contract.** Define what semantic facts must survive lowering and what may be recomputed.
 4. **CYR-DOC-0089 — IR Core Instruction Set & Value Model.** Define values, instructions, blocks, terminators, effects, and verifier obligations.
@@ -122,7 +122,7 @@ A section copied from a summary is not a normative rule unless it is explicitly 
 - [x] Add provenance, registry records, and cross-links.
 - [ ] Complete source disposition for all original 101 registry entries.
 - [ ] Complete overlap/authority map for replacement groups.
-- [ ] Author and review Wave A specifications.
+- [~] Author and review Wave A specifications — CYR-DOC-0083 v0.2 drafted; owner review and cross-spec reconciliation pending.
 - [ ] Author and review Wave B specifications.
 - [ ] Author and review Wave C specification.
 - [ ] Create Smart Passing v0.2 after its dependency contracts are sufficiently defined.
@@ -140,3 +140,13 @@ The recovery programme is not complete until:
 - Registry, History, Roadmap, README and the master archive agree;
 - repository history contains the complete reviewed change set;
 - an independent backup has been configured and verified.
+
+
+### CYR-DOC-0083 progress record
+
+- [x] Record original v0.1 as Lost — Owner Declared; do not reconstruct it as an original.
+- [x] Create new edition v0.2 from surviving §§32, 34 and 36 plus the registry summary.
+- [x] Define draft contracts for Place/Projection, overlap, access kinds, Move Paths, Borrow Facts, Drop obligations, CFG and IR boundary.
+- [ ] Reconcile all Open decisions PLACE-001…PLACE-020 with Type, Ownership, Control Flow, Pointer Provenance and IR specifications.
+- [ ] Review and accept/reject each Proposed rule explicitly.
+- [ ] Define executable conformance tests and verifier checks.
