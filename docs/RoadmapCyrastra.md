@@ -346,3 +346,13 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Integrate with CYR-DOC-0092/0093/0094/0096 and add executable caller/callee interoperability and cross-target tests.
 
 **Recovery-plan orientation:** 8 of 17 planned core recovery documents are complete; 9 remain. CYR-DOC-0095 is the eighth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+
+
+### Documentation recovery — CYR-DOC-0096 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0096 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define backend input, selection/legalization boundaries, machine representation, register constraints, memory/CFG/ABI lowering, frame construction, and verifier obligations.
+- [x] Record CODEGEN-001…CODEGEN-034 as Open decisions and provisional cross-spec review.
+- [ ] Define target descriptions, supported target matrix, MIR schema, register allocation interface, and LLVM compatibility contract.
+- [ ] Complete CYR-DOC-0092/0093 and target ABI profiles; implement backend verifier and executable per-target conformance tests.
+
+**Recovery-plan orientation:** 9 of 17 planned core recovery documents are complete; 8 remain. CYR-DOC-0096 is the ninth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
