@@ -1,0 +1,142 @@
+# Cyrastra — Specification Recovery & Reconstruction Plan
+
+**Version:** 1.0  
+**Status:** Active working plan  
+**Date:** 2026-12-19  
+**Scope:** Replacement and consolidation work for unavailable specifications and archive-derived standalone documents.
+
+## 1. Purpose
+
+This plan converts the project-wide source audit into an ordered specification recovery programme. It distinguishes:
+- unavailable originals that the owner declared lost;
+- complete draft text preserved only inside the master archive;
+- summaries that are evidence but insufficient for a complete specification;
+- existing documents whose responsibilities overlap and must be reconciled before new normative contracts are written.
+
+This plan does not itself approve any language or compiler design decision.
+
+## 2. Source disposition
+
+### 2.1 Owner-declared lost originals
+
+| Source | Status | Required treatment |
+|---|---|---|
+| CYR-DOC-0074 v0.1 — Smart Passing Formal Semantics | Lost — Owner Declared | Create a new v0.2; explicitly state it is not a recovered v0.1 |
+| CYR-DOC-0083–0096 | Lost — Owner Declared | Create new editions or merge narrowly scoped responsibilities after overlap analysis |
+| Self-Hosting & Compiler Bootstrap v0.1 | Lost — Owner Declared; summary survives | Create a new edition from summary plus current architecture; open questions remain open |
+| Async I/O & Event Loop v0.1 | Lost — Owner Declared; summary survives | Create a new edition from summary plus current architecture; open questions remain open |
+| Historical DOCX snapshots v0.1–v1.1 | Unavailable for this audit | Do not reconstruct historical exports; generate future snapshots from canonical repository sources |
+
+### 2.2 Archive-derived specifications
+
+The following full Draft / Proposed sections survived in master archive v1.2 and have been extracted without substantive rewriting:
+- CYR-DOC-0102 — Generic Constraints & Where Clauses, archive §16.
+- CYR-DOC-0103 — Generic Associated Types, archive §22.
+- CYR-DOC-0104 — Generic Functions & Monomorphization, archive §24.
+
+Their source status is Partial — archive text available. Independent original WritingBlock/file provenance is not confirmed. They remain Draft / Proposed.
+
+## 3. Reconstruction order
+
+The order below follows semantic and compiler-pipeline dependencies, not the numerical order of the old registry.
+
+### Wave A — Core semantic and IR contracts (P0)
+
+1. **CYR-DOC-0083 — Place Model & Borrow Checking IR Contract.** Define Place, Projection, move paths, borrow facts, reborrowing, NLL evidence, and the boundary between semantic analysis and IR.
+2. **CYR-DOC-0084 — Typed AST & Frontend IR.** Define typed frontend representation, identity, source locations, type/ownership annotations, and invariants.
+3. **CYR-DOC-0088 — Frontend–IR Boundary & Lowering Contract.** Define what semantic facts must survive lowering and what may be recomputed.
+4. **CYR-DOC-0089 — IR Core Instruction Set & Value Model.** Define values, instructions, blocks, terminators, effects, and verifier obligations.
+5. **CYR-DOC-0090 — IR Memory, Addressing & Pointer Semantics.** Define memory operations, addresses, pointer provenance, aliasing-relevant semantics, and address spaces.
+6. **CYR-DOC-0091 — IR CFG & Dominance Analysis.** Define CFG structure, dominance, post-dominance, reachability, and control-flow invariants.
+7. **CYR-DOC-0094 — IR Type System & Layout Semantics.** Define IR types, layout representation, alignment, aggregate layout, and target-independent constraints.
+8. **CYR-DOC-0095 — IR Calling Convention & Function ABI.** Define the IR-level function ABI contract and its relation to language ABI and target lowering.
+
+**Exit gate:** each contract has explicit invariants, ownership of facts, verifier requirements, and links to the existing language/ABI specifications. No codegen or Smart Passing plan may assume unresolved semantics.
+
+### Wave B — Analysis, frontend orchestration, and verification (P0/P1)
+
+9. **CYR-DOC-0093 — IR Alias Analysis & Memory Dependence.** Define alias evidence, memory dependencies, validity scope, and invalidation.
+10. **CYR-DOC-0092 — IR Optimization Framework & Pass Manager.** Define pass contracts, analysis preservation/invalidation, deterministic pipelines, and semantic-preservation requirements.
+11. **CYR-DOC-0085 — Frontend Pass Manager & Semantic Pipeline.** Define phase ordering, analysis dependencies, diagnostics, and invalidation.
+12. **CYR-DOC-0086 — Compiler Context & Compilation Session.** Define compilation-unit/session identity, shared state, concurrency boundaries, and multi-project isolation.
+13. **CYR-DOC-0087 — Frontend Pipeline Conformance & Verification.** Define test fixtures and phase-level conformance criteria.
+
+**Exit gate:** every analysis has an explicit producer, consumer, validity scope, and invalidation rule. Transformations cannot silently preserve stale facts.
+
+### Wave C — Code generation and target integration (P0)
+
+14. **CYR-DOC-0096 — IR Instruction Selection & Machine Code Generation.** Define target-independent selection input, target-specific legalization boundary, and codegen validation.
+
+**Exit gate:** the IR contract is stable enough for LLVM lowering; target-specific facts do not leak into backend-independent IR.
+
+### Wave D — Smart Passing v0.2 (P0, cross-cutting)
+
+15. **CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics.** Create a new edition, not a reconstruction. Define Semantic Passing vs Physical Passing, semantic invariants, input evidence, Physical Passing Plan, validation authority, plan preservation/invalidation, fallback legality, ABI/layout constraints, and failure model.
+
+Smart Passing must be reconciled with CYR-DOC-0083, 0090, 0092, 0093, 0094, 0095 and 0096, plus existing Ownership/Lifetime, Type Layout, Calling Convention, and Cyrastra IR specifications.
+
+**Exit gate:** the compiler remains the authority for language semantics; Smart Passing may select only physically legal strategies; compiler validation rejects plans that violate semantic contracts.
+
+### Wave E — Runtime architecture summaries (P1)
+
+16. **Self-Hosting & Compiler Bootstrap — new edition.** Define Stage 0/1/2, bootstrap trust, reproducibility, compiler versioning, and conformance gates. Do not select the Stage 0 implementation language without a separate decision.
+17. **Async I/O & Event Loop — new edition.** Define Event Loop vs Scheduler, readiness/completion abstraction, Task integration, cancellation, cleanup, blocking I/O, fairness, and platform backend contracts.
+
+These documents depend on the accepted compiler/runtime architecture and must not invent unresolved cancellation, pinning, scheduler, or shutdown semantics.
+
+## 4. Existing-document overlap review
+
+Before accepting replacements, establish the authority boundary for these groups:
+
+| New/replacement scope | Existing related records | Required distinction |
+|---|---|---|
+| Place/Borrow IR | CYR-DOC-0027, 0050, 0074 | Language ownership semantics vs IR place representation vs physical passing |
+| Typed AST / Frontend IR | CYR-DOC-0002, 0003, 0004 | Parser AST vs semantically typed frontend representation vs core IR |
+| IR core / memory / CFG | CYR-DOC-0004 | Core instruction semantics vs memory model vs control-flow invariants |
+| IR layout / ABI | CYR-DOC-0075, 0076, 0043 | Language type layout vs function ABI vs runtime-internal ABI vs IR-level ABI |
+| Alias / optimizer | CYR-DOC-0014 | Alias evidence and memory dependence vs optimization policy and pass legality |
+| Linker / startup / loader / module | CYR-DOC-0060, 0061 and CYR-DOC-0097–0101 | Linking vs executable metadata vs process startup vs runtime loading vs source module system/reflection |
+
+No pair is considered a duplicate solely because the titles overlap. Each must define a distinct normative scope and a single authority for every shared contract.
+
+## 5. Document authoring template
+
+Every replacement must include:
+1. Canonical ID, title, version, lifecycle and source provenance.
+2. Normative scope and explicit non-goals.
+3. Terms and data model.
+4. Invariants and authority boundaries.
+5. Algorithms or state transitions where relevant.
+6. Error/failure behavior.
+7. Interactions with dependent specifications.
+8. Conformance requirements and test cases.
+9. Open decisions with stable IDs.
+10. Changelog and supersession/recovery note.
+
+A section copied from a summary is not a normative rule unless it is explicitly revalidated and accepted.
+
+## 6. Progress tracking
+
+- [x] Inventory and record owner-declared source loss.
+- [x] Extract archive sections 16, 22 and 24 into CYR-DOC-0102–0104.
+- [x] Add provenance, registry records, and cross-links.
+- [ ] Complete source disposition for all original 101 registry entries.
+- [ ] Complete overlap/authority map for replacement groups.
+- [ ] Author and review Wave A specifications.
+- [ ] Author and review Wave B specifications.
+- [ ] Author and review Wave C specification.
+- [ ] Create Smart Passing v0.2 after its dependency contracts are sufficiently defined.
+- [ ] Create new Self-Hosting and Async I/O editions.
+- [ ] Add conformance tests and acceptance decisions.
+- [ ] Generate a new master archive/export from canonical repository sources.
+
+## 7. Completion criteria
+
+The recovery programme is not complete until:
+- every source has an explicit disposition;
+- every new document has a unique Canonical ID and provenance;
+- all overlapping specifications have explicit authority boundaries;
+- every accepted normative contract has conformance criteria;
+- Registry, History, Roadmap, README and the master archive agree;
+- repository history contains the complete reviewed change set;
+- an independent backup has been configured and verified.
