@@ -318,3 +318,11 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Resolve memory-object identity, pointer provenance, access semantics, alias evidence, and transformation invalidation.
 - [ ] Reconcile with CYR-DOC-0050/0051, CYR-DOC-0091…0096, Type Layout, ABI, and runtime contracts.
 - [ ] Define verifier rules and executable conformance tests.
+
+
+### Documentation recovery — CYR-DOC-0091 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0091 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define proposed CFG, reachability, dominance, post-dominance, loop and invalidation boundaries.
+- [x] Record CFG-001…CFG-022 as Open decisions and provisional cross-spec review.
+- [ ] Resolve exceptional/cleanup/suspension edge semantics and post-dominance exit policy.
+- [ ] Reconcile with CYR-DOC-0026 and CYR-DOC-0092; add executable CFG and dominance conformance tests.
