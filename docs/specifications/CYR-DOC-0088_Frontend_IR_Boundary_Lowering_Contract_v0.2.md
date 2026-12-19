@@ -1,0 +1,436 @@
+# Cyrastra Frontend–IR Boundary & Lowering Contract Specification
+
+**Canonical ID:** CYR-DOC-0088  
+**Legacy ID:** 94115  
+**Version:** 0.2  
+**Lifecycle:** Draft / Proposed  
+**Source status:** Lost — Owner Declared (v0.1); v0.2 is a new edition based on surviving archive integration material  
+**Normative status:** Proposed; no new language-semantic decision is Accepted by this document  
+**Related specifications:** CYR-DOC-0004 Cyrastra IR; CYR-DOC-0025 Type Semantics; CYR-DOC-0026 Control Flow & Execution; CYR-DOC-0027 Ownership & Lifetime; CYR-DOC-0043 Runtime ABI; CYR-DOC-0050 Pointer Provenance / Memory Model; CYR-DOC-0074 Smart Passing; CYR-DOC-0075 Calling Convention & Function ABI; CYR-DOC-0076 Type Layout; CYR-DOC-0083 Place Model & Borrow Checking IR Contract v0.2; CYR-DOC-0084 Typed AST & Frontend IR v0.2; CYR-DOC-0089 IR Core Instruction Set & Value Model; CYR-DOC-0090 IR Memory, Addressing & Pointer Semantics; CYR-DOC-0091 IR CFG & Dominance; CYR-DOC-0094 IR Type System & Layout; CYR-DOC-0095 IR Calling Convention & Function ABI; CYR-DOC-0096 Instruction Selection & Machine Code Generation
+
+> This is a new edition, not a reconstruction of v0.1. The original v0.1 was declared lost by the project owner. The surviving master archive contains a registry summary for entry 88 and a Core Semantics Integration Audit (§36) with stage contracts, cross-component invariants, gaps, and integration test groups. This document formalizes a proposed boundary from that evidence. It does not claim that the original wording has been recovered.
+
+## 1. Purpose
+
+This specification defines the contract for translating a semantically checked frontend representation into Cyrastra IR.
+
+The boundary must preserve the language meaning established by frontend semantic analyses while producing an IR representation suitable for verification, optimization, and backend lowering.
+
+The central rule is:
+
+**Lowering may change representation; it must not change program semantics.**
+
+This document defines:
+- required inputs and their validity;
+- semantic facts that must survive lowering;
+- lowering obligations for values, types, control flow, ownership, Drop, calls, generics, traits, and async;
+- source provenance and diagnostics requirements;
+- verifier and conformance obligations;
+- authority boundaries with the frontend, Cyrastra IR, Smart Passing, and backend.
+
+It does not define the complete Cyrastra IR instruction set or the target ABI.
+
+## 2. Scope and non-goals
+
+### 2.1 In scope
+
+- The frontend-to-IR handoff and its preconditions.
+- Preservation of type, symbol, Place, ownership, initialization, borrow, Drop, CFG, and source-provenance facts.
+- Lowering of expressions, statements, calls, control flow, generic/trait operations, and async-related constructs at the contract level.
+- Interaction with Smart Passing and ABI lowering.
+- Validation, rejection, diagnostics, and conformance requirements.
+
+### 2.2 Explicit non-goals
+
+This document does not:
+- define concrete IR opcodes, SSA value syntax, block argument encoding, or terminator formats;
+- define the complete memory model, pointer provenance model, alias analysis, or Memory SSA;
+- redefine source-language type, ownership, borrowing, lifetime, or Drop semantics;
+- define target-specific register allocation, instruction selection, or machine code;
+- choose the exact phase in which every desugaring or monomorphization occurs;
+- define a stable serialized IR format;
+- claim that lowering, a verifier, or any compiler implementation currently exists.
+
+## 3. Terminology
+
+| Term | Meaning |
+|---|---|
+| Source representation | AST, Resolved AST, Typed AST, or Frontend IR as defined by CYR-DOC-0084. |
+| Lowering | A semantics-preserving transformation from a higher-level representation into Cyrastra IR. |
+| Lowering input | A validated source representation plus the semantic facts and configuration required for a lowering unit. |
+| Lowering unit | The declared unit of translation, such as a function, initializer, module fragment, or other compilation entity. Exact granularity is Open. |
+| Semantic fact | An authoritative result from type checking, control-flow analysis, ownership analysis, Place analysis, or another semantic subsystem. |
+| Preservation | Carrying an equivalent fact into the target representation so that its meaning remains valid. |
+| Recompute | Re-deriving a fact under the target representation using the owning analysis and valid inputs. |
+| Invalidation | Explicitly marking a fact unavailable because a transformation changed one or more of its premises. |
+| Source provenance | A traceable mapping from an IR operation/value/block to source syntax or a synthetic origin. |
+| Ownership-checked input | A frontend representation for which required ownership, borrow, initialization, lifetime, and Drop checks have completed successfully. |
+| Lowering rejection | Refusal to produce accepted IR because required preconditions or semantic guarantees are absent or inconsistent. |
+
+## 4. Authority boundaries
+
+Lowering is a translator, not a new semantic authority.
+
+| Concern | Authoritative subsystem / specification | Lowering responsibility |
+|---|---|---|
+| Syntax and source structure | Lexer / Parser; CYR-DOC-0002 | Consume validated syntax representation and preserve provenance. |
+| Name and symbol resolution | Name / Scope Resolution | Use resolved symbol references; do not perform a competing lookup. |
+| Types and conversions | Type System / Type Checker | Preserve resolved types and selected conversion operations. |
+| Trait and overload selection | Trait / Overload Resolution | Lower the selected operation; do not rerun selection with different rules. |
+| Control flow and divergence | Control Flow Analysis; CYR-DOC-0026 | Preserve CFG meaning, evaluation order, exits, and reachability. |
+| Place and projection identity | CYR-DOC-0083 | Preserve canonical Place identity or equivalent validated metadata. |
+| Move, borrow, lifetime, initialization | Ownership / Borrow / Initialization Analysis; CYR-DOC-0083 | Preserve or faithfully encode the checked obligations and operation ordering. |
+| Drop obligations | Ownership / Drop Analysis | Emit or preserve cleanup semantics exactly as required by the source contract. |
+| Physical passing choice | Smart Passing package; CYR-DOC-0074 | Consume only validated plans; do not reinterpret semantic passing. |
+| Type layout | Type Layout; CYR-DOC-0076 and CYR-DOC-0094 | Use layout only through its owning contract; do not invent layout. |
+| Language ABI | CYR-DOC-0075 and runtime ABI contract | Preserve call-level ABI constraints and required metadata. |
+| Cyrastra IR semantics | CYR-DOC-0004 and CYR-DOC-0089 onward | Produce IR satisfying the IR specification and verifier. |
+| Target instruction legality | Backend / target description | Leave target-specific legalization to the designated backend layer. |
+
+A consumer may validate a fact's presence and consistency. It may not silently replace the subsystem that owns the fact.
+
+## 5. Lowering preconditions
+
+A lowering unit is eligible for normal lowering only when all required conditions hold:
+
+1. Parsing and recovery status is known. A malformed or recovery-only subtree is not treated as valid source.
+2. Every name required by the lowering unit is resolved or explicitly represented as an error that prevents successful lowering.
+3. Every expression/place/call required by the relevant semantic passes has a resolved type or an explicit error state; an unresolved type must not be hidden behind an ordinary placeholder type.
+4. Required overload, trait, and conversion decisions are resolved and attached to the semantic representation.
+5. Required CFG facts are available, including divergence, reachable exits, merge structure, and suspension points where applicable.
+6. Ownership, borrowing, initialization, lifetime, and Drop validation has completed for the constructs whose correctness depends on those analyses.
+7. Canonical Place references and required alias/provenance evidence are available where the lowering operation depends on them.
+8. Any Smart Passing plan consumed by lowering has passed the compiler's semantic validation and is compatible with the current semantic facts and target/ABI configuration.
+9. Source provenance is available for all user-observable operations or an explicit synthetic-origin record exists.
+10. The selected Cyrastra IR version and target-independent lowering contract are known.
+
+If a required precondition is absent, stale, or contradictory, the lowering unit must be rejected or the relevant upstream analysis must be rerun. Lowering must not guess a semantic answer.
+
+The exact policy for partial output from a compilation containing independent errors is Open; invalid units must not be represented as successfully verified IR.
+
+## 6. Semantic preservation invariants
+
+### 6.1 Type preservation
+
+- Every lowered value must have an IR type consistent with the source-level type and the applicable IR type mapping.
+- Selected coercions and conversions must be represented explicitly or by an IR operation whose semantics are defined to include them.
+- Lowering must not silently change signedness, numeric width, overflow behavior, nullability, aggregate meaning, or type identity.
+- Layout-dependent representation decisions must be owned by the type-layout/ABI contracts.
+- Error types and recovery markers must not be converted into ordinary valid runtime values.
+
+Exact source-to-IR type mapping belongs to CYR-DOC-0094.
+
+### 6.2 Symbol and binding preservation
+
+- A resolved reference must continue to refer to the declaration selected by name resolution.
+- Shadowed declarations must remain distinct.
+- Generic substitutions and trait/associated-type resolutions must use the already selected semantic identities.
+- Linkage names and ABI symbol naming are governed by the relevant ABI and linker contracts, not by arbitrary lowering choices.
+
+### 6.3 Evaluation order and effects
+
+Lowering must preserve the source-defined order of evaluation and all observable side effects.
+
+It must not:
+- reorder effectful operations without a proof that the reordering is semantically valid;
+- duplicate an operation whose evaluation is observable;
+- omit an operation whose effect is required;
+- speculate a potentially observable operation onto a path where the source program would not execute it;
+- turn a diverging operation into a normal-returning operation.
+
+The exact effect model and memory ordering rules are owned by the language effect and IR memory contracts.
+
+### 6.4 Control-flow preservation
+
+- Every source control-flow path must have an equivalent target path or a documented semantics-preserving representation.
+- Branch conditions, loop exits, break/continue destinations, returns, and exceptional/diverging exits must retain their meaning.
+- A diverging expression must not gain a reachable normal successor.
+- Unreachable paths must not be mistaken for ordinary fallthrough.
+- Merge points must preserve the values and facts associated with their incoming paths.
+- Suspension points must remain explicit enough for later async/state-machine processing and ownership validation.
+
+Exact block, edge, dominance, and terminator rules belong to CYR-DOC-0091 and the core IR specification.
+
+### 6.5 Place and memory identity preservation
+
+- Lowering must not invent a competing Place model.
+- Place-to-address or Place-to-IR-memory mapping must preserve the identity and projection distinctions required by CYR-DOC-0083.
+- A source Place is not automatically equivalent to a raw pointer or an IR address.
+- Class-handle identity, object identity, field projections, aliasing, and interior mutability must not be collapsed in ways that invalidate ownership or alias facts.
+- Safe-reference and raw-pointer operations must retain their distinct provenance/evidence requirements.
+- Memory operations must obey the memory and pointer semantics defined by CYR-DOC-0090.
+
+### 6.6 Ownership and borrow preservation
+
+Lowering must preserve the accepted source-level behavior of:
+- Copy and Move;
+- shared and mutable borrowing;
+- reborrowing and borrow invalidation;
+- initialization and partial initialization;
+- lifetime constraints;
+- exclusive mutable access;
+- ownership transfer across calls and returns.
+
+A physical representation change does not authorize a semantic change. In particular, lowering may not silently convert Borrow to Copy, Move to Borrow, or an exclusive reference into shared aliasing.
+
+Where the IR no longer represents a source-level fact directly, the lowering contract must identify the equivalent representation or verifier evidence.
+
+### 6.7 Drop and cleanup preservation
+
+The archive records the invariant **Drop Exactly Once**: every successfully initialized owned value must have exactly one active cleanup obligation, transferred or discharged according to the source semantics.
+
+Therefore:
+- a Move transfers the relevant cleanup obligation and must not leave the moved-from Place with an active destruction of the moved value;
+- a value that remains owned must not lose its required cleanup;
+- conditional initialization and partial moves must preserve field-level cleanup state;
+- normal exits, early returns, loop exits, and supported exceptional exits must preserve required cleanup behavior;
+- panic and cancellation cleanup must follow their owning runtime/async contracts;
+- lowering must not duplicate or omit observable Drop behavior.
+
+The exact Drop glue representation and cleanup CFG form belong to the Drop, Runtime ABI, and IR contracts.
+
+## 7. Lowering obligations by semantic construct
+
+### 7.1 Expressions and statements
+
+Each source expression must lower to a representation that preserves its value/result behavior, evaluation order, side effects, divergence, and source provenance.
+
+Statement sequencing and block tail-expression behavior must follow the resolved grammar and control-flow contract. Open grammar decisions must not be settled implicitly by lowering.
+
+### 7.2 Calls and returns
+
+Call lowering must preserve:
+- the selected callee and generic substitutions;
+- argument evaluation order;
+- receiver semantics;
+- argument and return types;
+- ownership/borrow transfer rules;
+- required cleanup around the call;
+- calling convention and ABI constraints;
+- unwind/panic behavior where specified.
+
+The physical arrangement of arguments and return values is governed by ABI and Smart Passing contracts, not by ad hoc frontend lowering.
+
+### 7.3 Generics and monomorphization
+
+Lowering must preserve the selected generic substitutions and associated-type resolutions.
+
+If monomorphization occurs before or during lowering:
+- each generated instance must retain a traceable relation to its generic source definition and substitution set;
+- generated symbols must have deterministic identity under the applicable build contract;
+- type, ownership, and source provenance facts must be specialized consistently;
+- the phase boundary and cache identity must be defined by the generics and compilation-session specifications.
+
+The exact monomorphization stage is Open unless fixed by the generic implementation contract.
+
+### 7.4 Traits and dynamic dispatch
+
+- Static trait/overload resolution must lower the already selected implementation.
+- Dynamic dispatch must preserve the selected trait-object/vtable contract and object identity.
+- Associated types and method receiver semantics must be consistent with type/trait resolution.
+- Lowering must not turn a statically resolved call into dynamic dispatch or vice versa unless the language and ABI contracts explicitly permit an equivalent transformation.
+
+### 7.5 Async and suspension
+
+Lowering of async constructs must preserve:
+- suspension and resumption behavior;
+- the set of values live across each suspension point;
+- borrow/lifetime constraints across suspension;
+- pinning requirements where defined;
+- Drop and cancellation cleanup obligations;
+- task/result/error propagation semantics.
+
+The archive explicitly identifies async state-machine lowering as a cross-component gap involving Pin, lifetime, Drop, and Runtime ABI. This document therefore requires preservation but does not invent the missing state-machine or cancellation rules.
+
+### 7.6 Unsafe, pointers, and FFI
+
+Unsafe and FFI lowering must retain the boundary between safe references and raw pointers, including provenance and required validation evidence.
+
+ABI representation, external symbol rules, pointer address spaces, volatility, atomics, and foreign ownership are defined by their respective memory/ABI/FFI specifications. Lowering must not erase the boundary merely because two values share a physical representation.
+
+## 8. Smart Passing integration
+
+Smart Passing is an internal system package architecturally separate from the main compiler and shipped with it, as accepted by the project owner.
+
+Its responsibility is physical strategy selection within the semantic constraints established by the compiler. The compiler remains authoritative for language semantics and validates the resulting Physical Passing Plan.
+
+Lowering requirements:
+1. Consume only a plan validated against the current semantic facts and configuration.
+2. Preserve the distinction between Semantic Passing and Physical Passing.
+3. Reject stale or incompatible plans; do not silently reuse a plan after relevant inputs change.
+4. Apply only strategies legal under the selected IR, layout, ABI, and target constraints.
+5. Preserve source ownership, aliasing, lifetime, and observable Drop behavior.
+6. Leave target-specific instruction legalization to the backend stage where required.
+
+This specification does not define the Smart Passing API, plan schema, package linkage model, or exact pipeline placement. Those remain governed by CYR-DOC-0074 and its open decisions.
+
+## 9. Source provenance and diagnostics
+
+The archive's CSI-INV-001 requires each AST/IR node participating in diagnostics to retain a SourceSpan or a valid provenance relation to its source node.
+
+Lowering must preserve this requirement:
+- generated IR operations map to one or more source origins;
+- synthesized operations carry explicit synthetic provenance;
+- multiple IR operations may map to one source construct;
+- one IR operation may represent multiple source constructs where the transformation is semantics-preserving and provenance records all relevant origins;
+- diagnostics must not report arbitrary generated locations when a meaningful source origin exists.
+
+Source coordinate units and provenance encoding are owned by lexer/frontend contracts. Debug information encoding is owned by debug-info and backend specifications.
+
+## 10. Fact preservation, recomputation, and invalidation
+
+For every semantic fact consumed by lowering, the lowering implementation must identify one of three dispositions:
+
+| Disposition | Meaning | Required condition |
+|---|---|---|
+| Preserve | Carry an equivalent fact into the target representation. | Its meaning and premises remain valid. |
+| Recompute | Re-derive it using the subsystem that owns the fact. | Required inputs are available and the owning analysis runs under its defined contract. |
+| Invalidate | Mark it unavailable and prevent consumers from using it. | A transformation changed or removed one or more premises. |
+
+No fact may be silently dropped while a downstream consumer still relies on it.
+
+This rule applies at minimum to:
+- source provenance;
+- resolved symbol and type references;
+- CFG reachability and divergence;
+- Place and alias evidence;
+- ownership, borrow, and initialization facts;
+- Drop obligations;
+- Smart Passing plan validity;
+- layout and ABI-dependent decisions.
+
+The complete dependency graph and pass scheduling/preservation protocol belong to CYR-DOC-0085 and CYR-DOC-0092.
+
+## 11. Lowering validation and rejection
+
+A future lowering verifier must check at least:
+1. Input representation is from a compatible frontend contract/version.
+2. Required semantic facts are present and belong to the current compilation identity domain.
+3. No required fact is marked invalidated or stale.
+4. Every output value and operation satisfies the selected Cyrastra IR version.
+5. CFG structure preserves source control-flow obligations.
+6. Place/memory operations retain required identity and provenance evidence.
+7. Ownership and Drop obligations are neither lost nor duplicated.
+8. Calls satisfy selected callee, type, passing, and ABI constraints.
+9. Async suspension metadata is complete for the supported lowering stage.
+10. Source provenance is valid for diagnostic-relevant IR entities.
+11. No LLVM-only or other backend-specific semantic assumption leaks into backend-independent Cyrastra IR.
+
+On failure, the compiler must reject the affected lowering unit with an internal diagnostic or rerun an explicitly invalidated upstream analysis. It must not emit IR marked as successfully verified.
+
+The diagnostic code namespace and user-facing diagnostic policy belong to CYR-DOC-0008.
+
+## 12. Conformance requirements
+
+A future implementation must provide at least the following tests:
+
+| Test group | Required assertion |
+|---|---|
+| Typed AST → IR | Every valid typed source construct lowers to structurally valid IR with equivalent type meaning. |
+| Source provenance | Every diagnostic-relevant IR entity has source or explicit synthetic provenance. |
+| Evaluation order | Side-effecting expressions execute in the source-defined order and exactly as often as required. |
+| Divergence | A diverging expression has no reachable normal successor. |
+| CFG equivalence | Branches, loops, exits, and merge behavior preserve source control flow. |
+| Place consistency | Lowered memory operations preserve canonical Place/projection and alias distinctions. |
+| Move/Copy/Borrow | Lowering does not change semantic passing mode or ownership behavior. |
+| Drop exactly once | Cleanup obligations are transferred, emitted, and discharged exactly according to ownership state. |
+| Partial initialization | Field-level initialization and cleanup state survive lowering. |
+| Calls and ABI | Selected callee, argument/return semantics, and ABI constraints are preserved. |
+| Generics | Monomorphized instances retain correct substitutions, identity, and source provenance. |
+| Traits | Static and dynamic dispatch preserve the selected semantic operation. |
+| Async | Suspension, live values, borrows, pin requirements, and cancellation cleanup metadata are preserved for supported cases. |
+| Smart Passing | A physical plan cannot change ownership, aliasing, lifetime, or observable Drop behavior. |
+| Invalidation | Stale facts and plans are rejected or recomputed before use. |
+| Backend independence | Target-specific or LLVM-only semantics do not leak into Cyrastra IR. |
+| Differential semantics | Executing source-level reference semantics and lowered IR yields equivalent observable behavior for the supported test domain. |
+
+These are requirements for a future conformance suite, not evidence that an implementation or tests currently exist.
+
+## 13. Cross-specification review
+
+### 13.1 Evidence reviewed
+
+- Master archive §36: Core Semantics Integration Audit Phase 1, including frontend stage contract, CSI-INV-001…010, CSI-GAP-001…014, and integration test matrix.
+- Master archive §38: project-wide audit notes identifying the need for a cross-stage proof between Typed AST, ownership IR, Cyrastra IR, and backend.
+- CYR-DOC-0083 v0.2: Place, projection, ownership facts, NLL, Drop obligations, verifier, and provisional cross-spec review.
+- CYR-DOC-0084 v0.2: Typed AST/Frontend IR authority, identity, provenance, error nodes, and semantic-fact handoff.
+- Registry summaries for CYR-DOC-0004 and CYR-DOC-0089…0096.
+
+### 13.2 Findings
+
+| ID | Finding | Disposition |
+|---|---|---|
+| LOWER-CF-01 | Source identity and provenance | Consistent with CSI-INV-001 and CYR-DOC-0084; exact IR metadata schema Open. |
+| LOWER-CF-02 | Type totality before ownership | Consistent with CSI-INV-002; concrete IR type mapping deferred to CYR-DOC-0094. |
+| LOWER-CF-03 | Evaluation order and side effects | Consistent with CSI-INV-003; effect and memory-order contracts remain to be formalized. |
+| LOWER-CF-04 | Place consistency | Consistent with CSI-INV-004 and CYR-DOC-0083; exact address/provenance representation deferred to CYR-DOC-0090. |
+| LOWER-CF-05 | Ownership preservation | Consistent with CSI-INV-005 and CYR-DOC-0083; IR verifier rules remain Open. |
+| LOWER-CF-06 | Drop exactly once | Consistent with CSI-INV-006; cleanup CFG and Drop glue representation remain Open. |
+| LOWER-CF-07 | Divergence and CFG | Consistent with CSI-INV-007; exact CFG/terminator model deferred to CYR-DOC-0091 and CYR-DOC-0089. |
+| LOWER-CF-08 | Async suspension | Consistent with CSI-INV-008; Pin, cancellation, and runtime state-machine details remain unresolved. |
+| LOWER-CF-09 | Trait/overload determinism | Consistent with CSI-INV-009; exact generic/trait lowering phase remains Open. |
+| LOWER-CF-10 | Backend independence | Consistent with CSI-INV-010 and the backend-independent IR architecture. |
+
+**Review result:** no direct contradiction was identified in the available material. This is provisional consistency, not a complete compatibility proof. The full originals of several dependent specifications are unavailable, and the receiving IR contracts are still being recovered.
+
+### 13.3 Unresolved integration gaps
+
+- Exact mapping of source values, Places, addresses, and IR values.
+- Formal IR instruction and terminator semantics.
+- Memory and pointer provenance representation.
+- CFG and dominance invariants.
+- Type/layout conversion and aggregate ABI rules.
+- Drop glue, partial initialization, panic, and cancellation cleanup representation.
+- Async state-machine and pinning contract.
+- Smart Passing plan schema, validation interface, and invalidation rules.
+- Generic monomorphization phase and incremental identity/cache rules.
+- Formal proof or differential test methodology for semantics preservation.
+
+## 14. Open decisions
+
+| ID | Priority | Decision |
+|---|---|---|
+| LOWER-001 | P0 | Define the exact lowering input unit and whether lowering is function-, module-, or region-oriented. |
+| LOWER-002 | P0 | Define the canonical source-to-IR type mapping and ErrorType rejection behavior. |
+| LOWER-003 | P0 | Define how Place IDs and projections map to IR memory entities without conflating Places and addresses. |
+| LOWER-004 | P0 | Define the IR representation of Move, Copy, Borrow, Reborrow, and ownership transfer. |
+| LOWER-005 | P0 | Define the representation and verifier model for Drop obligations and cleanup paths. |
+| LOWER-006 | P0 | Define CFG mapping for divergence, loop exits, merge values, and unreachable blocks. |
+| LOWER-007 | P0 | Define the IR effect model needed to validate evaluation order and legal reordering. |
+| LOWER-008 | P0 | Define the Smart Passing plan handoff, version compatibility, and stale-plan rejection contract. |
+| LOWER-009 | P0 | Define ABI-sensitive call/return lowering and the boundary with CYR-DOC-0095. |
+| LOWER-010 | P0 | Define async suspension metadata, state-machine lowering stage, pinning, and cancellation cleanup. |
+| LOWER-011 | P1 | Define generic monomorphization placement and source-to-instance provenance. |
+| LOWER-012 | P1 | Define static/dynamic trait dispatch lowering and associated-type substitution representation. |
+| LOWER-013 | P1 | Define unsafe/raw-pointer/FFI provenance handoff to IR memory semantics. |
+| LOWER-014 | P1 | Define the preservation/recompute/invalidation schema and dependency ownership across lowering passes. |
+| LOWER-015 | P1 | Define diagnostic provenance for synthesized and combined IR operations. |
+| LOWER-016 | P1 | Define the formal or differential conformance strategy for semantics-preserving lowering. |
+| LOWER-017 | P1 | Define compatibility/versioning rules between Frontend IR, Cyrastra IR, and lowering implementation. |
+| LOWER-018 | P2 | Define serialization and debug-dump requirements for lowering inputs, outputs, and provenance. |
+
+## 15. Required follow-up
+
+1. **CYR-DOC-0089** must define the receiving IR value, instruction, block, terminator, and verifier contracts.
+2. **CYR-DOC-0090** must define memory, address, pointer provenance, and alias-relevant semantics.
+3. **CYR-DOC-0091** must define CFG, dominance, reachability, and control-flow invariants.
+4. **CYR-DOC-0094** must define IR types and layout semantics.
+5. **CYR-DOC-0095** must define the IR-level calling convention and ABI boundary.
+6. **CYR-DOC-0096** must define instruction selection and machine-code lowering constraints.
+7. **CYR-DOC-0085** must define pass dependencies and fact preservation/invalidation.
+8. **CYR-DOC-0087** must turn the conformance requirements into an executable verification strategy.
+9. **CYR-DOC-0074** must define the Smart Passing plan contract and compiler validation interface.
+
+No downstream implementation should treat unresolved Open decisions as settled by this draft.
+
+## 16. Changelog and recovery record
+
+### v0.2 — 2026-12-19
+
+- Created as a new edition after the owner-declared loss of v0.1.
+- Authored from the surviving registry summary and master archive §§36 and 38.
+- Formalized lowering preconditions, authority boundaries, semantic preservation invariants, construct-level obligations, Smart Passing integration, provenance, and fact invalidation.
+- Recorded the archive's CSI-INV-001…010 and related integration gaps as explicit contract requirements or Open decisions.
+- Added LOWER-001…LOWER-018.
+- Cross-checked against CYR-DOC-0083 v0.2 and CYR-DOC-0084 v0.2; no direct contradiction identified in the available evidence.
+- Lifecycle remains Draft / Proposed. No implementation or test completion is claimed.
