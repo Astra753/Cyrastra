@@ -353,9 +353,10 @@ These counts describe source disposition, not design approval or implementation 
 - [x] Define backend input, selection/legalization boundaries, machine representation, register constraints, memory/CFG/ABI lowering, frame construction, and verifier obligations.
 - [x] Record CODEGEN-001…CODEGEN-034 as Open decisions and provisional cross-spec review.
 - [ ] Define target descriptions, supported target matrix, MIR schema, register allocation interface, and LLVM compatibility contract.
-- [ ] Complete CYR-DOC-0092/0093 and target ABI profiles; implement backend verifier and executable per-target conformance tests.
+- [x] Draft CYR-DOC-0092 v0.2 and CYR-DOC-0093 v0.2; originals v0.1 remain Lost — Owner Declared.
+- [ ] Reconcile optimization and alias contracts with CYR-DOC-0014, language/runtime semantics, target ABI profiles, and Smart Passing; implement backend verifier and executable per-target conformance tests.
 
-**Recovery-plan orientation:** 9 of 17 planned core recovery documents are complete; 8 remain. CYR-DOC-0096 is the ninth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+**Recovery-plan orientation:** 11 of 17 planned core recovery documents are complete; 6 remain. CYR-DOC-0092 is the eleventh completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
 
 
 ### Documentation recovery — CYR-DOC-0093 (2026-12-19)
@@ -366,3 +367,13 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Reconcile with CYR-DOC-0092, language provenance/concurrency contracts, and Smart Passing v0.2; add executable alias and dependence conformance tests.
 
 **Recovery-plan orientation:** 10 of 17 planned core recovery documents are complete; 7 remain. CYR-DOC-0093 is the tenth completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+
+
+### Documentation recovery — CYR-DOC-0092 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0092 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define pass/pipeline contracts, analysis lifecycle, preservation/invalidation, semantic legality, verifier boundaries, determinism, caching, and failure handling.
+- [x] Record OPT-001…OPT-030 as Open decisions and provisional cross-spec review.
+- [ ] Reconcile with CYR-DOC-0014 and finalize analysis/preservation APIs with CYR-DOC-0091 and CYR-DOC-0093.
+- [ ] Define executable pass-manager and transformation conformance tests before claiming implementation readiness.
+
+**Recovery-plan orientation:** 11 of 17 planned core recovery documents are complete; 6 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
