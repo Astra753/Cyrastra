@@ -30,3 +30,5 @@ All three remain **Draft / Proposed**. These files preserve available archive te
 ### Review status
 
 CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direct contradiction was found in the surviving Ownership & Lifetime and Core Semantics Integration archive evidence. The review is not a full compatibility proof; PLACE-001…PLACE-025 remain open and dependent Pointer Provenance, Type Layout, CFG and IR contracts still require formalization.
+
+- [CYR-DOC-0084 — Typed AST & Frontend Intermediate Representation v0.2](CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md) — new edition from surviving archive summaries; v0.1 owner-declared lost; Draft / Proposed.
