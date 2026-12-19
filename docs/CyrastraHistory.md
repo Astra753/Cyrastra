@@ -205,3 +205,11 @@
 Основание: краткая запись реестра и интеграционные сведения мастер-архива §§36 и 38. Документ определяет Draft / Proposed контракты AST, Resolved AST, Typed AST и Frontend IR; identity/provenance; recovery nodes; передачу типов, CFG, Place и ownership facts; границу с Cyrastra IR. CYR-DOC-0083 остаётся единственным владельцем Place/borrow semantics.
 
 Добавлены TAST-001…TAST-018. Cross-spec review по доступным материалам не выявил прямых противоречий, но результат provisional. Реализация и тестирование не подтверждены.
+
+## 2026-12-19 — CYR-DOC-0088 Frontend–IR Boundary & Lowering Contract v0.2
+
+Создана новая редакция `CYR-DOC-0088 v0.2` в `docs/specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md`. Оригинал v0.1 остаётся `Lost — Owner Declared`; v0.2 не является реконструкцией.
+
+Основание: реестровое резюме и мастер-архив §§36 и 38. Формализованы preconditions lowering, authority boundaries, сохранение типов, evaluation order, CFG/divergence, Place/ownership/borrow/Drop, calls, generics/traits, async, Smart Passing, source provenance и invalidation semantic facts. Добавлены LOWER-001…LOWER-018.
+
+Проверка по CYR-DOC-0083 v0.2 и CYR-DOC-0084 v0.2 не выявила прямых противоречий в доступных материалах; результат provisional. Реализация и тесты не подтверждены.
