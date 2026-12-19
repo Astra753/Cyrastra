@@ -411,15 +411,15 @@ These are requirements for a future conformance suite, not evidence that an impl
 
 ## 15. Required follow-up
 
-1. **CYR-DOC-0089** must define the receiving IR value, instruction, block, terminator, and verifier contracts.
-2. **CYR-DOC-0090** must define memory, address, pointer provenance, and alias-relevant semantics.
-3. **CYR-DOC-0091** must define CFG, dominance, reachability, and control-flow invariants.
-4. **CYR-DOC-0094** must define IR types and layout semantics.
-5. **CYR-DOC-0095** must define the IR-level calling convention and ABI boundary.
-6. **CYR-DOC-0096** must define instruction selection and machine-code lowering constraints.
-7. **CYR-DOC-0085** must define pass dependencies and fact preservation/invalidation.
-8. **CYR-DOC-0087** must turn the conformance requirements into an executable verification strategy.
-9. **CYR-DOC-0074** must define the Smart Passing plan contract and compiler validation interface.
+1. **CYR-DOC-0089 v0.2** now drafts the receiving IR value, instruction, block, terminator, and verifier contracts; reconcile operation/effect inventories and close shared decisions.
+2. **CYR-DOC-0090 v0.2** now drafts memory, address, pointer-provenance, and alias-relevant semantics; reconcile it with the language memory/provenance sources.
+3. **CYR-DOC-0091 v0.2** now drafts CFG, dominance, reachability, and control-flow invariants; reconcile exceptional, cleanup, and suspension edges.
+4. **CYR-DOC-0094 v0.2** now drafts IR types and layout semantics; reconcile target-independent layout with source-level type/layout authorities.
+5. **CYR-DOC-0095 v0.2** now drafts the IR-level calling convention and ABI boundary; define and validate a concrete target ABI profile.
+6. **CYR-DOC-0096 v0.2** now drafts instruction selection and machine-code lowering constraints; complete target description, MIR, and executable backend tests.
+7. **CYR-DOC-0085 v0.2** now drafts frontend pass dependencies; reconcile preservation/invalidation with CYR-DOC-0092.
+8. **CYR-DOC-0087 v0.2** now drafts the conformance strategy; executable fixtures and independent oracles remain outstanding.
+9. **CYR-DOC-0074 v0.2** now drafts Smart Passing semantics and validation obligations; the concrete plan schema and validator interface remain Open.
 
 No downstream implementation should treat unresolved Open decisions as settled by this draft.
 
