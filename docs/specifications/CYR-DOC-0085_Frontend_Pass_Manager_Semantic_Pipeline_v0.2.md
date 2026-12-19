@@ -378,9 +378,9 @@ All decisions below remain Open.
 ## 20. Required follow-up
 
 1. Reconcile stage authority with full semantic-analysis and type-semantics specifications.
-2. Define compilation snapshot and incremental dependency ownership in CYR-DOC-0086.
-3. Define executable frontend stage-barrier tests in CYR-DOC-0087.
-4. Finalize shared pass descriptor and invalidation interfaces with CYR-DOC-0092.
+2. Reconcile this pipeline with the CYR-DOC-0086 v0.2 snapshot/session and incremental-dependency draft; close shared identity and invalidation decisions.
+3. Implement executable frontend stage-barrier tests from the CYR-DOC-0087 v0.2 conformance draft.
+4. Reconcile the shared pass descriptor and invalidation interfaces with the CYR-DOC-0092 v0.2 optimizer draft.
 5. Validate the lowering-ready predicate against CYR-DOC-0088.
 6. Implement frontend orchestration only after semantic owners and conformance gates are reviewed and approved.
 
