@@ -197,3 +197,11 @@
 ## Cross-specification review of CYR-DOC-0083 v0.2 — 19 декабря 2026
 
 Проведена сверка с доступными разделами Ownership & Lifetime Phase 1/2 и Core Semantics Integration Audit. Прямых противоречий в просмотренных материалах не обнаружено; результат предварительный, так как полные исходники ряда зависимых спецификаций недоступны. В CYR-DOC-0083 добавлен §18 с evidence matrix, consistency findings и пятью дополнительными открытыми вопросами PLACE-021…PLACE-025. Документ остаётся Draft / Proposed.
+
+## 2026-12-19 — CYR-DOC-0084 Typed AST & Frontend IR v0.2
+
+Создана новая редакция `CYR-DOC-0084 v0.2` в `docs/specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md`. Оригинал v0.1 остаётся `Lost — Owner Declared`; новая редакция не является реконструкцией.
+
+Основание: краткая запись реестра и интеграционные сведения мастер-архива §§36 и 38. Документ определяет Draft / Proposed контракты AST, Resolved AST, Typed AST и Frontend IR; identity/provenance; recovery nodes; передачу типов, CFG, Place и ownership facts; границу с Cyrastra IR. CYR-DOC-0083 остаётся единственным владельцем Place/borrow semantics.
+
+Добавлены TAST-001…TAST-018. Cross-spec review по доступным материалам не выявил прямых противоречий, но результат provisional. Реализация и тестирование не подтверждены.
