@@ -239,7 +239,7 @@ Canonical Registry / ADR
 - [x] Record owner-declared loss for unavailable originals in the Source Verification Matrix.
 - [ ] Complete source disposition for all 101 Canonical IDs without blanket-changing unverified records.
 - [ ] Decide whether each missing specification requires a standalone replacement, a merged successor, or a narrower supplement.
-- [ ] Create new editions for `CYR-DOC-0074`, `CYR-DOC-0083–0096`, Self-Hosting & Compiler Bootstrap, and Async I/O & Event Loop.
+- [~] Create new editions for `CYR-DOC-0074`, `CYR-DOC-0083–0096`, Self-Hosting & Compiler Bootstrap, and Async I/O & Event Loop — CYR-DOC-0083 v0.2 drafted; remaining editions pending.
 - [ ] Link every replacement to its predecessor, dependencies, Registry entry, History entry, and relevant conformance tests.
 - [ ] Reconcile DOCX v1.2 and Markdown archive metadata; generate future exports from canonical repository sources.
 - [ ] Establish and verify an independent repository backup outside the chat/Library context.
@@ -271,3 +271,11 @@ Current source inventory after the archive-section extraction:
 - 3 additional archive-derived standalone records (CYR-DOC-0102–0104) preserve full Draft / Proposed sections; they are not lost originals.
 
 These counts describe source disposition, not design approval or implementation status.
+
+
+### CYR-DOC-0083 v0.2 — 2026-12-19
+
+- [x] New edition drafted from surviving master-archive summaries; original v0.1 remains recorded as lost.
+- [ ] Owner review of PLACE-001…PLACE-020.
+- [ ] Cross-specification reconciliation with Ownership, Control Flow, Pointer Provenance and IR.
+- [ ] Conformance tests and verifier contract.
