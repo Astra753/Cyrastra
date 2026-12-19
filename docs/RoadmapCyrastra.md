@@ -80,8 +80,8 @@ Cyrastra
 | Cyrastra IR | Реестр/архитектурное описание | Не подтверждено полностью | Не подтверждено | Полная спецификация IR и verifier |
 | LLVM Backend | Архитектурный выбор | LLVM first — да | Не подтверждено | Lowering contract, ABI tests |
 | Runtime | Широко описан | Частично | Не подтверждено | Minimal runtime and task model |
-| Async I/O / Event Loop | Draft v0.1 в истории | Нет | Нет подтверждения | Восстановить оригинал; согласовать cancellation/backends |
-| Self-hosting | Draft v0.1 в истории | Нет | Нет | Stage 0 bootstrap plan |
+| Async I/O / Event Loop | Draft / Proposed v0.2 (`CYR-DOC-0106`) | Нет; 32 решения AIO Open | Не подтверждено | Сверить Task/Scheduler/Ownership/Runtime/ABI; выбрать backend и cancellation policy после аудита |
+| Self-hosting | Draft / Proposed v0.2 (`CYR-DOC-0105`) | Нет; 24 решения SH Open | Не подтверждено | Выбрать Stage 0 language/toolchain и закрыть bootstrap trust/reproducibility gates |
 | ABI / FFI / Bridge | Широко описано | Частично | Не подтверждено | Unified ABI and interop matrix |
 | Build / Package Manager | Широко описано | UX требования зафиксированы | Не подтверждено | Reproducible build and simple output contract |
 | Standard Library / Data | Широко описано | JSON/CSV support requested | Не подтверждено | API contracts and serialization semantics |
@@ -94,7 +94,7 @@ Cyrastra
 
 | ID | Задача | Зависимости | Критерий готовности |
 |---|---|---|---|
-| P0-01 | Канонический реестр документов, ID, версий и статусов | Все существующие документы | **Первичная инвентаризация выполнена:** создан `Cyrastra_Document_Registry.md` с 101 Canonical ID; три группы Legacy ID коллизий классифицированы. Полная сверка оригиналов не завершена. |
+| P0-01 | Канонический реестр документов, ID, версий и статусов | Все существующие документы | **Первичная инвентаризация исходного корпуса выполнена:** 101 исходная запись; с archive-derived и новыми редакциями текущий реестр содержит 106 Canonical ID. Три группы Legacy ID коллизий классифицированы. Полная сверка оригиналов не завершена. |
 | P0-01B | Source Verification всех 101 записей | Реестр; доступ к полным оригиналам | Для каждой записи проверен полный исходник, версия, полнота и происхождение; пропуски и расхождения зафиксированы. До завершения не считать краткие описания полными спецификациями. |
 | P0-02 | Grammar Completion | Lexer/Parser, generics, async, control flow | Единая грамматика; все спорные production решены; parser tests |
 | P0-03 | Core Type Semantics | Grammar, Type System, LLVM lowering | Решены aliases, overflow, conversions, Float, dynamic, tuple/Void/Never, SIMD |
@@ -239,7 +239,7 @@ Canonical Registry / ADR
 - [x] Record owner-declared loss for unavailable originals in the Source Verification Matrix.
 - [ ] Complete source disposition for all 101 Canonical IDs without blanket-changing unverified records.
 - [ ] Decide whether each missing specification requires a standalone replacement, a merged successor, or a narrower supplement.
-- [~] Create new editions for `CYR-DOC-0074`, `CYR-DOC-0083–0096`, Self-Hosting & Compiler Bootstrap, and Async I/O & Event Loop — CYR-DOC-0083 v0.2 drafted; remaining editions pending.
+- [x] Draft new editions for `CYR-DOC-0074`, `CYR-DOC-0083–0096`, Self-Hosting & Compiler Bootstrap (`CYR-DOC-0105`) and Async I/O & Event Loop (`CYR-DOC-0106`) — 17/17 planned core recovery drafts exist; approval, source reconciliation, and conformance remain open.
 - [ ] Link every replacement to its predecessor, dependencies, Registry entry, History entry, and relevant conformance tests.
 - [ ] Reconcile DOCX v1.2 and Markdown archive metadata; generate future exports from canonical repository sources.
 - [ ] Establish and verify an independent repository backup outside the chat/Library context.
