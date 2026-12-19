@@ -122,11 +122,11 @@ A section copied from a summary is not a normative rule unless it is explicitly 
 - [x] Add provenance, registry records, and cross-links.
 - [ ] Complete source disposition for all original 101 registry entries.
 - [ ] Complete overlap/authority map for replacement groups.
-- [~] Author and review Wave A specifications — CYR-DOC-0083 v0.2 drafted; owner review and cross-spec reconciliation pending.
-- [ ] Author and review Wave B specifications.
-- [ ] Author and review Wave C specification.
-- [ ] Create Smart Passing v0.2 after its dependency contracts are sufficiently defined.
-- [ ] Create new Self-Hosting and Async I/O editions.
+- [~] Draft all 17 planned core recovery specifications — drafting denominator complete; owner review, source verification, cross-spec reconciliation, and decision closure remain pending.
+- [~] Review Wave B specifications; drafts exist, but owner review, source verification, and cross-spec reconciliation remain pending.
+- [~] Review Wave C specification; draft exists, but owner review, source verification, and cross-spec reconciliation remain pending.
+- [x] Draft Smart Passing v0.2 (`CYR-DOC-0074`); reconcile its dependency contracts and close SP-001…SP-032 before approval.
+- [x] Draft new Self-Hosting (`CYR-DOC-0105 v0.2`) and Async I/O (`CYR-DOC-0106 v0.2`) editions; their original v0.1 sources remain Lost — Owner Declared and all design decisions remain subject to review.
 - [ ] Add conformance tests and acceptance decisions.
 - [ ] Generate a new master archive/export from canonical repository sources.
 
