@@ -326,3 +326,13 @@ These counts describe source disposition, not design approval or implementation 
 - [x] Record CFG-001…CFG-022 as Open decisions and provisional cross-spec review.
 - [ ] Resolve exceptional/cleanup/suspension edge semantics and post-dominance exit policy.
 - [ ] Reconcile with CYR-DOC-0026 and CYR-DOC-0092; add executable CFG and dominance conformance tests.
+
+
+### Documentation recovery — CYR-DOC-0094 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0094 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Define IR type identity, type well-formedness, logical type/layout separation, layout environment, aggregate layout boundaries, and layout cache validity.
+- [x] Record TYPE-001…TYPE-030 as Open decisions and provisional cross-spec review.
+- [ ] Resolve target data-layout environment, primitive/type equality rules, aggregate/variant representation, ZST/DST semantics, and layout cache invalidation.
+- [ ] Reconcile with source Type Semantics/Type Layout, CYR-DOC-0092/0093/0095/0096; add executable verifier and cross-target layout conformance tests.
+
+**Recovery-plan orientation:** 6 of 17 planned core recovery documents are complete through CYR-DOC-0094? No — CYR-DOC-0094 is the seventh completed document in the plan after this commit; 10 remain. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
