@@ -505,7 +505,7 @@ Provisional cross-review against archive summaries and CYR-DOC-0083/0087/0090/00
 | SH-AUD-06: Define versioning, artifact provenance and stage promotion | P1 | SH-AUD-01…05; CYR-DOC-0097/0098 | Every stage artifact can be traced and accepted/rejected reproducibly |
 | SH-AUD-07: Define bootstrap conformance gates and recovery | P1 | CYR-DOC-0087; SH-AUD-01…06 | Each stage has executable positive/negative gates and documented rollback/rebuild path |
 
-**Authoring order:** create Self-Hosting & Compiler Bootstrap v0.2 first. Keep Stage 0 language, trust-root details, compiler/IR compatibility policy, and exact comparison method Open until owner decisions and source reconciliation support them. Do not merge this with runtime process bootstrap.
+**Current disposition:** CYR-DOC-0105 v0.2 exists as Draft / Proposed. The next work is dependency reconciliation and owner decisions, not another authoring pass. Keep Stage 0 language, trust-root details, compiler/IR compatibility policy, and exact comparison method Open until source reconciliation supports them. Do not merge compiler bootstrap with runtime process bootstrap.
 
 ### C. Async I/O & Event Loop — authority map
 
@@ -537,7 +537,7 @@ Provisional cross-review against archive summaries and CYR-DOC-0083/0087/0090/00
 | AIO-AUD-06: Reconcile ABI/backend/platform contracts | P1 | CYR-DOC-0043/0067/0095/0096 | Backend capabilities and FFI/runtime ABI are explicit per platform |
 | AIO-AUD-07: Define conformance/platform matrix | P1 | CYR-DOC-0087; AIO-AUD-01…06 | Tests cover event delivery, task scheduling separation, cancellation, cleanup, fairness and platform differences |
 
-**Authoring order:** Async I/O & Event Loop follows the Self-Hosting draft. Do not select a concrete readiness/completion strategy, cancellation policy, or thread-pool topology from the summary alone.
+**Current disposition:** CYR-DOC-0106 v0.2 exists as Draft / Proposed. The next work is Task/Runtime/Ownership/ABI reconciliation and owner decisions. Do not select a concrete readiness/completion strategy, cancellation policy, or thread-pool topology from the summary alone.
 
 ### D. Source verification limitations
 
@@ -556,3 +556,54 @@ Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0105_Self
 Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md`. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Event Loop/Scheduler/Executor/ThreadPool boundaries, readiness/completion abstraction, I/O operation lifecycle, Task integration, cancellation and cleanup, ownership/lifetime/Pin/Drop, blocking I/O, fairness/backpressure, platform abstraction, startup/shutdown, and conformance. AIO-001…AIO-032 remain Open. Provisional review found no direct contradiction in available material; runtime/concurrency/FFI originals remain Unverified or Partial / Missing. No Event Loop, I/O backend, scheduler implementation, or passing platform tests are claimed.
 
 **Recovery progress:** 17/17 planned core recovery documents are drafted. This is document-drafting completion only, not approval, source verification, implementation, or conformance completion.
+
+
+## 10. Phase B — Cross-document technical audit checkpoint (2026-12-19)
+
+**Scope of this checkpoint:** repository state and the 17 new core recovery drafts, with focused review of the Place/Borrow, frontend, IR, ABI, Smart Passing, bootstrap, and async-I/O dependency chain. This is not a full source-verification sign-off for the 101 original records.
+
+### 10.1 Repository and validation state
+
+- Working branch: `docs/project-wide-documentation-audit`; target branch: `develop`.
+- The working branch is 170 commits ahead of `develop`, with no commits behind it at this checkpoint. The PR remains open and unmerged.
+- PR #4 contains 29 changed files. The reviewed follow-up edits synchronize the Roadmap, Recovery Plan, Project-Wide Audit, and dependency references in the frontend/IR drafts.
+- No workflow runs are associated with the latest audited commit. Therefore no automated tests, lint, build, or CI success is claimed.
+- `develop` is 15 commits ahead of `main`; `ai/arena` remains aligned with `main` at the compared base commit. The documentation working branch does not modify either branch.
+
+### 10.2 Cross-document findings
+
+| Finding | Severity | Evidence | Required action |
+|---|---|---|---|
+| PWA-016 — Stale forward references | P1 | Several 0084–0096 drafts still said dependent documents “must be authored” although those drafts now exist | Updated those references to say draft exists and reconciliation/approval/tests remain |
+| PWA-017 — Semantic authority depends on unverified source documents | P0 | 0083/0088/0091/0095/0096 define proposed contracts, while source-level Ownership, Control Flow, Memory/Provenance, Type Layout, Calling Convention, and Runtime originals remain Unverified or Partial / Missing | Reconcile source authorities before closing dependent Open decisions |
+| PWA-018 — IR/ABI has no selected concrete target profile | P0 | 0094–0096 explicitly leave target-aware layout, target ABI profile, Target Description, MIR, and backend conformance open | Select one initial target/ABI profile and define testable layout/call/codegen contracts |
+| PWA-019 — Documentation completion is not implementation readiness | P0 | All 17 core recovery documents are Draft / Proposed; open decision sets remain; no source tree, executable conformance corpus, CI run, or implementation evidence is established | Keep implementation status Not established; create executable tests only after semantic decisions are approved |
+| PWA-020 — Bootstrap and async runtime depend on unresolved core contracts | P0 | 0105 depends on IR/build/toolchain/ABI contracts; 0106 depends on Task, Scheduler, Ownership, CFG, Runtime, FFI and platform contracts | Keep Stage 0 language and I/O backend/cancellation policy Open until upstream decisions are reconciled |
+
+### 10.3 Current dependency-critical task map
+
+| Task | Priority | Dependencies | Readiness / exit criterion |
+|---|---|---|---|
+| AUD-CORE-01 — Source verification of the original 101 records | P0 | Master DOCX v1.2, Registry, Source Verification Matrix, available Library/Project sources | Each record has a verified source disposition, version, completeness, and provenance; unresolved records remain explicitly Unverified/Partial/Missing/Lost |
+| AUD-CORE-02 — Establish authority map for Ownership / Memory / CFG / IR / ABI | P0 | CYR-DOC-0027/0026/0050/0051/0075/0076/0043 plus 0083–0096 | Each shared semantic fact has one normative owner; dependent drafts reference it without redefining it |
+| AUD-CORE-03 — Close the semantic/physical passing and layout boundary | P0 | CYR-DOC-0074/0083/0090/0093/0094/0095/0096 | Semantic Passing remains independent of physical ABI strategy; every physical plan has verifiable evidence, target constraints, invalidation, and fallback |
+| AUD-CORE-04 — Select initial target ABI profile | P0 | CYR-DOC-0067/0075/0076/0094/0095/0096 | One target triple, data layout, calling convention, object format, linker and LLVM compatibility profile is explicit and testable |
+| AUD-CORE-05 — Approve minimal language/IR vertical slice | P0 | Grammar, Type Semantics, Ownership, 0084/0088/0089/0090/0091/0094/0095 | Minimal supported syntax and semantics lower deterministically to verified IR with explicit diagnostics |
+| AUD-CORE-06 — Define executable conformance corpus | P1 | CYR-DOC-0009/0016/0087 plus approved semantics | Positive/negative fixtures, expected diagnostics, IR verifier checks, and repeatable results exist |
+| AUD-CORE-07 — Choose Stage 0 toolchain and bootstrap root | P1 | AUD-CORE-04/05, CYR-DOC-0064–0067/0105 | Stage 0 implementation language, compiler, LLVM version, host/target, dependency lock, and reproducible build recipe are approved |
+| AUD-CORE-08 — Define Task/Scheduler/Runtime minimum contract | P1 | CYR-DOC-0026/0027/0028/0035/0039–0044/0106 | Task lifecycle, cancellation, ownership at suspension, scheduling boundary, and runtime startup/shutdown compose without conflicting ownership |
+| AUD-CORE-09 — Reconcile build, diagnostics, and package interfaces | P1 | CYR-DOC-0007/0008/0016/0064–0067/0086 | CLI/config/cache/diagnostics/session/package contracts have one source of truth and observable acceptance tests |
+
+### 10.4 Audit exit gate
+
+Do not start a new architecture specification or claim the core is ready for implementation until:
+
+1. AUD-CORE-01 has a documented disposition for every original record and all five additional records.
+2. AUD-CORE-02 identifies the authoritative source for ownership, memory, CFG, IR, layout, and ABI facts.
+3. AUD-CORE-03/04 close the physical passing and initial target ABI boundary.
+4. AUD-CORE-05 defines a minimal compiler vertical slice with explicit unsupported-feature behavior.
+5. AUD-CORE-06 has an executable conformance plan tied to approved semantic decisions.
+6. All project documents distinguish Draft, Accepted, Implemented, Tested, and Verified states.
+7. PR #4 has been reviewed independently; merge remains an explicit owner decision.
+
+**Checkpoint conclusion:** the drafting phase for the planned 17 core recovery documents is complete. The technical audit is still in progress. The next work item is AUD-CORE-01 and the ownership/memory/IR/ABI authority reconciliation, not another specification draft.
