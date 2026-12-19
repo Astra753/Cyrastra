@@ -56,3 +56,6 @@ CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direc
 
 
 - [CYR-DOC-0085 — Frontend Pass Manager & Semantic Pipeline v0.2](CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md) — new edition from surviving registry summary and current frontend/IR integration contracts; v0.1 owner-declared lost; Draft / Proposed. FRONT-001…FRONT-025 remain Open; cross-spec review is provisional.
+
+
+- [CYR-DOC-0086 — Compiler Context, Compilation Session & Multi-Project Compilation v0.2](CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.2.md) — new edition from surviving registry summary and current frontend/IR integration contracts; v0.1 owner-declared lost; Draft / Proposed. SESSION-001…SESSION-028 remain Open; cross-spec review is provisional.
