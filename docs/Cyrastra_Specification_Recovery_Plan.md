@@ -275,3 +275,14 @@ Created [CYR-DOC-0096 v0.2 — IR Instruction Selection & Machine Code Generatio
 - LLVM remains the selected first backend, but this draft does not make LLVM-specific constructs normative Cyrastra IR semantics. No backend implementation or passing conformance suite is established.
 
 **Wave A status:** the planned core IR recovery documents through CYR-DOC-0096 have been drafted as new editions where required. Continue with Wave B in dependency order: CYR-DOC-0093 (Alias Analysis & Memory Dependence), then CYR-DOC-0092 (IR Optimization Framework & Pass Manager), followed by frontend orchestration/conformance documents 0085–0087. Existing CYR-DOC-0088 is already present and should not be recreated.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0093 v0.2
+
+Created [CYR-DOC-0093 v0.2 — IR Alias Analysis & Memory Dependence](specifications/CYR-DOC-0093_IR_Alias_Analysis_Memory_Dependence_v0.2.md) as a new Draft / Proposed edition. The v0.1 original remains Lost — Owner Declared; v0.2 is not a reconstruction.
+
+The draft defines conservative alias outcomes, memory-location/range evidence, Mod/Ref, memory-dependence categories, call/escape reasoning, CFG scope, analysis dependency tracking and invalidation, optimizer integration, and the Smart Passing evidence boundary. ALIAS-001…ALIAS-028 remain Open. Cross-spec review against available CYR-DOC-0083/0084/0088/0089/0090/0091/0094/0095/0096 material found no direct contradiction; this is provisional consistency, not a compatibility proof. No implementation or passing tests are claimed.
+
+**Wave B status:** CYR-DOC-0093 is drafted. Next: CYR-DOC-0092 — IR Optimization Framework & Pass Manager. After 0092, continue with CYR-DOC-0085, 0086, and 0087.
+
+**Recovery progress:** 10 of 17 planned core recovery documents are complete; 7 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
