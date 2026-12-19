@@ -109,7 +109,7 @@
 | CYR-DOC-0071 | 71 | Cyrastra Architecture Decision Consolidation Specification v0.1 | 49286 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0072 | 72 | Cyrastra Language Grammar Completion Specification v0.1 | 58326 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0073 | 73 | Cyrastra Type Inference & Trait Resolution Specification v0.1 | 72941 | Specification | Unverified | Not established | Not established |
-| CYR-DOC-0074 | 74 | Cyrastra Smart Passing Formal Semantics Specification v0.1 | 85371 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0074 | 74 | [Cyrastra Smart Passing Formal Semantics Specification v0.2](specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md) (new edition; v0.1 lost) | 85371 | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving archive summaries and current contracts | Draft / Proposed | Not established |
 | CYR-DOC-0075 | 75 | Cyrastra Calling Convention & Function ABI Specification v0.1 | 93651 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0076 | 76 | Cyrastra Type Layout & Data Representation Specification v0.1 | 62839 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0077 | 77 | Cyrastra Struct, Class & Object Model Specification v0.1 | 59271 | Specification | Unverified | Not established | Not established |

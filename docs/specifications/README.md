@@ -61,3 +61,5 @@ CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direc
 - [CYR-DOC-0086 — Compiler Context, Compilation Session & Multi-Project Compilation v0.2](CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.2.md) — new edition from surviving registry summary and current frontend/IR integration contracts; v0.1 owner-declared lost; Draft / Proposed. SESSION-001…SESSION-028 remain Open; cross-spec review is provisional.
 
 - [CYR-DOC-0087 — Frontend Pipeline Conformance & Verification v0.2](CYR-DOC-0087_Frontend_Pipeline_Conformance_Verification_v0.2.md) — new edition from surviving registry/archive summary and current frontend/session/lowering contracts; v0.1 owner-declared lost; Draft / Proposed. FPC-001…FPC-025 remain Open; no executable conformance suite is claimed.
+
+- [CYR-DOC-0074 — Smart Passing Formal Semantics v0.2](CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md) — new edition from surviving archive summaries and current contracts; v0.1 owner-declared lost; Draft / Proposed. SP-001…SP-032 remain Open; no package implementation or passing conformance suite is claimed.

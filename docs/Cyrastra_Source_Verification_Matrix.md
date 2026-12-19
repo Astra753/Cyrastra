@@ -185,3 +185,8 @@
 ## Update — CYR-DOC-0087 v0.2 — 2026-12-19
 
 The independent original CYR-DOC-0087 v0.1 remains **Lost — Owner Declared**. A new standalone edition was created at `docs/specifications/CYR-DOC-0087_Frontend_Pipeline_Conformance_Verification_v0.2.md`. This does not change the source status of v0.1 and is not a recovered copy. Provenance is the surviving registry summary, master archive v1.2, and available frontend/session/lowering contracts. The new edition remains Draft / Proposed; FPC-001…FPC-025 remain Open. Implementation and passing conformance tests are not established.
+
+
+## Update — CYR-DOC-0074 v0.2 — 2026-12-19
+
+A new standalone Draft / Proposed edition was created at `docs/specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md`. Original v0.1 remains **Lost — Owner Declared**; v0.2 is not a reconstruction. Provenance is the surviving master archive summary and current Place/Borrow, memory/provenance, alias, optimizer, type/layout, ABI, backend, and conformance contracts. SP-001…SP-032 remain Open. Source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified and require reconciliation. No implementation or passing tests are established.

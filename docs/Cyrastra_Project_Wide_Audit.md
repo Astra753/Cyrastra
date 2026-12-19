@@ -467,3 +467,12 @@ The repository context must preserve the exact phrase **Astra 6.3 in arena ai**.
 | SP-AUD-08: Define conformance and failure model | P0 | CYR-DOC-0087; all prior tasks | Positive/negative tests cover semantic equivalence, ABI legality, invalid evidence, fallback, and invalidation |
 
 **Do not begin normative strategy selection until SP-AUD-01…04 have been reconciled.** The new v0.2 may record unresolved choices as Open; it must not silently decide them from archive summaries.
+
+
+## 2026-12-19 — CYR-DOC-0074 v0.2 Smart Passing Formal Semantics
+
+Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md`. Original v0.1 remains Lost — Owner Declared; the new document is not a reconstruction. The draft formalizes Semantic Passing versus Physical Passing, authority boundaries, preservation of ownership/Copy/Move/Borrow/lifetime/alias/Drop/evaluation semantics, Copy/Move Elision constraints, evidence and escape analysis, conceptual Physical Passing Plan, compiler-owned validation, ABI/layout/backend restrictions, invalidation, FFI/async/exception boundaries, and conformance requirements. SP-001…SP-032 remain Open.
+
+Provisional cross-review against archive summaries and CYR-DOC-0083/0087/0090/0092/0093/0094/0095/0096 found no direct contradiction in available material. This is not a complete compatibility proof: source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified. The accepted separate-package architecture does not prove a package implementation exists. No PPP schema, compiler validator, executable corpus, or passing tests are established.
+
+**Recovery progress:** 15/17 core documents drafted; only Self-Hosting & Compiler Bootstrap and Async I/O & Event Loop remain in the core recovery denominator.

@@ -318,7 +318,7 @@ The draft defines compiler process/context/session boundaries, snapshot and iden
 
 **Wave B status:** CYR-DOC-0093, CYR-DOC-0092, CYR-DOC-0085, CYR-DOC-0086, and CYR-DOC-0087 are drafted. The next planned core recovery document is CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics, a cross-cutting contract depending on Place/Borrow, memory/pointer, alias, optimizer, type/layout, ABI, and code-generation specifications.
 
-**Recovery progress:** 14 of 17 planned core recovery documents are complete; 3 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
+**Recovery progress:** 15 of 17 planned core recovery documents are drafted; 2 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
 
 ## Recovery progress — 2026-12-19: CYR-DOC-0087 v0.2
 
@@ -365,3 +365,10 @@ Created [CYR-DOC-0087 v0.2 — Frontend Pipeline Conformance & Verification](spe
 | SP-AUD-08: Define conformance and failure model | P0 | CYR-DOC-0087; all prior tasks | Positive/negative tests cover semantic equivalence, ABI legality, invalid evidence, fallback, and invalidation |
 
 **Do not begin normative strategy selection until SP-AUD-01…04 have been reconciled.** The new v0.2 may record unresolved choices as Open; it must not silently decide them from archive summaries.
+
+
+## Recovery progress — 2026-12-19: CYR-DOC-0074 v0.2
+
+Created [CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics](specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines the Semantic Passing / Physical Passing boundary, authority ownership, semantic-preservation invariants, Copy/Move Elision constraints, evidence and escape-analysis requirements, conceptual Physical Passing Plan, compiler-owned validation, ABI/layout/backend constraints, invalidation, FFI/async/exception boundaries, and conformance requirements. SP-001…SP-032 remain Open. Provisional review against archive summaries and CYR-DOC-0083/0087/0090/0092/0093/0094/0095/0096 found no direct contradiction in available material. Source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified; full reconciliation, package/API decisions, implementation, and executable tests remain outstanding.
+
+**Recovery progress:** 15 of 17 planned core recovery documents are drafted; 2 remain: Self-Hosting & Compiler Bootstrap (new edition) and Async I/O & Event Loop (new edition).

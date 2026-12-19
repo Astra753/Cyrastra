@@ -295,3 +295,12 @@ The project-level architecture for Smart Passing as a separate internal system p
 ## 2026-12-19 — Smart Passing pre-authoring audit
 
 Completed a preliminary dependency/authority audit and task map for CYR-DOC-0074 v0.2. Confirmed boundaries: Smart Passing selects physical passing only; ownership/Copy/Move/Borrow/Drop remain language/compiler semantics; Place/Borrow, memory provenance, alias evidence, type layout, ABI, optimizer, and backend each retain separate authority. Risks include Copy Elision versus observable Copy/Drop semantics, indirect passing versus provenance/lifetime, stale alias/escape evidence, ABI/backend legalization, FFI, async/cancellation, and cleanup. SP-AUD-01…SP-AUD-08 are tracked in the Specification Recovery Plan. Older source-level documents 0027/0050/0051/0075/0076/0043 require source reconciliation; no final Smart Passing strategy has been selected.
+
+
+## 2026-12-19 — CYR-DOC-0074 v0.2 created
+
+Created a new Draft / Proposed edition of CYR-DOC-0074, Smart Passing Formal Semantics. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The new edition formalizes Semantic Passing versus Physical Passing, authority boundaries, semantic preservation for ownership/Copy/Move/Borrow/lifetime/alias/Drop/evaluation, Copy/Move Elision constraints, evidence and escape-analysis requirements, a conceptual Physical Passing Plan, compiler-owned validation, ABI/layout/backend constraints, fallback and invalidation, FFI/async/exception boundaries, and conformance obligations. SP-001…SP-032 remain Open.
+
+Provisional cross-review against the surviving master archive and CYR-DOC-0083/0087/0090/0092/0093/0094/0095/0096 found no direct contradiction in available material. This is not a full compatibility proof: source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified. The accepted Smart Passing separate-package architecture does not establish a package codebase or implementation. No PPP schema, compiler validator, executable test corpus, or passing tests are claimed.
+
+Core recovery progress is now 15/17. The remaining two core documents are Self-Hosting & Compiler Bootstrap and Async I/O & Event Loop.
