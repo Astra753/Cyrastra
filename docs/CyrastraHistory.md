@@ -304,3 +304,8 @@ Created a new Draft / Proposed edition of CYR-DOC-0074, Smart Passing Formal Sem
 Provisional cross-review against the surviving master archive and CYR-DOC-0083/0087/0090/0092/0093/0094/0095/0096 found no direct contradiction in available material. This is not a full compatibility proof: source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified. The accepted Smart Passing separate-package architecture does not establish a package codebase or implementation. No PPP schema, compiler validator, executable test corpus, or passing tests are claimed.
 
 Core recovery progress is now 15/17. The remaining two core documents are Self-Hosting & Compiler Bootstrap and Async I/O & Event Loop.
+
+
+## 2026-12-19 — Audit of the final two recovery documents
+
+Completed a preliminary dependency/authority audit and task map for Self-Hosting & Compiler Bootstrap and Async I/O & Event Loop. Only short archive summaries survive for both original v0.1 documents; neither full original is available. Self-Hosting is ordered first: define Stage 0/1/2 boundaries, compiler/IR compatibility, build graph and reproducibility, toolchain identity, bootstrap trust/comparison, provenance and stage promotion. Stage 0 implementation language remains Open; compiler bootstrap is distinct from runtime process bootstrap. Async I/O follows: keep Event Loop distinct from Scheduler, Executor, ThreadPool and compiler/build task scheduling; reconcile Task lifecycle, suspension, Pin, cancellation, cleanup, blocking I/O, fairness, backpressure, shutdown and platform backend contracts. Detailed tasks SH-AUD-01…07 and AIO-AUD-01…07 are recorded in the Recovery Plan. Source-level runtime/build/toolchain records remain Unverified or Partial / Missing; no implementation is established.

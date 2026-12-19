@@ -420,3 +420,14 @@ SP-AUD-01…SP-AUD-08 были использованы как карта пре
 SP-001…SP-032 остаются Open. Исходные CYR-DOC-0027/0050/0051/0075/0076/0043 имеют статус Unverified и требуют сверки; пакетная архитектура Smart Passing принята, но наличие реализации не подтверждено.
 
 **Осталось:** Self-Hosting & Compiler Bootstrap и Async I/O & Event Loop. Следующий шаг — не начинать их автоматически: сначала провести общий аудит оставшихся зависимостей и источников.
+
+
+## 12. Следующий блок — Self-Hosting & Compiler Bootstrap и Async I/O — аудит от 19 декабря 2026
+
+Проведён предварительный аудит двух оставшихся документов. Полные оригиналы v0.1 недоступны; в мастер-архиве сохранились только краткие summaries. Сначала готовится Self-Hosting & Compiler Bootstrap v0.2, затем Async I/O & Event Loop v0.2.
+
+**Self-Hosting:** Stage 0/1/2, toolchain identity, IR/compiler compatibility, build graph, reproducibility, bootstrap trust/comparison и stage promotion. Язык Stage 0 не выбран. Compiler bootstrap не смешивается с Runtime/Process bootstrap.
+
+**Async I/O:** Event Loop отделён от Scheduler, Executor и ThreadPool; readiness/completion abstraction остаётся открытой; Task lifecycle, cancellation, cleanup, blocking I/O, fairness, backpressure, shutdown и platform matrix требуют сверки с Runtime/Concurrency/Ownership/ABI.
+
+Подробные задачи SH-AUD-01…07 и AIO-AUD-01…07, зависимости и критерии готовности внесены в Specification Recovery Plan и Project-Wide Audit. До создания каждой новой редакции сохраняем открытые решения и не объявляем реализацию.

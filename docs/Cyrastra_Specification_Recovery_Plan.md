@@ -372,3 +372,81 @@ Created [CYR-DOC-0087 v0.2 — Frontend Pipeline Conformance & Verification](spe
 Created [CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics](specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines the Semantic Passing / Physical Passing boundary, authority ownership, semantic-preservation invariants, Copy/Move Elision constraints, evidence and escape-analysis requirements, conceptual Physical Passing Plan, compiler-owned validation, ABI/layout/backend constraints, invalidation, FFI/async/exception boundaries, and conformance requirements. SP-001…SP-032 remain Open. Provisional review against archive summaries and CYR-DOC-0083/0087/0090/0092/0093/0094/0095/0096 found no direct contradiction in available material. Source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified; full reconciliation, package/API decisions, implementation, and executable tests remain outstanding.
 
 **Recovery progress:** 15 of 17 planned core recovery documents are drafted; 2 remain: Self-Hosting & Compiler Bootstrap (new edition) and Async I/O & Event Loop (new edition).
+
+## Next recovery block audit — Self-Hosting & Compiler Bootstrap / Async I/O & Event Loop — 2026-12-19
+
+**Status:** preliminary dependency and authority audit completed. Both independent v0.1 originals are owner-declared lost; only short summaries survive in master archive v1.2 Part II. This audit is sufficient to define the authoring order and task map, but not to claim full source verification or implementation readiness.
+
+### A. Source evidence and current status
+
+- Self-Hosting & Compiler Bootstrap v0.1: only Stage 0/1/2 summary survives. Stage 0 is an external-language/toolchain compiler; Stage 1 is a Cyrastra compiler built by Stage 0; Stage 2 can rebuild itself and is checked through bootstrap comparison and reproducible tests. The Stage 0 implementation language is explicitly Open.
+- Async I/O & Event Loop v0.1: only a short architecture summary survives. Event Loop is separate from Scheduler; async I/O does not imply a new OS thread; async functions are represented through Task<T>; I/O readiness/completion and execution of runnable tasks are separated by interfaces; platform backends must not leak into language semantics.
+- Neither original full specification is available. New editions must be labelled new editions, not recovered originals.
+
+### B. Self-Hosting & Compiler Bootstrap — authority map
+
+1. **Compiler semantics and pipeline:** CYR-DOC-0085/0088 define frontend stages and lowering boundaries; CYR-DOC-0089–0096 define IR, memory, CFG, optimizer, alias, layout, ABI and backend contracts. Bootstrap must consume these contracts, not redefine them.
+2. **Build orchestration and reproducibility:** CYR-DOC-0064/0065 own build task graphs, fingerprints, cache and reproducibility policy. The bootstrap specification owns the compiler-specific stage chain and its verification gates, not a second general build system.
+3. **Toolchain and platform:** CYR-DOC-0066/0067 own toolchain discovery/versioning, LLVM/linker/SDK/sysroot and cross-compilation context. Stage outputs must record exact toolchain identity.
+4. **Artifact and startup boundary:** CYR-DOC-0097/0098 and CYR-DOC-0044 own linking, executable metadata, program entry, and runtime/process bootstrap. Compiler bootstrap is not runtime startup; these boundaries must remain separate.
+5. **Session and provenance:** CYR-DOC-0086 owns compilation snapshot/session identity; bootstrap artifacts and comparisons must bind to source revision, target, configuration, dependencies, and compiler/toolchain versions.
+6. **LLVM:** LLVM is the selected first backend, but its version, packaging, stage-0 dependency, and bootstrap availability are not fixed by the surviving summary.
+
+#### Risks / unresolved points
+
+- Do not select the Stage 0 language without an explicit decision; do not assume the initial compiler is written in Cyrastra.
+- Stage 0, Stage 1 and Stage 2 must have explicit capability boundaries and accepted source-language subsets; no circular dependency may be hidden in the build graph.
+- Bootstrap comparison must distinguish semantic/compiler-output equivalence from byte-for-byte artifact reproducibility.
+- Compiler versioning, IR format compatibility, generated sources, LLVM/linker/SDK identity, and host/target separation must be part of provenance.
+- A successful self-rebuild is not by itself proof of correctness or trustworthiness; independent tests and a defined trust root are required.
+- Bootstrap trust model, independent rebuild strategy, artifact attestation, stage promotion gates, and rollback policy remain Open.
+
+#### Ordered task map
+
+| Task | Priority | Dependencies | Readiness criterion |
+|---|---|---|---|
+| SH-AUD-01: Define Stage 0/1/2 capability and responsibility boundaries | P0 | surviving Stage 0/1/2 summary; CYR-DOC-0085/0088 | Each stage has explicit input/output, compiler role, and allowed source subset; no circular build dependency |
+| SH-AUD-02: Reconcile compiler pipeline and IR compatibility | P0 | CYR-DOC-0085/0088/0089/0096 | Stage artifacts bind to a defined compiler/IR contract and compatibility policy |
+| SH-AUD-03: Reconcile build graph, cache and reproducibility | P0 | CYR-DOC-0064/0065; CYR-DOC-0086 | Declared inputs, toolchain identity, fingerprints, clean/incremental behavior and reproducibility levels are explicit |
+| SH-AUD-04: Reconcile toolchain/LLVM/platform dependencies | P0 | CYR-DOC-0066/0067/0096 | Host/target roles and LLVM/linker/SDK versions are recorded; Stage 0 language remains a decision, not an assumption |
+| SH-AUD-05: Define bootstrap trust and comparison model | P0 | SH-AUD-01…04 | Trust root, independent test evidence, comparison scope, and failure handling are explicit |
+| SH-AUD-06: Define versioning, artifact provenance and stage promotion | P1 | SH-AUD-01…05; CYR-DOC-0097/0098 | Every stage artifact can be traced and accepted/rejected reproducibly |
+| SH-AUD-07: Define bootstrap conformance gates and recovery | P1 | CYR-DOC-0087; SH-AUD-01…06 | Each stage has executable positive/negative gates and documented rollback/rebuild path |
+
+**Authoring order:** create Self-Hosting & Compiler Bootstrap v0.2 first. Keep Stage 0 language, trust-root details, compiler/IR compatibility policy, and exact comparison method Open until owner decisions and source reconciliation support them. Do not merge this with runtime process bootstrap.
+
+### C. Async I/O & Event Loop — authority map
+
+1. **Language async/control-flow meaning:** CYR-DOC-0026 owns async/await and source control-flow semantics; CYR-DOC-0027 and CYR-DOC-0083 own borrow/lifetime/Drop and suspension safety.
+2. **Task lifecycle and structured concurrency:** CYR-DOC-0039 and CYR-DOC-0042 own Task/TaskGroup/runtime API integration; CYR-DOC-0041 owns Runtime lifecycle; CYR-DOC-0040 owns Scheduler/executor/threading. Their source originals are Unverified.
+3. **Event Loop vs Scheduler:** Event Loop owns I/O readiness/completion observation and dispatch of I/O events; Scheduler owns selection/dispatch of runnable Tasks; Executors perform task execution. This is a proposed authority separation consistent with the surviving summary, not a finalized API.
+4. **I/O platform abstraction:** CYR-DOC-0067 owns SDK/platform providers; the async I/O document may define a portable backend interface but cannot hardcode one OS mechanism as language semantics.
+5. **IR/ABI/lowering:** CYR-DOC-0088/0091/0095/0096 own suspension metadata preservation, CFG relations, call ABI and backend lowering. They explicitly leave state-machine, cancellation, and platform-specific details Open.
+6. **Process startup/shutdown:** CYR-DOC-0044/0098 own runtime startup and shutdown. Event Loop lifecycle must integrate without duplicating the process bootstrap contract.
+
+#### Risks / unresolved points
+
+- Keep Event Loop, Scheduler, Executor, ThreadPool, and compiler/build task scheduler distinct.
+- Do not choose readiness-based or completion-based I/O globally until the backend abstraction and platform matrix are reviewed.
+- Cancellation semantics, safe points, cleanup, TaskGroup propagation, shutdown drain/cancel policy, and panic/unwind remain unresolved.
+- Blocking I/O offload, fairness, backpressure, timer integration, error delivery, callback lifetime, and FFI integration need explicit owners.
+- Async suspension, Pinning, self-referential state, Send/Sync, and Drop require source-level ownership/runtime reconciliation.
+- No one-OS-thread-per-async-task assumption is permitted; exact executor/thread-pool policy remains Open.
+
+#### Ordered task map
+
+| Task | Priority | Dependencies | Readiness criterion |
+|---|---|---|---|
+| AIO-AUD-01: Reconcile Task/Thread/Scheduler/Executor terminology | P0 | CYR-DOC-0039/0040/0041/0042 | Each subsystem has a non-overlapping responsibility and lifecycle |
+| AIO-AUD-02: Reconcile async suspension and ownership safety | P0 | CYR-DOC-0026/0027; CYR-DOC-0083/0088/0091 | Live values, borrows, Pin, Drop, cancellation and CFG facts have explicit owners |
+| AIO-AUD-03: Define Event Loop I/O abstraction boundary | P0 | surviving archive summary; CYR-DOC-0067 | Readiness/completion backends can be represented without leaking platform details into language semantics |
+| AIO-AUD-04: Reconcile cancellation, cleanup and shutdown | P0 | CYR-DOC-0039/0041/0044/0098 | Task, Event Loop, Runtime and process shutdown contracts compose without double ownership |
+| AIO-AUD-05: Define blocking I/O and backpressure integration | P1 | CYR-DOC-0038/0040/0042 | Blocking offload, queue bounds, fairness and overload behavior have explicit policy owners |
+| AIO-AUD-06: Reconcile ABI/backend/platform contracts | P1 | CYR-DOC-0043/0067/0095/0096 | Backend capabilities and FFI/runtime ABI are explicit per platform |
+| AIO-AUD-07: Define conformance/platform matrix | P1 | CYR-DOC-0087; AIO-AUD-01…06 | Tests cover event delivery, task scheduling separation, cancellation, cleanup, fairness and platform differences |
+
+**Authoring order:** Async I/O & Event Loop follows the Self-Hosting draft. Do not select a concrete readiness/completion strategy, cancellation policy, or thread-pool topology from the summary alone.
+
+### D. Source verification limitations
+
+The registry/source matrix marks CYR-DOC-0039/0040/0041/0042/0044/0064/0065/0066/0067/0098 as Unverified or summary-only; CYR-DOC-0028/0030/0033/0034 as Partial / Missing. CYR-DOC-0083/0088/0091/0095/0096 are new Draft / Proposed editions and preserve unresolved async/runtime/ABI contracts. Full original source reconciliation remains required. No runtime, event loop, scheduler, compiler bootstrap, or self-hosting implementation is established by these documents.
