@@ -335,4 +335,4 @@ These counts describe source disposition, not design approval or implementation 
 - [ ] Resolve target data-layout environment, primitive/type equality rules, aggregate/variant representation, ZST/DST semantics, and layout cache invalidation.
 - [ ] Reconcile with source Type Semantics/Type Layout, CYR-DOC-0092/0093/0095/0096; add executable verifier and cross-target layout conformance tests.
 
-**Recovery-plan orientation:** 6 of 17 planned core recovery documents are complete through CYR-DOC-0094? No — CYR-DOC-0094 is the seventh completed document in the plan after this commit; 10 remain. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
+**Recovery-plan orientation:** 7 of 17 planned core recovery documents are complete; 10 remain. CYR-DOC-0094 is the seventh completed document in the plan. Three archive-derived documents CYR-DOC-0102–0104 are tracked separately and are not included in the 17-document denominator.
