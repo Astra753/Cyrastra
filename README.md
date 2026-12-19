@@ -39,6 +39,7 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
 - [Development Roadmap](docs/RoadmapCyrastra.md)
 - [Smart Passing Architecture Audit](docs/Smart_Passing_Architecture_Audit.md)
+- [Smart Passing Technical Register](docs/Smart_Passing_Technical_Register.md)
 
 ## License
 
