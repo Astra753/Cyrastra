@@ -50,3 +50,6 @@ CYR-DOC-0083 v0.2 has a provisional cross-spec review recorded in §18. No direc
 
 
 - [CYR-DOC-0093 — IR Alias Analysis & Memory Dependence v0.2](CYR-DOC-0093_IR_Alias_Analysis_Memory_Dependence_v0.2.md) — new edition from surviving registry and IR/memory integration constraints; v0.1 owner-declared lost; Draft / Proposed. ALIAS-001…ALIAS-028 remain Open; cross-spec review is provisional.
+
+
+- [CYR-DOC-0092 — IR Optimization Framework & Pass Manager v0.2](CYR-DOC-0092_IR_Optimization_Framework_Pass_Manager_v0.2.md) — new edition from surviving registry summary and current IR integration contracts; v0.1 owner-declared lost; Draft / Proposed. OPT-001…OPT-030 remain Open; cross-spec review is provisional.
