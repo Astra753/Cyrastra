@@ -309,3 +309,12 @@ These counts describe source disposition, not design approval or implementation 
 - Defined proposed SSA/value/block-argument/instruction/terminator/effect boundaries and structural verifier requirements.
 - IR-001…IR-018 remain Open; no implementation or test completion is claimed.
 - Next dependency-sensitive contract: **CYR-DOC-0090 — IR Memory, Addressing & Pointer Semantics**.
+
+
+### Documentation recovery — CYR-DOC-0090 (2026-12-19)
+- [x] Create new Draft / Proposed edition of CYR-DOC-0090 v0.2; preserve v0.1 as Lost — Owner Declared.
+- [x] Register provenance, scope, authority boundaries, and MEM-001…MEM-024 Open decisions.
+- [x] Record provisional cross-spec review against CYR-DOC-0083, 0084, 0088 and 0089.
+- [ ] Resolve memory-object identity, pointer provenance, access semantics, alias evidence, and transformation invalidation.
+- [ ] Reconcile with CYR-DOC-0050/0051, CYR-DOC-0091…0096, Type Layout, ABI, and runtime contracts.
+- [ ] Define verifier rules and executable conformance tests.
