@@ -130,7 +130,7 @@
 | CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0094 | 94 | [Cyrastra IR Type System & Layout Semantics Specification v0.2](specifications/CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md) (new edition; v0.1 lost) | 94121 | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving registry and integration summaries | Draft / Proposed | Not established |
-| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Specification | Lost — Owner Declared | Not established | Not established |
+| CYR-DOC-0095 | 95 | [Cyrastra IR Calling Convention & Function ABI Specification v0.2](specifications/CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md) (new edition; v0.1 lost) | 94122 | Specification | Lost — Owner Declared (v0.1); v0.2 authored from surviving registry and integration summaries | Draft / Proposed | Not established |
 | CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Specification | Lost — Owner Declared | Not established | Not established |
 | CYR-DOC-0097 | 97 | Cyrastra Linker, Symbol Resolution & Binary Linking Specification v0.1 | 94101 | Specification | Unverified | Not established | Not established |
 | CYR-DOC-0098 | 98 | Cyrastra Executable Format, Runtime Bootstrap & Program Startup Specification v0.1 | 94102 | Specification | Unverified | Not established | Not established |
