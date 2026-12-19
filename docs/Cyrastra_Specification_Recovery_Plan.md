@@ -318,7 +318,7 @@ The draft defines compiler process/context/session boundaries, snapshot and iden
 
 **Wave B status:** CYR-DOC-0093, CYR-DOC-0092, CYR-DOC-0085, CYR-DOC-0086, and CYR-DOC-0087 are drafted. The next planned core recovery document is CYR-DOC-0074 v0.2 — Smart Passing Formal Semantics, a cross-cutting contract depending on Place/Borrow, memory/pointer, alias, optimizer, type/layout, ABI, and code-generation specifications.
 
-**Recovery progress:** 16 of 17 planned core recovery documents are drafted; 1 remains. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
+**Recovery progress:** 14 of 17 planned core recovery documents are drafted; 3 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents.
 
 ## Recovery progress — 2026-12-19: CYR-DOC-0087 v0.2
 
@@ -456,7 +456,7 @@ The registry/source matrix marks CYR-DOC-0039/0040/0041/0042/0044/0064/0065/0066
 
 Created [CYR-DOC-0105 v0.2 — Self-Hosting & Compiler Bootstrap](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Stage 0/1/2 responsibilities, host/target separation, bootstrap dependency graph, language-subset gates, IR/toolchain provenance, reproducibility and stage comparison, bootstrap trust, promotion gates, recovery, and separation from runtime process startup. SH-001…SH-024 remain Open. Provisional review against available 0085/0086/0088/0089/0096 and registry summaries found no direct contradiction; source-level build/toolchain/runtime dependencies remain Unverified. No compiler stage or bootstrap chain is implemented or claimed.
 
-**Recovery progress:** 17 of 17 planned core recovery documents are drafted. CYR-DOC-0102–0106 remain separately tracked archive-derived/new-edition documents as appropriate.
+**Recovery progress:** 16 of 17 planned core recovery documents are drafted; 1 remains. CYR-DOC-0102–0104 remain separately tracked archive-derived documents; CYR-DOC-0105–0106 are new editions within the 17-document recovery denominator.
 
 
 ## Recovery progress — 2026-12-19: CYR-DOC-0106 v0.2

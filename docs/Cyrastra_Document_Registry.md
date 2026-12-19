@@ -1,15 +1,15 @@
 # Cyrastra — реестр документов
 
 **Целевая ветка:** `develop`  
-**Источник:** исходная таблица `docs/Cyrastra_Final_Documents.md` (101 запись); три archive-derived specification records добавлены после отдельной проверки разделов §16, §22 и §24.  
+**Источник:** исходная таблица `docs/Cyrastra_Final_Documents.md` (101 запись); три archive-derived specifications (CYR-DOC-0102–0104) и две новые редакции summary-only originals (CYR-DOC-0105–0106) добавлены с отдельной provenance.  
 **Назначение:** единая идентификация документов и раздельный учёт происхождения, статуса проектирования и реализации.
 
 > Это рабочий реестр, построенный по таблице архива. Наличие записи не доказывает, что полный оригинал доступен, решение принято или функциональность реализована.
 
 ## Сводка
 
-- Записей в реестре: **104** (101 исходных записей + 3 archive-derived standalone specifications).
-- Canonical ID назначены последовательно: `CYR-DOC-0001`–`CYR-DOC-0104`.
+- Записей в реестре: **106** (101 исходная запись + 3 archive-derived specifications + 2 новые recovery editions).
+- Canonical ID назначены последовательно: `CYR-DOC-0001`–`CYR-DOC-0106`.
 - Legacy ID сохранены без изменения.
 - 3 группы повторяющихся Legacy ID обнаружены.
 - Статус реализации для всех записей: **Not established** — исходный реестр сам по себе не подтверждает реализацию или тестирование.
@@ -28,7 +28,7 @@
 
 Допустимые статусы источника и процедура создания новых редакций определены в [Documentation Continuity Policy](Cyrastra_Documentation_Continuity_Policy.md).
 
-По решению владельца от 2026-12-19 статус `Lost — Owner Declared` применяется к недоступным оригиналам `CYR-DOC-0074 v0.1` и `CYR-DOC-0083–0096`. Самостоятельные оригиналы Self-Hosting & Compiler Bootstrap v0.1 и Async I/O & Event Loop v0.1, а также недоступные исторические DOCX snapshots v0.1–v1.1 фиксируются в Source Verification Matrix и History. Этот статус не следует автоматически распространять на все записи со значениями Unverified или Partial / Missing.
+По решению владельца от 2026-12-19 статус `Lost — Owner Declared` применяется к недоступным оригиналам `CYR-DOC-0074 v0.1` и `CYR-DOC-0083–0096`. Самостоятельные оригиналы Self-Hosting & Compiler Bootstrap v0.1 и Async I/O & Event Loop v0.1 также считаются утраченными; их новые редакции зарегистрированы как CYR-DOC-0105 и CYR-DOC-0106. Недоступные исторические DOCX snapshots v0.1–v1.1 фиксируются в Source Verification Matrix и History. Этот статус не следует автоматически распространять на все записи со значениями Unverified или Partial / Missing.
 
 Новая редакция не заменяет историческую запись: сохраняются исходный Canonical ID, версия, Legacy ID и provenance; новая версия явно помечается как новая редакция, а не восстановленный оригинал.
 
