@@ -23,6 +23,8 @@
 
 Важно: это решение не переводит автоматически все 101 записи реестра в Lost. Для остальных записей Source Verification сохраняет фактический статус до отдельного решения по конкретному источнику.
 
+Политика ведения и восстановления документации: [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md).
+
 ## Матрица 101 записи
 
 | Canonical ID | № | Документ | Legacy ID | Source status в Registry | Доступное свидетельство на 2026-12-19 |
@@ -110,19 +112,19 @@
 | CYR-DOC-0081 | 81 | Cyrastra Trait Composition & Supertrait Semantics Specification v0.1 | 59382 | Unverified | Мастер-документ §20: подробный Trait Composition / Supertrait текст |
 | CYR-DOC-0082 | 82 | Cyrastra Trait Implementation & Coherence Rules Specification v0.1 | 73825 | Unverified | Мастер-документ §18: подробный Trait Coherence текст |
 | CYR-DOC-0083 | 83 | Cyrastra Place Model & Borrow Checking IR Contract Specification v0.1 | 94110 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
-| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
-| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал не найден |
+| CYR-DOC-0084 | 84 | Cyrastra Typed AST & Frontend Intermediate Representation Specification v0.1 | 94111 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0085 | 85 | Cyrastra Frontend Pass Manager & Semantic Pipeline Specification v0.1 | 94112 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0086 | 86 | Cyrastra Compiler Context, Compilation Session & Multi-Project Compilation Specification v0.1 | 94113 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0087 | 87 | Cyrastra Frontend Pipeline Conformance & Verification Specification v0.1 | 94114 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0088 | 88 | Cyrastra Frontend–IR Boundary & Lowering Contract Specification v0.1 | 94115 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0089 | 89 | Cyrastra IR Core Instruction Set & Value Model Specification v0.1 | 94116 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0090 | 90 | Cyrastra IR Memory, Addressing & Pointer Semantics Specification v0.1 | 94117 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0091 | 91 | Cyrastra IR Control Flow Graph & Dominance Analysis Specification v0.1 | 94118 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0092 | 92 | Cyrastra IR Optimization Framework & Pass Manager Specification v0.1 | 94119 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0093 | 93 | Cyrastra IR Alias Analysis & Memory Dependence Specification v0.1 | 94120 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0094 | 94 | Cyrastra IR Type System & Layout Semantics Specification v0.1 | 94121 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0095 | 95 | Cyrastra IR Calling Convention & Function ABI Specification v0.1 | 94122 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
+| CYR-DOC-0096 | 96 | Cyrastra IR Instruction Selection & Machine Code Generation Specification v0.1 | 94123 | Lost — Owner Declared | DOCX/архив §39: только реестровое резюме; оригинал признан утраченным владельцем проекта |
 | CYR-DOC-0097 | 97 | Cyrastra Linker, Symbol Resolution & Binary Linking Specification v0.1 | 94101 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §40; отдельный оригинал не подтверждён |
 | CYR-DOC-0098 | 98 | Cyrastra Executable Format, Runtime Bootstrap & Program Startup Specification v0.1 | 94102 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §41; отдельный оригинал не подтверждён |
 | CYR-DOC-0099 | 99 | Cyrastra Binary Format & Artifact Metadata Specification v0.1 | 94103 | Unverified | Мастер-DOCX и Markdown-архив: полный текст draft-раздела §42; отдельный оригинал не подтверждён |
