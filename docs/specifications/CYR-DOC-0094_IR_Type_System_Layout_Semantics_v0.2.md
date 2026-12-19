@@ -338,9 +338,9 @@ All decisions below remain Open:
 
 ## 21. Required follow-up
 
-1. Author CYR-DOC-0095 and define ABI classification against this logical type/layout contract.
-2. Author CYR-DOC-0096 and define target legalization/codegen consumption of layout facts.
-3. Author CYR-DOC-0092/0093 to specify analysis preservation, alias facts, and cache invalidation.
+1. Reconcile ABI classification in the existing CYR-DOC-0095 v0.2 draft against this logical type/layout contract.
+2. Reconcile target legalization/codegen consumption of layout facts with the existing CYR-DOC-0096 v0.2 draft.
+3. Reconcile analysis preservation, alias facts, and cache invalidation with the existing CYR-DOC-0092/0093 v0.2 drafts.
 4. Reconcile this draft with the full source-level Type Semantics and Type Layout specifications when their provenance review is complete.
 5. Convert Open decisions into explicit owner-reviewed decisions before claiming normative stability.
 
