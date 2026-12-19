@@ -24,6 +24,14 @@
 6. `Implemented` и `Tested` требуют подтверждения реализации и тестов.
 7. Audit finding IDs (например, `AUD2-001`) не являются идентификаторами документов.
 
+## Source status: Lost — Owner Declared
+
+Допустимые статусы источника и процедура создания новых редакций определены в [Documentation Continuity Policy](Cyrastra_Documentation_Continuity_Policy.md).
+
+По решению владельца от 2026-12-19 статус `Lost — Owner Declared` применяется к недоступным оригиналам `CYR-DOC-0074 v0.1` и `CYR-DOC-0083–0096`. Самостоятельные оригиналы Self-Hosting & Compiler Bootstrap v0.1 и Async I/O & Event Loop v0.1, а также недоступные исторические DOCX snapshots v0.1–v1.1 фиксируются в Source Verification Matrix и History. Этот статус не следует автоматически распространять на все записи со значениями Unverified или Partial / Missing.
+
+Новая редакция не заменяет историческую запись: сохраняются исходный Canonical ID, версия, Legacy ID и provenance; новая версия явно помечается как новая редакция, а не восстановленный оригинал.
+
 ## Основной реестр
 
 | Canonical ID | № источника | Документ | Legacy ID | Type | Source verification | Design status | Implementation status |
