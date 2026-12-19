@@ -375,3 +375,8 @@ A new edition of CYR-DOC-0090, IR Memory, Addressing & Pointer Semantics, has be
 - MEM-001…MEM-024 remain Open. Atomic/volatile/fence semantics are deliberately left unresolved.
 - Review against CYR-DOC-0083, 0084, 0088 and 0089 found no direct contradiction in available material. This is provisional consistency only; full dependent specifications and implementation evidence remain unavailable.
 - Registry, Source Verification Matrix, Recovery Plan, and specification index were updated. The project-wide audit remains open.
+
+
+## Recovery progress — CYR-DOC-0091 v0.2 (2026-12-19)
+
+Created [CYR-DOC-0091 v0.2 — IR Control Flow Graph & Dominance Analysis](specifications/CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md) as a new edition. The v0.1 original remains Lost — Owner Declared; this is not a reconstruction. The draft covers CFG structure, reachability, dominance, post-dominance, loops, exceptional/cleanup/suspension flow, verifier obligations, and invalidation. CFG-001…CFG-022 remain Open. Cross-spec review against CYR-DOC-0083, 0084, 0088, 0089 and 0090 is provisional; no direct contradiction was found in the available material. No implementation or passing tests are claimed.
