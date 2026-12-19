@@ -246,3 +246,14 @@ Canonical Registry / ADR
 - [ ] Add a documentation release snapshot/tag after each reviewed milestone.
 
 The governing procedure is [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md). Do not mark the project-wide audit complete until source disposition and cross-document consistency checks are complete.
+
+
+### Archive-derived generic specifications (2026-12-19)
+
+- [x] Inspect master archive sections 16, 22 and 24.
+- [x] Preserve their complete Draft / Proposed text as standalone files CYR-DOC-0102–0104 with explicit provenance.
+- [x] Register the new Canonical IDs and update the Source Verification Matrix.
+- [ ] Reconcile Generic Constraints with Grammar, Type Inference, Trait Resolution and Coherence.
+- [ ] Reconcile GAT with Trait Objects, Ownership/Lifetimes and projection normalization.
+- [ ] Reconcile Generic Functions/Monomorphization with ABI, incremental compilation and code generation.
+- [ ] Define conformance tests and explicit acceptance decisions for all three specifications.
