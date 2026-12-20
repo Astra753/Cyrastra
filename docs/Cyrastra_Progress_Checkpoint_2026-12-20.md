@@ -393,3 +393,12 @@ Created [Language, Memory & IR Authority Reconciliation Audit](Cyrastra_Language
 The audit separates source-semantic authority candidates, representation contracts, target/ABI contracts and evidence producers/consumers. It records AUTH-01…07 boundaries and AUTH-P0-01…06 reconciliation tasks. Key distinctions: Ownership vs Place representation; source Memory/Provenance vs IR pointer evidence; Unsafe obligations vs verifier checks; source Type Layout vs IR layout environment; Smart Passing vs ABI classification; Type Semantics vs generic drafts; and GC reachability vs borrow validity/provenance/address stability.
 
 No new language semantics, pointer provenance model, GC algorithm, Pin policy, layout rule, trait coherence policy or target ABI was selected. Source records 0027, 0050, 0051, 0076 and 0075 remain unverified; proposed editions remain Draft / Proposed. This audit is an authority-boundary analysis, not normative approval.
+
+
+## 23. Type System, Generics, Traits & Grammar reconciliation (2026-12-20)
+
+Created [Type System, Generics, Traits & Grammar Reconciliation Audit](Cyrastra_Type_Generics_Traits_Grammar_Reconciliation_Audit_2026-12-20.md). Inspected master archive overview sections 3–6 and proposal sections 16, 18, 20, 22 and 24, Registry/Source Matrix entries 0002, 0003, 0025, 0072, 0073, 0080–0082, and standalone archive-derived 0102–0104.
+
+The audit records source/evidence limits and a responsibility/dependency matrix. Key open boundaries: type equality vs projection equality; constraint solving vs trait selection vs coherence; generic syntax vs grammar; Orphan/overlap/blanket/specialization policy; supertrait/default-method composition; GAT object safety; monomorphization identity and cache invalidation. It adds LANG-GEN-01…09 with exit evidence and identifies a conservative possible first generic subset as a recommendation only, not an accepted Cyrastra design.
+
+Source records 0002/0003/0025/0072/0073/0080–0082 remain Unverified. 0102–0104 remain archive-derived Draft / Proposed. No type equality, inference algorithm, coherence policy, GAT support, specialization or generic ABI was approved by this audit.
