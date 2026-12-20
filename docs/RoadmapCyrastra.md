@@ -1,6 +1,6 @@
 # RoadmapCyrastra.md
 
-**Срез:** 19 декабря 2026  
+**Срез:** 20 декабря 2026  
 **Текущая стадия:** архитектурная спецификация и консолидация; переход к закрытию ядра ещё не завершён.  
 **Главный принцип:** сначала закрыть противоречия в ядре языка и контрактах компилятора, затем реализовывать минимальный vertical slice; не расширять периферию раньше времени.
 
@@ -95,7 +95,7 @@ Cyrastra
 | ID | Задача | Зависимости | Критерий готовности |
 |---|---|---|---|
 | P0-01 | Канонический реестр документов, ID, версий и статусов | Все существующие документы | **Первичная инвентаризация исходного корпуса выполнена:** 101 исходная запись; с archive-derived и новыми редакциями текущий реестр содержит 106 Canonical ID. Три группы Legacy ID коллизий классифицированы. Полная сверка оригиналов не завершена. |
-| P0-01B | Source Verification всех 101 записей | Реестр; доступ к полным оригиналам | Для каждой записи проверен полный исходник, версия, полнота и происхождение; пропуски и расхождения зафиксированы. До завершения не считать краткие описания полными спецификациями. |
+| P0-01B | Source Verification исходных 101 записей и provenance дополнительных 5 Canonical ID | Реестр; доступ к полным оригиналам | Для 101 исходной записи и пяти дополнительных Canonical ID зафиксированы источник, полнота и provenance; остающиеся Unverified / Partial / Missing / Lost не повышаются без доказательств. Текущая матрица содержит 106 уникальных ID. |
 | P0-02 | Grammar Completion | Lexer/Parser, generics, async, control flow | Единая грамматика; все спорные production решены; parser tests |
 | P0-03 | Core Type Semantics | Grammar, Type System, LLVM lowering | Решены aliases, overflow, conversions, Float, dynamic, tuple/Void/Never, SIMD |
 | P0-04 | Ownership & Borrow Checker | Type System, CFG, closures, async, Drop | Формальные правила move/borrow/NLL/reborrow/pinning/partial move/cancellation |
@@ -447,3 +447,62 @@ SP-001…SP-032 остаются Open. Исходные CYR-DOC-0027/0050/0051/0
 AIO-001…AIO-032 остаются Open. Исходные runtime/concurrency/FFI документы имеют статусы Unverified или Partial / Missing; реализации Event Loop или backend не заявляются.
 
 **Прогресс документационного восстановления:** 17/17 документов подготовлено. Это означает завершение чернового документирования, но не закрытие source verification, design approval или implementation.
+
+
+## 7. Сквозная последовательность и readiness gates — аудит 20 декабря 2026
+
+Этот раздел уточняет порядок работ из предыдущих таблиц. Старые приоритеты P0/P1 сохраняются как историческая task map, но для планирования реализации следует использовать последовательность и gates ниже. Статус документа, архитектурное принятие, реализация и тестовое доказательство — независимые оси.
+
+### 7.1 Source inventory snapshot
+
+По Registry и исправленной Source Verification Matrix:
+- 101 исходная запись + 5 дополнительных записей = **106 уникальных Canonical ID**;
+- 78 Unverified;
+- 8 Partial / Missing;
+- 15 Lost — Owner Declared для оригиналов (новые редакции не являются восстановлением);
+- 3 Partial — archive text available.
+
+Эти категории взаимоисключающие в текущем snapshot и дают 106. Они описывают доступность/происхождение источника, а не принятие дизайна или наличие реализации. См. [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md).
+
+### 7.2 Readiness gates
+
+| Gate | Область | Exit evidence |
+|---|---|---|
+| G0 | Source authority and governance | У каждой реализуемой семантики есть владелец, provenance, статус и список unresolved decisions; summaries не подменяют originals |
+| G1 | Minimal language subset | Зафиксированы grammar, type, trait/generic, control-flow и error semantics для выбранного подмножества; positive/negative fixtures |
+| G2 | Memory-safety subset | Ownership/borrow/Drop/unsafe/provenance границы согласованы для выбранных конструкций; verifier/conformance evidence |
+| G3 | Frontend and IR | Typed frontend, lowering, core IR, CFG и verifier имеют проверяемые invariants и diagnostic/source mapping |
+| G4 | Transformations | Optimization/alias/evidence preservation и invalidation проверяются differential/regression tests; fallback определён |
+| G5 | Target and ABI | Один начальный target profile, layout, calling convention, object format и ABI tests; LLVM остаётся backend, не семантическим авторитетом |
+| G6 | Minimal runtime executable | Entry/main, runtime bootstrap, allocation/cleanup, diagnostics, exit/shutdown и lifecycle tests для ограниченного профиля |
+| G7 | Build and artifact pipeline | cyrastra/cyrastra.toml, linker/artifact identity, cache invalidation и clean/incremental build correctness |
+| G8 | Conformance and release evidence | Повторяемая test suite, target-scoped claims, malformed-input/fuzz evidence, package validation и build provenance |
+| G9 | Bootstrap/self-hosting | Stage 0/1/2 boundaries, trusted toolchain, reproducible comparison и passing bootstrap evidence |
+
+Gate design and fixtures should be prepared before the implementation they validate. Passing a gate for one target/subset does not imply support for other targets or language features.
+
+### 7.3 Dependency-ordered implementation programme
+
+1. **Governance and source authority:** resolve source/decision ownership for the exact initial language subset. Keep Unverified and Lost records explicit; do not block bounded progress on unrelated ecosystem specifications.
+2. **Language semantics:** grammar/parser, type checking/inference, required traits/generics, control flow and diagnostics for the chosen subset.
+3. **Memory semantics:** ownership, borrowing, Drop, pointer/provenance and unsafe boundary needed by that subset; defer unsupported constructs explicitly.
+4. **Frontend/IR:** typed AST, pass/session boundaries, lowering, core IR, CFG, verifier and source provenance.
+5. **Optimization:** begin with conservative transformations; require semantic-preservation evidence and invalidation tests before enabling more aggressive passes.
+6. **Target/ABI:** choose one initial target profile and lock layout/calling convention/object format/toolchain identity.
+7. **Minimal Runtime:** define process entry, Runtime ABI boundary, startup/shutdown, basic allocation, diagnostics and deterministic cleanup before expanding concurrency/async.
+8. **Build/link:** emit and link one executable; add artifact metadata, dependency identity, incremental cache correctness and the required UX contract.
+9. **Quality/security/release:** conformance corpus, fuzzing and malformed-input validation, threat model, reproducibility and target-scoped release evidence.
+10. **Expansion:** broader concurrency/async I/O, Standard Library, FFI bridges, platforms/SDK/HAL, plugins, IDE/debugger, GUI and finally self-hosting as dependencies stabilize.
+
+### 7.4 Required build UX
+
+Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
+
+### 7.5 Explicit non-claims
+
+- 17/17 recovery drafts means drafting completion only.
+- Draft / Proposed does not mean Accepted.
+- Accepted architecture does not mean a codebase or implementation exists.
+- No compiler/runtime, passing conformance corpus, sanitizer campaign, fuzz campaign, cross-platform build or release pipeline is established by documentation alone.
+- LLVM is the selected first backend; its version/toolchain packaging and target support still require decisions/evidence.
+- Full multi-language Bridge, untrusted plugin sandbox, signing/trust-root policy and broad platform matrix remain later work.
