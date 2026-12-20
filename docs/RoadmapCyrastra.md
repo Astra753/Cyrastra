@@ -120,6 +120,7 @@ Cyrastra
 | P1-07 | Minimal allocator / ownership runtime | P0-04, P1-02 | Drop/cleanup invariants; allocator interface and tests |
 | P1-08 | Concurrency Foundation (Task / Thread / Send / Sync / atomics) | P1-02, P0-04, approved memory/runtime contracts | Task != Thread; ownership, synchronization, cancellation and shutdown contracts; conformance tests |
 | P1-09 | Async Execution, Event Loop & I/O (conditional) | P1-08, async/Pin/Drop decisions, P1-02 | Task frame, suspension, cancellation, Event Loop ownership and backend conformance; only required if async is in selected subset |
+| P1-10 | Reproducible Build & Release Provenance | P1-03/04/05, conformance evidence | Controlled repeated clean builds satisfy explicit equivalence policy; source/toolchain/dependency/artifact/test traceability is verifiable |
 
 ### P2 — экосистема после стабилизации ядра
 
