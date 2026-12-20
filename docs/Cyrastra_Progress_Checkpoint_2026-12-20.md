@@ -1,0 +1,287 @@
+# Cyrastra — Progress Checkpoint and Consolidated Audit
+
+**Дата среза:** 2026-12-20  
+**Базовый commit:** `568e9c0a61ab8a85f08455b203eedd203ff1756a`  
+**Базовая ветка:** `docs/project-wide-documentation-audit` (PR #4, открыт)  
+**Checkpoint branch:** `docs/progress-checkpoint-2026-12-20`  
+**Статус:** рабочая сводка аудита и задач; не является нормативной спецификацией языка и не закрывает design decisions.
+
+## 1. Назначение и правила интерпретации
+
+Этот документ сохраняет результаты аудита, выполненного после подготовки PR #4 и независимого технического review PR #5. Он нужен как переносимая точка продолжения работы между сессиями.
+
+Статусы необходимо различать:
+- **Documented** — положение присутствует в доступном документе/архивной сводке.
+- **Proposed / Draft** — проектное предложение, не утверждённое нормативное решение.
+- **Accepted** — решение явно утверждено владельцем проекта.
+- **Implemented** — есть реализация в репозитории.
+- **Tested** — реализация проверена тестами.
+- **Verified** — имеется конкретное воспроизводимое доказательство.
+- **Unverified / Partial / Missing / Lost — Owner Declared** — статусы происхождения исходников из реестра; не заменять их догадками.
+
+Наличие спецификации не доказывает наличие реализации. Успешная сборка не доказывает семантическую корректность. Архивная сводка не является эквивалентом полного оригинала WritingBlock/DOCX.
+
+## 2. Состояние GitHub и границы интеграции
+
+На момент checkpoint:
+- PR #4: https://github.com/Astra753/Cyrastra/pull/4 — открыт, не объединён; base `develop`; head `docs/project-wide-documentation-audit`; HEAD `568e9c0a61ab8a85f08455b203eedd203ff1756a`.
+- PR #5: https://github.com/Astra753/Cyrastra/pull/5 — открыт, не объединён; base `develop`; head `arena/05ddf818-cyrastra`; HEAD `cfd3633f79771c58865fd9db07b99cc9ab0fc89f`.
+- PR #4 и PR #5 не объединялись и не изменялись этим checkpoint.
+- Новая ветка создана от HEAD PR #4, чтобы сохранить документационный корпус PR #4 вместе с новой сводкой. Это не merge PR #5.
+- PR #5 содержит независимый repository audit и technical architecture review. Его значимые выводы отражены ниже; оригинальные файлы PR #5 в эту ветку не переносились.
+
+Не объединять PR автоматически. До любого merge требуется отдельная проверка пересечений README/history/roadmap и статусов документов.
+
+## 3. Состав документационного корпуса на базовой ветке
+
+В PR #4 присутствуют:
+- Canonical Document Registry;
+- Source Verification Matrix;
+- Specification Recovery Plan;
+- Project-Wide Audit;
+- Documentation Continuity Policy;
+- Specifications index;
+- standalone Draft / Proposed specifications;
+- обновлённые Roadmap и History.
+
+Важные документы:
+- `docs/Cyrastra_Document_Registry.md`
+- `docs/Cyrastra_Source_Verification_Matrix.md`
+- `docs/Cyrastra_Specification_Recovery_Plan.md`
+- `docs/Cyrastra_Project_Wide_Audit.md`
+- `docs/Cyrastra_Final_Documents.md`
+- `docs/CyrastraHistory.md`
+- `docs/RoadmapCyrastra.md`
+- `docs/specifications/README.md`
+
+По PR #4 заявлено 106 реестровых записей и 17 из 17 запланированных core recovery drafts. Это закрывает только drafting denominator, не source verification, owner approval, implementation или conformance.
+
+### Спецификации с важными открытыми решениями
+
+| Документ | Тема | Состояние |
+|---|---|---|
+| 0074 v0.2 | Smart Passing Formal Semantics | Draft / Proposed; SP-001…SP-032 Open |
+| 0083 v0.2 | Place Model & Borrow Checking | Draft / Proposed; решения открыты |
+| 0084–0087 | Typed AST / frontend pipeline / conformance | Draft / Proposed |
+| 0088 v0.2 | Lowering & semantics preservation | Draft / Proposed |
+| 0089 | IR value/instruction model | Draft / Proposed |
+| 0090 | IR memory, addressing, pointer semantics | Draft / Proposed |
+| 0091 | CFG, dominance and control-flow facts | Draft / Proposed |
+| 0092 | Optimization framework | Draft / Proposed |
+| 0093 | Alias analysis & memory dependence | Draft / Proposed |
+| 0094 | IR type system & layout | Draft / Proposed |
+| 0095 | Calling convention & ABI | Draft / Proposed |
+| 0096 | Machine code generation | Draft / Proposed; сопоставить с LLVM-first |
+| 0105 v0.2 | Self-Hosting & Compiler Bootstrap | Draft / Proposed; SH-001…SH-024 Open |
+| 0106 v0.2 | Async I/O & Event Loop | Draft / Proposed; AIO-001…AIO-032 Open |
+
+Новые редакции 0074, 0105 и 0106 не являются восстановленными оригиналами v0.1. Потерянные исходники остаются Lost — Owner Declared, если это указано в реестре.
+
+## 4. Подтверждённые границы текущего состояния проекта
+
+По независимому аудиту PR #5:
+- В исходном checkout `develop` не обнаружены compiler source, runtime implementation, executable test suite, build system, package manifest или CI workflow.
+- PR #4 содержит большой документационный корпус, отсутствующий в исходном checkout `develop`.
+- LLVM-first — направление backend, но конкретный target/toolchain profile не закреплён.
+- Нельзя заявлять работающий compiler, runtime, self-hosting, benchmarks или executable conformance.
+- Минимальный synchronous scalar compiler предложен как следующий implementation milestone, но пока не является утверждённым или реализованным.
+
+PR #5 также подчёркивает: отсутствие реализации в checkout не следует путать с частичной реализацией; открытые спецификации не следует объявлять принятыми.
+
+## 5. Результаты междокументного аудита
+
+### 5.1 Place / Memory / Alias / Type Layout
+
+Проверены документы 0083, 0090, 0093 и 0094 в PR #4; дополнительно учтены 0084–0092 и 0095–0096.
+
+Выявленные интеграционные вопросы:
+1. Нет единого формального преобразования `Place → Memory Object → Address/Range`.
+2. Alias vocabulary различается: 0083 использует MustAlias / Disjoint / MayOverlap / Unknown; 0093 — MustAlias / PartialAlias / NoAlias / MayAlias / Unknown. Нужна таблица преобразования; Place overlap не тождественен memory alias.
+3. Ownership, GC, relocation и Pin не сведены в единый контракт.
+4. Type/Layout должен определять field offsets, padding, packing, ZST, union, enum/variant и object representation для memory-range reasoning.
+5. Evidence validity/invalidation нуждается в общем versioned contract. 0092 задаёт framework preservation/invalidation, но не закрывает concrete validity-record API.
+6. В 0093 и 0094 есть устаревшие утверждения о документах, которые уже присутствуют в PR #4 (включая 0092, 0093, 0095, 0096). Исправления предложены как аудитные задачи, не внесены в исходные спецификации.
+
+Принцип: semantic facts и physical optimization должны быть разделены. Unknown не может повышаться до NoAlias или другого более сильного доказательства.
+
+### 5.2 Ownership / Lifetime
+
+Исторические архивные материалы:
+- Ownership Phase 1 §32: OLR-001…OLR-018.
+- Ownership Phase 2 §34: OLR2-001…OLR2-015.
+- Core Semantics Integration Audit §36: десять инвариантов CSI-INV-001…010.
+
+Важные темы: Move/Copy, NLL, lifetime elision, field-sensitive borrowing, partial move, interior mutability, Drop при panic, async borrows, FFI ownership, GC, CFG/dataflow borrow checker, Place Paths, reborrow, dynamic indices, Pin, self-referential types, collection invalidation, Fn/FnMut/FnOnce, cancellation cleanup и callbacks.
+
+Ключевые инварианты из архивной сводки:
+- Type Checker, Borrow Checker и IR должны использовать совместимую Place Model.
+- Lowering не должен менять Move/Copy/Borrow semantics.
+- Для Owned value существует ровно одно активное Drop obligation.
+- Suspension points должны передавать сведения о живых values и borrows.
+- Языковая семантика не должна зависеть от LLVM backend.
+
+Архивные разделы имеют Draft / Proposed или Unverified provenance; их нельзя считать окончательным нормативным решением.
+
+### 5.3 Concurrency / Runtime / FFI
+
+Архивная сводка описывает:
+- Task и Thread как разные сущности;
+- async function как Task<T>;
+- Scheduler/Runtime как владельцев исполнения;
+- ThreadPool, Work Stealing, Async/Blocking/Local Executors;
+- cancellation, Task Groups и Structured Concurrency;
+- Send/Sync;
+- atomics и memory ordering;
+- Mutex, RwLock, Semaphore, ConditionVariable, Barrier, Once;
+- bounded/unbounded и sync/async channels, MPSC/SPMC/MPMC, backpressure и select.
+
+Отдельно зафиксировано:
+- Shared защищает счётчик владения, но не автоматически содержимое объекта.
+- AtomicShared делает счётчик атомарным, но не гарантирует thread safety объекта.
+- Managed предполагает tracing GC.
+- Pointer требует unsafe.
+- Runtime init sequence в архиве: Runtime ABI → Runtime Context → Memory Manager → Diagnostics/Panic Handler → Thread Context → optional Scheduler/Async Services → Application Context.
+- Async не означает обязательное создание нового OS thread.
+
+Интеграционные задачи:
+- CON-01 Ownership ↔ Send/Sync — P0.
+- CON-02 Memory Ordering ↔ Shared Memory — P0.
+- CON-03 Runtime ↔ GC ↔ Memory Manager — P0.
+- CON-04 Scheduler ↔ Task Groups ↔ Cancellation — P1.
+- CON-05 Runtime ABI ↔ IR ABI — P0.
+- CON-06 Runtime shutdown ↔ Drop obligations — P0.
+- CON-07 FFI ↔ External Threads ↔ Runtime Context — P1.
+- CON-08 Thread-local state ↔ GC roots — P0.
+
+Атомарные ordering перечислены, но полное определение допустимости load/store/RMW, compare-exchange, happens-before, synchronizes-with, fences и compiler transformations требует отдельного нормативного контракта.
+
+### 5.4 Lifecycle / Multi-instance / Services
+
+Документы 0054–0060 в реестре имеют Unverified source status; полные независимые оригиналы не подтверждены. Архивные summaries дают навигацию, не полную спецификацию.
+
+Важные положения:
+- Application lifecycle, ServiceRegistry, dependency graph, shutdown, health.
+- ApplicationHost / ApplicationInstance, runtime isolation и resource domains.
+- Shutdown outline: запрет новых задач → drain/cancel задач согласно policy → завершение callbacks и ресурсов → global cleanup → остановка services → освобождение Runtime Context → Exit Code.
+- TLS создаётся на поток и очищается по правилам thread lifecycle.
+- Startup/shutdown panic и повторный panic в cleanup требуют отдельной политики.
+
+Задачи:
+- LIFE-01: Service shutdown ↔ outstanding operations ↔ Memory lifetime — P0.
+- MEM-11: GC scope и Memory Domain Isolation — P0 для multi-context architecture.
+- MEM-12: Передача объектов между Runtime Instances — P0.
+- MEM-13: allocator domain isolation — P1.
+- MEM-14: GC/Memory Manager observability — P1.
+
+## 6. GC, Managed Object Lifecycle и Memory Domains
+
+### Подтверждено доступными материалами
+
+- `Managed<T>` описывается как ссылка на объект под tracing GC.
+- GC отвечает за достижимость, но не отменяет правила доступа и синхронизации.
+- Для GC-managed объектов не обещан тот же deterministic Drop, что для обычных Owned values.
+- Ресурсы, требующие детерминированного освобождения, предлагается оборачивать в отдельные deterministic handles.
+- Borrowed pointer нельзя сохранять за пределами гарантированного lifetime без retain/clone/registration contract.
+- Callback, сохраняющий Cyrastra reference, должен иметь явный registration lifetime и безопасную процедуру unregister/quiescence.
+- FFI Owned transfer требует явного transfer contract и согласованного allocator/deallocator ownership.
+- Pinning должен гарантировать стабильность адреса, но не заменяет ownership, lifetime или synchronization.
+
+### Не определено в проверенных источниках
+
+1. Allocation/deallocation: конкретные allocator strategies, allocator domains, arena/pool и Managed reclamation.
+2. Managed lifecycle state machine: allocation → initialization → reachable → unreachable → reclamation.
+3. Tracing algorithm, cycle handling, precision и момент reclamation.
+4. GC roots: stack/register maps, TLS, Task state, globals, FFI handles и callbacks.
+5. Finalization, resurrection, finalizer ordering и error handling.
+6. Moving/non-moving GC, relocation protocol, reference updating и raw-pointer safety.
+7. Generational heap, write barriers, remembered sets, safepoints и concurrent collection.
+8. Root ownership и object transfer между Thread, Task и Runtime Instance.
+
+Не выбирать GC algorithm до закрытия root model, relocation/Pin и ownership boundaries. Нельзя утверждать, что Cyrastra использует moving/non-moving, mark-sweep, copying, mark-compact, generational, concurrent или incremental GC.
+
+### GC task map
+
+| ID | Приоритет | Задача | Зависимости |
+|---|---|---|---|
+| MEM-01 | P0 | GC root model | Runtime Context, Thread, Task, FFI |
+| MEM-02 | P0 | Relocation / Pointer Provenance / Pin contract | Ownership, 0090, 0094 |
+| MEM-03 | P0 | Managed lifecycle, finalization и Drop | Ownership, Runtime Lifecycle |
+| MEM-04 | P0 | GC isolation между Runtime Instances | 0058, FFI |
+| MEM-05 | P0 | Cancellation, shutdown и GC roots | Task, Scheduler, Runtime |
+| MEM-06 | P1 | Allocator domains и ownership | 0048, FFI |
+| MEM-07 | P1 | GC observability | Diagnostics, Logging |
+| MEM-08 | P1 | Tracing/reclamation strategy | MEM-01…MEM-06 |
+
+## 7. Сводный список архитектурных блокеров
+
+### P0
+- **AUD-01 / MEM-01:** GC roots и Runtime Context.
+- **AUD-02 / MEM-02:** Place → Memory Object → Address/Range mapping.
+- **AUD-03:** Alias relation mapping между 0083 и 0093.
+- **AUD-04 / MEM-02:** relocation, provenance и Pin.
+- **AUD-05 / MEM-03:** Managed lifecycle, finalization и Drop.
+- **AUD-06 / MEM-04:** Runtime Instance memory isolation и object transfer.
+- **AUD-07 / MEM-05:** cancellation/shutdown и живые значения.
+- **CON-01/02/03/05/06/08:** ownership/concurrency/runtime/ABI/GC contracts.
+- **LIFE-01:** shutdown и outstanding operations.
+- **DOC-01:** canonical ID collision 0052 / Legacy ID 59382.
+- **Evidence contract:** versioning, producer ownership и invalidation для semantic facts.
+
+### P1
+- **MEM-06/07:** allocator domains и observability.
+- **CON-04/07:** scheduler/cancellation и external-thread FFI.
+- **Toolchain:** выбрать конкретный target/ABI/LLVM profile.
+- **IR MVP:** закрыть минимальный scalar IR profile и verifier.
+- **Smart Passing:** отделить semantics от package boundary и ABI classification.
+- **DOC-02:** проверить происхождение Architecture Master и статус архивных summaries.
+
+Эти приоритеты — результат аудита, а не утверждённый план реализации.
+
+## 8. Рекомендуемая последовательность продолжения
+
+1. **GC roots + Managed lifecycle** — определить root categories, object reachability/lifecycle, root registration and release boundaries. Не выбирать algorithm.
+2. **Relocation / Pin / provenance** — определить адресную стабильность и взаимодействие с raw pointers.
+3. **Runtime Instance isolation** — определить heap/domain ownership и transfer rules.
+4. **Drop / finalization / cancellation / shutdown** — единая lifecycle model.
+5. **Allocator domains / FFI** — ownership/deallocation contract.
+6. **После этого** — сравнить GC algorithms с требованиями, а не наоборот.
+
+Перед каждым новым архитектурным блоком провести аудит существующих документов, зависимостей и open decisions; затем создать task map с критериями готовности. Не порождать спецификацию до этого.
+
+## 9. Следующий implementation milestone (отдельно от GC)
+
+Независимый аудит PR #5 рекомендует ограниченный synchronous scalar compiler slice:
+- i32/i64/bool;
+- literals, functions/calls, let/var;
+- arithmetic/comparisons;
+- if/else и return;
+- минимальный typed CFG IR и независимый verifier;
+- LLVM lowering, object/link, executable.
+
+До реализации необходимо выбрать:
+- subset и unsupported features;
+- overflow/division semantics;
+- один target triple / ABI / LLVM toolchain;
+- минимальный IR operation/effect/verifier profile.
+
+GC, references, pointers, async, FFI, generics и user-defined aggregates не должны входить в первый slice. Это рекомендация PR #5, не утверждённое решение владельца.
+
+## 10. Источники и пределы проверки
+
+- PR #4 branch snapshot: `568e9c0a61ab8a85f08455b203eedd203ff1756a`.
+- PR #5 independent audit: `cfd3633f79771c58865fd9db07b99cc9ab0fc89f`.
+- Архивный corpus: `docs/Cyrastra_Final_Documents.md`.
+- Registry: `docs/Cyrastra_Document_Registry.md`.
+- Source verification: `docs/Cyrastra_Source_Verification_Matrix.md`.
+- Recovery plan: `docs/Cyrastra_Specification_Recovery_Plan.md`.
+- Project-wide audit: `docs/Cyrastra_Project_Wide_Audit.md`.
+
+Ограничения:
+- Полные оригиналы 0048–0050, 0054–0060 и части ранних документов не подтверждены; использованы доступные архивные summaries и registry/matrix metadata.
+- PR #5 review не является проверкой оригинальных DOCX/WritingBlock источников.
+- Никаких compiler/runtime implementation или tests этим checkpoint не добавлено.
+- Никакие design decisions не переведены в Accepted.
+- Никакие PR не объединялись и защищённые ветки не изменялись.
+
+---
+**Правило восстановления:** начинать следующую сессию с этого checkpoint и актуального состояния веток/PR; перед изменениями перепроверять HEAD, не полагаться на устаревшие SHA и не считать этот документ заменой нормативным спецификациям.
