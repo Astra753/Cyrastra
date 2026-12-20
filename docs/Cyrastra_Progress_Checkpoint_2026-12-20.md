@@ -402,3 +402,12 @@ Created [Type System, Generics, Traits & Grammar Reconciliation Audit](Cyrastra_
 The audit records source/evidence limits and a responsibility/dependency matrix. Key open boundaries: type equality vs projection equality; constraint solving vs trait selection vs coherence; generic syntax vs grammar; Orphan/overlap/blanket/specialization policy; supertrait/default-method composition; GAT object safety; monomorphization identity and cache invalidation. It adds LANG-GEN-01…09 with exit evidence and identifies a conservative possible first generic subset as a recommendation only, not an accepted Cyrastra design.
 
 Source records 0002/0003/0025/0072/0073/0080–0082 remain Unverified. 0102–0104 remain archive-derived Draft / Proposed. No type equality, inference algorithm, coherence policy, GAT support, specialization or generic ABI was approved by this audit.
+
+
+## 24. Runtime, Concurrency, Async & GC first-executable staging (2026-12-20)
+
+Created [Runtime, Concurrency, Async & GC First-Executable Readiness Audit](Cyrastra_Runtime_Concurrency_Async_GC_First_Executable_Audit_2026-12-20.md). The audit distinguishes the minimum process/runtime contract from optional later capabilities. It defines candidate stages R0 Process Contract, R1 Sequential Runtime, R2 Managed Runtime (conditional), R3 Concurrency Foundation, R4 Async Execution and R5 External Integration.
+
+Key finding: the first executable does not inherently require a scheduler, async I/O, tracing GC, FFI callbacks, plugin loading or multi-instance hosting. GC/root maps become first-slice blockers only if Managed<T>/GC is included; Task frames, suspension, Pin and cancellation become blockers if async is included. The language frontend must reject unsupported constructs rather than expose unimplemented runtime assumptions.
+
+Roadmap P1-08 was reframed as Concurrency Foundation and P1-09 as conditional Async Execution/Event Loop. Added section 7.5 with R0–R5 staging and a link to the audit. No GC algorithm, scheduler, Event Loop backend, cancellation semantics or first-subset feature decision was selected.
