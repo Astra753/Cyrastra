@@ -13,6 +13,8 @@
 - Legacy ID сохранены без изменения.
 - 3 группы повторяющихся Legacy ID обнаружены.
 - Статус реализации для всех записей: **Not established** — исходный реестр сам по себе не подтверждает реализацию или тестирование.
+- Current Source Verification Matrix snapshot: **78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared (original versions), 3 Partial — archive text available**. These 106 source-disposition categories are provenance/completeness classifications, not Design or Implementation status.
+- A Lost original may have a separately registered Draft / Proposed replacement edition; the replacement does not change the original's source status.
 
 ## Правила
 
