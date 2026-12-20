@@ -26,3 +26,12 @@ Recovery tasks SRC-OWN-01, SRC-MEM-01, SRC-UNSAFE-01, SRC-LAYOUT-01 (P0) и за
 Archive-derived ownership material нельзя выдавать за verbatim original. Registry entry, summary или поздняя IR-level specification не заменяет первичный документ. Все proposed questions/checklists в audit являются задачами восстановления, а не извлечёнными историческими решениями.
 
 PR #4/#5 не объединялись; `develop` и `main` не изменялись.
+
+
+## Дополнение: Ownership Source-to-Draft Traceability
+
+Создан отдельный audit `Cyrastra_Ownership_Source_to_Draft_Traceability_Audit_2026-12-20.md`.
+
+Проверены архивные §§32/34/36, Source Verification Matrix, Registry, CYR-DOC-0083 v0.2 и CYR-DOC-0074 v0.2. Получена концептуальная трассировка тем Move/Copy, borrowing/lifetime, field-sensitive borrow, partial move/Drop, async/Pin, FFI, unsafe/provenance, Managed/GC, NLL, Place Paths, reborrow, collections и cancellation.
+
+Вывод: 0083/0074 отражают существенные темы archive-derived ownership material, но clause-level completeness и equivalence не доказаны. PLACE-001…025 — новый набор решений, не автоматическое закрытие OLR/OLR2. Pin, unsafe/provenance, GC и FFI semantics остаются открытыми. Добавлены SRC-OWN-03…07.
