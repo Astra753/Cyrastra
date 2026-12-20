@@ -193,6 +193,15 @@ The independent original CYR-DOC-0087 v0.1 remains **Lost — Owner Declared**. 
 
 A new standalone Draft / Proposed edition was created at `docs/specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md`. Original v0.1 remains **Lost — Owner Declared**; v0.2 is not a reconstruction. Provenance is the surviving master archive summary and current Place/Borrow, memory/provenance, alias, optimizer, type/layout, ABI, backend, and conformance contracts. SP-001…SP-032 remain Open. Source-level CYR-DOC-0027/0050/0051/0075/0076/0043 remain Unverified and require reconciliation. No implementation or passing tests are established.
 
-| CYR-DOC-0105 | 105 | Cyrastra Self-Hosting & Compiler Bootstrap Specification v0.1 | — | Lost — Owner Declared | Full original unavailable; only Stage 0/1/2 summary survives in master archive Part II; new v0.2 is not a reconstruction |
 
-| CYR-DOC-0106 | 106 | Cyrastra Async I/O & Event Loop Specification v0.1 | — | Lost — Owner Declared | Full original unavailable; only Event Loop/Scheduler and readiness/completion summary survives in master archive Part II; new v0.2 is not a reconstruction |
+## Проверка целостности матрицы — 2026-12-20
+
+Матрица содержит 101 исходную запись и пять дополнительных Canonical ID (0102–0106), то есть 106 уникальных Canonical ID. Записи 0105 и 0106 описаны в верхней таблице дополнительных записей; повторные строки в конце файла удалены. Повторение не означало дополнительных документов.
+
+Сводка по 106 уникальным Canonical ID:
+- 78 — Unverified;
+- 8 — Partial / Missing;
+- 15 — Lost — Owner Declared (оригиналы v0.1; новые редакции 0074, 0083–0096, 0105–0106 не являются восстановлением);
+- 3 — Partial — archive text available (0102–0104).
+
+Итого: 106. Эти категории описывают provenance/source completeness, а не design approval, implementation или тестовую готовность. Для 0105–0106 статус Lost относится к оригиналам v0.1, а не к существованию новых Draft / Proposed редакций v0.2.
