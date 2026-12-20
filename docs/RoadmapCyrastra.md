@@ -459,7 +459,7 @@ AIO-001…AIO-032 остаются Open. Исходные runtime/concurrency/FF
 - 101 исходная запись + 5 дополнительных записей = **106 уникальных Canonical ID**;
 - 78 Unverified;
 - 8 Partial / Missing;
-- 15 Lost — Owner Declared для оригиналов (новые редакции не являются восстановлением);
+- 17 Lost — Owner Declared для оригиналов (новые редакции не являются восстановлением);
 - 3 Partial — archive text available.
 
 Эти категории взаимоисключающие в текущем snapshot и дают 106. Они описывают доступность/происхождение источника, а не принятие дизайна или наличие реализации. См. [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md).
