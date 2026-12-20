@@ -296,3 +296,14 @@ GC, references, pointers, async, FFI, generics и user-defined aggregates не �
 Основные findings: ROOT-01…03, LIFE-ROOT-01…03, RELOC-01…02, DOMAIN-01…03. Все имеют статус Proposed audit findings, P0; это не подтверждённые дефекты реализации и не принятые design decisions.
 
 Аудит фиксирует root categories (stack/locals, registers, globals, TLS, Task frames, runtime handles, FFI callbacks), initialization/publication gap, отсутствие общего safepoint/root-map contract, неразрешённые relocation/Pin boundaries, Runtime Instance ownership и разделение GC reclamation от deterministic resource cleanup. Алгоритм GC и moving/non-moving policy намеренно не выбраны.
+
+
+## 12. Дополнение: Managed Root Model Contract Proposal (2026-12-20)
+
+Создан отдельный Proposed-документ Cyrastra_Managed_Root_Model_Contract_Proposal_2026-12-20.md.
+
+Proposal определяет абстрактные root invariants, root category matrix, lifecycle states (Absent, Prepared, Active, Transfer Pending, Quiescing, Released), compiler-to-runtime responsibilities и минимальные safepoint obligations. Он связывает Place/ownership (0083), lowering (0088), IR (0089), memory/provenance (0090), CFG (0091), optimization/invalidation (0092), Type/Layout (0094) и backend/register allocation (0096).
+
+Выявленный междокументный пробел: 0091/0092 определяют CFG analysis validity и preservation/invalidation, 0096 описывает register allocation/spills, однако проверенные тексты не задают полного GC root metadata handoff и safepoint/root-map contract через эти стадии.
+
+Открытые решения RM-001…RM-014 остаются Proposed/Open. Не выбраны GC algorithm, moving policy, safepoint placement, stack map format, handle table, root API или cross-instance sharing design. Документ не Accepted и не описывает реализацию.
