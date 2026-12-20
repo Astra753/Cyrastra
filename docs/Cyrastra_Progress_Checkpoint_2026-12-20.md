@@ -307,3 +307,14 @@ Proposal определяет абстрактные root invariants, root categ
 Выявленный междокументный пробел: 0091/0092 определяют CFG analysis validity и preservation/invalidation, 0096 описывает register allocation/spills, однако проверенные тексты не задают полного GC root metadata handoff и safepoint/root-map contract через эти стадии.
 
 Открытые решения RM-001…RM-014 остаются Proposed/Open. Не выбраны GC algorithm, moving policy, safepoint placement, stack map format, handle table, root API или cross-instance sharing design. Документ не Accepted и не описывает реализацию.
+
+
+## 13. Дополнение: Safepoint & Root Map Contract Proposal (2026-12-20)
+
+Создан отдельный Proposed-документ Cyrastra_Safepoint_Root_Map_Contract_Proposal_2026-12-20.md.
+
+Аудит непосредственно сверил 0089, 0091, 0092 и 0096. 0091 задаёт CFG mutation и analysis invalidation; 0092 запрещает implicit preservation зависимых analyses; 0096 описывает virtual/physical registers, call clobbers, spill/reload, frame objects и late machine transformations. Но проверенные документы не задают safepoint taxonomy, root-liveness analysis, machine-state root-map handoff или runtime metadata/code binding.
+
+Proposal вводит 10 инвариантов SM-INV-01…10, safepoint operation classes, IR/optimizer/backend/runtime obligations, Task/TLS/FFI/shutdown requirements, 14 open decisions SM-001…SM-014 и proposed conformance obligations.
+
+Provenance caveat: standalone 0095 file path не был доступен на проверенном ref, поэтому ABI упомянут как dependency requirement, а не как заново проверенный источник. 0091 v0.2 сам указывает, что original specification text unavailable. Никакой GC algorithm, safepoint strategy, stack-map encoding, register allocator или relocation policy не выбран. Proposal не Accepted и не описывает реализацию.
