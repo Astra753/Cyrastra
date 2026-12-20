@@ -356,3 +356,12 @@ Provenance caveat: standalone 0095 file path не был доступен на �
 Сверены Registry, Source Verification Matrix и доступные разделы мастер-архива. Документы 0008/0009/0010/0012/0016/0049/0052–0055/0059/0060 остаются Unverified; 0087 v0.1 — Lost — Owner Declared, v0.2 — Draft / Proposed. Наличие архивного описания подсистем не подтверждает реализацию или наличие исполняемой тестовой инфраструктуры.
 
 Сформированы TQ-AUD-01…14: conformance/test oracle, semantic and IR tests, ABI interoperability, runtime lifecycle and callback tests, fuzzing/malformed inputs, sanitizer scope, threat model, artifact trust, reproducible builds, diagnostics provenance и release evidence. Предложены минимальные evidence gates для ограниченного первого executable. Это аудитные предложения, не утверждённые политики.
+
+
+## 18. Дополнение: Source Matrix reconciliation и Roadmap update (2026-12-20)
+
+Обнаружены и исправлены две повторные строки CYR-DOC-0105 и CYR-DOC-0106 в конце Source Verification Matrix. Матрица теперь содержит 106 уникальных Canonical ID: 101 исходная запись + 5 дополнительных записей 0102–0106. Категории source disposition: 78 Unverified, 8 Partial / Missing, 15 Lost — Owner Declared для оригиналов, 3 Partial — archive text available. Сумма — 106. Lost для 0074/0083–0096/0105–0106 относится к оригиналам; новые редакции не являются восстановлением.
+
+Обновлён [RoadmapCyrastra.md](RoadmapCyrastra.md): дата среза, scope Source Verification и source inventory, readiness gates G0–G9, dependency-ordered implementation programme, сохранённый Build UX и explicit non-claims. Новый порядок ставит проектирование conformance и security evidence перед соответствующими implementation/release gates, а минимальный Runtime и ABI — в критический путь первого executable.
+
+Эти изменения сохранены в checkpoint branch. Они не означают, что source verification завершена, документы приняты или реализация существует.
