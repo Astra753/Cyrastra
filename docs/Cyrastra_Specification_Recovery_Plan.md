@@ -120,7 +120,7 @@ A section copied from a summary is not a normative rule unless it is explicitly 
 - [x] Inventory and record owner-declared source loss.
 - [x] Extract archive sections 16, 22 and 24 into CYR-DOC-0102–0104.
 - [x] Add provenance, registry records, and cross-links.
-- [ ] Complete source disposition for all original 101 registry entries.
+- [ ] Complete full-original source verification for the 101 historical registry entries; the current 106-record matrix already assigns a source-disposition category to every Canonical ID.
 - [ ] Complete overlap/authority map for replacement groups.
 - [~] Draft all 17 planned core recovery specifications — drafting denominator complete; owner review, source verification, cross-spec reconciliation, and decision closure remain pending.
 - [~] Review Wave B specifications; drafts exist, but owner review, source verification, and cross-spec reconciliation remain pending.
