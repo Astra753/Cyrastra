@@ -600,3 +600,12 @@ Do not start a new architecture specification or claim the core is ready for imp
 7. PR #4 has been reviewed independently; merge remains an explicit owner decision.
 
 **Checkpoint conclusion:** the drafting phase for the planned 17 core recovery documents is complete. The technical audit is still in progress. The next work item is AUD-CORE-01 and the ownership/memory/IR/ABI authority reconciliation, not another specification draft.
+
+
+## Source inventory and Roadmap reconciliation — 2026-12-20
+
+The current Registry contains 106 unique Canonical IDs: 101 original records plus five additional records CYR-DOC-0102–0106. The Source Verification Matrix was checked for duplicate IDs; duplicate trailing rows for CYR-DOC-0105 and CYR-DOC-0106 were removed. The corrected matrix now has exactly 106 data rows and 106 unique Canonical IDs.
+
+Current source-disposition snapshot: 78 Unverified, 8 Partial / Missing, 15 Lost — Owner Declared (original versions), and 3 Partial — archive text available. These categories total 106. For 0105/0106, Lost applies to v0.1 originals; v0.2 drafts are not recovered originals. These are provenance/completeness categories, not design approval or implementation status.
+
+The Roadmap was updated on 2026-12-20 with gates G0–G9, a dependency-ordered implementation programme, explicit source inventory, testing/security/release evidence requirements, and the required build UX. This is a planning update, not a declaration that any gate has passed. Full source verification remains open.
