@@ -365,3 +365,8 @@ Provenance caveat: standalone 0095 file path не был доступен на �
 Обновлён [RoadmapCyrastra.md](RoadmapCyrastra.md): дата среза, scope Source Verification и source inventory, readiness gates G0–G9, dependency-ordered implementation programme, сохранённый Build UX и explicit non-claims. Новый порядок ставит проектирование conformance и security evidence перед соответствующими implementation/release gates, а минимальный Runtime и ABI — в критический путь первого executable.
 
 Эти изменения сохранены в checkpoint branch. Они не означают, что source verification завершена, документы приняты или реализация существует.
+
+
+## 19. Correction: source-disposition arithmetic (2026-12-20)
+
+При повторной нормализации статусов Matrix обнаружено, что предыдущая сводка §18 ошибочно указала 15 Lost — Owner Declared, хотя включала 0105/0106 и заявляла итог 106. Корректная текущая разбивка 106 уникальных Canonical ID: 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared для оригиналов v0.1, 3 Partial — archive text available. Сумма: 106. Из 17 Lost: 15 относятся к оригиналам 0074 и 0083–0096, ещё два — к оригиналам 0105/0106. Новые редакции v0.2 не являются восстановлением оригиналов. Source verification остаётся незавершённой.
