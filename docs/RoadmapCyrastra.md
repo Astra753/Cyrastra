@@ -399,7 +399,7 @@ These counts describe source disposition, not design approval or implementation 
 **Recovery-plan orientation:** 13 of 17 planned core recovery documents are complete; 4 remain. CYR-DOC-0102–0104 remain separately tracked archive-derived documents and are not included in the denominator.
 
 
-## 9. Исторический checkpoint — 19 декабря 2026 (заменён разделом 11)
+## Исторический checkpoint — 19 декабря 2026 (заменён разделом 11)
 
 На момент этой записи было подготовлено 14 из 17 документов. Последним был CYR-DOC-0087 v0.2; Smart Passing ещё ожидал dependency audit. Этот checkpoint сохранён для истории и больше не отражает текущий статус.
 
