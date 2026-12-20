@@ -347,3 +347,12 @@ Provenance caveat: standalone 0095 file path не был доступен на �
 Сверены доступные архивные summaries и integration material с Registry и Source Verification Matrix. Подтверждена широкая архитектурная область: internal/public ABI separation, ownership transfer, callback lifetime/quiescence, external threads, Native/WASM/Out-of-Process plugins, platform targets, SDK/sysroot, capability detection и HAL. При этом исходные записи 0013/0015/0019/0020/0032/0043/0058/0066–0069 остаются Unverified; 0030/0033/0034 — Partial / Missing. Полные оригиналы и implementation evidence не подтверждены.
 
 Сформированы FFI-AUD-01…14: ABI layering, allocator/ownership transfer, callback quiescence, thread attachment/TLS/GC roots, error/panic/async boundary, plugin trust/isolation, artifact/target identity, SDK/toolchain reproducibility, capability/HAL contracts, WASM host boundary, cross-target conformance и safe unload. Документ не утверждает решения и не объявляет платформенную поддержку реализованной.
+
+
+## 17. Дополнение: Testing, Security & Release Engineering Audit (2026-12-20)
+
+Создан документ [Cyrastra Testing, Security & Release Engineering Audit](Cyrastra_Testing_Security_Release_Engineering_Audit_2026-12-20.md).
+
+Сверены Registry, Source Verification Matrix и доступные разделы мастер-архива. Документы 0008/0009/0010/0012/0016/0049/0052–0055/0059/0060 остаются Unverified; 0087 v0.1 — Lost — Owner Declared, v0.2 — Draft / Proposed. Наличие архивного описания подсистем не подтверждает реализацию или наличие исполняемой тестовой инфраструктуры.
+
+Сформированы TQ-AUD-01…14: conformance/test oracle, semantic and IR tests, ABI interoperability, runtime lifecycle and callback tests, fuzzing/malformed inputs, sanitizer scope, threat model, artifact trust, reproducible builds, diagnostics provenance и release evidence. Предложены минимальные evidence gates для ограниченного первого executable. Это аудитные предложения, не утверждённые политики.
