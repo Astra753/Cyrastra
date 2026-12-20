@@ -95,7 +95,7 @@ Cyrastra
 | ID | Задача | Зависимости | Критерий готовности |
 |---|---|---|---|
 | P0-01 | Канонический реестр документов, ID, версий и статусов | Все существующие документы | **Первичная инвентаризация исходного корпуса выполнена:** 101 исходная запись; с archive-derived и новыми редакциями текущий реестр содержит 106 Canonical ID. Три группы Legacy ID коллизий классифицированы. Полная сверка оригиналов не завершена. |
-| P0-01B | Source Verification исходных 101 записей и provenance дополнительных 5 Canonical ID | Реестр; доступ к полным оригиналам | Для 101 исходной записи и пяти дополнительных Canonical ID зафиксированы источник, полнота и provenance; остающиеся Unverified / Partial / Missing / Lost не повышаются без доказательств. Текущая матрица содержит 106 уникальных ID. |
+| P0-01B | Full-original source verification и provenance reconciliation для 106 Canonical ID | Реестр; матрица; доступные оригиналы и архивные источники | Для каждой из 101 исторической записи проверены доступность и полнота оригинала; для пяти дополнительных записей проверен provenance. Все 106 уже имеют disposition в матрице, но Unverified / Partial / Missing / Lost не повышаются без доказательств. |
 | P0-02 | Grammar Completion | Lexer/Parser, generics, async, control flow | Единая грамматика; все спорные production решены; parser tests |
 | P0-03 | Core Type Semantics | Grammar, Type System, LLVM lowering | Решены aliases, overflow, conversions, Float, dynamic, tuple/Void/Never, SIMD |
 | P0-04 | Ownership & Borrow Checker | Type System, CFG, closures, async, Drop | Формальные правила move/borrow/NLL/reborrow/pinning/partial move/cancellation |
@@ -219,7 +219,7 @@ Canonical Registry / ADR
 ## 9. Ближайшая рекомендуемая последовательность
 
 1. **P0-01:** первичная инвентаризация и канонический реестр выполнены; требуется поддерживать его актуальность.
-2. **P0-01B:** провести Source Verification всех 101 записей по полным оригиналам.
+2. **P0-01B:** завершить проверку полноты/доступности оригиналов 101 исторической записи и provenance пяти дополнительных Canonical ID; disposition всех 106 уже зафиксирован в матрице.
 3. **P0-02:** после сверки источников закрыть грамматику языка целиком, не добавляя новые синтаксические возможности до завершения прохода.
 3. **P0-03:** утвердить базовую семантику типов и арифметики.
 4. **P0-04/P0-05:** провести совместный проход Ownership/Borrow Checker и Traits/Generics.
@@ -237,7 +237,7 @@ Canonical Registry / ADR
 
 - [x] Establish a canonical repository policy for documentation provenance, persistence, versioning, and recovery.
 - [x] Record owner-declared loss for unavailable originals in the Source Verification Matrix.
-- [ ] Complete source disposition for all 101 Canonical IDs without blanket-changing unverified records.
+- [ ] Complete full-original source verification for the 101 historical records and provenance reconciliation for all five additional records; current disposition is assigned to all 106 IDs.
 - [ ] Decide whether each missing specification requires a standalone replacement, a merged successor, or a narrower supplement.
 - [x] Draft new editions for `CYR-DOC-0074`, `CYR-DOC-0083–0096`, Self-Hosting & Compiler Bootstrap (`CYR-DOC-0105`) and Async I/O & Event Loop (`CYR-DOC-0106`) — 17/17 planned core recovery drafts exist; approval, source reconciliation, and conformance remain open.
 - [ ] Link every replacement to its predecessor, dependencies, Registry entry, History entry, and relevant conformance tests.
@@ -264,7 +264,7 @@ The governing procedure is [Cyrastra Documentation Continuity & Source Preservat
 The ordered reconstruction programme is maintained in [Cyrastra Specification Recovery Plan](Cyrastra_Specification_Recovery_Plan.md). It sequences the missing compiler contracts by dependency rather than registry number and defines exit gates for each wave.
 
 Current source inventory after the archive-section extraction:
-- 101 original registry records remain under source verification.
+- Full-original verification remains open for the 101 historical records; provenance reconciliation remains open for five additional records. The current matrix assigns source-disposition categories to all 106 Canonical IDs.
 - 15 original records are classified Lost — Owner Declared (CYR-DOC-0074 and CYR-DOC-0083–0096).
 - 8 original records remain Partial / Missing.
 - 78 original records remain Unverified.
