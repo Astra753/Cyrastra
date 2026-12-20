@@ -266,10 +266,9 @@ The ordered reconstruction programme is maintained in [Cyrastra Specification Re
 
 Current source inventory after the archive-section extraction:
 - Full-original verification remains open for the 101 historical records; provenance reconciliation remains open for five additional records. The current matrix assigns source-disposition categories to all 106 Canonical IDs.
-- 15 original records are classified Lost — Owner Declared (CYR-DOC-0074 and CYR-DOC-0083–0096).
-- 8 original records remain Partial / Missing.
-- 78 original records remain Unverified.
-- 3 additional archive-derived standalone records (CYR-DOC-0102–0104) preserve full Draft / Proposed sections; they are not lost originals.
+- The older 101-record breakdown is historical and is not a current source-status total.
+- The current snapshot is the 106-ID matrix in §7.1: 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared for originals, and 3 Partial — archive text available.
+- These source-disposition categories do not imply design approval, implementation or test completion.
 
 These counts describe source disposition, not design approval or implementation status.
 
