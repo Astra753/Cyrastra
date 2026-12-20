@@ -384,3 +384,12 @@ The Registry now repeats the normalized current disposition snapshot (78 Unverif
 Created [Documentation Linkage & Authority Consistency Audit](Cyrastra_Documentation_Consistency_Audit_2026-12-20.md). Checked the repository specification tree and relative Markdown links in Roadmap, Recovery Plan, Registry, Source Verification Matrix, and specifications README. The specification directory contains 20 standalone specification files plus README; all 14 distinct specification links in Roadmap/Recovery Plan resolve, and all relative links checked in the five planning/index documents resolve. This is a path/linkage check, not source verification or design approval.
 
 The audit consolidates the provisional authority map and makes explicit that it is not yet a single accepted normative map. It records DOC-CONS-01…08 with exit evidence, including source verification, authority approval, cross-layer semantic reconciliation, runtime/GC/FFI lifecycle, target/ABI/artifact chain, executable conformance, export consistency, and backup restore verification.
+
+
+## 22. Language, Memory & IR authority reconciliation (2026-12-20)
+
+Created [Language, Memory & IR Authority Reconciliation Audit](Cyrastra_Language_Memory_IR_Authority_Reconciliation_Audit_2026-12-20.md). The pass inspected current 0074, 0083, 0090, 0093, 0094 and 0095 editions and the Ownership source recovery/traceability, GC integration and root/safepoint proposals.
+
+The audit separates source-semantic authority candidates, representation contracts, target/ABI contracts and evidence producers/consumers. It records AUTH-01…07 boundaries and AUTH-P0-01…06 reconciliation tasks. Key distinctions: Ownership vs Place representation; source Memory/Provenance vs IR pointer evidence; Unsafe obligations vs verifier checks; source Type Layout vs IR layout environment; Smart Passing vs ABI classification; Type Semantics vs generic drafts; and GC reachability vs borrow validity/provenance/address stability.
+
+No new language semantics, pointer provenance model, GC algorithm, Pin policy, layout rule, trait coherence policy or target ABI was selected. Source records 0027, 0050, 0051, 0076 and 0075 remain unverified; proposed editions remain Draft / Proposed. This audit is an authority-boundary analysis, not normative approval.
