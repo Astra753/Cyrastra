@@ -318,3 +318,14 @@ Proposal определяет абстрактные root invariants, root categ
 Proposal вводит 10 инвариантов SM-INV-01…10, safepoint operation classes, IR/optimizer/backend/runtime obligations, Task/TLS/FFI/shutdown requirements, 14 open decisions SM-001…SM-014 и proposed conformance obligations.
 
 Provenance caveat: standalone 0095 file path не был доступен на проверенном ref, поэтому ABI упомянут как dependency requirement, а не как заново проверенный источник. 0091 v0.2 сам указывает, что original specification text unavailable. Никакой GC algorithm, safepoint strategy, stack-map encoding, register allocator или relocation policy не выбран. Proposal не Accepted и не описывает реализацию.
+
+
+## 14. Дополнение: GC–Ownership–Pin–Provenance Integration Audit (2026-12-20)
+
+Создан документ Cyrastra_GC_Ownership_Pin_Provenance_Integration_Audit_2026-12-20.md.
+
+Проведена сверка доступных редакций 0083, 0090, 0094 и 0074, а также Managed Root и Safepoint proposals. Прямых противоречий в проверенном наборе не установлено. Выявлены недостающие междокументные контракты: borrow validity vs address stability; точная семантика Pin; Managed handle vs referent identity; relocation vs pointer provenance; borrow across Task suspension/migration; deterministic Drop vs GC reclamation; layout evidence для subobject/range; FFI retained references; cross-layer evidence invalidation.
+
+Задачи GP-01…GP-11 классифицированы по приоритету. Рекомендуемый порядок начинается с проверки исходных authority CYR-DOC-0027/0050/0051/0076, затем Managed<T> и Pin semantics, затем object lifetime/relocation/provenance, suspension/Drop, FFI/layout и cross-layer invalidation.
+
+Важные provenance limitations: 0083 прямо исключает финальный Pin/self-referential contract; 0090 оставляет object relocation и GC-managed/pinned/movable interactions Open; 0094 не утверждает конкретную aggregate representation; source-level 0027/0050/0051/0076 остаются Unverified. Аудит не выбирает GC strategy, Managed representation, Pin semantics или finalization policy и не объявляет findings подтверждёнными дефектами реализации.
