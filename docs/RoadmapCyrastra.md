@@ -105,19 +105,19 @@ Cyrastra
 | P0-08 | LLVM Backend conformance | IR, ABI, target model | Минимальный backend проходит IR/ABI/conformance tests |
 | P0-09 | Architecture Decision Registry / ADR | P0-01 | Каждое архитектурное решение имеет ID, статус, rationale и links |
 
-Рекомендуемый порядок: P0-01 → P0-02 → P0-03 → P0-04/P0-05 (частично параллельно) → P0-06 → P0-07 → P0-08. P0-09 ведётся непрерывно, начиная с P0-01.
+Эта таблица — карта архитектурных блоков, а не требование закрыть весь язык до первого executable. Для реализации применяется §7.3: P0-контракты закрываются для выбранного минимального подмножества; P0-01B продолжается параллельно и не блокирует bounded slice документами, не входящими в это подмножество. P0-09 (ADR) ведётся непрерывно.
 
 ### P1 — минимально работающий компилятор и Runtime
 
 | ID | Задача | Зависимости | Критерий готовности |
 |---|---|---|---|
-| P1-01 | Compiler vertical slice | P0-02/03/06/07/08 | Исходник → diagnostics → typed IR → LLVM → object/executable |
-| P1-02 | Minimal Runtime & Startup | P0-06, P1-01 | Entry point, main, memory, panic/error path, shutdown |
-| P1-03 | One-Target Linker / Artifact Pipeline | P0-06, P1-01, P1-02, target/toolchain identity | Object-to-executable path; target/ABI/runtime metadata; symbol and relocation validation on one platform |
+| P1-01 | Compiler vertical slice (compile-to-object) | G1–G5; P0 subset contracts | Исходник → diagnostics → typed IR → verified IR → LLVM → object; executable linking is verified separately in P1-03 |
+| P1-02 | Minimal Runtime & Startup | P0-06, P1-01 object path | Entry point, main, Runtime ABI boundary, allocation/cleanup, panic/error-to-exit path and shutdown tests for the selected subset |
+| P1-03 | One-Target Linker / Artifact Pipeline | P0-06, P1-01, P1-02, explicit target/toolchain identity | Link the emitted object and minimal runtime into one executable; validate symbols, relocations and target/ABI/runtime metadata on one platform |
 | P1-04 | Build CLI & manifest | P1-03 | `cyrastra`, `cyrastra.toml`, `cyrastra.lock`; one primary executable in `build/`; internals in `.cyrastra/`; clean-build correctness |
 | P1-05 | Incremental Build & Cache | P1-04, complete target/toolchain/dependency identity | Complete fingerprints, sound invalidation, clean/incremental equivalence, cache isolation/corruption tests |
-| P1-06 | Diagnostics / Test Harness | P1-01 | Structured diagnostics, golden tests, compiler regression suite |
-| P1-07 | Minimal allocator / ownership runtime | P0-04, P1-02 | Drop/cleanup invariants; allocator interface and tests |
+| P1-06 | Diagnostics / Conformance Harness | Starts with P0-02 and runs across P1-01…P1-10 | Structured diagnostics, positive/negative fixtures, golden/regression tests and target-scoped end-to-end tests; test design precedes the implementation it validates |
+| P1-07 | Minimal allocator / ownership runtime | P0-04, P1-02 | Drop/cleanup invariants and allocator interface/tests; may be delivered as the R1 portion of P1-02, not a separate prerequisite for linking |
 | P1-08 | Concurrency Foundation (Task / Thread / Send / Sync / atomics) | P1-02, P0-04, approved memory/runtime contracts | Task != Thread; ownership, synchronization, cancellation and shutdown contracts; conformance tests |
 | P1-09 | Async Execution, Event Loop & I/O (conditional) | P1-08, async/Pin/Drop decisions, P1-02 | Task frame, suspension, cancellation, Event Loop ownership and backend conformance; only required if async is in selected subset |
 | P1-10 | Reproducible Build & Release Provenance | P1-03/04/05, conformance evidence | Controlled repeated clean builds satisfy explicit equivalence policy; source/toolchain/dependency/artifact/test traceability is verifiable |
@@ -217,7 +217,7 @@ Canonical Registry / ADR
 - [ ] Статус `Documented / Accepted / Implemented / Tested` выставлен раздельно.
 - [ ] Источник и версия каждого утверждения прослеживаются.
 
-## 9. Ближайшая рекомендуемая последовательность
+## 9. Историческая последовательность (заменена §7.3)
 
 1. **P0-01:** первичная инвентаризация и канонический реестр выполнены; требуется поддерживать его актуальность.
 2. **P0-01B:** завершить проверку полноты/доступности оригиналов 101 исторической записи и provenance пяти дополнительных Canonical ID; disposition всех 106 уже зафиксирован в матрице.
@@ -228,7 +228,7 @@ Canonical Registry / ADR
 6. **P0-07/P0-08:** формализовать Cyrastra IR и LLVM lowering.
 7. Только затем перейти к P1 compiler vertical slice.
 
-**Текущий статус:** архитектура описана достаточно широко для систематизации, но ядро пока нельзя считать полностью согласованным или реализованным. Следующий шаг — P0-01B (Source Verification), затем последовательное закрытие P0.
+**Историческая запись:** этот порядок отражает прежнюю стратегию полного source verification до закрытия P0. Для ограниченного первого executable действует dependency-ordered programme в §7.3; source verification остаётся отдельной обязательной работой по provenance.
 
 
 ## Documentation recovery and continuity
@@ -528,7 +528,7 @@ The shared identity chain is:
 
 Do not claim reproducibility until repeated clean builds satisfy a documented equivalence policy in a controlled environment. A hash or lockfile alone does not establish publisher identity or supply-chain security. See [Toolchain, Linker, Artifacts & Release Pipeline Audit](Cyrastra_Toolchain_Linker_Artifacts_Release_Pipeline_Audit_2026-12-20.md).
 
-### 7.5 Explicit non-claims
+### 7.7 Explicit non-claims
 
 - 17/17 recovery drafts means drafting completion only.
 - Draft / Proposed does not mean Accepted.
