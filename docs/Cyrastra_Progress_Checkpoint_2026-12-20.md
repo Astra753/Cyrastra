@@ -285,3 +285,14 @@ GC, references, pointers, async, FFI, generics и user-defined aggregates не �
 
 ---
 **Правило восстановления:** начинать следующую сессию с этого checkpoint и актуального состояния веток/PR; перед изменениями перепроверять HEAD, не полагаться на устаревшие SHA и не считать этот документ заменой нормативным спецификациям.
+
+
+## 11. Дополнение: GC Roots & Managed Object Lifecycle Audit (2026-12-20)
+
+После checkpoint создан отдельный аудит [Cyrastra_GC_Roots_Managed_Lifecycle_Audit_2026-12-20.md](Cyrastra_GC_Roots_Managed_Lifecycle_Audit_2026-12-20.md).
+
+Он непосредственно сверяет доступные редакции CYR-DOC-0083 v0.2, 0090 v0.2 и 0094 v0.2; Runtime/Ownership/FFI/multi-instance сведения использует только с provenance caveats из registry и Source Verification Matrix.
+
+Основные findings: ROOT-01…03, LIFE-ROOT-01…03, RELOC-01…02, DOMAIN-01…03. Все имеют статус Proposed audit findings, P0; это не подтверждённые дефекты реализации и не принятые design decisions.
+
+Аудит фиксирует root categories (stack/locals, registers, globals, TLS, Task frames, runtime handles, FFI callbacks), initialization/publication gap, отсутствие общего safepoint/root-map contract, неразрешённые relocation/Pin boundaries, Runtime Instance ownership и разделение GC reclamation от deterministic resource cleanup. Алгоритм GC и moving/non-moving policy намеренно не выбраны.
