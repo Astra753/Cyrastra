@@ -118,8 +118,8 @@ Cyrastra
 | P1-05 | Incremental Build | P1-04 | Fingerprints, invalidation, cache correctness tests |
 | P1-06 | Diagnostics / Test Harness | P1-01 | Structured diagnostics, golden tests, compiler regression suite |
 | P1-07 | Minimal allocator / ownership runtime | P0-04, P1-02 | Drop/cleanup invariants; allocator interface and tests |
-| P1-08 | Task / Thread / Scheduler contracts | P0-04, P1-02 | Task != Thread; deterministic lifecycle/cancellation contract |
-| P1-09 | Async I/O & Event Loop | P1-08, P1-02 | Event Loop separate from Scheduler; backend conformance; cancellation tests |
+| P1-08 | Concurrency Foundation (Task / Thread / Send / Sync / atomics) | P1-02, P0-04, approved memory/runtime contracts | Task != Thread; ownership, synchronization, cancellation and shutdown contracts; conformance tests |
+| P1-09 | Async Execution, Event Loop & I/O (conditional) | P1-08, async/Pin/Drop decisions, P1-02 | Task frame, suspension, cancellation, Event Loop ownership and backend conformance; only required if async is in selected subset |
 
 ### P2 — экосистема после стабилизации ядра
 
@@ -497,6 +497,19 @@ Gate design and fixtures should be prepared before the implementation they valid
 ### 7.4 Required build UX
 
 Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
+
+### 7.5 Runtime staging for the first executable
+
+The first executable is scoped to a single target and a deliberately bounded language subset. Its minimum runtime is the process contract, entry/main, required Runtime Context, allocation strategy for supported values, deterministic cleanup for owned resources, diagnostics/error-to-exit policy, and tested startup/shutdown. It does **not** automatically require a scheduler, async I/O, tracing GC, FFI callbacks, plugin loading or multi-instance hosting.
+
+- **R0 — Process Contract:** entry/main, Runtime ABI boundary, startup/shutdown, error and exit policy.
+- **R1 — Sequential Runtime:** minimal context, allocator or bounded allocation, deterministic Drop/cleanup and diagnostics.
+- **R2 — Managed Runtime (conditional):** Managed<T>, roots, safepoints and reclamation only if Managed<T>/GC is included in the selected subset.
+- **R3 — Concurrency Foundation:** Task/Thread, Send/Sync, atomics, scheduler interface, cancellation and shutdown.
+- **R4 — Async Execution:** async lowering, Task frames, suspension, Event Loop and I/O; depends on R3 and approved borrow/Pin/Drop/cancellation contracts.
+- **R5 — External Integration:** foreign-thread attachment, callbacks/quiescence, Runtime Instance isolation and plugin lifecycle.
+
+R2 can be omitted from the first executable if Managed<T> is excluded. R3/R4 can be deferred if concurrency/async are excluded. The language frontend must reject unsupported constructs rather than exposing syntax whose runtime contract is not implemented. See [Runtime, Concurrency, Async & GC First-Executable Audit](Cyrastra_Runtime_Concurrency_Async_GC_First_Executable_Audit_2026-12-20.md).
 
 ### 7.5 Explicit non-claims
 
