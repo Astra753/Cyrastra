@@ -201,7 +201,7 @@ A new standalone Draft / Proposed edition was created at `docs/specifications/CY
 Сводка по 106 уникальным Canonical ID:
 - 78 — Unverified;
 - 8 — Partial / Missing;
-- 15 — Lost — Owner Declared (оригиналы v0.1; новые редакции 0074, 0083–0096, 0105–0106 не являются восстановлением);
+- 17 — Lost — Owner Declared (оригиналы v0.1; новые редакции 0074, 0083–0096, 0105–0106 не являются восстановлением);
 - 3 — Partial — archive text available (0102–0104).
 
 Итого: 106. Эти категории описывают provenance/source completeness, а не design approval, implementation или тестовую готовность. Для 0105–0106 статус Lost относится к оригиналам v0.1, а не к существованию новых Draft / Proposed редакций v0.2.
