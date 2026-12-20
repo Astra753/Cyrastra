@@ -329,3 +329,12 @@ Provenance caveat: standalone 0095 file path не был доступен на �
 Задачи GP-01…GP-11 классифицированы по приоритету. Рекомендуемый порядок начинается с проверки исходных authority CYR-DOC-0027/0050/0051/0076, затем Managed<T> и Pin semantics, затем object lifetime/relocation/provenance, suspension/Drop, FFI/layout и cross-layer invalidation.
 
 Важные provenance limitations: 0083 прямо исключает финальный Pin/self-referential contract; 0090 оставляет object relocation и GC-managed/pinned/movable interactions Open; 0094 не утверждает конкретную aggregate representation; source-level 0027/0050/0051/0076 остаются Unverified. Аудит не выбирает GC strategy, Managed representation, Pin semantics или finalization policy и не объявляет findings подтверждёнными дефектами реализации.
+
+
+## 15. Дополнение: Integrated Dependency Map & Roadmap Audit (2026-12-20)
+
+Создан документ [Cyrastra Integrated Dependency Map & Roadmap Audit](Cyrastra_Integrated_Dependency_Map_Audit_2026-12-20.md).
+
+Он объединяет зависимости Language Core → Memory/Ownership → Frontend/IR → Optimizer → Smart Passing/ABI → LLVM → Artifact/Linker → Runtime/Standard Library/Tooling, отдельно фиксирует Runtime/Concurrency, Toolchain, quality/security cross-cutting concerns и readiness gates G0–G9.
+
+Зафиксированы проблемы Roadmap: чрезмерно широкие P0-07/P0-08, недостаточно полный Runtime foundation, позднее положение тестирования, отсутствие явной зависимости artifact/cache от target/toolchain identity и позднее рассмотрение security boundaries. Документ является audit working map, не нормативной спецификацией и не утверждает решения или реализацию.
