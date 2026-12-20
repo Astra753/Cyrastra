@@ -370,3 +370,10 @@ Provenance caveat: standalone 0095 file path не был доступен на �
 ## 19. Correction: source-disposition arithmetic (2026-12-20)
 
 При повторной нормализации статусов Matrix обнаружено, что предыдущая сводка §18 ошибочно указала 15 Lost — Owner Declared, хотя включала 0105/0106 и заявляла итог 106. Корректная текущая разбивка 106 уникальных Canonical ID: 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared для оригиналов v0.1, 3 Partial — archive text available. Сумма: 106. Из 17 Lost: 15 относятся к оригиналам 0074 и 0083–0096, ещё два — к оригиналам 0105/0106. Новые редакции v0.2 не являются восстановлением оригиналов. Source verification остаётся незавершённой.
+
+
+## 20. Recovery Plan / Registry / Roadmap consistency pass (2026-12-20)
+
+Clarified a recurring terminology issue: source disposition and full-original source verification are different milestones. All 106 Canonical IDs now have a disposition category in the current Source Verification Matrix. This does not mean all original documents were inspected or verified. The 101 historical records still require full-original availability/completeness verification; the five additional records require provenance reconciliation. Updated the Recovery Plan and Roadmap wording so P0-01B no longer implies that source disposition itself is still missing.
+
+The Registry now repeats the normalized current disposition snapshot (78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared for original versions, 3 Partial — archive text available) and explicitly separates it from design and implementation status. Recovery Plan remains 17/17 drafted, with source reconciliation, owner review, unresolved decisions and conformance still open. Historical progress entries in Roadmap and History are retained as dated records, not current progress indicators.
