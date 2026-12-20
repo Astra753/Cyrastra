@@ -113,9 +113,9 @@ Cyrastra
 |---|---|---|---|
 | P1-01 | Compiler vertical slice | P0-02/03/06/07/08 | Исходник → diagnostics → typed IR → LLVM → object/executable |
 | P1-02 | Minimal Runtime & Startup | P0-06, P1-01 | Entry point, main, memory, panic/error path, shutdown |
-| P1-03 | Linker / Artifact Metadata | P0-06, P1-01, P1-02 | Формат артефактов и линковка проверены на одной платформе |
-| P1-04 | Build CLI & manifest | P1-01 | `cyrastra`, `cyrastra.toml`, `cyrastra.lock`; один основной файл в `build/`; внутренности в `.cyrastra/` |
-| P1-05 | Incremental Build | P1-04 | Fingerprints, invalidation, cache correctness tests |
+| P1-03 | One-Target Linker / Artifact Pipeline | P0-06, P1-01, P1-02, target/toolchain identity | Object-to-executable path; target/ABI/runtime metadata; symbol and relocation validation on one platform |
+| P1-04 | Build CLI & manifest | P1-03 | `cyrastra`, `cyrastra.toml`, `cyrastra.lock`; one primary executable in `build/`; internals in `.cyrastra/`; clean-build correctness |
+| P1-05 | Incremental Build & Cache | P1-04, complete target/toolchain/dependency identity | Complete fingerprints, sound invalidation, clean/incremental equivalence, cache isolation/corruption tests |
 | P1-06 | Diagnostics / Test Harness | P1-01 | Structured diagnostics, golden tests, compiler regression suite |
 | P1-07 | Minimal allocator / ownership runtime | P0-04, P1-02 | Drop/cleanup invariants; allocator interface and tests |
 | P1-08 | Concurrency Foundation (Task / Thread / Send / Sync / atomics) | P1-02, P0-04, approved memory/runtime contracts | Task != Thread; ownership, synchronization, cancellation and shutdown contracts; conformance tests |
@@ -510,6 +510,22 @@ The first executable is scoped to a single target and a deliberately bounded lan
 - **R5 — External Integration:** foreign-thread attachment, callbacks/quiescence, Runtime Instance isolation and plugin lifecycle.
 
 R2 can be omitted from the first executable if Managed<T> is excluded. R3/R4 can be deferred if concurrency/async are excluded. The language frontend must reject unsupported constructs rather than exposing syntax whose runtime contract is not implemented. See [Runtime, Concurrency, Async & GC First-Executable Audit](Cyrastra_Runtime_Concurrency_Async_GC_First_Executable_Audit_2026-12-20.md).
+
+### 7.6 Toolchain, artifact and release staging
+
+The first executable path is one target profile with a defined toolchain/SDK/sysroot identity, one object-to-executable linker path, and minimal versioned target/ABI/runtime metadata. Runtime module loading, dynamic modules and hot reload are not prerequisites for a statically linked first executable.
+
+The shared identity chain is:
+
+`Target Configuration → Toolchain Identity → Build Inputs/Fingerprint → Build ID → Artifact ID → ABI/Dependency Metadata → Module Identity/Generation`.
+
+- **P1-03:** one-target object-to-executable pipeline, including symbol/relocation validation and target/ABI/runtime metadata.
+- **P1-04:** CLI and manifest after the clean build path; preserve `cyrastra`, `cyrastra.toml`, one primary executable in `build/` and internals under `.cyrastra/`.
+- **P1-05:** incremental cache after clean-build correctness; fingerprints must include all semantically relevant compiler, target, toolchain, SDK/sysroot, dependency and configuration inputs.
+- **P1-10 (proposed):** reproducible-build and release provenance evidence, distinct from cache correctness.
+- **P2:** runtime loader, dynamic modules and hot reload; package/build-script execution trust; signing/trust-root policy before trusted distribution claims; expanded SDK/platform matrix.
+
+Do not claim reproducibility until repeated clean builds satisfy a documented equivalence policy in a controlled environment. A hash or lockfile alone does not establish publisher identity or supply-chain security. See [Toolchain, Linker, Artifacts & Release Pipeline Audit](Cyrastra_Toolchain_Linker_Artifacts_Release_Pipeline_Audit_2026-12-20.md).
 
 ### 7.5 Explicit non-claims
 
