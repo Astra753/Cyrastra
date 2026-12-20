@@ -419,4 +419,19 @@ Created [Toolchain, Linker, Artifacts & Release Pipeline Audit](Cyrastra_Toolcha
 
 Key finding: target/toolchain/SDK identity, build fingerprints, Build ID, Artifact ID, ABI/dependency metadata and module identity/generation form one connected contract. The first executable needs one target and one tested object-to-executable path with minimal target/ABI/runtime metadata; module loading, hot reload, signing and broad platform support are later gates. Incremental cache correctness is distinct from reproducible-build evidence. Hashes/lockfiles alone do not establish authorship or supply-chain security.
 
-Roadmap P1-03 now explicitly covers one-target linker/artifact validation; P1-04 follows clean-build correctness; P1-05 requires complete fingerprints and invalidation evidence. Section 7.6 records toolchain/artifact/release staging. A separate P1-10 reproducible-build/release-provenance milestone is proposed in the audit and awaits integration into the canonical priority table.
+Roadmap P1-03 now explicitly covers one-target linker/artifact validation; P1-04 follows clean-build correctness; P1-05 requires complete fingerprints and invalidation evidence. Section 7.6 records toolchain/artifact/release staging. P1-10 Reproducible Build & Release Provenance is now included in the canonical P1 priority table; it remains a planned milestone, not an implemented capability.
+
+
+## 26. Final Roadmap consistency and critical-path pass (2026-12-20)
+
+Created [Roadmap Final Consistency & Critical-Path Audit](Cyrastra_Roadmap_Final_Consistency_Critical_Path_Audit_2026-12-20.md).
+
+The final pass found and corrected the main planning inconsistencies:
+- Section 7.3 is now the operative implementation order; P0/P1 tables remain task inventories. Full source verification continues independently and does not block a bounded first slice on unrelated records.
+- Removed the P1-01/P1-03 dependency cycle by defining P1-01 as compile-to-object, P1-02 as minimal runtime/process contract, and P1-03 as object-to-executable linking.
+- P1-06 diagnostics/conformance is now cross-cutting and begins with P0-02 rather than waiting until after the compiler slice.
+- Clarified conditional runtime stages: GC, concurrency and async are not automatic first-executable requirements.
+- Corrected the duplicate subsection number: explicit non-claims is now §7.7.
+- P1-10 is integrated into the canonical P1 table; reproducibility, cache correctness and release provenance remain separate evidence obligations.
+
+The audit is a documentation consistency result only. It does not approve the initial language subset or target, verify every original source, or establish a working compiler/runtime/test pipeline.
