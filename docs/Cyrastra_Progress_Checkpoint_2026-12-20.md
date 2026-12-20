@@ -411,3 +411,12 @@ Created [Runtime, Concurrency, Async & GC First-Executable Readiness Audit](Cyra
 Key finding: the first executable does not inherently require a scheduler, async I/O, tracing GC, FFI callbacks, plugin loading or multi-instance hosting. GC/root maps become first-slice blockers only if Managed<T>/GC is included; Task frames, suspension, Pin and cancellation become blockers if async is included. The language frontend must reject unsupported constructs rather than expose unimplemented runtime assumptions.
 
 Roadmap P1-08 was reframed as Concurrency Foundation and P1-09 as conditional Async Execution/Event Loop. Added section 7.5 with R0–R5 staging and a link to the audit. No GC algorithm, scheduler, Event Loop backend, cancellation semantics or first-subset feature decision was selected.
+
+
+## 25. Toolchain, Linker, Artifacts & Release Pipeline (2026-12-20)
+
+Created [Toolchain, Linker, Artifacts & Release Pipeline Audit](Cyrastra_Toolchain_Linker_Artifacts_Release_Pipeline_Audit_2026-12-20.md). Reconciled the Integrated Dependency Map, Testing/Security/Release Audit, FFI/Platform/SDK Audit, Roadmap, Document Registry and Source Verification Matrix.
+
+Key finding: target/toolchain/SDK identity, build fingerprints, Build ID, Artifact ID, ABI/dependency metadata and module identity/generation form one connected contract. The first executable needs one target and one tested object-to-executable path with minimal target/ABI/runtime metadata; module loading, hot reload, signing and broad platform support are later gates. Incremental cache correctness is distinct from reproducible-build evidence. Hashes/lockfiles alone do not establish authorship or supply-chain security.
+
+Roadmap P1-03 now explicitly covers one-target linker/artifact validation; P1-04 follows clean-build correctness; P1-05 requires complete fingerprints and invalidation evidence. Section 7.6 records toolchain/artifact/release staging. A separate P1-10 reproducible-build/release-provenance milestone is proposed in the audit and awaits integration into the canonical priority table.
