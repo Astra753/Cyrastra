@@ -609,3 +609,16 @@ The current Registry contains 106 unique Canonical IDs: 101 original records plu
 Current source-disposition snapshot: 78 Unverified, 8 Partial / Missing, 15 Lost — Owner Declared (original versions), and 3 Partial — archive text available. These categories total 106. For 0105/0106, Lost applies to v0.1 originals; v0.2 drafts are not recovered originals. These are provenance/completeness categories, not design approval or implementation status.
 
 The Roadmap was updated on 2026-12-20 with gates G0–G9, a dependency-ordered implementation programme, explicit source inventory, testing/security/release evidence requirements, and the required build UX. This is a planning update, not a declaration that any gate has passed. Full source verification remains open.
+
+
+## Correction — current source-disposition arithmetic (2026-12-20)
+
+The preceding section 96 records the historical 101-record snapshot and its 79 Unverified / 22 Partial / Missing split. It must not be used as the current 106-record distribution. The current corrected Source Verification Matrix has exactly 106 unique rows, with normalized categories:
+- 78 Unverified;
+- 8 Partial / Missing;
+- 17 Lost — Owner Declared for original v0.1 sources (including originals associated with new editions 0074, 0083–0096, 0105 and 0106);
+- 3 Partial — archive text available (0102–0104).
+
+Total: 106. The 15 Lost originals among the initial 101 plus two additional Lost originals 0105/0106 explain the 17-record current count. This corrects the arithmetic in the preceding 2026-12-20 reconciliation note, which incorrectly stated 15 Lost while also claiming a total of 106. The 17 Lost count does not mean 17 current Draft editions are missing: it refers to original v0.1 source records; several new v0.2 editions exist and remain Draft / Proposed.
+
+The earlier 79/22 split remains historical for the initial 101-record inventory, not the current matrix. Full source verification remains open.
