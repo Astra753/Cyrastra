@@ -69,12 +69,14 @@ jobs:
           }
           Write-Host "LLVM archive SHA-256 verified: $actual"
 
-          gh attestation verify --repo llvm/llvm-project $archive --bundle $bundle --format json
+          $verificationOutput = Join-Path $work "attestation-verification.json"
+          gh attestation verify --repo llvm/llvm-project $archive --bundle $bundle --format json | Out-File -FilePath $verificationOutput -Encoding utf8
           if ($LASTEXITCODE -ne 0) {
             throw "LLVM release provenance verification failed"
           }
+          Write-Host "LLVM release provenance verified."
 
-          zstd -d $archive -o $tarFile
+          zstd --long=30 -d $archive -o $tarFile
           if ($LASTEXITCODE -ne 0) { throw "Failed to decompress the LLVM archive" }
 
           tar -xf $tarFile -C $extractRoot
