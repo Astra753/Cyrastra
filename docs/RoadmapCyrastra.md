@@ -635,3 +635,11 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - Archive §30 is Draft / Proposed. It records candidate numeric types and proposed literal/overflow/conversion rules, but does not close source type identity, alias policy or Windows x64 ABI mapping.
 - GA-05 (initial scalar inventory) remains Open. GA-07 (whole-file declaration collection / forward calls) is a new proposal without source evidence and requires owner approval.
 - Do not author source fixtures or implement the parser from guessed syntax. Recover/verify source authorities or author and approve a new grammar contract first.
+
+## Gate A owner-decision worksheet — 2026-12-22
+
+- Added `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md`.
+- The worksheet converts the proposed first compile-to-object subset into nine explicit decision areas: grammar, scalar types, literals, name resolution/declaration order, overloads, return/control flow, call effects/evaluation order, linkage, and diagnostics.
+- Recommended P1-01 restrictions remain proposals: one source unit; ordinary non-generic explicitly typed functions; parameter/direct-call-result values; one straight-line return; no operators/literals/locals/aggregates/ownership constructs/generics/traits/FFI/process entry. Exact grammar and scalar type set are not selected.
+- Historical source records 0002/0003/0025/0026/0072 remain Unverified. Archive overview sections are summaries and cannot be treated as complete normative grammar or type rules.
+- Gate A is not complete until the owner decisions, source authority, and fixture oracles are explicit. Do not start a parser using guessed syntax.
