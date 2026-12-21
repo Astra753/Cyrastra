@@ -1,0 +1,89 @@
+name: Windows COFF toolchain smoke
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - ".github/workflows/windows-coff-smoke.yml"
+      - "tests/toolchain/windows-coff/**"
+  pull_request:
+    branches: [develop]
+    paths:
+      - ".github/workflows/windows-coff-smoke.yml"
+      - "tests/toolchain/windows-coff/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coff-smoke:
+    name: LLVM 23.1.7 to AMD64 COFF
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download and verify official LLVM release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "23.1.7"
+          $assetName = "clang+llvm-$version-x86_64-pc-windows-msvc.tar.zst"
+          $baseUrl = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version"
+          $work = Join-Path $env:RUNNER_TEMP "cyrastra-llvm-$version"
+          New-Item -ItemType Directory -Force -Path $work | Out-Null
+
+          $archive = Join-Path $work $assetName
+          $bundle = "$archive.jsonl"
+          $tarFile = Join-Path $work "llvm.tar"
+          $extractRoot = Join-Path $work "extracted"
+          New-Item -ItemType Directory -Force -Path $extractRoot | Out-Null
+
+          Invoke-WebRequest -Uri "$baseUrl/$assetName" -OutFile $archive
+          Invoke-WebRequest -Uri "$baseUrl/$assetName.jsonl" -OutFile $bundle
+
+          $expected = "525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322"
+          $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "LLVM archive SHA-256 mismatch. Expected $expected, got $actual"
+          }
+          Write-Host "LLVM archive SHA-256 verified: $actual"
+
+          gh attestation verify --repo llvm/llvm-project $archive --bundle $bundle
+          if ($LASTEXITCODE -ne 0) {
+            throw "LLVM release provenance verification failed"
+          }
+
+          if (-not (Get-Command zstd -ErrorAction SilentlyContinue)) {
+            throw "zstd is not available on the selected runner image"
+          }
+          zstd -d $archive -o $tarFile
+          if ($LASTEXITCODE -ne 0) { throw "Failed to decompress the LLVM archive" }
+
+          tar -xf $tarFile -C $extractRoot
+          if ($LASTEXITCODE -ne 0) { throw "Failed to extract the LLVM archive" }
+
+          $llvmRoot = Get-ChildItem -LiteralPath $extractRoot -Directory | Select-Object -First 1
+          if (-not $llvmRoot) { throw "LLVM archive did not contain its expected root directory" }
+          $bin = Join-Path $llvmRoot.FullName "bin"
+          foreach ($tool in @("llc.exe", "llvm-readobj.exe", "llvm-objdump.exe")) {
+            if (-not (Test-Path -LiteralPath (Join-Path $bin $tool) -PathType Leaf)) {
+              throw "Required LLVM tool missing from release archive: $tool"
+            }
+          }
+
+          "LLVM_BIN=$bin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Emit and inspect Windows AMD64 COFF
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $script = Join-Path $env:GITHUB_WORKSPACE "tests/toolchain/windows-coff/verify-coff.ps1"
+          & $script `
+            -LlcPath (Join-Path $env:LLVM_BIN "llc.exe") `
+            -ReadObjPath (Join-Path $env:LLVM_BIN "llvm-readobj.exe") `
+            -ObjDumpPath (Join-Path $env:LLVM_BIN "llvm-objdump.exe")
