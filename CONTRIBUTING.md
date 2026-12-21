@@ -2,7 +2,7 @@ Contributing to Cyrastra
 
 Thank you for your interest in contributing to Cyrastra.
 
-Cyrastra is an open-source programming language project focused on performance, safety, and a clean, readable language design.
+Cyrastra is a public programming-language project focused on performance, safety, and a clean, readable language design.
 
 The project is currently in the specification and planning stage. Contributions should follow the documented architecture and development roadmap.
 
@@ -12,7 +12,6 @@ The repository uses the following branches:
 
 - "main" — stable branch containing reviewed and accepted changes.
 - "develop" — primary development branch.
-- "ai/arena" — experimental branch for AI-assisted development and automation.
 
 New features and substantial changes should be developed in separate branches created from "develop".
 
