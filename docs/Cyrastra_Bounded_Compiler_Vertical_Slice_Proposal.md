@@ -10,7 +10,7 @@ The first vertical slice should prove that Cyrastra can compile a deliberately s
 
 This proposal does not claim that any compiler component exists. It does not approve syntax, semantics, target ABI, runtime layout, or release support. Those require explicit owner decisions and conformance evidence.
 
-**Milestone boundary:** source file → lexer/parser → typed frontend → ownership/semantic validation for the selected subset → Cyrastra IR → IR verifier → LLVM lowering → object file. Linking an executable is a subsequent milestone with its own process-entry, runtime and linker contracts.
+**Milestone boundary:** source file → lexer/parser → name/type validation for the selected subset → Cyrastra IR → IR verifier → LLVM lowering → object file. Full ownership analysis is conditional on the selected constructs. Linking an executable is a subsequent milestone with its own process-entry, runtime and linker contracts.
 
 ## 2. Candidate language subset
 
@@ -19,20 +19,20 @@ The first slice should include only constructs that can be specified and tested 
 | Area | Candidate inclusion | Explicit exclusions |
 |---|---|---|
 | Source units | One source file containing ordinary non-generic function declarations | Imports, modules, packages, process entry point |
-| Types | Bool, Int32, Int64; explicit type annotations | Float, dynamic, SIMD, user-defined types |
-| Bindings | Immutable and mutable local bindings, if existing syntax can be made unambiguous | Destructuring, pattern bindings |
-| Expressions | Integer literals, local names, parentheses, unary minus, +, -, *, /, comparisons, boolean operators | Overloads, implicit numeric conversions, user-defined operators |
-| Control flow | Blocks, if/else, return | Loops, match, exceptions, defer, async |
-| Functions | A small set of ordinary non-generic statically typed functions | Process entry contract, generics, traits, closures, variadics, overloads |
+| Types | One or more explicitly selected scalar types, only after type/layout and ABI review | Float, dynamic, SIMD, user-defined types until separately approved |
+| Bindings | Initially none beyond function parameters; local bindings require separate scope/initialization/mutability decisions | Destructuring, pattern bindings |
+| Expressions | Parameter references, direct function calls, return of an existing parameter or call result | Arithmetic, comparisons, boolean operators, conversions, overloads, user-defined operators |
+| Control flow | Straight-line function body and return only | Branches, loops, match, exceptions, defer, async |
+| Functions | A small set of ordinary non-generic, explicitly typed functions with direct calls | Process entry contract, generics, traits, closures, variadics, overloads |
 | Memory | Scalar values only; no address-taking or heap allocation | References, pointers, ownership transfer, Drop, GC, unsafe |
-| Errors | Compile-time diagnostics for malformed or ill-typed programs; explicit division-by-zero policy | Result/Option propagation, panic/unwind |
+| Errors | Compile-time diagnostics for malformed syntax, unresolved names and type mismatches | Runtime panic/unwind and arithmetic error behavior until specified |
 | Interop | None | FFI, Bridge, plugins |
 
 The exact source grammar must be reconciled with CYR-DOC-0001/0002 and the current grammar materials before it becomes normative. The archive's legacy descriptions are evidence, not automatically accepted rules.
 
 ### Why this subset
 
-- It exercises tokenization, parsing, name resolution, type checking, control-flow construction, lowering, IR verification and code generation.
+- It exercises tokenization, parsing, name resolution, function signature checking, call validation, return checking, lowering, IR verification and code generation.
 - Scalar-only values avoid prematurely selecting heap, pointer-provenance, borrow, Drop or GC semantics.
 - No implicit conversion or overload resolution keeps type checking and LLVM lowering deterministic.
 - Keeping linking outside this milestone prevents process startup and platform runtime choices from being hidden inside a frontend success claim.
@@ -44,10 +44,10 @@ Every supported construct must have positive and negative fixtures before implem
 ### Positive fixture categories
 
 1. Ordinary function declaration with explicitly typed scalar parameters and a return value (exact source syntax remains blocked on grammar reconciliation).
-2. Typed immutable and mutable scalar bindings.
-3. Integer arithmetic fixtures only after overflow, division, conversion and evaluation-order semantics are accepted; excluded from the initial smoke test.
-4. Comparisons and boolean expressions.
-5. Nested if/else and early returns.
+2. Local bindings are deferred until scope, initialization, and mutability rules are approved.
+3. Arithmetic fixtures are deferred until overflow, division, conversion and evaluation-order semantics are accepted.
+4. Comparisons and boolean expressions are deferred until operator typing and short-circuit semantics are accepted.
+5. Branching and early-return fixtures are deferred until source control-flow and fallthrough rules are accepted.
 6. Calls between ordinary functions with exact parameter and return types.
 7. Multiple source locations producing stable source maps in diagnostics.
 
@@ -55,11 +55,11 @@ Every supported construct must have positive and negative fixtures before implem
 
 1. Invalid token and malformed syntax.
 2. Undefined name and duplicate local declaration.
-3. Missing-return diagnostics only after branch/fallthrough/return completeness rules are accepted.
+3. Return completeness diagnostics only after branch/fallthrough rules are accepted.
 4. Return type mismatch and argument count/type mismatch.
 5. Invalid operator/type combinations.
 6. Use of a feature deliberately excluded from the selected subset.
-7. Integer literal out of range and arithmetic edge cases.
+7. Integer literal range and arithmetic edge cases only after literal/overflow/division rules are accepted.
 8. Invalid control-flow joins or malformed IR rejected by the verifier.
 
 Tests must distinguish frontend rejection from backend/verifier rejection. Golden diagnostic text should be versioned only after a stable diagnostic contract is approved.
@@ -68,7 +68,7 @@ Tests must distinguish frontend rejection from backend/verifier rejection. Golde
 
 | Decision | Candidate / question | Status |
 |---|---|---|
-| Source syntax | Confirm function declaration, entry-point spelling, block and return syntax against authoritative grammar | Open |
+| Source syntax | Confirm ordinary function declaration, parameter, block and return syntax against authoritative grammar; process entry is deferred | Open |
 | Integer semantics | Define literal typing, signedness, overflow, division and shift behavior; do not inherit host-language behavior implicitly | Open |
 | Binding semantics | Define initialization, mutability, scope and definite-assignment rules | Open |
 | Evaluation order | Define left-to-right or another explicit rule for operands and call arguments | Open |
