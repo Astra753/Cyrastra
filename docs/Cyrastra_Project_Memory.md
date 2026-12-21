@@ -218,3 +218,7 @@ The canonical Gate A decision register is `docs/Cyrastra_Gate_A_Source_Subset_Ow
 ### Gate A archive evidence refinement — 2026-12-22
 
 The Gate A worksheet was extended after reviewing `Cyrastra_Final_Documents.md` §§27, 30 and 36. These contain useful Draft / Proposed grammar and type-resolution material (GRR-001…010, TSR-001…014) and a frontend stage responsibility table. They do not replace the unverified original source records or constitute Accepted decisions. In particular, the available grammar fragments do not fully define ordinary function declarations, parameter lists, or direct-call expressions. The `Int = Int64` proposal remains a candidate, not an approved source type. The updated worksheet records this evidence and the remaining blockers. No compiler implementation was added.
+
+## P1-01 frontend stage applicability — 2026-12-22
+
+Added `docs/Cyrastra_P1_01_Frontend_Stage_Applicability_Proposal_2026-12-22.md`. It reconciles the proposed bounded subset with master archive §36.2 and CYR-DOC-0084/0088 v0.2. Lexer, parser, name resolution, type checking, minimal control-flow validation, frontend normalization, IR lowering and verification remain required responsibilities. Trait/overload selection is conditional on excluding those features; ownership and Smart Passing cannot be omitted until source type semantics and ABI dependencies prove the admitted subset needs no such work. Responsibilities need not be separate passes. This is a Draft / Proposed engineering note; no compiler implementation was added.
