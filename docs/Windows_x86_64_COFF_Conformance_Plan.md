@@ -1,6 +1,6 @@
 # Windows x86-64 COFF backend conformance plan
 
-**Status:** Identity, five-argument, six-argument and undefined-external-symbol COFF fixtures passed in CI  
+**Status:** Identity, five-argument, six-argument and undefined-external-symbol fixtures passed; global-data fixture added, CI pending  
 **Date:** 2026-12-21  
 **Target:** `x86_64-pc-windows-msvc`  
 **Scope:** Validate LLVM object emission independently of the Cyrastra frontend and process runtime.
@@ -68,6 +68,12 @@ Further fixtures, only after corresponding contracts are approved:
 2. External symbol references, using hand-authored LLVM IR to verify undefined external symbols and their COFF relocations; this does not decide Cyrastra source-level symbol mangling or visibility rules. The fixture and harness checks passed in [CI run #17](https://github.com/Astra753/Cyrastra/actions/runs/50899482038).
 3. Link-and-run smoke test, only in P1-03 after linker, SDK, Runtime and process-entry contracts are selected.
 
+## 5A. Global data, sections and data relocation
+
+The hand-authored `tests/toolchain/windows-coff/global-data.ll` fixture defines a writable 64-bit global, a read-only 64-bit constant, and a writable global pointer initialized to the address of the first global. The PowerShell harness checks AMD64 COFF identity, all three symbols, writable `.data` and read-only `.rdata` sections, and an `IMAGE_REL_AMD64_ADDR64` relocation for the pointer initializer. Alignment is specified as 8 bytes in the LLVM IR fixture; this test does not yet claim independent alignment verification from object metadata.
+
+This fixture tests LLVM's object emission and COFF representation only. It does not define Cyrastra global declaration syntax, mutability/constant semantics, data-layout rules, or source-level relocation semantics. CI evidence is pending.
+
 ## 6. Toolchain dependencies by milestone
 
 ### P1-01 — compile to COFF object
@@ -104,7 +110,7 @@ This separation prevents P1-01 from being blocked by SDK/linker decisions that a
 
 ## 7. Acceptance gate
 
-P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). The five-argument direct-call/relocation fixture passed in [run #6](https://github.com/Astra753/Cyrastra/actions/runs/50898138315). The fifth-argument stack-lowering assertion passed in [run #8](https://github.com/Astra753/Cyrastra/actions/runs/50898344112); shadow space/alignment, callee stack offset and RAX return assertions passed in [run #10](https://github.com/Astra753/Cyrastra/actions/runs/50898723221). The six-argument fixture, which checks two stack-passed arguments and the corresponding caller frame/callee offset, passed in [run #14](https://github.com/Astra753/Cyrastra/actions/runs/50899100493). The new external-symbol fixture checks an undefined external COFF symbol (`IMAGE_SYM_UNDEFINED`, external storage class) and its `IMAGE_REL_AMD64_REL32` relocation. It passed in [CI run #17](https://github.com/Astra753/Cyrastra/actions/runs/50899482038). This confirms object-level external symbol preservation only; it does not select Cyrastra's source-level name mangling, visibility, or final linker policy. The target smoke test acceptance criteria are:
+P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). The five-argument direct-call/relocation fixture passed in [run #6](https://github.com/Astra753/Cyrastra/actions/runs/50898138315). The fifth-argument stack-lowering assertion passed in [run #8](https://github.com/Astra753/Cyrastra/actions/runs/50898344112); shadow space/alignment, callee stack offset and RAX return assertions passed in [run #10](https://github.com/Astra753/Cyrastra/actions/runs/50898723221). The six-argument fixture, which checks two stack-passed arguments and the corresponding caller frame/callee offset, passed in [run #14](https://github.com/Astra753/Cyrastra/actions/runs/50899100493). The new external-symbol fixture checks an undefined external COFF symbol (`IMAGE_SYM_UNDEFINED`, external storage class) and its `IMAGE_REL_AMD64_REL32` relocation. It passed in [CI run #17](https://github.com/Astra753/Cyrastra/actions/runs/50899482038). This confirms object-level external symbol preservation only; it does not select Cyrastra's source-level name mangling, visibility, or final linker policy. The global-data fixture now additionally checks writable/read-only sections, global symbol presence, and an AMD64 64-bit address relocation; its CI result must be recorded before marking that fixture passed. The target smoke test acceptance criteria are:
 - the pinned LLVM toolchain emits a valid AMD64 COFF object from the fixture;
 - the inspection assertions above pass;
 - the tool versions and object-inspection output are preserved in CI;
