@@ -32,6 +32,8 @@ The fixture deliberately uses only an ordinary function, one 64-bit integer para
 
 Using the pinned LLVM distribution:
 
+**Candidate package:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst`, SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`. Verify the downloaded archive against this digest and its LLVM `.sig`/`.jsonl` provenance assets before extraction. The runner's preinstalled LLVM 20.1.8 is not an acceptable substitute for this pin.
+
 1. Run `llc -mtriple=x86_64-pc-windows-msvc -filetype=obj fixture.ll -o fixture.obj` (or invoke the target machine API directly once the Cyrastra backend exists).
 2. Inspect with `llvm-readobj --file-headers --sections --symbols fixture.obj`.
 3. Inspect disassembly with `llvm-objdump -d fixture.obj`.
@@ -78,6 +80,21 @@ Required:
 
 Additional dependencies:
 - Selected linker (`lld-link` or MSVC `link.exe`).
+
+Comparative linker matrix (to execute once a process-entry/runtime fixture is approved):
+
+| Test | `lld-link` | MSVC `link.exe` | Required evidence |
+|---|---|---|---|
+| Basic AMD64 COFF inputs | Candidate | Reference | Both accept the same compiler-produced objects |
+| Direct-call relocations | Candidate | Reference | Correct resolution and relocation handling |
+| Static `.lib` libraries | Documented support | Native support | Resolve selected runtime objects |
+| Windows DLL import libraries | Documented support | Native support | Import symbols resolve and executable starts |
+| Exports / `.def` files | Partial directive coverage documented | Reference behavior | Only required if Cyrastra adopts DLL output |
+| Debug information / PDB | PDB support documented; `/DEBUG:FASTLINK` unsupported | Native support | Validate selected debug format and debugger workflow |
+| Runtime + SDK integration | Must be tested | Must be tested | Startup, shutdown, exit status, SDK imports and runtime dependencies |
+| Failure diagnostics | Must be tested | Must be tested | Stable project-level diagnostics independent of linker wording |
+
+Do not treat LLD's broad command-line compatibility as proof of full MSVC equivalence. If the selected Runtime needs an LLD-unsupported feature, keep MSVC `link.exe` as the executable linker or narrow the Runtime contract before making the choice.
 - Pinned Windows SDK headers/import libraries as required by the runtime.
 - Selected MSVC runtime libraries/toolset if the chosen Runtime uses them.
 - Explicit process entry, startup/shutdown and executable subsystem contracts.
