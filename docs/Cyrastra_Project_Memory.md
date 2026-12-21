@@ -196,3 +196,9 @@ The six relevant Draft / Proposed contracts (CYR-DOC-0084, 0088, 0089, 0094, 009
 **Implementation gate order:** (A) confirm authoritative source grammar and exact type/function subset; (B) approve the minimal IR schema, scalar mapping, parameter/return representation, direct-call shape and verifier boundary; (C) define selected-subset lowering and target ABI contracts; (D) implement frontend, IR verifier, LLVM lowering and source-to-object tests. Do not invent syntax, scalar types, opcodes, serialization or ABI rules to get code started.
 
 No compiler source tree, Cyrastra IR verifier, frontend-to-IR lowering, IR-to-LLVM lowering, or source-to-object pipeline has been added by this reconciliation. Existing hand-authored LLVM IR → Windows AMD64 COFF tests remain separate backend conformance evidence only. All six reviewed specifications remain Draft / Proposed; no owner decision was promoted.
+
+## Gate A source-subset decision proposal — 2026-12-22
+
+Created `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md`, a Draft / Proposed owner-decision register (GA-01…GA-16) for the first P1-01 source subset. The candidate semantic profile is one source file, ordinary non-generic functions with explicit parameter/result types, statically resolved direct calls, exact argument/result type agreement, and straight-line returns of an existing parameter or direct-call result. It excludes local declarations, operators, branches, generics, overloads, external linkage and process entry/runtime concerns.
+
+The scalar type inventory is deliberately left Open: archive references to Int/Int64 are not accepted source semantics and do not establish ABI mapping. Exact grammar remains blocked because CYR-DOC-0002/0003/0025/0026/0072 are Unverified; CYR-DOC-0084 v0.2 does not define grammar or source type/name/control-flow rules. The proposal does not authorize parser implementation or change any language decision to Accepted.
