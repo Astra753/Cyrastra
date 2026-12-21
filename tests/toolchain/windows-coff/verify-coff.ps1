@@ -208,10 +208,10 @@ foreach ($symbol in @("cyrastra_mutable_global", "cyrastra_readonly_global", "cy
         throw "Expected global data symbol '$symbol' is missing: $globalInspection"
     }
 }
-if ($globalInspection -notmatch "\\.data") {
+if ($globalInspection -notmatch "\.data") {
     throw "Expected writable .data section is missing: $globalInspection"
 }
-if ($globalInspection -notmatch "\\.rdata") {
+if ($globalInspection -notmatch "\.rdata") {
     throw "Expected read-only .rdata section is missing: $globalInspection"
 }
 if ($globalInspection -notmatch "IMAGE_REL_AMD64_ADDR64") {
