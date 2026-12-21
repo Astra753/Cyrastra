@@ -1,0 +1,66 @@
+param(
+    [Parameter(Mandatory = $true)][string]$LlcPath,
+    [Parameter(Mandatory = $true)][string]$ReadObjPath,
+    [Parameter(Mandatory = $true)][string]$ObjDumpPath
+)
+
+$ErrorActionPreference = "Stop"
+$fixture = Join-Path $PSScriptRoot "identity.ll"
+$outputRoot = Join-Path $env:RUNNER_TEMP "cyrastra-windows-coff-smoke"
+New-Item -ItemType Directory -Force -Path $outputRoot | Out-Null
+
+foreach ($tool in @($LlcPath, $ReadObjPath, $ObjDumpPath)) {
+    if (-not (Test-Path -LiteralPath $tool -PathType Leaf)) {
+        throw "Required LLVM tool not found: $tool"
+    }
+}
+
+$versionText = (& $LlcPath --version 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llc --version failed" }
+if ($versionText -notmatch "LLVM version 23\.1\.7") {
+    throw "Expected LLVM 23.1.7, got: $versionText"
+}
+Write-Host "Verified LLVM version 23.1.7"
+
+$amd64Object = Join-Path $outputRoot "identity-amd64.obj"
+& $LlcPath "-mtriple=x86_64-pc-windows-msvc" "-filetype=obj" $fixture "-o" $amd64Object
+if ($LASTEXITCODE -ne 0) { throw "llc failed to emit the AMD64 COFF object" }
+
+$headers = (& $ReadObjPath --file-headers --sections --symbols $amd64Object 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for AMD64 object: $headers" }
+if ($headers -notmatch "IMAGE_FILE_MACHINE_AMD64") {
+    throw "Object is not IMAGE_FILE_MACHINE_AMD64: $headers"
+}
+if ($headers -notmatch "cyrastra_identity") {
+    throw "Expected external symbol cyrastra_identity was not found: $headers"
+}
+if ($headers -notmatch "IMAGE_SCN_CNT_CODE|\.text") {
+    throw "Expected code section was not found: $headers"
+}
+
+$disassembly = (& $ObjDumpPath -d $amd64Object 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-objdump failed: $disassembly" }
+if ($disassembly -notmatch "cyrastra_identity") {
+    throw "Disassembly does not contain cyrastra_identity: $disassembly"
+}
+
+Write-Host "AMD64 COFF object checks passed."
+Write-Host $headers
+Write-Host $disassembly
+
+# Negative architecture guard: LLVM can emit a different COFF architecture,
+# but the Cyrastra Windows x86-64 harness must reject it.
+$arm64Object = Join-Path $outputRoot "identity-arm64.obj"
+& $LlcPath "-mtriple=aarch64-pc-windows-msvc" "-filetype=obj" $fixture "-o" $arm64Object
+if ($LASTEXITCODE -ne 0) { throw "llc failed to emit the negative ARM64 fixture" }
+
+$arm64Headers = (& $ReadObjPath --file-headers $arm64Object 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for ARM64 negative fixture" }
+if ($arm64Headers -match "IMAGE_FILE_MACHINE_AMD64") {
+    throw "Negative architecture guard failed: ARM64 fixture was reported as AMD64"
+}
+if ($arm64Headers -notmatch "IMAGE_FILE_MACHINE_ARM64") {
+    throw "Negative fixture did not report IMAGE_FILE_MACHINE_ARM64: $arm64Headers"
+}
+
+Write-Host "Negative architecture guard passed: ARM64 object is distinguishable and rejected by the AMD64 assertion."
