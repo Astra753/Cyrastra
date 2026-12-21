@@ -23,13 +23,13 @@ This checklist is not an official OpenAI eligibility rubric and does not guarant
 | Architecture and planning | Roadmap, document registry, source-verification matrix, recovery plan, and subsystem audits exist. | Strong documentation evidence |
 | License | Repository metadata and README state that no license has been selected. | Blocker |
 | Implementation | Current repository audit describes a documentation-only checkout; no compiler or runtime implementation is established. | Blocker for software-use demonstration |
-| Automated CI | No CI workflow has been evidenced in the reviewed repository snapshot. Must be rechecked before claiming absence. | Unverified / likely gap |
+| Automated CI | A GitHub Actions workflow validates local Markdown links on relevant PRs and pushes to `develop`; first successful run recorded on 2026-12-21. No compiler/build/test CI exists because implementation is not yet present. | Partial — documentation CI established |
 | Executable tests | No executable compiler test suite has been evidenced in the reviewed snapshot. | Gap |
 | Releases and artifacts | No published GitHub releases were found in the reviewed repository snapshot. | Gap |
 | External adoption | Snapshot showed zero stars and forks; no external user or downstream evidence was established. | Not demonstrated |
-| Maintainer operations | PRs and architecture changes are being tracked; consistent external contribution review and issue triage are not yet demonstrated. | Partial |
-| Security process | No published security policy, vulnerability-reporting route, or security response process has been established by this audit. | Gap |
-| Contribution process | A complete contributor workflow (setup, tests, style, PR expectations, decision process) has not yet been verified. | Gap |
+| Maintainer operations | `CONTRIBUTING.md`, PR template, and Bug/Feature issue forms are present. Actual sustained external PR review and issue triage are not yet demonstrated. | Partial — process scaffolding established |
+| Security process | `SECURITY.md` now documents private reporting through GitHub when enabled and explicitly states there is no staffed team or response SLA. | Partial — policy published; operational readiness unproven |
+| Contribution process | `CONTRIBUTING.md` and issue/PR templates document branch, review, documentation-status, and reporting expectations. Clean-checkout build/test onboarding remains incomplete. | Partial |
 | Project communication | No verified public roadmap/discussion/release cadence for external contributors has been established. | Gap |
 
 **Important evidence boundary:** this snapshot reflects the repository state inspected on 2026-12-21. Recheck mutable GitHub metrics and workflow/release state before using them in an application or public statement.
@@ -150,7 +150,21 @@ A project may submit an application where the program permits it, but should des
 4. Define the first executable subset and derive its implementation tasks from the main Roadmap.
 5. Add CI checks alongside the first compiler implementation rather than postponing quality infrastructure.
 
-## 8. Snapshot conclusion
+## 8. Update — 2026-12-21
+
+The repository now includes:
+
+- `.github/workflows/docs-check.yml`: local Markdown-link validation on relevant pull requests and pushes to `develop`;
+- `SECURITY.md`: private vulnerability-reporting guidance with explicit response-capacity limitations;
+- `.github/ISSUE_TEMPLATE/bug_report.yml` and `feature_proposal.yml`;
+- README links to contribution, security, and readiness documentation;
+- expanded `CONTRIBUTING.md` guidance for CI scope and security reporting.
+
+The first documentation workflow run completed successfully: [GitHub Actions run 50888429386](https://github.com/Astra753/Cyrastra/actions/runs/50888429386). This verifies only the Markdown-link workflow on that commit. It does not validate source code, compiler behavior, semantic correctness, or external URLs. The workflow does not yet include compiler tests.
+
+The issue forms use existing repository labels. No license was selected or added.
+
+## 9. Snapshot conclusion
 
 Cyrastra has a substantial public design and architecture record and an identifiable primary maintainer. The reviewed repository state does not yet demonstrate a licensed, implemented, tested, released, and externally adopted software project.
 
