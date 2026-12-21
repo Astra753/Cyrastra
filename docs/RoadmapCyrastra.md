@@ -643,3 +643,10 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - Recommended P1-01 restrictions remain proposals: one source unit; ordinary non-generic explicitly typed functions; parameter/direct-call-result values; one straight-line return; no operators/literals/locals/aggregates/ownership constructs/generics/traits/FFI/process entry. Exact grammar and scalar type set are not selected.
 - Historical source records 0002/0003/0025/0026/0072 remain Unverified. Archive overview sections are summaries and cannot be treated as complete normative grammar or type rules.
 - Gate A is not complete until the owner decisions, source authority, and fixture oracles are explicit. Do not start a parser using guessed syntax.
+
+### Gate A document authority clarification — 2026-12-22
+
+- Canonical decision register: `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md` (GA-01…GA-16).
+- Grammar/type evidence source: `Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md`.
+- `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md` is now explicitly a review checklist mapped to the canonical register, not a second register.
+- Gate A remains Open. The seven source grammar productions and scalar type inventory remain unresolved; no parser implementation against guessed syntax.
