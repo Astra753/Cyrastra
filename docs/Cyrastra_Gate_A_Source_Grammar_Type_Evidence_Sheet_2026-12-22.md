@@ -1,0 +1,95 @@
+# Gate A Source Grammar & Type Evidence Sheet
+
+**Date:** 2026-12-22  
+**Status:** Evidence inventory — Draft / Proposed; not normative  
+**Branch:** `develop`  
+**Primary repository evidence:** `docs/Cyrastra_Final_Documents.md` §§3–4, 27 and 30; Source Verification Matrix; CYR-DOC-0084 v0.2; Gate A decision proposal.
+
+## 1. Purpose
+
+This sheet records what the currently available source archive actually says about the narrow P1-01 source subset, and what it does not establish. It is not a recovered copy of CYR-DOC-0002, 0003, 0025, 0026 or 0072. Those source records remain Unverified in the Source Verification Matrix.
+
+The archive explicitly describes itself as a consolidated working snapshot. Its overview sections are summaries; Draft / Proposed sections are not Accepted rules. Evidence is therefore classified below rather than silently promoted.
+
+## 2. Evidence classes
+
+- **Overview summary:** the archive reports a language feature, but does not provide a complete normative rule or production.
+- **Draft / Proposed:** a detailed candidate rule exists in the archive, but it is not approved.
+- **Open / absent:** no sufficiently complete rule or production is available for this slice.
+- **Downstream contract:** a frontend/IR document defines representation boundaries, not source grammar or language semantics.
+
+## 3. Seven required grammar productions
+
+| Required production | Available evidence | Classification | Gate A conclusion |
+|---|---|---|---|
+| Function declaration header | §4 lists `function` and `returns Type`; §27.6 says function examples must be reconciled with `function`, `returns`, generic parameters and where clauses. No complete ordinary function declaration production is given. | Overview summary + Draft / Proposed cross-reference | Exact production absent. |
+| Parameter list and parameter declarations | No complete parameter-list production or parameter declaration grammar appears in §4 or §27. | Open / absent | Exact production absent. |
+| Result type annotation | §4 lists `returns Type`; §27.3 gives a FunctionType production, not a function declaration production. | Overview summary + Draft / Proposed | Keyword is mentioned; declaration grammar and placement are not fully established. |
+| Function body delimiters | §4 says braces are used; §27.1 flags ambiguity around block tail expressions and statement termination. | Overview summary + Draft / Proposed | Braces are described, but body/statement grammar is not complete. |
+| Return statement/expression | §27.3 proposes `ReturnStatement = "return" [ Expression ]`; §27.2 proposes requiring explicit return for returned values while block-tail rules stabilize. | Draft / Proposed | Candidate form exists, but optional expression, unit result, and function return completeness are not accepted. |
+| Direct call expression and argument list | Archive mentions functions and overload resolution by parameter types/count; no complete call-expression or argument-list production is provided in the reviewed overview/§27 excerpts. | Overview summary + Open / absent | Exact production and call-resolution semantics absent. |
+| Visibility/declaration ordering | §4 lists `public`; no bounded same-file visibility or declaration-order rule is supplied. | Overview summary + Open / absent | Must be decided; do not infer whole-file forward resolution. |
+
+### 3.1 Exact grammar conclusion
+
+The available archive is insufficient to write valid source fixtures for the proposed first slice. In particular, do not author examples by guessing whether a function looks like `function name(...)`, where `returns Type` appears, how parameters are typed, or how a call expression is spelled.
+
+The §27 fragments are explicitly described as normalized proposals, not a complete EBNF. They do not close ordinary function declaration, parameter-list or call-expression productions.
+
+## 4. Type evidence for the first slice
+
+| Type question | Available archive evidence | Status / limitation |
+|---|---|---|
+| Integer family | §3 overview lists Int8/16/32/64/128 and UInt8/16/32/64/128. | Overview summary only; no verified source type contract. |
+| Aliases | §3 says Int=Int64, UInt=UInt64, Float=Float64, Byte=UInt8, Short=Int16, Long=Int64; it flags Long duplication with Int as requiring a decision. §30.2 repeats alias proposals. | Draft/summary evidence; alias identity and final policy not accepted. |
+| Integer literal default | §3 summary says integer literals default to Int. §30.2 proposes context-directed typing where unambiguous, otherwise Int, and an error if out of range without context. | §30 is Draft / Proposed; do not treat as accepted. |
+| Signed integer range | §30.2 proposes the conventional IntN range. | Draft / Proposed; no acceptance evidence. |
+| Overflow | §30.3 proposes checked ordinary arithmetic but leaves runtime error/panic policy unresolved; checked/wrapping/saturating/overflowing operations are proposals. | Open; irrelevant only if arithmetic is excluded. |
+| Conversion | §30.4 proposes restrictions on implicit narrowing and signedness conversions. | Proposed; no conversion should be included in the first slice. |
+| Bool | §3 overview lists Bool. | No source-level representation, literal, call ABI or return contract established. Do not equate it with LLVM i1. |
+| Float | §3 lists Float16/32/64; §30.5 proposes IEEE behavior but leaves edge semantics. | Exclude from first slice until source and ABI mapping are approved. |
+| Unit/Void/Never | §30.7 proposes empty tuple `()` as no-value result, but says Void alias vs distinct unit type is Open; Never is Proposed. | Exclude unit/void/never results initially. |
+| Source type identity | 0084 v0.2 says Typed AST records type facts but does not define canonical type identity; 0094 v0.2 is an IR type/layout draft. | Source authority remains 0025, Unverified. |
+
+### 4.1 Scalar recommendation
+
+Do not approve an initial scalar inventory from the archive overview alone. `Int64` is a plausible candidate because it is explicitly listed and `Int` is described as its alias, but that is not enough to settle:
+- source type identity and alias normalization;
+- literal typing and range;
+- whether a function parameter/result can use it without arithmetic semantics;
+- ABI classification under the selected Windows x64 profile;
+- source-level symbol and debug representation.
+
+GA-05 remains Open pending source-type and ABI evidence. Bool and Float should not be added merely because LLVM has convenient representations for them.
+
+## 5. Name resolution, calls and return evidence
+
+| Concern | Available evidence | What remains unresolved |
+|---|---|---|
+| Name binding | CYR-DOC-0084 v0.2 proposes that Resolved AST name occurrences carry Symbol ID references; unresolved/ambiguous names are diagnosed. | This is a downstream Draft / Proposed representation contract, not the source lookup algorithm or scope rules. |
+| Overloads | §4 overview says overload resolution is by parameter types and count, not return type. | First-slice policy could exclude overloads, but exclusion must be an explicit owner decision. Full overload ranking/coercion remains open. |
+| Calls | §36.2 describes a proposed name/type/overload pipeline and resolved calls. | Exact call syntax, arity rules, argument evaluation order and direct-call semantics remain unverified. |
+| Return | §27.3 proposes optional return expression; §30.7 has open unit/Void and proposed Never. | Return completeness, fallthrough and result compatibility require 0026/0025 authority or new owner decisions. |
+| Evaluation order | §36.3 CSI-INV-003 requires preservation of established evaluation order and side effects. | It does not establish the source order itself. Exact call-argument evaluation order remains Open. |
+| Recursion/declaration order | No bounded first-slice source rule found in reviewed material. | GA-07 and GA-08 remain owner decisions. |
+
+## 6. Consequences for the Gate A register
+
+The evidence supports the following refinements:
+
+1. **GA-01, GA-02, GA-03, GA-04, GA-06, GA-08, GA-10, GA-11, GA-12, GA-13, GA-15** can remain candidate owner decisions. None is automatically accepted by this evidence sheet.
+2. **GA-05 (scalar type inventory)** must remain Open until source type identity and target ABI mapping are reconciled.
+3. **GA-07 (whole-file declaration collection / forward calls)** is a new proposed semantic rule with no supporting source evidence; it must not be silently adopted.
+4. **GA-09 (single straight-line return)** is a useful bounded candidate, but its source grammar and return semantics remain Draft / Proposed.
+5. **GA-14 (symbol identity handoff)** is supported as a downstream representation requirement by 0084 v0.2, but source lookup/scope semantics remain open.
+6. **GA-16 (diagnostic categories)** is an implementation proposal; exact source coordinate system and parser recovery remain open.
+
+## 7. Next evidence work
+
+The current repository does not contain standalone verified originals for the source authorities. The next valid evidence step is to locate/verify the underlying historical source artifacts if they remain available to the project owner. If no originals can be recovered, any replacement rules must be authored as new versioned Draft / Proposed specifications and then explicitly accepted by the owner.
+
+Do not attempt to reconstruct missing EBNF from the short archive overview. Do not start parser implementation against guessed syntax.
+
+## 8. Changelog
+
+- **2026-12-22:** Initial Gate A evidence inventory from archive overview §§3–4, proposed grammar §27, proposed type resolution §30, integration audit §36, registry/source matrix and CYR-DOC-0084 v0.2. No source rule was promoted to Accepted.
