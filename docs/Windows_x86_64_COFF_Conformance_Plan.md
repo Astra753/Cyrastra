@@ -1,6 +1,6 @@
 # Windows x86-64 COFF backend conformance plan
 
-**Status:** Identity fixture passed twice; five-argument ABI and six-argument/two-stack-argument checks passed in CI  
+**Status:** Identity, five-argument and six-argument ABI fixtures passed in CI; undefined external symbol/relocation fixture added, CI pending  
 **Date:** 2026-12-21  
 **Target:** `x86_64-pc-windows-msvc`  
 **Scope:** Validate LLVM object emission independently of the Cyrastra frontend and process runtime.
@@ -65,7 +65,7 @@ The ABI-call fixture passed in [CI run #6](https://github.com/Astra753/Cyrastra/
 
 Further fixtures, only after corresponding contracts are approved:
 1. Boundary signatures, once Cyrastra's supported scalar type set is fixed.
-2. External symbol references, using hand-authored LLVM IR to verify undefined external symbols and their COFF relocations; this does not decide Cyrastra source-level symbol mangling or visibility rules.
+2. External symbol references, using hand-authored LLVM IR to verify undefined external symbols and their COFF relocations; this does not decide Cyrastra source-level symbol mangling or visibility rules. The fixture and harness checks are now implemented; first CI result pending.
 3. Link-and-run smoke test, only in P1-03 after linker, SDK, Runtime and process-entry contracts are selected.
 
 ## 6. Toolchain dependencies by milestone
@@ -104,7 +104,7 @@ This separation prevents P1-01 from being blocked by SDK/linker decisions that a
 
 ## 7. Acceptance gate
 
-P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). The five-argument direct-call/relocation fixture passed in [run #6](https://github.com/Astra753/Cyrastra/actions/runs/50898138315). The fifth-argument stack-lowering assertion passed in [run #8](https://github.com/Astra753/Cyrastra/actions/runs/50898344112); shadow space/alignment, callee stack offset and RAX return assertions passed in [run #10](https://github.com/Astra753/Cyrastra/actions/runs/50898723221). The six-argument fixture, which checks two stack-passed arguments and the corresponding caller frame/callee offset, passed in [run #14](https://github.com/Astra753/Cyrastra/actions/runs/50899100493). The target smoke test acceptance criteria are:
+P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). The five-argument direct-call/relocation fixture passed in [run #6](https://github.com/Astra753/Cyrastra/actions/runs/50898138315). The fifth-argument stack-lowering assertion passed in [run #8](https://github.com/Astra753/Cyrastra/actions/runs/50898344112); shadow space/alignment, callee stack offset and RAX return assertions passed in [run #10](https://github.com/Astra753/Cyrastra/actions/runs/50898723221). The six-argument fixture, which checks two stack-passed arguments and the corresponding caller frame/callee offset, passed in [run #14](https://github.com/Astra753/Cyrastra/actions/runs/50899100493). The new external-symbol fixture checks an undefined external COFF symbol and `IMAGE_REL_AMD64_REL32`; first CI result pending. The target smoke test acceptance criteria are:
 - the pinned LLVM toolchain emits a valid AMD64 COFF object from the fixture;
 - the inspection assertions above pass;
 - the tool versions and object-inspection output are preserved in CI;
