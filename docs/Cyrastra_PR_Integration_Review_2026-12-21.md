@@ -18,7 +18,7 @@
 - `docs/Smart_Passing_Architecture_Audit.md`
 - `docs/Smart_Passing_Technical_Register.md`
 
-The Roadmap now contains P0-06A, which tracks closure of the internal package boundary/API, semantic inputs/outputs, pipeline placement, compiler validation, compatibility, and conformance. The gate is not marked complete.
+The Roadmap now contains P0-06A. The internal package boundary/delivery model is Accepted; P0-06A tracks the still-open API, semantic inputs/outputs, pipeline placement, strategy legality, compiler validation, compatibility, and conformance.
 
 ## PR #5 reconciliation requirements
 
@@ -33,7 +33,7 @@ Before any integration:
 
 ## Current branch boundary
 
-This review and the selective integration affect `develop` only. Protected `main` and experimental `ai/arena` are intentionally untouched.
+This review and the selective integration affect `develop` only. Protected `main` is intentionally untouched.
 
 
 ## PR #5 selective integration result — 2026-12-21
@@ -48,4 +48,4 @@ This review and the selective integration affect `develop` only. Protected `main
 
 **Corrections applied:** Smart Passing's internal package boundary is Accepted; P0-01B proceeds in parallel with the bounded compiler slice; PR #5's source branch is not merged because it is substantially behind current `develop`.
 
-**Remaining repository hygiene:** close PR #5 as superseded after verifying the port. Delete the obsolete `arena/05ddf818-cyrastra` and duplicate `ai/arena` refs only when the repository action is available and the current heads are rechecked. Protected `main` must remain untouched.
+**Repository hygiene:** PR #5 is closed as superseded after its useful content was ported and verified. Protected `main` was not modified.
