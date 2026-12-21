@@ -535,3 +535,25 @@ Do not claim reproducibility until repeated clean builds satisfy a documented eq
 - No compiler/runtime, passing conformance corpus, sanitizer campaign, fuzz campaign, cross-platform build or release pipeline is established by documentation alone.
 - LLVM is the selected first backend; its version/toolchain packaging and target support still require decisions/evidence.
 - Full multi-language Bridge, untrusted plugin sandbox, signing/trust-root policy and broad platform matrix remain later work.
+
+
+## 10. Open Source Project Readiness
+
+**Priority:** parallel project-operational workstream; does not replace the language/compiler critical path in §7.3.
+
+The operational readiness of the public repository is tracked separately from compiler implementation. The goal is to establish legal clarity, reproducible contributor onboarding, CI and executable tests, maintainer/security processes, a traceable first release, and verifiable external feedback.
+
+The detailed gate checklist and dated evidence snapshot are maintained in [Cyrastra Open Source Project Readiness](Cyrastra_Open_Source_Project_Readiness.md).
+
+| Gate | Scope | Exit evidence |
+|---|---|---|
+| OSS-0 | License, repository identity, provenance | Explicit compatible license and verified provenance |
+| OSS-1 | Contributor onboarding | Clean-checkout setup, build/test guide, contribution and PR process |
+| OSS-2 | First executable vertical slice | Reproducible bounded source-to-executable path with tests |
+| OSS-3 | CI and quality controls | Repeatable PR/default-branch checks with retained evidence |
+| OSS-4 | Maintainer and security operations | Published and actively used triage, review, and vulnerability process |
+| OSS-5 | Release and adoption | Traceable alpha release and verifiable external feedback |
+
+**Current boundary (2026-12-21):** public repository and substantial design documentation exist; an explicit license, implemented compiler/runtime, executable test suite, published releases, and external adoption have not been established by the current audit. Do not treat documentation volume or repository visibility as substitutes for these gates.
+
+License selection is an owner decision and remains open. CI and contributor documentation may begin in parallel with the compiler vertical slice; a public alpha must wait until the bounded path is reproducible and testable.
