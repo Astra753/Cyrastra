@@ -108,3 +108,11 @@ Proceed with a **source-evidence tranche**, not parser implementation:
 ## 8. Changelog
 
 - **2026-12-22:** Initial Gate A owner-decision proposal. All recommendations remain Draft / Proposed; no language rule, syntax, scalar type or implementation status is accepted by this document.
+
+## 9. Evidence follow-up — 2026-12-22
+
+The detailed evidence inventory is now recorded in [Gate A Source Grammar & Type Evidence Sheet](Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md).
+
+Key finding: archive §27 is explicitly Draft / Proposed and its grammar fragments are not a complete EBNF. The available material does not supply complete productions for ordinary function declarations, parameter lists or direct-call expressions. Section 30 is also Draft / Proposed. It offers useful type candidates and proposed integer rules, but does not close source type identity, alias policy, or target ABI mapping. Therefore GA-05 remains Open and no source fixtures can yet be authored without guessing syntax.
+
+The evidence sheet also identifies GA-07 (whole-file declaration collection / forward calls) as a newly proposed semantic rule with no supporting source evidence. It must remain an owner decision, not an implementation assumption.
