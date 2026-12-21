@@ -494,6 +494,8 @@ Gate design and fixtures should be prepared before the implementation they valid
 
 **Подготовительный артефакт следующего шага:** [Bounded Compiler Vertical Slice Proposal](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md). Это Draft / Proposed: он очерчивает кандидатный минимальный subset, conformance fixtures и вопросы выбора target/ABI; owner decisions остаются открытыми.
 
+**Результат следующей сверки:** [First Vertical Slice Reconciliation Audit](Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md). Первоначальный proposal уточнён: P1-01 заканчивается object emission; process entry/runtime отнесены к P1-02/P1-03; арифметика, branching и full borrow checking не включаются без необходимых source-semantic решений. Всё остаётся Draft / Proposed до решения владельца.
+
 ### 7.4 Required build UX
 
 Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
