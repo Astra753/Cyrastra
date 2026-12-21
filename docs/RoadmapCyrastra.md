@@ -79,11 +79,11 @@ Cyrastra
 | Traits / Generics | Архивные материалы + CYR-DOC-0102–0104 и связанные drafts | Static generics/monomorphization — направление; coherence policy не закрыта | Не подтверждено | Orphan/overlap, solver, GAT, specialization, negative/auto traits и object safety |
 | Ownership / Lifetime | Archive-derived §§32/34/36 + CYR-DOC-0083 v0.2 | Draft / Proposed; исходник 0027 отдельно не подтверждён | Не подтверждено | Move/borrow/NLL/Drop, Pin, unsafe/provenance и negative conformance cases |
 | Cyrastra IR | CYR-DOC-0088–0096 v0.2 и связанные frontend drafts | Draft / Proposed; точный opcode/effect/verifier contract не принят | Не подтверждено | Core IR profile, CFG, memory, effects, verifier и transformation invalidation |
-| LLVM Backend | Backend direction and CYR-DOC-0096 | LLVM выбран первым backend; target/toolchain profile не выбран | Не подтверждено | LLVM version/toolchain, target description, ABI lowering and executable tests |
+| LLVM Backend | Backend direction and CYR-DOC-0096; target ADR | LLVM выбран первым backend; Windows x86-64 / COFF / Microsoft x64 ABI family принят | Не подтверждено | Pin LLVM/linker/Windows SDK, exact data layout, ABI lowering and executable tests |
 | Runtime | Архивные и интеграционные документы | Границы первого sequential runtime предложены; детали Task/GC остаются Open | Не подтверждено | Entry/startup/shutdown, allocator, Drop, runtime ABI; conditional GC/concurrency/async |
 | Async I/O / Event Loop | Draft / Proposed v0.2 (`CYR-DOC-0106`) | Нет; 32 решения AIO Open | Не подтверждено | Сверить Task/Scheduler/Ownership/Runtime/ABI; выбрать backend и cancellation policy после аудита |
 | Self-hosting | Draft / Proposed v0.2 (`CYR-DOC-0105`) | Нет; 24 решения SH Open | Не подтверждено | Выбрать Stage 0 language/toolchain и закрыть bootstrap trust/reproducibility gates |
-| ABI / FFI / Bridge | Архивные материалы + CYR-DOC-0095/0096 drafts | LLVM-first и общий interop direction; конкретный ABI не принят | Не подтверждено | Один target/ABI profile, ownership transfer, callback lifetime, error ABI и FFI tests |
+| ABI / FFI / Bridge | Архивные материалы + CYR-DOC-0095/0096 drafts; target ADR | Первый ABI family: Microsoft x64 для Windows x86-64 принят; FFI contracts остаются Open | Не подтверждено | Ownership transfer, callback lifetime, error ABI и FFI tests |
 | Build / Package Manager | Архивные материалы и Roadmap UX contract | Требования к `cyrastra`, `cyrastra.toml`, `cyrastra.lock` и layout зафиксированы | Не подтверждено | Toolchain identity, linker/artifacts, clean build, cache invalidation and reproducibility |
 | Standard Library / Data | Широко описано | JSON/CSV support requested | Не подтверждено | API contracts and serialization semantics |
 | GUI / UI Markup | Есть спецификации/реестр | Не подтверждено полностью | Не подтверждено | Core UI contract and `.cyui` grammar |
@@ -486,15 +486,15 @@ Gate design and fixtures should be prepared before the implementation they valid
 3. **Memory semantics:** ownership, borrowing, Drop, pointer/provenance and unsafe boundary needed by that subset; defer unsupported constructs explicitly.
 4. **Frontend/IR:** typed AST, pass/session boundaries, lowering, core IR, CFG, verifier and source provenance.
 5. **Optimization:** begin with conservative transformations; require semantic-preservation evidence and invalidation tests before enabling more aggressive passes.
-6. **Target/ABI:** choose one initial target profile and lock layout/calling convention/object format/toolchain identity.
+6. **Target/ABI:** Windows x86-64 is selected as the first target (`x86_64-pc-windows-msvc`, COFF, Microsoft x64 ABI); pin LLVM/linker/Windows SDK, deployment baseline, data layout and toolchain identity.
 7. **Minimal Runtime:** define process entry, Runtime ABI boundary, startup/shutdown, basic allocation, diagnostics and deterministic cleanup before expanding concurrency/async.
 8. **Build/link:** emit and link one executable; add artifact metadata, dependency identity, incremental cache correctness and the required UX contract.
 9. **Quality/security/release:** conformance corpus, fuzzing and malformed-input validation, threat model, reproducibility and target-scoped release evidence.
 10. **Expansion:** broader concurrency/async I/O, Standard Library, FFI bridges, platforms/SDK/HAL, plugins, IDE/debugger, GUI and finally self-hosting as dependencies stabilize.
 
-**Подготовительный артефакт следующего шага:** [Bounded Compiler Vertical Slice Proposal](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md). Это Draft / Proposed: он очерчивает кандидатный минимальный subset, conformance fixtures и вопросы выбора target/ABI; owner decisions остаются открытыми.
+**Подготовительные артефакты:** [Bounded Compiler Vertical Slice Proposal](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md) и [ADR — First compiler target: Windows x86-64](ADR_First_Compiler_Target_Windows_x86_64.md). Proposal остаётся Draft / Proposed по языковому subset; выбор платформы и ABI family зафиксирован как Accepted. Версии LLVM/linker/Windows SDK и Windows CI image остаются Open.
 
-**Результат следующей сверки:** [First Vertical Slice Reconciliation Audit](Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md). Первоначальный proposal уточнён: P1-01 заканчивается object emission; process entry/runtime отнесены к P1-02/P1-03; арифметика, branching и full borrow checking не включаются без необходимых source-semantic решений. Всё остаётся Draft / Proposed до решения владельца.
+**Результат следующей сверки:** [First Vertical Slice Reconciliation Audit](Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md). Первоначальный proposal уточнён: P1-01 заканчивается object emission; process entry/runtime отнесены к P1-02/P1-03; арифметика, branching и full borrow checking не включаются без необходимых source-semantic решений. Языковые решения остаются Draft / Proposed до отдельного решения владельца; выбор Windows x86-64 как первой платформы принят в ADR.
 
 ### 7.4 Required build UX
 
