@@ -1,6 +1,6 @@
 # Windows x86-64 COFF backend conformance plan
 
-**Status:** Test design / Proposed; not executed  
+**Status:** Test fixture and harness implemented; Windows CI workflow added; execution result pending  
 **Date:** 2026-12-21  
 **Target:** `x86_64-pc-windows-msvc`  
 **Scope:** Validate LLVM object emission independently of the Cyrastra frontend and process runtime.
@@ -31,6 +31,8 @@ The fixture deliberately uses only an ordinary function, one 64-bit integer para
 ## 3. Object emission procedure
 
 Using the pinned LLVM distribution:
+
+**Executable harness:** `tests/toolchain/windows-coff/identity.ll` is the input fixture, `tests/toolchain/windows-coff/verify-coff.ps1` performs the object assertions, and `.github/workflows/windows-coff-smoke.yml` provisions LLVM and runs the check on `windows-2025`. The workflow is not yet verified by a completed successful run; until then the assertions are implemented but unproven.
 
 **Candidate package:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst`, SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`. Verify the downloaded archive against this digest and its LLVM `.sig`/`.jsonl` provenance assets before extraction. The runner's preinstalled LLVM 20.1.8 is not an acceptable substitute for this pin.
 
