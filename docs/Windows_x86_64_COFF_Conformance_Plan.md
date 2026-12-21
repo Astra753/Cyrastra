@@ -70,7 +70,7 @@ Further fixtures, only after corresponding contracts are approved:
 
 ## 5A. Global data, sections and data relocation
 
-The hand-authored `tests/toolchain/windows-coff/global-data.ll` fixture defines a writable 64-bit global, a read-only 64-bit constant, and a writable global pointer initialized to the address of the first global. The PowerShell harness checks AMD64 COFF identity, all three symbols, writable `.data` and read-only `.rdata` sections, and an `IMAGE_REL_AMD64_ADDR64` relocation for the pointer initializer. The successful object inspection reports `.data` and `.rdata` section characteristics with `IMAGE_SCN_ALIGN_8BYTES`; `.data` is initialized, readable and writable, while `.rdata` is initialized and readable without the write flag. This verifies section-level alignment and flags for this fixture, not an independent per-symbol alignment guarantee.
+The hand-authored `tests/toolchain/windows-coff/global-data.ll` fixture defines a writable 64-bit global, a read-only 64-bit constant, a writable global pointer initialized to the address of the first global, a function that reads the writable global, and a zero-initialized writable global. The PowerShell harness checks AMD64 COFF identity, all five global/function symbols, writable `.data`, read-only `.rdata`, and zero-initialized `.bss`. It verifies section flags and 8-byte section alignment for all three data sections, and checks `IMAGE_REL_AMD64_ADDR64` for the pointer initializer plus `IMAGE_REL_AMD64_REL32` for the function's access to the writable global. This verifies section-level alignment and flags for this fixture, not an independent per-symbol alignment guarantee.
 
 The fixture passed in [CI run #23](https://github.com/Astra753/Cyrastra/actions/runs/50900889125). This tests LLVM object emission and COFF representation only. It does not define Cyrastra global declaration syntax, mutability/constant semantics, data-layout rules, or source-level relocation semantics.
 
@@ -118,3 +118,6 @@ P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astr
 - repeated clean runs produce the same passing object-format and architecture assertions on the selected Windows CI image.
 
 This is backend evidence only. It must not be reported as a working Cyrastra compiler until the source frontend and IR verifier are connected.
+
+
+**P1-01 update (2026-12-22):** The extended global-data fixture passed in [CI run #28](https://github.com/Astra753/Cyrastra/actions/runs/50901857786). Verified five symbols, `.data` initialized writable storage, `.rdata` initialized read-only storage, `.bss` zero-initialized writable storage, 8-byte section alignment, `IMAGE_REL_AMD64_ADDR64` pointer relocation, and code-to-data `IMAGE_REL_AMD64_REL32`. LLVM 23.1.7 SHA-256 and release provenance verification also passed. This remains hand-authored LLVM IR/COFF backend evidence, not Cyrastra frontend or compiler implementation.
