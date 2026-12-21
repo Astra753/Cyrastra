@@ -611,3 +611,11 @@ The audit pass is **complete for the available Git repository corpus**. It does 
 
 
 P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run #28](https://github.com/Astra753/Cyrastra/actions/runs/50901857786). Verified writable `.data`, read-only `.rdata`, zero-initialized writable `.bss`, five global/function symbols, section-level 8-byte alignment, `IMAGE_REL_AMD64_ADDR64` pointer relocation and code-to-data `IMAGE_REL_AMD64_REL32` relocation. LLVM 23.1.7 archive SHA-256 and provenance verification passed. This remains hand-authored LLVM IR/COFF backend evidence, not Cyrastra frontend or compiler implementation.
+
+## First IR slice reconciliation — 2026-12-22
+
+- Added `Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md`, reconciling CYR-DOC-0084/0088/0089/0094/0095/0096 against the proposed first P1-01 slice.
+- Review found no direct contradiction in the available drafts, but this is provisional consistency only. All six specifications remain Draft / Proposed and contain unresolved P0 decisions.
+- The minimum source-to-object slice is **not yet implementable** without approving the exact source subset, scalar type inventory/mapping, IR function/value/return schema, direct-call representation, effect behavior, and ABI-lowering boundary.
+- Dependency order is now explicit: Gate A source subset → Gate B minimal IR/type/call contract → Gate C lowering/ABI contract → Gate D implementation and source-to-object conformance.
+- Existing LLVM IR → Windows AMD64 COFF tests remain backend-only evidence. They do not establish Cyrastra frontend, IR verifier, lowering, or end-to-end compiler implementation.
