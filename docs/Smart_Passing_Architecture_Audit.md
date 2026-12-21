@@ -98,7 +98,7 @@ These are dependency candidates based on registry descriptions and archive summa
 |---|---|---|---|
 | SP-AUD-01 | Blocker | Full original of CYR-DOC-0074 was not found in the accessible repository/archive material | Recover original or record it as unavailable; do not reconstruct it as verbatim source |
 | SP-AUD-02 | Blocker | ABI and Type Layout originals are not source-verified | Verify CYR-DOC-0075 and CYR-DOC-0076 before fixing strategy selection rules |
-| SP-AUD-03 | High | Package boundary/API is not documented | Define inputs, outputs, ownership of validation, error model and version contract |
+| SP-AUD-03 | High | Concrete package API is not documented | Define inputs, outputs, ownership of validation, error model and version contract; package boundary/delivery model is Accepted |
 | SP-AUD-04 | High | Exact compiler pipeline placement is only summarized | Reconcile frontend pass ordering, ownership analysis, ABI classification and IR lowering |
 | SP-AUD-05 | High | Physical strategy legality is not fully formalized | Define strategy constraints by type category, semantic mode, target and ABI |
 | SP-AUD-06 | High | FFI and externally observable ABI behavior require cross-spec verification | Define where Smart Passing stops and FFI ABI rules take over |
