@@ -20,16 +20,17 @@
 
 ```text
 Cyrastra/
+├── .github/                 # workflows and contribution templates
 ├── docs/
-│   ├── CyrastraHistory.md
-│   ├── Cyrastra_Final_Documents.md
+│   ├── specifications/      # standalone specification drafts
+│   ├── Cyrastra_Language_Overview.md
+│   ├── Cyrastra_End_to_End_Project_Audit_2026-12-21.md
 │   ├── Cyrastra_Document_Registry.md
-│   ├── Cyrastra_Philosophy_and_Positioning.md
 │   ├── Cyrastra_Project_Memory.md
-│   ├── Smart_Passing_Architecture_Audit.md
-│   └── Smart_Passing_Technical_Register.md
 │   └── RoadmapCyrastra.md
-└── README.md
+├── CONTRIBUTING.md
+├── README.md
+└── SECURITY.md
 ```
 
 ## Development status
@@ -46,7 +47,6 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Project Memory and Working Context](docs/Cyrastra_Project_Memory.md) — concise project context, design direction, status distinctions, and required workflow.
 - [Canonical Document Registry](docs/Cyrastra_Document_Registry.md) — document IDs and separate source/design/implementation status.
 - [Project History](docs/CyrastraHistory.md)
-- [Document Registry](docs/Cyrastra_Document_Registry.md)
 - [Documentation Continuity Policy](docs/Cyrastra_Documentation_Continuity_Policy.md)
 - [Project-Wide Audit](docs/Cyrastra_Project_Wide_Audit.md)
 - [Independent Repository Audit Checkpoint](docs/Cyrastra_Independent_Repository_Audit_2026-12-19.md) — historical repository-state audit with a current-state reconciliation.
