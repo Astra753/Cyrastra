@@ -105,7 +105,7 @@ This P1-01 job is a backend/toolchain smoke test only. It does not compile Cyras
 
 | ID | Decision | Current status |
 |---|---|---|
-| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; exact zstd/xz archive names and SHA-256 are recorded; CI signature/attestation verification and package-content inspection remain pending |
+| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; exact archive names and SHA-256 are recorded; CI now performs hash and attestation checks, but a successful run and extracted-package inspection remain pending |
 | WTP-02 | MSVC 14.52 / 14.52.37029 | Proposed; confirm exact installability and runtime compatibility |
 | WTP-03 | Windows SDK 10.0.26100.9457 | Proposed; confirm exact installer and CI provisioning |
 | WTP-04 | `lld-link` versus `link.exe` | Open; preliminary test preference is `lld-link`; retain `link.exe` as reference until comparative P1-03 tests pass |
