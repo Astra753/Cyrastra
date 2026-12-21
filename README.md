@@ -1,6 +1,6 @@
 # Cyrastra
 
-**Cyrastra** is an open-source programming language project focused on performance, safety, and modern language design.
+**Cyrastra** is a public programming-language project focused on performance, safety, and modern language design.
 
 > The project is currently in the specification and planning stage. The compiler and runtime are not yet implemented.
 
@@ -41,6 +41,8 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 ## Documentation
 
 - [Project Philosophy and Positioning](docs/Cyrastra_Philosophy_and_Positioning.md) — why Cyrastra exists, its design pillars, and intended differentiators.
+- [Short Language Overview](docs/Cyrastra_Language_Overview.md) — concise description of the intended language and current implementation status.
+- [End-to-End Project Audit](docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md) — repository-wide findings, dependencies, and remaining blockers.
 - [Project Memory and Working Context](docs/Cyrastra_Project_Memory.md) — concise project context, design direction, status distinctions, and required workflow.
 - [Canonical Document Registry](docs/Cyrastra_Document_Registry.md) — document IDs and separate source/design/implementation status.
 - [Project History](docs/CyrastraHistory.md)
