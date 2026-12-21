@@ -320,7 +320,7 @@ Created a new Draft / Proposed edition of Async I/O & Event Loop, assigned canon
 
 ## 12. Independent repository and architecture audit integration — 21 декабря 2026
 
-В `develop` выборочно перенесены результаты PR #5 из `arena/05ddf818-cyrastra`:
+В `develop` выборочно перенесены результаты исторического review PR #5:
 
 - `docs/Cyrastra_Independent_Repository_Audit_2026-12-19.md` — исторический срез репозитория на commit `414adfa863251e722ba66b8ee2ab26bef16898c5`, дополненный актуальной сверкой состояния на 2026-12-21.
 - `docs/Cyrastra_Technical_Architecture_Review_2026-12-19.md` — архитектурный review Ownership/Place/Provenance, Smart Passing, IR/lowering, ABI/LLVM и Stage 0 с актуализацией статусов.
