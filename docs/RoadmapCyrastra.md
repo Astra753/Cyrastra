@@ -147,8 +147,7 @@ Bootstrap trust model, comparison policy, compiler versioning and IR compatibili
 
 ## 6. Аудит коллизий и исправления документации
 
-| ID | Наблюдение | Риск | Действие |
-|---|---|---|---|
+| ID | Наблюдение | Риск | Действие ||---|---|---|---|
 | AUD-01 | Титул v1.2, footer v1.1 | Неясно, какая редакция нормативная | Установить единый version field; обновить колонтитулы и changelog |
 | AUD-02 | Реестр заявляет 82 записи, таблица содержит 101 строку данных | Ненадёжный inventory | Пересчитать, классифицировать документы и синхронизировать число |
 | AUD-03 | Legacy ID `58326` дублируется у №12 и №72 | Неоднозначные ссылки на документы | Использовать Canonical ID; Legacy ID сохранять до контролируемой миграции |
@@ -297,8 +296,7 @@ These counts describe source disposition, not design approval or implementation 
 ## Documentation recovery update — 2026-12-19
 
 - **CYR-DOC-0088 v0.2 — Frontend–IR Boundary & Lowering Contract:** Draft / Proposed created in `docs/specifications/`; v0.1 remains owner-declared lost.
-- The draft formalizes lowering preconditions and semantic preservation for types, evaluation order, CFG/divergence, Place/ownership/Drop, calls, generics/traits, async, Smart Passing, and source provenance.
-- LOWER-001…LOWER-018 remain Open; no implementation or test completion is claimed.
+- The draft formalizes lowering preconditions and semantic preservation for types, evaluation order, CFG/divergence, Place/ownership/Drop, calls, generics/traits, async, Smart Passing, and source provenance.- LOWER-001…LOWER-018 remain Open; no implementation or test completion is claimed.
 - Next dependency-sensitive contract: **CYR-DOC-0089 — IR Core Instruction Set & Value Model**, the receiving representation contract needed to make lowering outputs precise.
 
 ## Documentation recovery update — 2026-12-19
@@ -448,7 +446,6 @@ AIO-001…AIO-032 остаются Open. Исходные runtime/concurrency/FF
 
 
 ## 7. Сквозная последовательность и readiness gates — аудит 20 декабря 2026
-
 Этот раздел уточняет порядок работ из предыдущих таблиц. Старые приоритеты P0/P1 сохраняются как историческая task map, но для планирования реализации следует использовать последовательность и gates ниже. Статус документа, архитектурное принятие, реализация и тестовое доказательство — независимые оси.
 
 ### 7.1 Source inventory snapshot
@@ -569,3 +566,38 @@ The current repository-wide cross-document pass is complete. Its evidence, findi
 - Current critical path: approve a deliberately bounded language subset and one target/ABI profile; close only the semantic contracts required by that subset; prepare executable positive/negative fixtures; then implement compile-to-object, minimal runtime, and one-target linking. Continue P0-01B in parallel.
 
 The audit pass is **complete for the available Git repository corpus**. It does not claim exhaustive verification of external backups, all historic chat attachments, original WritingBlocks, or source artifacts not available in the audited context.
+
+## 12. Долгосрочная цель — Cyrastra IDE и экосистема расширений
+
+**Горизонт:** после достижения Stage 2 self-hosting и стабилизации языка, компилятора, Runtime и базового toolchain. Это конечная продуктовая цель, а не задача текущего compiler critical path.
+
+Создать самостоятельную интегрированную среду разработки **Cyrastra IDE**, написанную преимущественно на Cyrastra. Это не VS Code extension и не редактор, ограниченный одним языком, а отдельное приложение с собственной платформой расширений и экосистемой.
+
+### 12.1 Базовые принципы
+
+- **Cyrastra-first:** поддержка Cyrastra, её компилятора, LSP, диагностики, сборки, отладки и профилирования поставляется из коробки.
+- **Универсальная IDE:** расширения могут добавлять поддержку других языков и инструментов; базовое приложение не должно быть архитектурно привязано только к Cyrastra.
+- **Расширяемость как платформа:** публичный Extension API для команд, панелей, представлений, меню, редакторных возможностей, задач, отладчиков, источников данных и интеграций.
+- **Разнообразная экосистема:** языковые серверы и дебаггеры, темы и иконки, форматтеры, линтеры, Git и CI-интеграции, контейнеры и удалённая разработка, базы данных, API-клиенты, AI-инструменты, заметки, Markdown, сниппеты и другие категории расширений.
+- **Собственный Marketplace:** поиск, публикация, установка, обновление, версии, зависимости, отзывы/рейтинги и политика доверия/проверки расширений.
+- **Независимость реализации расширений:** не требовать, чтобы все расширения были написаны на Cyrastra. Предусмотреть стабильный API и изолированный runtime/протокол для сторонних расширений; конкретные языки, ABI и sandbox-модель выбрать отдельным ADR.
+- **Безопасность:** разрешения расширений, изоляция, контроль доступа к файлам/сети/процессам, подпись или проверяемое происхождение пакетов и управляемые обновления должны проектироваться до публичного Marketplace.
+
+### 12.2 Предварительные этапы
+
+1. **IDE Platform Design:** определить архитектуру workbench, extension host, API/versioning, lifecycle, permissions, isolation и compatibility policy.
+2. **Cyrastra IDE Core:** создать самостоятельное приложение с редактором, workspace/file explorer, терминалом, командами, настройками, поиском и Git-интеграцией.
+3. **Cyrastra Tooling Integration:** встроить LSP, compiler/build tasks, diagnostics, debugger, test explorer и profiler.
+4. **Extension Host & SDK:** реализовать API, SDK, manifest, dependency resolution, activation/lifecycle, capability permissions и тестовый harness.
+5. **Marketplace:** добавить каталог, публикацию, поиск, установку, обновления, совместимость и security review pipeline.
+6. **Ecosystem Expansion:** развивать расширения для языков, форматирования, анализа, тестирования, DevOps, облачных сервисов, AI и пользовательских workflow.
+
+### 12.3 Readiness gates
+
+- Stage 2 self-hosting подтверждён повторяемыми bootstrap-тестами; Cyrastra достаточно зрел для разработки и сопровождения крупного приложения.
+- Стабильны Standard Library, GUI/application framework, filesystem/process/network APIs и базовые cross-platform contracts.
+- Есть надёжные package/build/release механизмы, ABI/versioning policy и диагностика.
+- Extension API имеет версионирование, conformance tests, модель совместимости и security model.
+- Marketplace не запускается как доверенный публичный канал до появления процессов проверки, provenance, обновлений и реагирования на уязвимости.
+
+**Статус:** Long-term vision / Not Started. Не включать в ближайшие P0/P1 задачи и не начинать реализацию IDE до выполнения readiness gates. Архитектурные решения для IDE и расширений вести отдельными ADR, когда наступит соответствующий этап.
