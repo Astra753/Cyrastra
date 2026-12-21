@@ -1,0 +1,122 @@
+# Gate B — Closure Decision Dependency Register
+
+**Date:** 2026-12-22  
+**Status:** Draft / Proposed — dependency analysis, not a decision or approval  
+**Branch:** `develop`  
+**Scope:** Gate B for the candidate P1-01 one-unit, function/parameter/direct-call/return IR slice.
+
+## 1. Purpose and authority
+
+This register consolidates the unresolved decisions that can block or shape Gate B. It is a dependency map, not a replacement for the decision tables in the owning specifications and not a second Gate A register.
+
+Primary authorities reviewed:
+- CYR-DOC-0089 v0.2 — IR core and SSA value model (IR-001…IR-018).
+- CYR-DOC-0094 v0.2 — IR types and layout (TYPE-001…TYPE-030).
+- CYR-DOC-0095 v0.2 — logical function signatures and ABI (ABI-001…ABI-034).
+- CYR-DOC-0091 v0.2 — CFG and dominance (CFG-001…CFG-021).
+- CYR-DOC-0083 v0.2 — Place, ownership, borrow, initialization and Drop contract.
+- CYR-DOC-0074 v0.2 — Smart Passing semantics and plan validation (SP-001…SP-032).
+- CYR-DOC-0084/0088 v0.2 — typed frontend facts and lowering boundary.
+
+All six primary specifications remain Draft / Proposed. Their decision IDs remain Open unless their owners explicitly close them. This register does not infer approval from a proposed narrow subset.
+
+## 2. Gate B dependency layers
+
+| Layer | Required outcome | Depends on | Gate B treatment |
+|---|---|---|---|
+| A — source contract | Exact accepted source grammar, admitted types, call/return semantics | Canonical Gate A register GA-01…GA-16 and source authority evidence | Hard prerequisite. Gate B cannot freeze source-to-IR mapping before this. |
+| B1 — IR identity and structure | Module/function/block containment, SSA identity, parameter definitions, terminator contract | IR-001, IR-002, IR-004; relevant CFG-001/002/017 | Close only the one-block profile now; preserve extensibility. |
+| B2 — logical types and signatures | Type identity/equality, primitive subset, function signature, parameter/result compatibility | TYPE-001/003/005/006/022; ABI-001/002 | Hard prerequisite for typed call/return IR; exact primitive set remains Gate A-owned. |
+| B3 — calls and effects | Direct callee identity, ordered arguments, result shape, conservative effects | IR-005/006/013; ABI-006; source call rules | Hard prerequisite for call IR. Unknown effects must remain conservative. |
+| B4 — CFG and control-flow | One-block validity, termination, divergence and exceptional/cleanup boundary | IR-004/009/017; CFG-003/004/007/011/017/021; source control-flow rules | One-block dominance algorithms can be deferred; termination/divergence semantics cannot be assumed away. |
+| B5 — Place/ownership | Prove non-applicability or preserve Place/Move/Borrow/init/Drop facts | Gate A type/construct inventory; IR-007/008; CYR-DOC-0083; LOWER contract | Conditional hard prerequisite. Never omit solely because a type is called scalar. |
+| B6 — physical call boundary | ABI classification and lowering handoff | ABI-003/004/007/008/024; TYPE-016/017/019; Windows target ADR | Hard prerequisite before physical call emission; detailed ABI cases outside admitted types can be deferred. |
+| B7 — Smart Passing | Decide whether PPP is in the selected pipeline and validate if used | SP-001/008/010/013/014/015/020; ABI-025 | Conditional. ABI classification is always required; explicit PPP use is not yet established. |
+| B8 — verifier and conformance | Structural/type/semantic verifier outcomes and positive/negative fixtures | IR-009; TYPE-029/030; ABI-030/034; CFG-017; frontend conformance | Hard prerequisite to claiming Gate B closure. |
+
+## 3. Decision matrix — core IR
+
+| Decision IDs | Minimal-slice relevance | Proposed bounded resolution | Prerequisite / closure evidence |
+|---|---|---|---|
+| IR-001 | Required | Define module → function → one entry block containment; defer nested regions if not used. | Gate A unit/function scope; approved identity/containment schema and malformed-structure tests. |
+| IR-002 | Required | Define unique SSA identity and one definition; parameter positions are explicit definitions; operation results define values. | TYPE-001 and function signature contract; duplicate-definition/use-before-definition fixtures. |
+| IR-003 | Deferred in positive subset | No inter-block edges means no block arguments instantiated; do not delete the general feature from core IR. | Close only when multi-block CFG is admitted; edge-to-argument fixtures then. |
+| IR-004 | Required | Define the normal return terminator for the slice and explicitly state whether non-returning/exceptional exits are excluded or represented. | Gate A control-flow/call semantics; terminator verifier fixtures. |
+| IR-005 | Required | Define only the call operation and return terminator needed by the slice; no invented opcode catalogue. | IR-006/013, ABI-006, exact type rules; operation arity/type/result fixtures. |
+| IR-006 | Required | Unknown call effects are explicit and conservative; no purity assumption. | Source call-effect authority and reconciliation with 0090/0092; effect-preservation tests. |
+| IR-007 | Conditional | Preserve a typed mapping from SSA values to semantic Places only where required; otherwise record a proof of non-applicability for the admitted constructs. | Gate A exact type/construct inventory; Place/SSA identity mapping or non-applicability proof. |
+| IR-008 | Conditional | Include ownership operations/facts only if admitted source semantics require them; do not assume omission from “scalar”. | Gate A + CYR-DOC-0083; Move/Borrow/init/Drop fixtures or explicit exclusion proof. |
+| IR-009 | Required | Specify verifier phase responsibilities and handoff to type, CFG, ownership and ABI validators. | All applicable verifier owners; negative tests proving invalid IR cannot be marked verified. |
+| IR-010/011 | Deferred | Nested regions and constants are outside the current positive subset. | Reopen if literals, structured control flow or nested regions are admitted. |
+| IR-012 | Required | Preserve source provenance or explicit synthetic origin for diagnostic-relevant entities. | CYR-DOC-0084/0088; source-to-IR provenance tests. |
+| IR-013 | Required | Define a direct-call reference to resolved function identity; indirect calls remain excluded. | ABI-006, Gate A name/call rules; cross-reference and mismatch tests. |
+| IR-014/016/017 | Deferred/conditional | Runtime ops, multi-result aggregate operations and exceptional CFG are not in the positive subset, but any call divergence/cleanup behavior must be explicitly classified. | Gate A and runtime/exception semantics; no silent fallthrough assumption. |
+| IR-015/018 | Deferred for internal in-memory contract; required before stable external serialization | Do not block an in-memory prototype on textual syntax, but freeze version compatibility before persisted interchange. | Explicit product requirement and producer/verifier/backend compatibility tests. |
+
+## 4. Decision matrix — types and logical signatures
+
+| Decision IDs | Minimal-slice relevance | Proposed bounded resolution | Prerequisite / closure evidence |
+|---|---|---|---|
+| TYPE-001/002 | Required | Define Type identity and its scope for a single module/context; avoid premature global interning guarantees. | IR identity model; duplicate/foreign Type reference tests. |
+| TYPE-003 | Required and Gate A-blocked | Select only the exact owner-approved primitive set; no convenience choice of Int/Int64 or LLVM type. | Gate A GA-05 and verified source type authority; source-to-IR type mapping table. |
+| TYPE-004/005 | Conditional on admitted types | Define representation/semantics only for admitted Boolean/character/integer types. | Gate A type decisions; signedness/width/conversion negative and boundary tests. |
+| TYPE-006/007 | Required | Define type compatibility/equality and canonicalization behavior for admitted types. | TYPE-001/003; equality and identity conformance tests. |
+| TYPE-008…021 | Mostly deferred | Recursive, opaque, unsized, aggregate, pointer and layout features are outside the proposed subset unless Gate A admits them. | Reopen on feature admission; no dependency on unadmitted categories. |
+| TYPE-022 | Required | Define function-type/signature relation only to the extent needed for direct calls. | ABI-001/002 and IR-013; signature/call compatibility tests. |
+| TYPE-023…027 | Deferred | Variants, objects, overlapping fields, endian-sensitive aggregates and generics are excluded. | Reopen with corresponding source feature. |
+| TYPE-028 | Required | Define preservation of type identity/metadata through the minimal lowering/verifier path. | IR-009/012; metadata-preservation test. |
+| TYPE-029/030 | Required at closure | Separate target-independent type verification from target-aware layout/ABI checks; define fixture shape. | Verifier phase contract and reproducible positive/negative fixtures. |
+
+## 5. Decision matrix — ABI and Smart Passing
+
+| Decision IDs | Minimal-slice relevance | Proposed bounded resolution | Prerequisite / closure evidence |
+|---|---|---|---|
+| ABI-001/002 | Required | Define logical signature and identity, independent of physical ABI lowering. | Gate A exact function/type rules; signature identity and call-target tests. |
+| ABI-003/004/005 | Required | Bind the logical call to the selected Windows x86-64 ABI family/profile; version identity must be explicit. | Existing target ADR plus a bounded ABI profile; profile mismatch test. |
+| ABI-006 | Required | Define direct-call reference and logical argument/result association; indirect calls deferred. | IR-013; callee identity, arity and type mismatch tests. |
+| ABI-007/008 | Required before physical call emission | Define parameter/result classification for admitted types only. | TYPE-003/005/022 and Windows profile; caller/callee classification fixtures. |
+| ABI-009…023 | Mostly deferred | Aggregate, float/vector, hidden params, varargs, FFI, unwind and tail-call details only if admitted. | Reopen only when feature scope requires them; exception/cleanup cannot be silently ignored if reachable. |
+| ABI-024 | Required | Place ABI lowering after logical IR validation and before target-specific call emission. | Agreed pipeline diagram and phase-boundary test. |
+| ABI-025 | Conditional | Define PPP/ABI validation interface only if Smart Passing is selected for the call boundary. | SP-010/013/014/020 and ABI classifier contract. |
+| ABI-026…034 | Mostly deferred, selected items required later | Physical temporary cleanup, cache, cross-module ABI, diagnostics and fixtures follow once corresponding features and release promises are scoped. | Gate C / release requirements; do not claim stable external ABI now. |
+| SP-001…007 | Conditional on Smart Passing use | Do not redefine semantic passing in Gate B; source/ownership authority remains higher. | Gate A and ownership/type contracts. |
+| SP-008/009/011/014/015 | Conditional | If PPP is used, define plan identity/evidence/validator/invalidation contract; otherwise document the direct ABI path. | ABI-025 and pass-manager 0092; validator/fallback/invalidation tests. |
+| SP-010/013/020 | Required decision even if PPP omitted | Decide exact placement, unknown-evidence policy and ABI ownership; conservative behavior is mandatory. | Pipeline reconciliation and explicit owner decision. |
+| SP-016…019/021…032 | Deferred unless feature admitted | Partial moves, custom Drop, storage reuse, aggregates, FFI, async, unwind and optimization policy remain outside the bounded positive subset. | Reopen with relevant language/runtime/target feature. |
+
+## 6. CFG and Place boundary
+
+The one-block profile does **not** require a full dominator-tree implementation, dominance frontiers, loop analysis, or block-argument encoding. It still requires:
+- a well-formed entry block;
+- ordered operations and same-block SSA definition-before-use;
+- exactly one final terminator;
+- no operation after the terminator;
+- a defined policy for reachable normal return, divergence/non-returning calls, and any exceptional or cleanup behavior the source subset can express.
+
+Therefore CFG-001/002/017 and the applicable parts of CFG-004/007/011/021 remain relevant to the core contract. CFG-003/005/006/008/009/010/012/014/015/016/018/019/020 can be deferred only to the extent that their edge, multi-block, async, loop, or tooling features are not instantiated. CFG-013 versioning/invalidation becomes necessary when CFG-mutating passes exist; it need not block the first immutable one-block IR representation.
+
+CYR-DOC-0083 cannot be bypassed by choosing SSA. SSA value identity is not Place identity. The Gate A type/construct inventory must either establish that Place/ownership/borrow/initialization/Drop facts are inapplicable or the IR must preserve sufficient Place identity and those facts for verification and lowering.
+
+## 7. Gate B closure sequence
+
+1. **Close Gate A first.** Approve source grammar, exact types, call evaluation/effects, return and control-flow constraints. Do not write source fixtures before this.
+2. **Freeze the logical type/signature core.** Resolve TYPE-001/003/005/006/022 and ABI-001/002 for the admitted types.
+3. **Freeze the minimal structural core.** Resolve IR-001/002/004/005/009/012/013 and the one-block applicable CFG rules.
+4. **Resolve semantic obligations.** Close IR-006 and determine Place/ownership applicability under IR-007/008 and CYR-DOC-0083.
+5. **Resolve the physical call handoff.** Define ABI-003/004/006/007/008/024 and decide whether Smart Passing/PPP is used (SP-010/013/014/020; ABI-025).
+6. **Specify conformance.** Define positive and negative IR fixtures, verifier diagnostics/phase ownership, and source provenance assertions.
+7. **Owner review.** Gate B remains Open until the contract and evidence are explicitly approved.
+
+## 8. Items explicitly not blocking the first slice
+
+Unless Gate A expands the feature set, the following are not prerequisites for the initial positive profile: block arguments and inter-block dominance; loops and dominance frontiers; constants/literals; arithmetic; aggregates/variants; pointers/address spaces; generic substitution; indirect calls; FFI; varargs; async; runtime operations; full textual IR serialization; optimization cache persistence; stable cross-module ABI guarantees.
+
+This deferral is scoped, not deletion. A feature must not become implicitly supported merely because a draft contains a general model for it.
+
+## 9. Current implementation status
+
+No decision is closed by this register. No Cyrastra IR, Type registry, verifier, source frontend, ABI lowering or source-to-object compiler stage is implemented by this document. The LLVM IR → COFF fixtures remain hand-authored backend conformance evidence only.
+
+## 10. Changelog
+
+- **2026-12-22:** Initial consolidated Gate B dependency register, mapping the Open decisions in CYR-DOC-0089/0094/0095/0091/0083/0074 to the bounded P1-01 slice and its Gate A prerequisites.
