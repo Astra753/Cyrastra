@@ -6,7 +6,7 @@
 **Audit date:** 2026-12-19 (UTC)
 **Working branch:** `arena/05ddf818-cyrastra`
 **Audited checkout:** `414adfa863251e722ba66b8ee2ab26bef16898c5` (`docs: reconcile registry audit references`)
-**Scope/status:** independently verified checkpoint, not a claim that every historical source artifact or every proposal has been fully verified. This report was added on the active Arena working branch; it does not merge or alter any upstream branch or PR.
+**Scope/status:** independently verified checkpoint, not a claim that every historical source artifact or every proposal has been fully verified. This report was originally prepared as a review artifact and was later ported selectively into the current `develop` branch with a dated reconciliation; it does not establish implementation or source verification.
 
 ## 1. Executive finding
 
@@ -41,7 +41,6 @@ Remote refs were fetched/read without checkout or mutation. Default branch is `d
 |---|---|---:|---|
 | `develop` | `414adfa863251e722ba66b8ee2ab26bef16898c5` | base | Current public source snapshot; documentation only. |
 | `main` | `ddad7ff7db119be788a178318b68848ce66c38fa` | separate root/history | Protected; this snapshot has only the original archive/history/roadmap. No common merge base was available between main and develop in the fetched histories. |
-| `ai/arena` | `ddad7ff7db119be788a178318b68848ce66c38fa` | same commit as main | Experimental name currently points at the same commit as protected main; not an independently validated implementation branch. |
 | `docs/project-wide-documentation-audit` | `568e9c0a61ab8a85f08455b203eedd203ff1756a` | 173 ahead, 0 behind | PR #4, 29 paths changed, ~9,380 additions / 22 deletions. The graph has a merge base at current `develop`. |
 | `docs/smart-passing-internal-package-audit` | `78355df4440c4d9363e26733ccb18a73bca5d928` | 5 ahead, 0 behind | PR #3; overlaps README and roadmap with other docs PRs. |
 | `docs/cyrastra-vision-and-project-memory` | `f4c1b6d88963787741eb6a5c37126c6cb88b340f` | 4 ahead, 0 behind | PR #2; overlaps README. |
@@ -206,9 +205,7 @@ This section supersedes time-sensitive inventory statements above; it does not r
 - The canonical registry now contains **106 IDs**. The current Roadmap records the disposition matrix as 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared, and 3 Partial — archive text available. Full source verification and provenance reconciliation remain open under P0-01B.
 - The current repository includes the recovered specification corpus, source-verification and continuity materials, Smart Passing audit/register, OSS readiness materials, and a documentation-check workflow. The 2026-12-19 inventory is historical, not a description of today's tree.
 - PR #2 and PR #4 have been merged. PR #1 and PR #3 were closed without merge after their useful content was integrated selectively. PR #5 remains open and must not be merged as-is.
-- `ai/arena` is identical to protected `main` at `ddad7ff7db119be788a178318b68848ce66c38fa`; it contains no unique commits relative to `main`. It is 261 commits behind current `develop`.
-- `arena/05ddf818-cyrastra`, the PR #5 head, contains one audit commit based on the older `develop` commit `414adfa863251e722ba66b8ee2ab26bef16898c5`; it is 246 commits behind current `develop`. Its four-file contribution is being ported selectively rather than merged.
 - The Smart Passing package boundary is an owner-accepted architecture decision: an internal, separately developed/tested package bundled with the compiler. This acceptance does not close its API, pipeline, strategy-legality, compatibility, source-verification, or conformance work.
 - The current Roadmap permits a bounded first compiler vertical slice while P0-01B continues in parallel. The older recommendation above to treat source verification as a blanket prerequisite must not override the newer Roadmap.
 
-The audit's durable findings remain relevant where they concern the absence of a verified source-to-executable compiler implementation in the audited snapshot, provenance limitations, authority boundaries, and the need to keep proposed contracts distinct from accepted or implemented behavior.
+The audit's durable findings remain relevant where they concern the absence of a verified source-to-executable compiler implementation in the audited snapshot, provenance limitations, authority boundaries, and the need to keep proposed contracts distinct from accepted or implemented behavior. Its repository/branch inventory is historical and is superseded by the 2026-12-21 End-to-End Project Audit.
