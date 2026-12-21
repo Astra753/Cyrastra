@@ -682,3 +682,8 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - The one-block candidate is a restricted profile, not a replacement for the general CFG model. Same-block SSA ordering and terminator validity remain required; source divergence, exceptional exits and cleanup are not excluded merely by the IR shape.
 - Ownership/Drop omission remains conditional on Gate A's approved type/construct inventory. ABI classification remains required for physical calls; PPP applicability is still Open.
 - Gate B and Gate A remain Open. No implementation status is upgraded.
+
+
+## Gate B closure dependency register — 2026-12-22
+
+Added `docs/Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md`, a consolidated dependency map for the Open decisions in CYR-DOC-0089 (IR), 0094 (types/layout), 0095 (ABI), 0091 (CFG), 0083 (Place/ownership) and 0074 (Smart Passing). It distinguishes hard prerequisites for the one-block function/parameter/direct-call/return slice from decisions that can be deferred only while their feature families remain excluded. Gate A's exact grammar/type/call semantics remain a hard prerequisite; no second Gate A register was created. Dominance frontiers and block arguments can be deferred, but same-block SSA ordering, terminator validity and divergence/cleanup policy cannot. Place/ownership omission requires proof from the approved type/construct inventory. ABI classification is required before physical call emission; explicit PPP use remains a separate conditional decision. Gate B remains Open and no implementation status changed.
