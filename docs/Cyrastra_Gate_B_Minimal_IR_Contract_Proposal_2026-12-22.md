@@ -189,3 +189,14 @@ The existing LLVM IR → Windows AMD64 COFF harness remains hand-authored backen
 ## 12. Changelog
 
 - **2026-12-22:** Initial Gate B minimal IR contract proposal. Abstract entities and verifier obligations only; no opcode names, serialized schema, scalar type inventory, or ABI physical layout approved.
+
+## 13. Reconciliation addendum — CFG, Place and Smart Passing
+
+A follow-up dependency review is recorded in `Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md`. The following clarifications apply to this proposal:
+
+- A parameter SSA value and a source semantic Place are different identity domains. Every ownership/initialization/lifetime fact required by the approved source subset must be mapped into IR or explicitly proven not applicable; SSA identity is not a substitute for Place identity.
+- The one-block function is a restricted profile over the general CFG model, not a redefinition of it. Inter-block dominance, block arguments, loops and dominance frontiers are not instantiated in this profile, but same-block SSA definition/use order and terminator validity remain mandatory.
+- A one-block shape does not itself prove the absence of source divergence, non-returning calls, exceptional exits, cleanup or Drop obligations. Gate A and call-effect contracts must settle those cases.
+- Ownership, borrow, initialization and Drop metadata may be omitted only after the approved source type/construct inventory proves the corresponding facts are not applicable. “Scalar” alone is not sufficient proof.
+- Physical ABI classification is required for calls. A Physical Passing Plan is required only if the approved pipeline routes the call boundary through Smart Passing; whether a default scalar strategy requires an explicit plan remains Open under SP-010/SP-013/SP-014.
+- No CFG analysis, Place/borrow checker, ownership verifier, Smart Passing package/API, PPP validator or Cyrastra IR implementation is claimed.
