@@ -147,7 +147,8 @@ Bootstrap trust model, comparison policy, compiler versioning and IR compatibili
 
 ## 6. Аудит коллизий и исправления документации
 
-| ID | Наблюдение | Риск | Действие ||---|---|---|---|
+| ID | Наблюдение | Риск | Действие |
+|---|---|---|---|
 | AUD-01 | Титул v1.2, footer v1.1 | Неясно, какая редакция нормативная | Установить единый version field; обновить колонтитулы и changelog |
 | AUD-02 | Реестр заявляет 82 записи, таблица содержит 101 строку данных | Ненадёжный inventory | Пересчитать, классифицировать документы и синхронизировать число |
 | AUD-03 | Legacy ID `58326` дублируется у №12 и №72 | Неоднозначные ссылки на документы | Использовать Canonical ID; Legacy ID сохранять до контролируемой миграции |
@@ -296,7 +297,8 @@ These counts describe source disposition, not design approval or implementation 
 ## Documentation recovery update — 2026-12-19
 
 - **CYR-DOC-0088 v0.2 — Frontend–IR Boundary & Lowering Contract:** Draft / Proposed created in `docs/specifications/`; v0.1 remains owner-declared lost.
-- The draft formalizes lowering preconditions and semantic preservation for types, evaluation order, CFG/divergence, Place/ownership/Drop, calls, generics/traits, async, Smart Passing, and source provenance.- LOWER-001…LOWER-018 remain Open; no implementation or test completion is claimed.
+- The draft formalizes lowering preconditions and semantic preservation for types, evaluation order, CFG/divergence, Place/ownership/Drop, calls, generics/traits, async, Smart Passing, and source provenance.
+- LOWER-001…LOWER-018 remain Open; no implementation or test completion is claimed.
 - Next dependency-sensitive contract: **CYR-DOC-0089 — IR Core Instruction Set & Value Model**, the receiving representation contract needed to make lowering outputs precise.
 
 ## Documentation recovery update — 2026-12-19
@@ -446,6 +448,7 @@ AIO-001…AIO-032 остаются Open. Исходные runtime/concurrency/FF
 
 
 ## 7. Сквозная последовательность и readiness gates — аудит 20 декабря 2026
+
 Этот раздел уточняет порядок работ из предыдущих таблиц. Старые приоритеты P0/P1 сохраняются как историческая task map, но для планирования реализации следует использовать последовательность и gates ниже. Статус документа, архитектурное принятие, реализация и тестовое доказательство — независимые оси.
 
 ### 7.1 Source inventory snapshot
