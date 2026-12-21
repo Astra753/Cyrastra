@@ -1,0 +1,119 @@
+# Cyrastra — bounded compiler vertical slice proposal
+
+**Status:** Draft / Proposed; not an accepted language or target decision  
+**Date:** 2026-12-21  
+**Purpose:** Prepare the first verifiable source-to-object compiler milestone described by Roadmap §7.3.
+
+## 1. Scope and non-goals
+
+The first vertical slice should prove that Cyrastra can compile a deliberately small, precisely specified program through the complete frontend and IR pipeline into a target object file. It should minimize dependencies on unresolved language and runtime features.
+
+This proposal does not claim that any compiler component exists. It does not approve syntax, semantics, target ABI, runtime layout, or release support. Those require explicit owner decisions and conformance evidence.
+
+**Milestone boundary:** source file → lexer/parser → typed frontend → ownership/semantic validation for the selected subset → Cyrastra IR → IR verifier → LLVM lowering → object file. Linking an executable is a subsequent milestone with its own process-entry, runtime and linker contracts.
+
+## 2. Candidate language subset
+
+The first slice should include only constructs that can be specified and tested without requiring heap management, concurrency, async, FFI or advanced generic machinery.
+
+| Area | Candidate inclusion | Explicit exclusions |
+|---|---|---|
+| Source units | One source file and one entry function | Imports, modules, packages, macros |
+| Types | Bool, Int32, Int64; explicit type annotations | Float, dynamic, SIMD, user-defined types |
+| Bindings | Immutable and mutable local bindings, if existing syntax can be made unambiguous | Destructuring, pattern bindings |
+| Expressions | Integer literals, local names, parentheses, unary minus, +, -, *, /, comparisons, boolean operators | Overloads, implicit numeric conversions, user-defined operators |
+| Control flow | Blocks, if/else, return | Loops, match, exceptions, defer, async |
+| Functions | Entry function and a small set of ordinary statically typed functions | Generics, traits, closures, variadics, overloads |
+| Memory | Scalar values only; no address-taking or heap allocation | References, pointers, ownership transfer, Drop, GC, unsafe |
+| Errors | Compile-time diagnostics for malformed or ill-typed programs; explicit division-by-zero policy | Result/Option propagation, panic/unwind |
+| Interop | None | FFI, Bridge, plugins |
+
+The exact source grammar must be reconciled with CYR-DOC-0001/0002 and the current grammar materials before it becomes normative. The archive's legacy descriptions are evidence, not automatically accepted rules.
+
+### Why this subset
+
+- It exercises tokenization, parsing, name resolution, type checking, control-flow construction, lowering, IR verification and code generation.
+- Scalar-only values avoid prematurely selecting heap, pointer-provenance, borrow, Drop or GC semantics.
+- No implicit conversion or overload resolution keeps type checking and LLVM lowering deterministic.
+- Keeping linking outside this milestone prevents process startup and platform runtime choices from being hidden inside a frontend success claim.
+
+## 3. Candidate conformance programme
+
+Every supported construct must have positive and negative fixtures before implementation is considered complete.
+
+### Positive fixture categories
+
+1. Minimal entry function returning a constant integer.
+2. Typed immutable and mutable scalar bindings.
+3. Integer arithmetic with explicitly defined evaluation order and overflow behavior.
+4. Comparisons and boolean expressions.
+5. Nested if/else and early returns.
+6. Calls between ordinary functions with exact parameter and return types.
+7. Multiple source locations producing stable source maps in diagnostics.
+
+### Negative fixture categories
+
+1. Invalid token and malformed syntax.
+2. Undefined name and duplicate local declaration.
+3. Missing return on a path that requires one.
+4. Return type mismatch and argument count/type mismatch.
+5. Invalid operator/type combinations.
+6. Use of a feature deliberately excluded from the selected subset.
+7. Integer literal out of range and arithmetic edge cases.
+8. Invalid control-flow joins or malformed IR rejected by the verifier.
+
+Tests must distinguish frontend rejection from backend/verifier rejection. Golden diagnostic text should be versioned only after a stable diagnostic contract is approved.
+
+## 4. Decisions required before implementation
+
+| Decision | Candidate / question | Status |
+|---|---|---|
+| Source syntax | Confirm function declaration, entry-point spelling, block and return syntax against authoritative grammar | Open |
+| Integer semantics | Define literal typing, signedness, overflow, division and shift behavior; do not inherit host-language behavior implicitly | Open |
+| Binding semantics | Define initialization, mutability, scope and definite-assignment rules | Open |
+| Evaluation order | Define left-to-right or another explicit rule for operands and call arguments | Open |
+| Entry contract | Define entry function signature and how its result maps to process exit status in the later executable milestone | Open |
+| Target triple | Choose the first supported target, rather than claiming generic LLVM portability | Owner decision required |
+| Object format | Derive ELF/COFF/Mach-O from the selected target | Open |
+| Calling convention | Define the selected target's function ABI and data layout | Open |
+| Toolchain | Pin supported LLVM version, linker, SDK/sysroot and toolchain identity | Open |
+| Runtime boundary | Confirm that compile-to-object requires no language runtime symbols for this scalar-only slice | Open |
+
+## 5. Initial target profile candidates
+
+Do not claim a target until the complete tuple is selected and tested:
+
+`Target Triple + Object Format + Data Layout + Calling Convention + Linker + SDK/Sysroot + LLVM Version`
+
+Possible first profiles to evaluate:
+
+- **x86_64 Linux / ELF / System V AMD64 ABI:** useful for a narrow LLVM-first compiler slice with widely available toolchains.
+- **x86_64 Windows / COFF / Windows x64 ABI:** useful if the first user-facing development environment and test infrastructure are Windows-first.
+- **AArch64 Linux / ELF / AAPCS64:** defer unless ARM64 is the explicit first deployment priority.
+
+These are candidates, not current Cyrastra support claims. Compare available CI runners, linker/SDK availability, debugging needs, ABI complexity and the user's intended first development environment before selecting one.
+
+## 6. Required artifacts and exit criteria
+
+The vertical slice is complete only when all of the following are true:
+
+- The selected subset and target profile have explicit Accepted decisions and versioned normative contracts.
+- Positive and negative fixtures cover every supported construct and relevant boundary case.
+- Lexer, parser, typed frontend and IR verifier reject invalid programs deterministically.
+- Lowering preserves the approved source semantics and source-location provenance.
+- LLVM emits a valid object for the selected target; object inspection confirms expected format, symbols, relocations and target metadata.
+- Clean builds are repeatable in the declared environment.
+- Compiler tests run in CI and retain logs/artifacts sufficient to reproduce failures.
+- Unsupported features fail with clear diagnostics rather than silently compiling with guessed semantics.
+
+Executable linking, Runtime startup/shutdown, the `cyrastra` CLI, `cyrastra.toml`, `build/` output policy and `.cyrastra/` internal-artifact policy remain subsequent gates as defined in Roadmap P1-02…P1-05 and §7.4–7.6.
+
+## 7. Immediate next actions
+
+1. Reconcile the candidate constructs with the authoritative grammar/type/control-flow/ownership sources and their source-verification status.
+2. Produce an owner-review decision table for the exact initial subset, especially integer overflow, evaluation order, local initialization and entry signature.
+3. Compare target profiles against available CI and toolchain infrastructure; record the chosen target in an ADR only after owner approval.
+4. Derive executable positive/negative fixtures from the accepted decisions.
+5. Start implementation only after the subset contracts and target profile are sufficiently precise.
+
+**Non-claim:** this proposal does not mean that the subset, target, compiler, object generation, linker or runtime has been approved or implemented.
