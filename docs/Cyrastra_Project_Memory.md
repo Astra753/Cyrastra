@@ -214,3 +214,7 @@ Added `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md
 ### Gate A document authority clarification — 2026-12-22
 
 The canonical Gate A decision register is `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md` (GA-01…GA-16). `docs/Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md` is the evidence inventory. The Gate A worksheet has been reframed as a review checklist mapped to those canonical documents, avoiding competing decision registers. Gate A remains Open; grammar productions and exact scalar type inventory remain unresolved. No parser/compiler implementation was added.
+
+### Gate A archive evidence refinement — 2026-12-22
+
+The Gate A worksheet was extended after reviewing `Cyrastra_Final_Documents.md` §§27, 30 and 36. These contain useful Draft / Proposed grammar and type-resolution material (GRR-001…010, TSR-001…014) and a frontend stage responsibility table. They do not replace the unverified original source records or constitute Accepted decisions. In particular, the available grammar fragments do not fully define ordinary function declarations, parameter lists, or direct-call expressions. The `Int = Int64` proposal remains a candidate, not an approved source type. The updated worksheet records this evidence and the remaining blockers. No compiler implementation was added.
