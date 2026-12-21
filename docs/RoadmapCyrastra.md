@@ -650,3 +650,11 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - Grammar/type evidence source: `Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md`.
 - `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md` is now explicitly a review checklist mapped to the canonical register, not a second register.
 - Gate A remains Open. The seven source grammar productions and scalar type inventory remain unresolved; no parser implementation against guessed syntax.
+
+### Gate A evidence refinement — 2026-12-22
+
+- Reviewed the surviving master archive's §27 Core Grammar Resolution — Phase 1 (GRR-001…010), §30 Type Semantics Resolution — Phase 1 (TSR-001…014), and §36 Core Semantics Integration Audit.
+- Updated the Gate A worksheet with an evidence reconciliation. These sections remain Draft / Proposed and do not upgrade the original source records from Unverified.
+- The archive supplies a proposed `return` fragment and broad function vocabulary, but no complete function declaration, parameter-list, or direct-call expression grammar. Concrete source fixtures remain blocked.
+- `Int = Int64` remains a candidate from §30.2, not an accepted type decision; overflow, conversions, Void/unit, Never and common numeric type remain open/proposed. The first slice should avoid literals and arithmetic pending decisions.
+- Do not silently skip semantic pipeline stages based on the bounded subset; explicitly justify any stage omitted from P1-01.
