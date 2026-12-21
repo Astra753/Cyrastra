@@ -18,7 +18,7 @@ Use the following as the candidate baseline for a reproducible Windows compiler 
 | Linker | Compare `lld-link` and MSVC `link.exe`; do not choose before object/link tests | Open |
 | Deployment baseline | Separate decision; not implied by SDK or CI host | Open |
 
-This is a candidate, not an accepted toolchain contract. The target platform/ABI family remains accepted by [ADR — First compiler target: Windows x86-64](ADR_First_Compiler_Target_Windows_x86_64.md).
+This is a candidate, not an accepted toolchain contract. The target platform/ABI family remains accepted by [ADR — First compiler target: Windows x86-64](ADR_First_Compiler_Target_Windows_x86_64.md). The dependencies must be staged: P1-01 object emission needs LLVM only; MSVC/SDK/linker are later P1-03 executable-link dependencies. See [Windows x86-64 COFF conformance plan](Windows_x86_64_COFF_Conformance_Plan.md).
 
 ## 2. LLVM release selection: use 23.1.7 for the first Windows x64 package
 
@@ -84,17 +84,13 @@ Do not introduce a dependency on MSVC's linker merely because MSVC libraries are
 
 ## 6. CI strategy
 
-The first Windows compiler CI job should use a Windows Server 2025 hosted runner candidate and explicitly validate every required tool version. Hosted runner images are updated over time, so the label alone is not a complete reproducibility guarantee.
+The Windows CI plan is split by milestone:
 
-The first compiler CI job should eventually:
-1. Check out the repository.
-2. Install or acquire the exact LLVM Windows x64 package.
-3. Verify its signature/attestation.
-4. Initialize the selected MSVC environment.
-5. Assert compiler, linker, SDK and LLVM versions.
-6. Compile a tiny LLVM IR fixture to COFF for `x86_64-pc-windows-msvc`.
-7. Inspect the object machine type, sections, symbols and relocations.
-8. Preserve tool-version output and object inspection as CI artifacts.
+**P1-01 object-only job:** use a Windows Server 2025 hosted runner candidate; install the exact LLVM Windows x64 package, verify its signature/attestation, emit COFF from a minimal LLVM IR fixture, inspect machine type/sections/symbols and preserve tool-version output. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
+
+**P1-03 executable-link job:** initialize the selected MSVC environment, assert compiler/linker/SDK versions, link against the selected SDK/runtime libraries, and run executable startup/shutdown tests.
+
+Hosted runner images are updated over time, so the label alone is not a complete reproducibility guarantee. The detailed P1-01 fixture and assertions are in [Windows x86-64 COFF conformance plan](Windows_x86_64_COFF_Conformance_Plan.md).
 
 Do not add a nominal Windows compiler job before there is an actual compiler/object fixture to test. The existing documentation workflow remains documentation-only.
 
