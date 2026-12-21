@@ -148,3 +148,20 @@ Only after Slice B and the runtime contract:
 - This audit does not approve any syntax, type rule, arithmetic rule, target triple, ABI, Runtime contract or compiler implementation.
 - No compiler source, object file, executable, conformance harness or build pipeline is established by this planning document.
 - The 100% documentation audit completion reported elsewhere is not compiler implementation progress.
+
+
+## 7. Owner decision update — Windows x86-64
+
+After this audit, the project owner selected **Windows x86-64** from the two initial platform alternatives. The decision is recorded in [ADR — First compiler target: Windows x86-64](ADR_First_Compiler_Target_Windows_x86_64.md).
+
+The selected platform/ABI family is:
+
+- LLVM target triple: `x86_64-pc-windows-msvc`
+- Object format: COFF
+- Calling convention / ABI family: Microsoft x64 ABI
+- Initial backend: LLVM
+- P1-01 target artifact: Windows x86-64 COFF object file
+
+This resolves the platform choice described in VSL-07, but does **not** close the entire target/toolchain tuple. LLVM version, linker, Windows SDK, deployment baseline, exact data-layout evidence, symbol policy and Windows CI image remain Open. The existing Ubuntu documentation workflow is not evidence of Windows compiler conformance.
+
+The decision does not change the audit's language-semantic findings: grammar, integer semantics, evaluation order, control flow, exact source fixtures and the selected bounded subset still require their own contracts and owner decisions.
