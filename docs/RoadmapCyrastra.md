@@ -492,6 +492,8 @@ Gate design and fixtures should be prepared before the implementation they valid
 9. **Quality/security/release:** conformance corpus, fuzzing and malformed-input validation, threat model, reproducibility and target-scoped release evidence.
 10. **Expansion:** broader concurrency/async I/O, Standard Library, FFI bridges, platforms/SDK/HAL, plugins, IDE/debugger, GUI and finally self-hosting as dependencies stabilize.
 
+**Подготовительный артефакт следующего шага:** [Bounded Compiler Vertical Slice Proposal](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md). Это Draft / Proposed: он очерчивает кандидатный минимальный subset, conformance fixtures и вопросы выбора target/ABI; owner decisions остаются открытыми.
+
 ### 7.4 Required build UX
 
 Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
