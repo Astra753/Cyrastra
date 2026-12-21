@@ -242,5 +242,11 @@ if ($readonlyFlags -match "IMAGE_SCN_MEM_WRITE") {
 if ($globalInspection -notmatch "IMAGE_REL_AMD64_ADDR64") {
     throw "Expected 64-bit AMD64 COFF relocation for the global pointer initializer is missing: $globalInspection"
 }
-Write-Host "Global-data checks passed: .data/.rdata flags and 8-byte section alignment, three global symbols, and AMD64 ADDR64 relocation."
+if ($globalInspection -notmatch "cyrastra_read_mutable_global") {
+    throw "Global-data reader function symbol is missing: $globalInspection"
+}
+if ($globalInspection -notmatch "IMAGE_REL_AMD64_REL32 cyrastra_mutable_global") {
+    throw "Expected code-to-data AMD64 REL32 relocation to the writable global is missing: $globalInspection"
+}
+Write-Host "Global-data checks passed: .data/.rdata flags and 8-byte section alignment, four global symbols, AMD64 ADDR64 pointer relocation, and code-to-data REL32 relocation."
 Write-Host $globalInspection
