@@ -44,7 +44,6 @@ Candidate:
 - CI must print and validate `cl.exe`, `link.exe`, and `lib.exe` versions rather than trusting the runner label.
 
 Evidence:
-- [LLD Windows support and documented limitations](https://releases.llvm.org/21.1.0/tools/lld/docs/windows_support.html) (versioned documentation; validate against the pinned 23.1.7 binaries)
 - [Microsoft LINK command-line reference](https://learn.microsoft.com/en-us/cpp/build/reference/linking)
 - [What's new for MSVC Build Tools 14.52](https://learn.microsoft.com/en-us/cpp/overview/what-s-new-for-msvc)
 - [Install MSVC Build Tools](https://learn.microsoft.com/en-us/cpp/overview/acquire-msvc)
@@ -75,6 +74,10 @@ Evaluate both candidates against the same minimal COFF fixtures:
 
 **Evidence-based preliminary assessment (not a decision):** LLD's documented Windows COFF implementation accepts almost all MSVC linker command-line options; it supports static `.lib` archives, DLL import libraries, DLL creation, x64 SEH, and PDB generation broadly comparable to `link.exe`. Documented limitations include unsupported niche driver options (for example `/DRIVER`), partial `.def` directive coverage, and no `/DEBUG:FASTLINK`. This makes `lld-link` the natural first candidate to test for a Cyrastra/LLVM-led toolchain, but does not establish compatibility with Cyrastra's future Runtime or every Windows SDK/MSVC library. MSVC `link.exe` remains the reference implementation and may be preferable if a required MSVC-specific feature or library interaction fails under LLD. Microsoft documents `link.exe` as part of the Visual Studio toolchain and expects it to run in the Visual Studio developer environment.
 
+Evidence:
+- [LLD Windows support and documented limitations](https://releases.llvm.org/21.1.0/tools/lld/docs/windows_support.html) (versioned documentation; validate against the pinned 23.1.7 binaries)
+- [Microsoft LINK command-line reference](https://learn.microsoft.com/en-us/cpp/build/reference/linking)
+
 Required evidence before choosing:
 - COFF machine type is AMD64.
 - Correct symbol decoration and external linkage.
@@ -90,13 +93,13 @@ Do not introduce a dependency on MSVC's linker merely because MSVC libraries are
 
 The Windows CI plan is split by milestone:
 
-**P1-01 object-only job:** use a Windows Server 2025 hosted runner candidate; install the exact LLVM Windows x64 package, verify its signature/attestation, emit COFF from a minimal LLVM IR fixture, inspect machine type/sections/symbols and preserve tool-version output. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
+**P1-01 object-only job:** `.github/workflows/windows-coff-smoke.yml` now defines a Windows Server 2025 job. It downloads the official LLVM 23.1.7 x64 `clang+llvm` zstd archive, checks the pinned SHA-256, verifies the published attestation bundle, and runs `tests/toolchain/windows-coff/identity.ll` through `llc`. `verify-coff.ps1` checks AMD64 COFF headers, the function symbol, code section and disassembly, and emits an ARM64 negative fixture to exercise the architecture guard. The workflow and harness are committed but have not yet produced a successful CI result. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
 
 **P1-03 executable-link job:** initialize the selected MSVC environment, assert compiler/linker/SDK versions, link against the selected SDK/runtime libraries, and run executable startup/shutdown tests.
 
 Hosted runner images are updated over time, so the label alone is not a complete reproducibility guarantee. The detailed P1-01 fixture and assertions are in [Windows x86-64 COFF conformance plan](Windows_x86_64_COFF_Conformance_Plan.md).
 
-Do not add a nominal Windows compiler job before there is an actual compiler/object fixture to test. The existing documentation workflow remains documentation-only.
+This P1-01 job is a backend/toolchain smoke test only. It does not compile Cyrastra source and must not be reported as a working Cyrastra compiler. The existing documentation workflow remains documentation-only.
 
 ## 7. Decisions still required
 
@@ -108,7 +111,7 @@ Do not add a nominal Windows compiler job before there is an actual compiler/obj
 | WTP-04 | `lld-link` versus `link.exe` | Open; preliminary test preference is `lld-link`; retain `link.exe` as reference until comparative P1-03 tests pass |
 | WTP-05 | Windows deployment baseline | Open; must not be inferred from SDK/runner |
 | WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; latest reviewed inventory snapshot is image `20261213.363.1`; exact image pinning/reproducibility strategy remains Open |
-| WTP-07 | LLVM package format and verified digest | Open; decide MSI versus development archive after confirming contents |
+| WTP-07 | LLVM package format and verified digest | Proposed `clang+llvm` zstd development archive with pinned SHA-256 and attestation; confirm extracted layout and provenance in CI |
 
 ## 8. Acceptance gate
 
