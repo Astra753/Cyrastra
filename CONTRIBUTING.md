@@ -86,6 +86,14 @@ Bug reports and proposals should include:
 - Actual behavior, if applicable.
 - Reproduction steps, when relevant.
 
-7. License
+7. Automated documentation checks
 
-The project's license has not yet been selected. Contribution and licensing terms will be clarified separately.
+Pull requests and pushes to `develop` that change Markdown files run the `Documentation checks` GitHub Actions workflow. It validates relative local Markdown links. It does not validate language semantics, compiler behavior, external URLs, or the completeness of a specification. A passing documentation check is not architectural approval.
+
+8. Security reports
+
+Do not report suspected vulnerabilities in public Issues or pull requests. Follow [SECURITY.md](SECURITY.md) for private reporting guidance.
+
+9. License
+
+The project's license has not yet been selected. Until a license is added, do not assume that repository contents may be reused under an open-source license. Contribution and licensing terms will be clarified separately.
