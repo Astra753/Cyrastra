@@ -77,7 +77,15 @@ if ($LASTEXITCODE -ne 0) { throw "llvm-objdump failed for ABI fixture: $abiDisas
 if ($abiDisassembly -notmatch "cyrastra_abi_caller" -or $abiDisassembly -notmatch "cyrastra_abi_callee") {
     throw "ABI disassembly is missing caller or callee: $abiDisassembly"
 }
-Write-Host "Five-argument Microsoft x64 call and AMD64 COFF relocation checks passed."
+$callerMatch = [regex]::Match($abiDisassembly, '(?s)<cyrastra_abi_caller>:(.*?)(?=\r?\n\s*\r?\n|$)')
+if (-not $callerMatch.Success) {
+    throw "Could not isolate caller disassembly: $abiDisassembly"
+}
+$callerBody = $callerMatch.Groups[1].Value
+if ($callerBody -notmatch '0x50\(%rsp\)' -or $callerBody -notmatch '0x20\(%rsp\)') {
+    throw "Expected fifth incoming integer argument to be loaded from the caller's stack area and forwarded to the outgoing stack-argument slot: $callerBody"
+}
+Write-Host "Five-argument Microsoft x64 call, stack-passed fifth argument, and AMD64 COFF relocation checks passed."
 Write-Host $abiInspection
 Write-Host $abiDisassembly
 
