@@ -222,3 +222,7 @@ The Gate A worksheet was extended after reviewing `Cyrastra_Final_Documents.md` 
 ## P1-01 frontend stage applicability — 2026-12-22
 
 Added `docs/Cyrastra_P1_01_Frontend_Stage_Applicability_Proposal_2026-12-22.md`. It reconciles the proposed bounded subset with master archive §36.2 and CYR-DOC-0084/0088 v0.2. Lexer, parser, name resolution, type checking, minimal control-flow validation, frontend normalization, IR lowering and verification remain required responsibilities. Trait/overload selection is conditional on excluding those features; ownership and Smart Passing cannot be omitted until source type semantics and ABI dependencies prove the admitted subset needs no such work. Responsibilities need not be separate passes. This is a Draft / Proposed engineering note; no compiler implementation was added.
+
+## Gate B minimal IR contract proposal — 2026-12-22
+
+Added `docs/Cyrastra_Gate_B_Minimal_IR_Contract_Proposal_2026-12-22.md`. This Draft / Proposed document defines abstract minimum IR entities and verifier obligations for the candidate function/parameter/direct-call/return slice. It explicitly avoids approving opcode names, serialized schema, scalar type inventory, source-to-IR mapping, effect lattice, or physical ABI layout. Gate B remains Open and depends on Gate A approval and closure of specified IR, type and ABI decisions. No Cyrastra IR implementation, verifier, frontend or source-to-object pipeline was added; hand-authored LLVM IR → COFF tests remain backend-only evidence.
