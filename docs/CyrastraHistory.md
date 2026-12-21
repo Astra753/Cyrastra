@@ -1,7 +1,7 @@
 # CyrastraHistory.md
 
 **Назначение:** переносимый журнал контекста проекта Cyrastra для продолжения работы в другом чате, Codex или репозитории.  
-**Срез состояния:** 19 декабря 2026.  
+**Срез состояния:** 21 декабря 2026 (с историческими записями за 19–20 декабря).  
 **Источник:** контекст предыдущего чата «Cyrastra», сохранённые проектные заметки и проверка доступной библиотеки файлов.
 
 ## 1. Идентичность проекта
@@ -282,9 +282,6 @@ Created a new Draft / Proposed edition of CYR-DOC-0087, Frontend Pipeline Confor
 ## GitHub branch and AI-development context — 2026-12-19
 
 - Canonical repository: `https://github.com/Astra753/Cyrastra`.
-- `develop` is the integration branch; `main` is protected; `ai/arena` is the experimental AI-assisted development branch.
-- Preserve the exact project reference: **Astra 6.3 in arena ai**.
-- The association with `ai/arena` is recorded, but Astra capability in that branch is unverified. Do not claim that Astra 6.3 is installed, available, or operational without direct repository/runtime evidence.
 - Documentation work proceeds on named task branches and is reviewed through PRs. Do not merge a PR without the owner's explicit instruction.
 
 ## Smart Passing status clarification — 2026-12-19
@@ -333,6 +330,19 @@ Created a new Draft / Proposed edition of Async I/O & Event Loop, assigned canon
 - Его README и branch inventory устарели и не заменяют текущий README или Roadmap.
 - Smart Passing package boundary — **Accepted** по решению владельца от 2026-12-19. Открыты API, pipeline, strategy legality, compatibility, source verification и conformance; исходный review ошибочно оставлял само решение о пакете Proposed.
 - P0-01B продолжается параллельно с bounded compiler vertical slice и не является blanket blocker для реализации подмножества, как прямо установлено текущим Roadmap.
-- `ai/arena` совпадает с защищённой `main` и не содержит уникальных коммитов; `arena/05ddf818-cyrastra` содержит один полезный audit-коммит, но основана на устаревшем develop и поэтому переносится выборочно.
 
 Эти документы фиксируют анализ и рекомендации. Они не повышают Draft/Proposed до Accepted, не подтверждают реализацию компилятора и не заменяют P0-01B, P0-06A или критерии Roadmap.
+
+
+## Сквозной аудит и синхронизация Roadmap — 21 декабря 2026
+
+Проведён сквозной аудит доступного Git-репозитория: документации, реестра, Source Verification Matrix, всех самостоятельных спецификаций, subsystem audits, Roadmap, Project Memory, contributor/security guidance, workflow и состояния PR.
+
+- Создан [Cyrastra End-to-End Project Audit](Cyrastra_End_to_End_Project_Audit_2026-12-21.md) с findings, рисками и канонической последовательностью дальнейшей работы.
+- Создан [Cyrastra Language Overview](Cyrastra_Language_Overview.md).
+- Roadmap обновлён до среза 2026-12-21; §7.3 остаётся единственным действующим порядком работ.
+- Project Memory приведён в соответствие с Roadmap: P0-01B идёт параллельно, а не блокирует bounded slice; Smart Passing package architecture Accepted, API/implementation остаются Open.
+- README и CONTRIBUTING уточнены: публичный репозиторий не называется лицензированным open-source проектом до выбора лицензии; удалены устаревшие веточные инструкции.
+- Уточнены Smart Passing audit, PR integration review и historical repository audit.
+
+**Статус:** сквозной аудит документационного корпуса текущего Git-репозитория завершён. P0-01B, owner decisions, compiler/runtime implementation, conformance и release readiness остаются открытыми.
