@@ -26,6 +26,8 @@ Cyrastra/
 │   ├── Cyrastra_Document_Registry.md
 │   ├── Cyrastra_Philosophy_and_Positioning.md
 │   ├── Cyrastra_Project_Memory.md
+│   ├── Smart_Passing_Architecture_Audit.md
+│   └── Smart_Passing_Technical_Register.md
 │   └── RoadmapCyrastra.md
 └── README.md
 ```
@@ -50,6 +52,8 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Specifications](docs/specifications/)
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
 - [Development Roadmap](docs/RoadmapCyrastra.md)
+- [Smart Passing Architecture Audit](docs/Smart_Passing_Architecture_Audit.md)
+- [Smart Passing Technical Register](docs/Smart_Passing_Technical_Register.md)
 
 ## Contributing and project policies
 
