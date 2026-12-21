@@ -53,6 +53,10 @@ Do not silently treat an installed Visual Studio, Build Tools, SDK or LLVM versi
 
 This ADR's platform decision is accepted by the project owner. The target profile is implementation-ready only after the unresolved toolchain items above are pinned and CI can emit and inspect a valid COFF object with the expected ABI metadata.
 
+## Toolchain follow-up
+
+The candidate toolchain is tracked separately in [Proposed Windows x86-64 toolchain profile](Proposed_Windows_x86_64_Toolchain_Profile.md). That document is Draft / Proposed and does not change this ADR's accepted platform decision. LLVM/MSVC/SDK versions, linker, deployment baseline and CI provisioning remain unaccepted until their evidence gates pass.
+
 ## References
 
 - [Bounded Compiler Vertical Slice Proposal](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md)
