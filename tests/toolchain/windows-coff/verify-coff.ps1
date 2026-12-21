@@ -189,3 +189,33 @@ if ($arm64Headers -notmatch "IMAGE_FILE_MACHINE_ARM64") {
 }
 
 Write-Host "Negative architecture guard passed: ARM64 object is distinguishable and rejected by the AMD64 assertion."
+
+
+# Global-data fixture: verify writable/read-only storage classes and a
+# pointer initializer relocation to another global symbol.
+$globalFixture = Join-Path $PSScriptRoot "global-data.ll"
+$globalObject = Join-Path $outputRoot "global-data-amd64.obj"
+& $LlcPath "-mtriple=x86_64-pc-windows-msvc" "-filetype=obj" $globalFixture "-o" $globalObject
+if ($LASTEXITCODE -ne 0) { throw "llc failed to emit the global-data fixture" }
+
+$globalInspection = (& $ReadObjPath --file-headers --sections --symbols --relocations $globalObject 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for global-data fixture: $globalInspection" }
+if ($globalInspection -notmatch "IMAGE_FILE_MACHINE_AMD64") {
+    throw "Global-data fixture is not AMD64 COFF: $globalInspection"
+}
+foreach ($symbol in @("cyrastra_mutable_global", "cyrastra_readonly_global", "cyrastra_global_pointer")) {
+    if ($globalInspection -notmatch [regex]::Escape($symbol)) {
+        throw "Expected global data symbol '$symbol' is missing: $globalInspection"
+    }
+}
+if ($globalInspection -notmatch "\\.data") {
+    throw "Expected writable .data section is missing: $globalInspection"
+}
+if ($globalInspection -notmatch "\\.rdata") {
+    throw "Expected read-only .rdata section is missing: $globalInspection"
+}
+if ($globalInspection -notmatch "IMAGE_REL_AMD64_ADDR64") {
+    throw "Expected 64-bit AMD64 COFF relocation for the global pointer initializer is missing: $globalInspection"
+}
+Write-Host "Global-data checks passed: writable .data, read-only .rdata, three global symbols, and AMD64 ADDR64 relocation."
+Write-Host $globalInspection
