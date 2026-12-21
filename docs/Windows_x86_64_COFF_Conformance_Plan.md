@@ -1,6 +1,6 @@
 # Windows x86-64 COFF backend conformance plan
 
-**Status:** Two consecutive Windows CI smoke runs passed; ABI-call/relocation fixture added and its CI run is pending  
+**Status:** Identity fixture passed twice; five-argument call/relocation fixture passed once; stricter fifth-argument stack-lowering assertion pending  
 **Date:** 2026-12-21  
 **Target:** `x86_64-pc-windows-msvc`  
 **Scope:** Validate LLVM object emission independently of the Cyrastra frontend and process runtime.
@@ -61,7 +61,7 @@ Do not over-specify section ordering, padding, instruction selection or byte-for
 
 `tests/toolchain/windows-coff/abi-calls.ll` now defines two ordinary functions: a five-argument callee that returns its fifth scalar parameter, and a caller that directly invokes it. This exercises the Microsoft x64 integer argument boundary (four register arguments plus a fifth stack-passed argument) and requires a COFF relative-call relocation. The PowerShell harness checks both symbols, AMD64 machine type, `IMAGE_REL_AMD64_REL32`, and caller/callee disassembly. This remains a hand-authored LLVM IR backend test; it does not assert Cyrastra source-language semantics.
 
-The ABI-call fixture was added after the two successful identity-fixture runs. Its first CI execution is pending; do not mark this extended check verified until the run passes.
+The ABI-call fixture passed in [CI run #6](https://github.com/Astra753/Cyrastra/actions/runs/50898138315): both symbols, AMD64 COFF, `IMAGE_REL_AMD64_REL32`, and caller/callee disassembly were confirmed. The log also shows the fifth incoming argument loaded from `0x50(%rsp)` and forwarded to `0x20(%rsp)`. A follow-up harness assertion now checks those stack offsets explicitly; that stricter assertion is pending CI run #8.
 
 Further fixtures, only after corresponding contracts are approved:
 1. Boundary signatures, once Cyrastra's supported scalar type set is fixed.
@@ -104,7 +104,7 @@ This separation prevents P1-01 from being blocked by SDK/linker decisions that a
 
 ## 7. Acceptance gate
 
-P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). Both verified LLVM 23.1.7, archive SHA-256 and provenance, AMD64 COFF headers, symbol/section/disassembly, and the ARM64 negative fixture. The additional five-argument direct-call/relocation fixture is pending its first CI result. The target smoke test acceptance criteria are:
+P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). The five-argument direct-call/relocation fixture passed in [run #6](https://github.com/Astra753/Cyrastra/actions/runs/50898138315). A stricter stack-argument lowering assertion is pending [run #8](https://github.com/Astra753/Cyrastra/actions/runs/50898344112). The target smoke test acceptance criteria are:
 - the pinned LLVM toolchain emits a valid AMD64 COFF object from the fixture;
 - the inspection assertions above pass;
 - the tool versions and object-inspection output are preserved in CI;
