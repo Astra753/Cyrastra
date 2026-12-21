@@ -200,3 +200,8 @@ A follow-up dependency review is recorded in `Cyrastra_Gate_B_CFG_Place_Smart_Pa
 - Ownership, borrow, initialization and Drop metadata may be omitted only after the approved source type/construct inventory proves the corresponding facts are not applicable. “Scalar” alone is not sufficient proof.
 - Physical ABI classification is required for calls. A Physical Passing Plan is required only if the approved pipeline routes the call boundary through Smart Passing; whether a default scalar strategy requires an explicit plan remains Open under SP-010/SP-013/SP-014.
 - No CFG analysis, Place/borrow checker, ownership verifier, Smart Passing package/API, PPP validator or Cyrastra IR implementation is claimed.
+
+
+## 14. Closure dependency register — 2026-12-22
+
+The consolidated dependency register is `docs/Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md`. It maps the Open decisions in CYR-DOC-0089/0094/0095/0091/0083/0074 to the bounded P1-01 slice, distinguishes hard prerequisites from feature-dependent deferrals, and records the Gate A dependencies. It does not close any specification decision or replace the owning decision tables. In particular, exact source types remain Gate A-blocked; CFG dominance algorithms and block arguments can be deferred for a one-block profile, while termination/divergence rules cannot; Place/ownership omission needs an explicit proof; ABI classification is required for physical calls, while PPP applicability remains conditional. Gate B remains Open.
