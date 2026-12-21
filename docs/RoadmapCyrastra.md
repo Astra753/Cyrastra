@@ -665,3 +665,12 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - Lexer, parser, name resolution, type checking, minimal control-flow validation, frontend normalization, IR lowering and verification remain required responsibilities.
 - Trait/overload resolution may be absent only if the corresponding features are excluded and proven unreachable. Ownership analysis and Smart Passing are conditional on the approved scalar/type and ABI contracts; neither may be silently skipped.
 - Stage responsibilities need not correspond to separate trees or passes. No implementation status changed.
+
+### Gate B minimal IR contract proposal — 2026-12-22
+
+- Added `Cyrastra_Gate_B_Minimal_IR_Contract_Proposal_2026-12-22.md`.
+- The proposal maps the candidate one-unit/function/parameter/direct-call/return subset to conceptual IR entities: module, function/logical signature, one basic block, typed SSA parameter values, direct callee reference, call operation/result, return terminator, and source provenance.
+- It defines minimum verifier obligations and separates structural/type/semantic validation from target ABI validation.
+- No opcode names, serialized schema, scalar type inventory, type mapping, effect lattice, or physical ABI layout is approved.
+- Gate B remains Open and depends on Gate A approval plus IR-001/002/004/005/006/009/013, TYPE-001/003/005/022 and ABI-001/006/024 closure.
+- Existing LLVM IR → COFF fixtures remain backend-only; no Cyrastra IR or source-to-object implementation was added.
