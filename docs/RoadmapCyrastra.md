@@ -658,3 +658,10 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - The archive supplies a proposed `return` fragment and broad function vocabulary, but no complete function declaration, parameter-list, or direct-call expression grammar. Concrete source fixtures remain blocked.
 - `Int = Int64` remains a candidate from §30.2, not an accepted type decision; overflow, conversions, Void/unit, Never and common numeric type remain open/proposed. The first slice should avoid literals and arithmetic pending decisions.
 - Do not silently skip semantic pipeline stages based on the bounded subset; explicitly justify any stage omitted from P1-01.
+
+### P1-01 frontend stage applicability — 2026-12-22
+
+- Added `Cyrastra_P1_01_Frontend_Stage_Applicability_Proposal_2026-12-22.md`, mapping the candidate Gate A subset against archive §36.2 and CYR-DOC-0084/0088 v0.2.
+- Lexer, parser, name resolution, type checking, minimal control-flow validation, frontend normalization, IR lowering and verification remain required responsibilities.
+- Trait/overload resolution may be absent only if the corresponding features are excluded and proven unreachable. Ownership analysis and Smart Passing are conditional on the approved scalar/type and ABI contracts; neither may be silently skipped.
+- Stage responsibilities need not correspond to separate trees or passes. No implementation status changed.
