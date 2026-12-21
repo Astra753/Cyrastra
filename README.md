@@ -45,6 +45,14 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
 - [Development Roadmap](docs/RoadmapCyrastra.md)
 
+## Contributing and project policies
+
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Open Source Project Readiness](docs/Cyrastra_Open_Source_Project_Readiness.md)
+
+Documentation changes are checked by the GitHub Actions workflow in `.github/workflows/docs-check.yml`.
+
 ## License
 
-A license has not yet been selected.
+A license has not yet been selected. Until a license is added, do not assume that the repository contents are available for reuse under an open-source license.
