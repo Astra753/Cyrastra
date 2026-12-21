@@ -146,6 +146,33 @@ Write-Host "Six-argument Microsoft x64 ABI checks passed: two stack arguments, 3
 Write-Host $sixInspection
 Write-Host $sixDisassembly
 
+
+# External-symbol fixture: the called function is declared but intentionally
+# undefined in this object. Check that the object preserves an external
+# undefined symbol and a relocation for the call site.
+$externalFixture = Join-Path $PSScriptRoot "external-symbol.ll"
+$externalObject = Join-Path $outputRoot "external-symbol-amd64.obj"
+& $LlcPath "-mtriple=x86_64-pc-windows-msvc" "-filetype=obj" $externalFixture "-o" $externalObject
+if ($LASTEXITCODE -ne 0) { throw "llc failed to emit the external-symbol fixture" }
+
+$externalInspection = (& $ReadObjPath --file-headers --symbols --relocations $externalObject 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for external-symbol fixture: $externalInspection" }
+if ($externalInspection -notmatch "IMAGE_FILE_MACHINE_AMD64") {
+    throw "External-symbol fixture is not AMD64 COFF: $externalInspection"
+}
+if ($externalInspection -notmatch "cyrastra_external_function") {
+    throw "Undefined external function symbol is missing: $externalInspection"
+}
+if ($externalInspection -notmatch "IMAGE_SYM_UNDEFINED" -or
+    $externalInspection -notmatch "StorageClass: External") {
+    throw "Expected an undefined external COFF symbol: $externalInspection"
+}
+if ($externalInspection -notmatch "IMAGE_REL_AMD64_REL32") {
+    throw "Expected AMD64 relative-call relocation to the external symbol: $externalInspection"
+}
+Write-Host "Undefined external symbol and AMD64 COFF call relocation checks passed."
+Write-Host $externalInspection
+
 # Negative architecture guard: LLVM can emit a different COFF architecture,
 # but the Cyrastra Windows x86-64 harness must reject it.
 $arm64Object = Join-Path $outputRoot "identity-arm64.obj"
