@@ -674,3 +674,11 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - No opcode names, serialized schema, scalar type inventory, type mapping, effect lattice, or physical ABI layout is approved.
 - Gate B remains Open and depends on Gate A approval plus IR-001/002/004/005/006/009/013, TYPE-001/003/005/022 and ABI-001/006/024 closure.
 - Existing LLVM IR → COFF fixtures remain backend-only; no Cyrastra IR or source-to-object implementation was added.
+
+### Gate B dependency reconciliation — 2026-12-22
+
+- Added `Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md`, cross-checking the minimal IR proposal against CYR-DOC-0091 (CFG/dominance), CYR-DOC-0083 (Place/ownership/borrow/Drop), and CYR-DOC-0074 (Smart Passing).
+- Key boundary: parameter SSA values are not source Place identities; required semantic facts must be mapped or proven not applicable.
+- The one-block candidate is a restricted profile, not a replacement for the general CFG model. Same-block SSA ordering and terminator validity remain required; source divergence, exceptional exits and cleanup are not excluded merely by the IR shape.
+- Ownership/Drop omission remains conditional on Gate A's approved type/construct inventory. ABI classification remains required for physical calls; PPP applicability is still Open.
+- Gate B and Gate A remain Open. No implementation status is upgraded.
