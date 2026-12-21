@@ -137,7 +137,7 @@ Do not automatically start the next specification without the audit and task map
 
 ### Current priority
 
-Continue **P0-01B** as a parallel provenance workstream. It is not a blanket prerequisite for a bounded compiler vertical slice. The immediate compiler-planning work is to approve the initial language subset and one target/ABI profile, then close only the grammar/type/ownership/IR contracts required by that subset, as ordered in Roadmap §7.3.
+Continue **P0-01B** as a parallel provenance workstream. It is not a blanket prerequisite for a bounded compiler vertical slice. The current planning artifacts are `Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md` and `Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md`. The reconciliation establishes that P1-01 ends at object emission; process entry/runtime belong to P1-02/P1-03; a scalar-only subset does not require a full borrow checker; arithmetic, branches and exact source fixtures remain blocked on accepted grammar/type/control-flow rules. The owner must approve the initial subset and one target/ABI profile before normative decisions are changed.
 
 For every registry entry, record:
 
@@ -152,19 +152,17 @@ After source checks for a selected subset, proceed with its bounded grammar/type
 ## 9. Critical path (high level)
 
 1. Canonical registry maintenance and P0-01B source verification (parallel provenance workstream).
-2. Bounded grammar and parser contract for the owner-approved initial subset.
-3. Core type semantics.
-4. Ownership, lifetime, and borrow checker.
-5. Traits, generics, and coherence.
-6. Type layout, Smart Passing, ABI, and FFI.
-7. Frontend-to-Cyrastra-IR contract and IR verifier.
-8. LLVM backend and conformance tests.
-9. Minimal compiler vertical slice.
-10. Minimal runtime, startup, linker, and artifacts.
-11. CLI, manifest, lockfile, incremental build.
-12. Runtime concurrency and async I/O.
-13. Broader standard library, Bridge, GUI, platform support, and tooling.
-14. Self-hosting Stage 1 and Stage 2.
+2. Reconcile and approve the bounded source grammar/type profile; exact fixture syntax follows those decisions.
+3. Frontend/name/type contracts for the selected subset; defer full ownership/borrow machinery unless the subset requires it.
+4. Frontend-to-Cyrastra-IR contract, verifier and source provenance.
+5. Select one target/ABI/toolchain profile.
+6. LLVM object emission and target-scoped conformance tests (P1-01).
+7. Minimal Runtime/process entry and one-target executable linking (P1-02/P1-03).
+8. CLI, manifest, lockfile and g++-style artifact UX; then sound incremental build/cache.
+9. Expand ownership, traits/generics, concurrency, async, standard library, FFI/Bridge, GUI, platform support and tooling as their dependencies are accepted.
+10. Self-hosting Stage 1 and Stage 2.
+
+This is a dependency-oriented outline, not a claim that earlier items are implemented. The full P0-01B source-verification effort is not a blanket prerequisite for the bounded compiler slice; apply Roadmap §7.3. See the reconciliation audit for the distinction between compile-to-object and executable milestones.
 
 This is a dependency-oriented outline, not a claim that earlier items are implemented. The full P0-01B source-verification effort is not a blanket prerequisite for the bounded compiler slice; apply Roadmap §7.3.
 
