@@ -608,4 +608,6 @@ The audit pass is **complete for the available Git repository corpus**. It does 
 - Marketplace не запускается как доверенный публичный канал до появления процессов проверки, provenance, обновлений и реагирования на уязвимости.
 
 **Статус:** Long-term vision / Not Started. Не включать в ближайшие P0/P1 задачи и не начинать реализацию IDE до выполнения readiness gates. Архитектурные решения для IDE и расширений вести отдельными ADR, когда наступит соответствующий этап.
-\n\nP1-01 update (2026-12-22): added `tests/toolchain/windows-coff/global-data.ll` and harness assertions for writable `.data`, read-only `.rdata`, global symbols and `IMAGE_REL_AMD64_ADDR64`; CI validation pending.\n
+
+
+P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run #23](https://github.com/Astra753/Cyrastra/actions/runs/50900889125). Verified writable `.data`, read-only `.rdata`, three global symbols, section-level 8-byte alignment and `IMAGE_REL_AMD64_ADDR64` pointer relocation. This remains hand-authored LLVM IR/COFF backend evidence, not Cyrastra frontend or compiler implementation.
