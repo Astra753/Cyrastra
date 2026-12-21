@@ -97,6 +97,19 @@ Therefore CFG-001/002/017 and the applicable parts of CFG-004/007/011/021 remain
 
 CYR-DOC-0083 cannot be bypassed by choosing SSA. SSA value identity is not Place identity. The Gate A type/construct inventory must either establish that Place/ownership/borrow/initialization/Drop facts are inapplicable or the IR must preserve sufficient Place identity and those facts for verification and lowering.
 
+
+### Place/ownership decision IDs
+
+CYR-DOC-0083 adds an independent Open decision set. For the bounded slice, the most relevant conditional blockers are:
+- **PLACE-001 / PLACE-003:** Place identity and conservative alias relation, if any admitted construct creates semantic Places or requires overlap reasoning.
+- **PLACE-006 / PLACE-007:** Move-path and initialization-state model, if ownership-bearing values or partial initialization are admitted.
+- **PLACE-009 / PLACE-010:** Borrow fact/region and NLL model, only if borrow-bearing constructs are admitted.
+- **PLACE-012:** call escape summaries, if call semantics or borrowed values require interprocedural lifetime/escape facts.
+- **PLACE-013 / PLACE-014:** Drop obligation and cleanup behavior, if any admitted type can require destruction or exceptional/cancellation cleanup.
+- **PLACE-017 / PLACE-018 / PLACE-025:** ownership metadata in IR, verifier placement, and semantic-fact preservation/invalidation whenever those facts apply.
+
+PLACE-002/004/005/008/011/015/016/019…024 can remain deferred only while their projection, aggregate, custom-Drop, async, unsafe, class/alias and advanced diagnostic/cache feature families are excluded. Their Open status is not a blanket proof that the minimal slice needs their full algorithms; conversely, exclusion must be established from Gate A's approved construct/type inventory, not inferred from a one-block or scalar label.
+
 ## 7. Gate B closure sequence
 
 1. **Close Gate A first.** Approve source grammar, exact types, call evaluation/effects, return and control-flow constraints. Do not write source fixtures before this.
