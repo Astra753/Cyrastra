@@ -137,7 +137,7 @@ Do not automatically start the next specification without the audit and task map
 
 ### Current priority
 
-Continue **P0-01B** as a parallel provenance workstream. It is not a blanket prerequisite for a bounded compiler vertical slice. The current planning artifacts are `Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md`, `Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md`, `ADR_First_Compiler_Target_Windows_x86_64.md` and `Proposed_Windows_x86_64_Toolchain_Profile.md`. The reconciliation establishes that P1-01 ends at object emission; process entry/runtime belong to P1-02/P1-03; a scalar-only subset does not require a full borrow checker; arithmetic, branches and exact source fixtures remain blocked on accepted grammar/type/control-flow rules. The owner has selected Windows x86-64 as the first target; see `ADR_First_Compiler_Target_Windows_x86_64.md`. The platform/ABI family is accepted (`x86_64-pc-windows-msvc`, COFF, Microsoft x64 ABI). The initial language subset still needs owner approval; LLVM version, linker, Windows SDK, deployment baseline, exact data-layout evidence and Windows CI image remain Open.
+Continue **P0-01B** as a parallel provenance workstream. It is not a blanket prerequisite for a bounded compiler vertical slice. The current planning artifacts are `Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md`, `Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md`, `ADR_First_Compiler_Target_Windows_x86_64.md`, `Proposed_Windows_x86_64_Toolchain_Profile.md` and `Windows_x86_64_COFF_Conformance_Plan.md`. The reconciliation establishes that P1-01 ends at object emission; process entry/runtime belong to P1-02/P1-03; a scalar-only subset does not require a full borrow checker; arithmetic, branches and exact source fixtures remain blocked on accepted grammar/type/control-flow rules. The owner has selected Windows x86-64 as the first target; see `ADR_First_Compiler_Target_Windows_x86_64.md`. The platform/ABI family is accepted (`x86_64-pc-windows-msvc`, COFF, Microsoft x64 ABI). The initial language subset still needs owner approval; LLVM version, linker, Windows SDK, deployment baseline, exact data-layout evidence and Windows CI image remain Open.
 
 For every registry entry, record:
 
@@ -155,7 +155,7 @@ After source checks for a selected subset, proceed with its bounded grammar/type
 2. Reconcile and approve the bounded source grammar/type profile; exact fixture syntax follows those decisions.
 3. Frontend/name/type contracts for the selected subset; defer full ownership/borrow machinery unless the subset requires it.
 4. Frontend-to-Cyrastra-IR contract, verifier and source provenance.
-5. Windows x86-64 is the selected first target; evaluate the proposed LLVM 23.1.7 / MSVC 14.52 / Windows SDK 10.0.26100.9457 profile; approve exact pins, linker, deployment baseline, data layout and CI provisioning only after conformance evidence.
+5. Windows x86-64 is the selected first target; evaluate the proposed LLVM 23.1.7 / MSVC 14.52 / Windows SDK 10.0.26100.9457 profile; implement the P1-01 LLVM-to-COFF smoke test first (LLVM-only), then select MSVC/SDK/linker for P1-03; approve exact pins and deployment baseline only after conformance evidence.
 6. LLVM COFF object emission and Windows x86-64 ABI conformance tests (P1-01).
 7. Minimal Runtime/process entry and one-target executable linking (P1-02/P1-03).
 8. CLI, manifest, lockfile and g++-style artifact UX; then sound incremental build/cache.
