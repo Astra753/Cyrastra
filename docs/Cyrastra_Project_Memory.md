@@ -2,7 +2,7 @@
 
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
-**Project stage:** Specification consolidation and architecture planning. A working compiler/runtime implementation has not been confirmed.  
+**Project stage:** Cross-document audit of the available repository corpus completed on 2026-12-21; semantic decisions and implementation remain open. No working compiler/runtime implementation has been confirmed.  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -54,7 +54,7 @@ Do not claim that Cyrastra is faster, safer, or simpler than established languag
 
 **Accepted architecture decision (2026-12-19):** Smart Passing is an internal Cyrastra system package with its own codebase and API. It is developed and tested as a separate unit but shipped together with the compiler; end users do not install or manage it separately. The compiler remains the source of truth for language semantics and validates that the package's physical passing plan preserves the semantic contract.
 
-**Not yet specified:** exact package boundary/API, input and output data contracts, pipeline placement, internal linking/loading model, compatibility/version policy, diagnostics, and conformance suite. These must be resolved after source verification of the related specifications.
+**Accepted package architecture:** Smart Passing is a separate internal package with its own codebase/API, developed and tested independently but shipped with the compiler; users do not install or manage it separately. **Still Open:** concrete API schema, semantic inputs/outputs, pipeline placement, linking/loading model, compatibility/version policy, diagnostics, strategy legality, compiler validation, and conformance suite. No implementation is established.
 
 ### Hybrid Memory Management
 
@@ -109,7 +109,6 @@ Repository: `https://github.com/Astra753/Cyrastra`
 
 - `develop` is the current documentation source of truth.
 - `main` is the protected stable branch.
-- `ai/arena` is experimental and may lag behind `develop`.
 - The canonical document registry currently has 101 entries.
 - Canonical IDs are `CYR-DOC-0001` through `CYR-DOC-0101`.
 - Legacy ID collisions identified in the registry: `58326`, `59382`, and `92741`. The ID `82741` is not a collision.
@@ -121,7 +120,7 @@ Repository: `https://github.com/Astra753/Cyrastra`
 
 - PR #1, `docs: add canonical document registry to README`, was open and not merged at the last confirmed check.
 - README should list the registry and the philosophy/project-memory documents.
-- P0-01B source verification of all 101 records remains open.
+- P0-01B full-original source verification/provenance reconciliation remains open for the 106 Canonical IDs; the current disposition matrix is complete, but no Unverified/Partial status is promoted without evidence.
 - The DOCX archive has a version mismatch (title v1.2, footer v1.1) and a stale historical count of 82 despite 101 registry entries. Do not silently rewrite the original source file.
 
 ## 8. Required engineering workflow
@@ -132,13 +131,13 @@ Before starting any major architecture block:
 2. Identify contradictions, missing definitions, duplicated responsibilities, and terminology drift.
 3. Build a prioritized task map with dependencies and measurable completion criteria.
 4. Separate statuses: Documented, Proposed/Draft, Accepted, Implemented, Tested, Verified, Open.
-5. Only then draft or revise a new specification.
+5. Revise or draft specifications only when a specific unresolved contract requires it; audit dependencies and source provenance first.
 
 Do not automatically start the next specification without the audit and task map. Maintain rough task checklists and explicit definitions of done.
 
 ### Current priority
 
-Complete **P0-01B — Source Verification of all 101 registry entries** before beginning Grammar Completion.
+Continue **P0-01B** as a parallel provenance workstream. It is not a blanket prerequisite for a bounded compiler vertical slice. The immediate compiler-planning work is to approve the initial language subset and one target/ABI profile, then close only the grammar/type/ownership/IR contracts required by that subset, as ordered in Roadmap §7.3.
 
 For every registry entry, record:
 
@@ -177,9 +176,9 @@ This is a dependency-oriented outline, not a claim that earlier items are implem
 
 Self-hosting is a long-term milestone. Bootstrap trust, compiler equivalence, and reproducibility policies remain open.
 
-## 11. Experimental AI workflow note
+## 11. Current audit checkpoint
 
-Preserve the exact project note **Astra 6.3 — Arena AI**. The repository has an experimental `ai/arena` branch, but the exact role and contribution of Astra 6.3 have not been independently confirmed in the reviewed project documents. Do not invent capabilities, decisions, or results for it.
+The repository-wide cross-document audit pass was completed on 2026-12-21. See `docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md` and the current `docs/RoadmapCyrastra.md`. This closes the audit pass over the available Git repository corpus only; it does not close P0-01B, owner decisions, implementation, executable conformance, or release readiness.
 
 ## 12. Working rules for future sessions
 
