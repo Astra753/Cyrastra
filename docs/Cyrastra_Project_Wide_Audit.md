@@ -1,8 +1,11 @@
 # Cyrastra — Project-Wide Documentation Audit
 
-**Дата среза:** 2026-12-19  
+**Первоначальный срез:** 2026-12-19  
+**Текущая актуализация:** 2026-12-21  
 **Проверяемая ветка:** `develop`  
-**Статус:** Phase 1 — repository, artifact and source-provenance inventory; audit remains open.  
+**Статус:** repository-wide cross-document audit pass completed 2026-12-21; P0-01B source verification, owner decisions, implementation, and conformance remain open.  
+
+> Sections describing the 2026-12-19 inventory and earlier checkpoints are historical snapshots. The current repository-wide synthesis and corrected task order are recorded in [Cyrastra End-to-End Project Audit](Cyrastra_End_to_End_Project_Audit_2026-12-21.md).
 **Назначение:** сквозная проверка документационного корпуса Cyrastra, поиск утраченных/неполных оригиналов, расхождений между хранилищами, дублей, неучтённых документов и междокументных конфликтов.
 
 ## 1. Цель и границы
@@ -52,12 +55,11 @@
 Обнаружены ветки:
 - `main`;
 - `develop`;
-- `ai/arena`;
 - `docs/add-document-registry-to-readme`;
 - `docs/cyrastra-vision-and-project-memory`;
 - `docs/smart-passing-internal-package-audit`.
 
-`develop` опережает `main` на 15 commits и не отстаёт от него. `main` и `ai/arena` указывают на исходный импортный commit; в `ai/arena` отдельная реализация языка не обнаружена.
+В том историческом срезе `develop` опережал `main` на 15 commits. Эти branch counts не являются текущим состоянием; актуальная проверка на 2026-12-21 показывает, что `develop` опережает `main` на 266 commits.
 
 На исходном срезе `develop` были открыты PR #1–#3. В ходе продолжения аудита создан PR #4 — Documentation continuity and recovery (ветка `docs/project-wide-documentation-audit`), содержащий 29 файлов: реестр на 106 записей, Source Verification Matrix, Recovery Plan, 17 core recovery drafts и синхронизированные проектные документы. PR #1–#4 остаются отдельными от `develop`, пока не объединены. Состояние PR и head SHA необходимо перепроверять перед каждым новым аудитным срезом. Историческая формулировка Project Memory в PR #2 о Smart Passing как implemented должна быть исправлена: принята архитектура отдельного внутреннего пакета, но реализация не установлена.
 
@@ -407,8 +409,6 @@ Repository review on the documentation working branch confirmed CYR-DOC-0087 as 
 
 A follow-up consistency check found that CYR-DOC-0093 v0.2 described Smart Passing as an internal package "with its own codebase", which could be read as evidence that the package implementation already exists. This is stronger than the verified project state. The wording was corrected: the separate internal-package architecture is accepted, but a separate package codebase/implementation is not established. The API, Physical Passing Plan format, pipeline placement, authority contract, compiler validator, and conformance suite remain Open. This preserves the distinction between an accepted architecture and implemented software.
 
-The repository context must preserve the exact phrase **Astra 6.3 in arena ai**. The associated branch is `ai/arena`; Astra capability in that branch is unverified and must not be reported as available or tested without new evidence.
-
 
 ### CYR-DOC-0074 pre-authoring audit and task map — 2026-12-19
 
@@ -561,7 +561,7 @@ Created a new Draft / Proposed edition at `docs/specifications/CYR-DOC-0106_Asyn
 - The working branch is 170 commits ahead of `develop`, with no commits behind it at this checkpoint. The PR remains open and unmerged.
 - PR #4 contains 29 changed files. The reviewed follow-up edits synchronize the Roadmap, Recovery Plan, Project-Wide Audit, and dependency references in the frontend/IR drafts.
 - No workflow runs are associated with the latest audited commit. Therefore no automated tests, lint, build, or CI success is claimed.
-- `develop` is 15 commits ahead of `main`; `ai/arena` remains aligned with `main` at the compared base commit. The documentation working branch does not modify either branch.
+- Historical branch counts in this checkpoint are superseded by the 2026-12-21 repository comparison recorded in the end-to-end audit.
 
 ### 10.2 Cross-document findings
 
@@ -622,3 +622,22 @@ The preceding section 96 records the historical 101-record snapshot and its 79 U
 Total: 106. The 15 Lost originals among the initial 101 plus two additional Lost originals 0105/0106 explain the 17-record current count. This corrects the arithmetic in the preceding 2026-12-20 reconciliation note, which incorrectly stated 15 Lost while also claiming a total of 106. The 17 Lost count does not mean 17 current Draft editions are missing: it refers to original v0.1 source records; several new v0.2 editions exist and remain Draft / Proposed.
 
 The earlier 79/22 split remains historical for the initial 101-record inventory, not the current matrix. Full source verification remains open.
+
+
+## 17. End-to-end repository audit closeout — 2026-12-21
+
+The full cross-document pass over the available Git repository corpus is complete. The detailed findings and residual risks are recorded in [Cyrastra_End_to_End_Project_Audit_2026-12-21.md](Cyrastra_End_to_End_Project_Audit_2026-12-21.md).
+
+Current baseline at the start of the pass: `develop` commit `269d9fc50b821fdf0276b4bbc5e649d4b282db60`; 69 tree entries, 64 files, 59 Markdown files. The repository has 106 Canonical IDs and the corrected source-disposition split is 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared originals, and 3 Partial — archive text available.
+
+The audit confirmed:
+- 17/17 planned core recovery drafts exist; this is drafting completion only.
+- Smart Passing's separate internal package architecture is Accepted; API, pipeline, strategy legality, compiler validation and conformance remain Open.
+- LLVM is the first-backend direction; no initial target/ABI/toolchain profile is selected.
+- No compiler/Runtime implementation, executable conformance corpus, or source-to-executable build pipeline is established.
+- The documentation workflow checks local Markdown links only.
+- The repository has no selected license.
+
+The Roadmap now treats §7.3 as the sole active implementation order. P0-01B continues in parallel with a bounded compiler vertical slice and is not a blanket prerequisite for all compiler work. The old sequence in §9 is explicitly historical.
+
+**Closeout boundary:** the repository-wide cross-document audit pass is complete. Full-original source verification, owner decisions, implementation, tests, release readiness, and external source searches remain open and are not represented as complete.
