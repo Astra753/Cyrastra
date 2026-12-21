@@ -214,8 +214,33 @@ if ($globalInspection -notmatch "\.data") {
 if ($globalInspection -notmatch "\.rdata") {
     throw "Expected read-only .rdata section is missing: $globalInspection"
 }
+$dataSection = [regex]::Match($globalInspection, '(?s)Name: \.data.*?Characteristics \[(.*?)\]')
+if (-not $dataSection.Success) {
+    throw "Could not inspect .data section characteristics: $globalInspection"
+}
+$dataFlags = $dataSection.Groups[1].Value
+foreach ($flag in @("IMAGE_SCN_ALIGN_8BYTES", "IMAGE_SCN_CNT_INITIALIZED_DATA", "IMAGE_SCN_MEM_READ", "IMAGE_SCN_MEM_WRITE")) {
+    if ($dataFlags -notmatch [regex]::Escape($flag)) {
+        throw "Writable .data section is missing expected characteristic '$flag': $dataFlags"
+    }
+}
+
+$readonlySection = [regex]::Match($globalInspection, '(?s)Name: \.rdata.*?Characteristics \[(.*?)\]')
+if (-not $readonlySection.Success) {
+    throw "Could not inspect .rdata section characteristics: $globalInspection"
+}
+$readonlyFlags = $readonlySection.Groups[1].Value
+foreach ($flag in @("IMAGE_SCN_ALIGN_8BYTES", "IMAGE_SCN_CNT_INITIALIZED_DATA", "IMAGE_SCN_MEM_READ")) {
+    if ($readonlyFlags -notmatch [regex]::Escape($flag)) {
+        throw "Read-only .rdata section is missing expected characteristic '$flag': $readonlyFlags"
+    }
+}
+if ($readonlyFlags -match "IMAGE_SCN_MEM_WRITE") {
+    throw "Read-only .rdata unexpectedly has the write characteristic: $readonlyFlags"
+}
+
 if ($globalInspection -notmatch "IMAGE_REL_AMD64_ADDR64") {
     throw "Expected 64-bit AMD64 COFF relocation for the global pointer initializer is missing: $globalInspection"
 }
-Write-Host "Global-data checks passed: writable .data, read-only .rdata, three global symbols, and AMD64 ADDR64 relocation."
+Write-Host "Global-data checks passed: .data/.rdata flags and 8-byte section alignment, three global symbols, and AMD64 ADDR64 relocation."
 Write-Host $globalInspection
