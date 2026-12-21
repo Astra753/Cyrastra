@@ -201,11 +201,14 @@ The audit checkpoint in PR #4 also gives a different ahead count (170) than the 
 
 This section supersedes time-sensitive inventory statements above; it does not rewrite the historical findings recorded for the 2026-12-19 snapshot.
 
-- Current `develop` HEAD at review time: `2d3edd6ba907daf5607090a1831b410f20312b44`.
+- Current `develop` HEAD at the initial reconciliation checkpoint: `2d3edd6ba907daf5607090a1831b410f20312b44`; subsequent audit updates are recorded in the dedicated 2026-12-21 audit.
 - The canonical registry now contains **106 IDs**. The current Roadmap records the disposition matrix as 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared, and 3 Partial — archive text available. Full source verification and provenance reconciliation remain open under P0-01B.
 - The current repository includes the recovered specification corpus, source-verification and continuity materials, Smart Passing audit/register, OSS readiness materials, and a documentation-check workflow. The 2026-12-19 inventory is historical, not a description of today's tree.
-- PR #2 and PR #4 have been merged. PR #1 and PR #3 were closed without merge after their useful content was integrated selectively. PR #5 remains open and must not be merged as-is.
+- PR #2 and PR #4 have been merged. PR #1, PR #3, and PR #5 are closed without merge; useful content from PR #5 was ported selectively into `develop` and the PR was closed as superseded.
 - The Smart Passing package boundary is an owner-accepted architecture decision: an internal, separately developed/tested package bundled with the compiler. This acceptance does not close its API, pipeline, strategy-legality, compatibility, source-verification, or conformance work.
 - The current Roadmap permits a bounded first compiler vertical slice while P0-01B continues in parallel. The older recommendation above to treat source verification as a blanket prerequisite must not override the newer Roadmap.
 
 The audit's durable findings remain relevant where they concern the absence of a verified source-to-executable compiler implementation in the audited snapshot, provenance limitations, authority boundaries, and the need to keep proposed contracts distinct from accepted or implemented behavior. Its repository/branch inventory is historical and is superseded by the 2026-12-21 End-to-End Project Audit.
+
+
+**Final reconciliation after audit writes (2026-12-21):** `develop` is now at `4b80d768ce8d95033a8f7da6942c39abc11cdcf6`, 282 commits ahead of protected `main` and 0 behind. PR #5 is closed without merge. This final state supersedes the earlier branch/PR counts in this historical report.
