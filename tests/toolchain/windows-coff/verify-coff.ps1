@@ -85,7 +85,18 @@ $callerBody = $callerMatch.Groups[1].Value
 if ($callerBody -notmatch '0x50\(%rsp\)' -or $callerBody -notmatch '0x20\(%rsp\)') {
     throw "Expected fifth incoming integer argument to be loaded from the caller's stack area and forwarded to the outgoing stack-argument slot: $callerBody"
 }
-Write-Host "Five-argument Microsoft x64 call, stack-passed fifth argument, and AMD64 COFF relocation checks passed."
+if ($callerBody -notmatch 'subq\s+\$0x28,\s*%rsp' -or $callerBody -notmatch 'addq\s+\$0x28,\s*%rsp') {
+    throw "Expected caller to reserve and restore 40 bytes (32-byte Microsoft x64 shadow space plus 8-byte alignment adjustment): $callerBody"
+}
+$calleeMatch = [regex]::Match($abiDisassembly, '(?s)<cyrastra_abi_callee>:(.*?)(?=\r?\n\s*\r?\n|$)')
+if (-not $calleeMatch.Success) {
+    throw "Could not isolate callee disassembly: $abiDisassembly"
+}
+$calleeBody = $calleeMatch.Groups[1].Value
+if ($calleeBody -notmatch '0x28\(%rsp\)' -or $calleeBody -notmatch '%rax' -or $calleeBody -notmatch 'retq') {
+    throw "Expected callee to load the fifth argument from the ABI-defined entry stack offset, return it in RAX, and return: $calleeBody"
+}
+Write-Host "Five-argument Microsoft x64 call, shadow space/alignment, stack argument, RAX return, and AMD64 COFF relocation checks passed."
 Write-Host $abiInspection
 Write-Host $abiDisassembly
 
