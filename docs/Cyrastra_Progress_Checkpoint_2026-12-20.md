@@ -25,7 +25,7 @@
 
 На момент checkpoint:
 - PR #4: https://github.com/Astra753/Cyrastra/pull/4 — открыт, не объединён; base `develop`; head `docs/project-wide-documentation-audit`; HEAD `568e9c0a61ab8a85f08455b203eedd203ff1756a`.
-- PR #5: https://github.com/Astra753/Cyrastra/pull/5 — открыт, не объединён; base `develop`; head `arena/05ddf818-cyrastra`; HEAD `cfd3633f79771c58865fd9db07b99cc9ab0fc89f`.
+- PR #5: https://github.com/Astra753/Cyrastra/pull/5 — на дату этого checkpoint открыт, не объединён; base `develop`; head commit `cfd3633f79771c58865fd9db07b99cc9ab0fc89f`.
 - PR #4 и PR #5 не объединялись и не изменялись этим checkpoint.
 - Новая ветка создана от HEAD PR #4, чтобы сохранить документационный корпус PR #4 вместе с новой сводкой. Это не merge PR #5.
 - PR #5 содержит независимый repository audit и technical architecture review. Его значимые выводы отражены ниже; оригинальные файлы PR #5 в эту ветку не переносились.
