@@ -73,3 +73,58 @@ Until then, do not implement a parser against inferred syntax. Gate B may contin
 ## 6. Changelog
 
 - **2026-12-22:** Reframed this file as a review checklist to avoid duplicating the canonical GA-01…GA-16 register. The decision proposal and evidence sheet remain the sources of truth. No owner decision was made or promoted.
+
+## 7. Archive-derived evidence reconciliation (added 2026-12-22)
+
+A further review of the available `Cyrastra_Final_Documents.md` master archive identified detailed Draft / Proposed material relevant to Gate A:
+
+- §27, **Core Grammar Resolution — Phase 1**, including GRR-001…GRR-010;
+- §30, **Type Semantics Resolution — Phase 1**, including TSR-001…TSR-014;
+- §36, **Core Semantics Integration Audit — Phase 1**, describing the intended frontend stage outputs and semantic invariants.
+
+These are useful surviving project evidence, but they do not upgrade the original CYR-DOC-0002/0003/0025/0026/0072 records from Unverified, and they do not turn Proposed decisions into Accepted rules.
+
+### 7.1 Grammar evidence and limitations
+
+Section 27 proposes, among other things:
+
+- multiword constructs are token sequences, not indivisible lexer tokens (GRR-001);
+- explicit `return` is recommended while block-tail-expression rules remain unsettled (GRR-002);
+- a `for pattern in expression` form is proposed (GRR-003);
+- Pattern is distinct from Expression (GRR-006);
+- `break` and `continue` are proposed not to carry values (GRR-007);
+- tuple types and function types are distinguished (GRR-008);
+- type-alias keyword policy remains Open (GRR-009);
+- `Ok` / `Err` is the proposed Result constructor pair (GRR-010).
+
+The normalized fragments in §27.3 do **not** define a complete function declaration production, parameter-list production, function-call expression production, or complete expression precedence grammar. They therefore do not yet authorize concrete source fixtures for the recommended P1-01 slice. A return-statement fragment exists, but that alone does not close function-body or function-signature grammar.
+
+### 7.2 Type evidence and limitations
+
+Section 30.2 retains the proposal that `Int = Int64`, with fixed-width signed/unsigned families. It also notes that the unsuffixed integer literal uses context when unambiguous and otherwise defaults to `Int`. However, the alias `Long = Int64` remains an Open API question (TSR-013), and the original source type semantics record is still Unverified.
+
+Section 30.11 keeps the following relevant decisions Open or Proposed: ordinary integer overflow policy (TSR-001), division edge cases (TSR-003), implicit widening matrix (TSR-004), explicit cast APIs (TSR-005), Void/unit identity (TSR-007), Never (TSR-008), and common numeric type (TSR-014).
+
+For the proposed P1-01 subset, the cleanest candidate remains to avoid arithmetic, conversions, and literals entirely. A single explicit scalar type such as the proposed `Int` may be considered for parameters and results, but this worksheet does not approve it; its source identity and downstream IR/ABI mapping still need an owner decision.
+
+### 7.3 Integration evidence
+
+Section 36.2 describes the expected pipeline as Lexer → Parser → Name Resolution → Type Inference/Checking → Trait/Overload Resolution → Control Flow Analysis → Ownership Analysis → Smart Passing → Cyrastra IR Lowering. The recommended P1-01 restrictions can omit most advanced analyses only if the owner explicitly approves that they are unreachable or unnecessary for the selected subset. Do not silently skip a semantic stage that may still be required for ordinary functions and calls.
+
+Section 36 is itself an integration audit, not a normative replacement for the individual language specifications. Its stage table is useful for dependency tracing, not as a source of new syntax or accepted semantics.
+
+### 7.4 Updated Gate A evidence table
+
+| Topic | Surviving archive evidence | What it establishes | What it does not establish |
+|---|---|---|---|
+| Function declarations | Broad syntax summary uses `function` and `returns Type`. | Candidate vocabulary and intended style. | Complete production, parameter grammar, attributes/modifiers, body rules. |
+| Direct calls | Architecture and lowering contracts refer to calls. | Calls are a required semantic concept. | Source call syntax, resolution/overload policy, argument evaluation grammar. |
+| Return | §27.3 gives `ReturnStatement = "return" [ Expression ]`. | Proposed statement form. | Function declaration/body grammar, return-type checking and full expression rules. |
+| Types | §3 and §30.2 list fixed-width numeric families and aliases. | Candidate type inventory and proposed `Int = Int64`. | Accepted source type set, all alias identities, complete literal/conversion rules. |
+| Control flow | §27 and §30 list proposed restrictions and open semantics. | Several candidate exclusions are aligned with archive proposals. | Complete source execution semantics or final control-flow rules. |
+| Semantic pipeline | §36.2 defines stage responsibilities at audit level. | Cross-stage dependency map. | Permission to omit stages or claim their implementation. |
+
+## 8. Revised Gate A conclusion
+
+The archive materially improves traceability but does not close Gate A. The next safe action is to obtain explicit owner decisions on the bounded subset and either (a) verify the original grammar/type sources, or (b) author new, explicitly versioned bounded specifications for the missing function/call productions and selected scalar type. Do not infer missing productions from examples or LLVM fixtures.
+
