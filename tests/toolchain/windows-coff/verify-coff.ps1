@@ -48,6 +48,39 @@ Write-Host "AMD64 COFF object checks passed."
 Write-Host $headers
 Write-Host $disassembly
 
+
+# ABI fixture: a five-argument direct call exercises the Microsoft x64
+# integer argument lowering (including the fifth stack-passed argument) and
+# the COFF relocation that connects caller and callee.
+$abiFixture = Join-Path $PSScriptRoot "abi-calls.ll"
+$abiObject = Join-Path $outputRoot "abi-calls-amd64.obj"
+& $LlcPath "-mtriple=x86_64-pc-windows-msvc" "-filetype=obj" $abiFixture "-o" $abiObject
+if ($LASTEXITCODE -ne 0) { throw "llc failed to emit the ABI calls fixture" }
+
+$abiInspection = (& $ReadObjPath --file-headers --sections --symbols --relocations $abiObject 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for ABI fixture: $abiInspection" }
+if ($abiInspection -notmatch "IMAGE_FILE_MACHINE_AMD64") {
+    throw "ABI fixture is not AMD64 COFF: $abiInspection"
+}
+if ($abiInspection -notmatch "cyrastra_abi_caller") {
+    throw "ABI caller symbol missing: $abiInspection"
+}
+if ($abiInspection -notmatch "cyrastra_abi_callee") {
+    throw "ABI callee symbol missing: $abiInspection"
+}
+if ($abiInspection -notmatch "IMAGE_REL_AMD64_REL32") {
+    throw "Expected AMD64 relative-call relocation missing: $abiInspection"
+}
+
+$abiDisassembly = (& $ObjDumpPath -d $abiObject 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-objdump failed for ABI fixture: $abiDisassembly" }
+if ($abiDisassembly -notmatch "cyrastra_abi_caller" -or $abiDisassembly -notmatch "cyrastra_abi_callee") {
+    throw "ABI disassembly is missing caller or callee: $abiDisassembly"
+}
+Write-Host "Five-argument Microsoft x64 call and AMD64 COFF relocation checks passed."
+Write-Host $abiInspection
+Write-Host $abiDisassembly
+
 # Negative architecture guard: LLVM can emit a different COFF architecture,
 # but the Cyrastra Windows x86-64 harness must reject it.
 $arm64Object = Join-Path $outputRoot "identity-arm64.obj"
