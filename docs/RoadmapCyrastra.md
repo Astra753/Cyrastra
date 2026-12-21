@@ -627,3 +627,11 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - The exact scalar type inventory remains explicitly Open. Archive mentions of Int/Int64 are evidence only, not accepted source semantics or ABI mapping.
 - Exact source grammar remains blocked: CYR-DOC-0002/0003/0025/0026/0072 are Unverified and 0084 v0.2 is a Draft representation contract, not a grammar or source-semantics authority.
 - Gate A exit requires verified/approved grammar productions, owner-approved decisions and a source-level type/ABI mapping. No parser implementation is authorized by this proposal.
+
+### Gate A evidence findings — 2026-12-22
+
+- Added `Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md`.
+- Archive §27 is explicitly Draft / Proposed and does not provide complete productions for ordinary function declarations, parameter lists or direct-call expressions. Its snippets are not a complete EBNF.
+- Archive §30 is Draft / Proposed. It records candidate numeric types and proposed literal/overflow/conversion rules, but does not close source type identity, alias policy or Windows x64 ABI mapping.
+- GA-05 (initial scalar inventory) remains Open. GA-07 (whole-file declaration collection / forward calls) is a new proposal without source evidence and requires owner approval.
+- Do not author source fixtures or implement the parser from guessed syntax. Recover/verify source authorities or author and approve a new grammar contract first.
