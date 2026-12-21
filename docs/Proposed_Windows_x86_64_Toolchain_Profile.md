@@ -26,11 +26,11 @@ LLVM 23.1.8 is the newest stable release observed on the evidence date, but its 
 
 Do not silently substitute LLVM 23.1.8 source or an unofficial third-party Windows build. Re-evaluate the pin when the LLVM project publishes an official 23.1.8 Windows x64 package, or when Cyrastra deliberately adopts a project-built LLVM distribution.
 
-Use the official signed release package and verify its publisher signature/attestation before accepting it into CI. Prefer the `clang+llvm` archive if the compiler links against LLVM libraries or needs development tools; the `LLVM-*.msi` package is intended as a toolchain installation. Confirm the exact package contents before selecting the artifact.
+**Exact archive candidate:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst` (262 MB; SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`). The matching `.sig` and `.jsonl` assets are published alongside it. The xz equivalent is 860 MB with SHA-256 `3e54d03209f260e806a303304766ce1c8451b931f846fbfb94938416c632eac0`; it also has matching signature and attestation assets. Prefer zstd for CI transfer size, provided the runner's extraction tool is explicitly checked; otherwise use xz. The `clang+llvm` archive is the correct package family if Cyrastra links against LLVM libraries or needs development headers/tools; the Windows `LLVM-*.msi` is the lighter toolchain-installation path and is not the assumed developer-library distribution. These hashes are release metadata, not a local verification result. CI must verify the downloaded archive against the pinned SHA-256 and run the published provenance verification (`gh attestation verify --repo llvm/llvm-project <archive>` or the bundled JSONL form) before extraction/use.
 
 Evidence:
 - [LLVM 23.1.8 release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.8)
-- [LLVM 23.1.7 release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7)
+- [LLVM 23.1.7 release and exact Windows x64 assets, hashes, signatures and attestation bundles](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7)
 - [LLVM 23.1.8 announcement](https://discourse.llvm.org/t/llvm-23-1-8-released/93199)
 - [LLVM package and signature guidance](https://github.com/llvm/llvm-project/releases)
 
@@ -44,13 +44,15 @@ Candidate:
 - CI must print and validate `cl.exe`, `link.exe`, and `lib.exe` versions rather than trusting the runner label.
 
 Evidence:
+- [LLD Windows support and documented limitations](https://releases.llvm.org/21.1.0/tools/lld/docs/windows_support.html) (versioned documentation; validate against the pinned 23.1.7 binaries)
+- [Microsoft LINK command-line reference](https://learn.microsoft.com/en-us/cpp/build/reference/linking)
 - [What's new for MSVC Build Tools 14.52](https://learn.microsoft.com/en-us/cpp/overview/what-s-new-for-msvc)
 - [Install MSVC Build Tools](https://learn.microsoft.com/en-us/cpp/overview/acquire-msvc)
 - [GitHub Actions Windows Server 2025 image inventory](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md)
 
 ## 4. Windows SDK candidate
 
-The Windows SDK documentation identifies the 26100 family as supported. The current servicing release observed in the official download page is 10.0.26100.9457. The Windows Server 2025 Actions image inventory lists SDK 10.0.26100.0 as installed.
+The Windows SDK documentation identifies the 26100 family as supported. The current servicing release observed in the official download page is 10.0.26100.9457. The current Windows Server 2025 Actions image inventory snapshot reviewed on 2026-12-21 lists MSVC 14.52.37029, SDK 10.0.26100.0, and LLVM 20.1.8. Therefore the hosted image does **not** supply the proposed LLVM 23.1.7: CI must install the pinned release explicitly and must not accidentally use the preinstalled LLVM. The runner inventory is mutable; record the actual image version and tool versions in each run.
 
 Candidate:
 - SDK family / API baseline: 10.0.26100.
@@ -70,6 +72,8 @@ Evaluate both candidates against the same minimal COFF fixtures:
 
 1. LLVM `lld-link`.
 2. Microsoft `link.exe`.
+
+**Evidence-based preliminary assessment (not a decision):** LLD's documented Windows COFF implementation accepts almost all MSVC linker command-line options; it supports static `.lib` archives, DLL import libraries, DLL creation, x64 SEH, and PDB generation broadly comparable to `link.exe`. Documented limitations include unsupported niche driver options (for example `/DRIVER`), partial `.def` directive coverage, and no `/DEBUG:FASTLINK`. This makes `lld-link` the natural first candidate to test for a Cyrastra/LLVM-led toolchain, but does not establish compatibility with Cyrastra's future Runtime or every Windows SDK/MSVC library. MSVC `link.exe` remains the reference implementation and may be preferable if a required MSVC-specific feature or library interaction fails under LLD. Microsoft documents `link.exe` as part of the Visual Studio toolchain and expects it to run in the Visual Studio developer environment.
 
 Required evidence before choosing:
 - COFF machine type is AMD64.
@@ -98,12 +102,12 @@ Do not add a nominal Windows compiler job before there is an actual compiler/obj
 
 | ID | Decision | Current status |
 |---|---|---|
-| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; verify exact asset, signature and package contents |
+| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; exact zstd/xz archive names and SHA-256 are recorded; CI signature/attestation verification and package-content inspection remain pending |
 | WTP-02 | MSVC 14.52 / 14.52.37029 | Proposed; confirm exact installability and runtime compatibility |
 | WTP-03 | Windows SDK 10.0.26100.9457 | Proposed; confirm exact installer and CI provisioning |
-| WTP-04 | `lld-link` versus `link.exe` | Open; require comparative object/link tests |
+| WTP-04 | `lld-link` versus `link.exe` | Open; preliminary test preference is `lld-link`; retain `link.exe` as reference until comparative P1-03 tests pass |
 | WTP-05 | Windows deployment baseline | Open; must not be inferred from SDK/runner |
-| WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; exact reproducibility strategy Open |
+| WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; latest reviewed inventory snapshot is image `20261213.363.1`; exact image pinning/reproducibility strategy remains Open |
 | WTP-07 | LLVM package format and verified digest | Open; decide MSI versus development archive after confirming contents |
 
 ## 8. Acceptance gate
