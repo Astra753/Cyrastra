@@ -154,3 +154,19 @@ FFI/Bridge, SDK/HAL, Android/iOS/WASM, plugin isolation, dynamic modules, GUI/.c
 Сквозной аудит документационного корпуса доступного репозитория завершён. Документация приведена к единому текущему порядку работ и раздельным статусам. Следующий реальный рубеж — не расширение документационного корпуса, а owner-approved bounded language subset, один target/ABI profile и переход к проверяемому compiler vertical slice.
 
 **Не объявлено завершённым:** P0-01B, принятие полной семантики языка, реализация компилятора/Runtime, conformance, release readiness и OSS license gate.
+
+
+## 10. Итоговая шкала
+
+**Документационный аудит** # 100%
+
+- [x] Инвентаризация текущего Git-дерева и статуса ветки/PR.
+- [x] Сверка Registry и Source Verification Matrix (106 Canonical IDs).
+- [x] Просмотр 20 standalone specification files и всех ключевых cross-domain audits.
+- [x] Сверка Roadmap, Project Memory, History, README и contributor guidance.
+- [x] Устранение найденных статусных и sequencing inconsistencies.
+- [x] Краткое описание языка и ссылки добавлены в документацию.
+- [x] Итоговый audit report записан в `develop`.
+- [ ] P0-01B source verification — отдельная незавершённая работа.
+- [ ] Owner approval bounded subset / initial target — отдельные решения.
+- [ ] Compiler/runtime implementation and conformance — будущая реализация.
