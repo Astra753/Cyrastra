@@ -619,3 +619,11 @@ P1-01 update (2026-12-22): the global-data fixture and harness passed in [CI run
 - The minimum source-to-object slice is **not yet implementable** without approving the exact source subset, scalar type inventory/mapping, IR function/value/return schema, direct-call representation, effect behavior, and ABI-lowering boundary.
 - Dependency order is now explicit: Gate A source subset → Gate B minimal IR/type/call contract → Gate C lowering/ABI contract → Gate D implementation and source-to-object conformance.
 - Existing LLVM IR → Windows AMD64 COFF tests remain backend-only evidence. They do not establish Cyrastra frontend, IR verifier, lowering, or end-to-end compiler implementation.
+
+## Gate A source-subset decision proposal — 2026-12-22
+
+- Added `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md` with 16 owner decisions covering P1-01 boundary, source-unit scope, function category, type policy, direct calls, declaration order, recursion, returns, local declarations, operators, control flow, resolution, linkage and diagnostics.
+- Recommended semantic profile: one source file; ordinary non-generic explicitly typed functions; direct statically resolved calls; exact argument/result type agreement; straight-line return of an existing parameter or call result; no locals, operators, branches, runtime entry or external linkage in the first slice.
+- The exact scalar type inventory remains explicitly Open. Archive mentions of Int/Int64 are evidence only, not accepted source semantics or ABI mapping.
+- Exact source grammar remains blocked: CYR-DOC-0002/0003/0025/0026/0072 are Unverified and 0084 v0.2 is a Draft representation contract, not a grammar or source-semantics authority.
+- Gate A exit requires verified/approved grammar productions, owner-approved decisions and a source-level type/ABI mapping. No parser implementation is authorized by this proposal.
