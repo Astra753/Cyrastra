@@ -1,0 +1,110 @@
+# Cyrastra Gate A — Source Subset Owner Decision Proposal
+
+**Date:** 2026-12-22  
+**Status:** Draft / Proposed — owner decisions required  
+**Branch:** `develop`  
+**Scope:** P1-01 compile-to-object source subset only; no executable entry/runtime contract.
+
+## 1. Purpose and evidence boundary
+
+This document turns the Gate A dependencies from the First IR Slice Reconciliation into a concrete decision register. It proposes a deliberately small source-language profile that could later feed the minimal IR slice.
+
+It does **not** approve language syntax or semantics. The original source records CYR-DOC-0002, 0003, 0025, 0026 and 0072 are classified Unverified in the Source Verification Matrix. CYR-DOC-0084 v0.2 is a new Draft / Proposed edition and explicitly does not define grammar, name lookup, overload ranking, source type rules or control-flow semantics. The master archive overview is summary evidence, not a normative grammar.
+
+Accordingly:
+- no source code examples are presented as valid Cyrastra;
+- no unverified archive statement is promoted to an accepted rule;
+- the candidate profile below is a decision proposal, not a compiler implementation specification;
+- exact syntax and conformance fixtures remain blocked until grammar authority is resolved.
+
+## 2. Recommended Gate A profile
+
+The recommendation is to approve the **semantic shape** of a narrow subset while keeping its concrete spelling blocked:
+
+- one source file per compilation unit;
+- ordinary, non-generic functions;
+- explicitly declared parameter and result types;
+- direct calls to statically resolved functions;
+- exact argument count and type agreement;
+- return of an existing parameter value or direct-call result;
+- straight-line bodies with no local declarations, operators, branches, loops, exceptions or implicit conversions;
+- no process entry point, runtime startup, imports, packages, FFI, variadics, overloads, traits, generics, closures or async;
+- only a minimal scalar type set, to be selected after source type and ABI review.
+
+This scope is intentionally smaller than the language overview. It exercises frontend resolution, type checking, function signatures, calls, returns, IR verification and object emission without importing unresolved arithmetic or control-flow semantics.
+
+## 3. Owner decision register
+
+| ID | Decision | Recommendation | Evidence / dependency | Status |
+|---|---|---|---|---|
+| GA-01 | P1-01 milestone boundary | Compile ordinary functions to COFF objects; exclude process entry, executable linking and runtime startup. | VSL-01; P1-02/P1-03 own executable/runtime work. | Proposed |
+| GA-02 | Source-unit scope | One source file; no imports, modules, packages or cross-file resolution in the first slice. | Bounded Vertical Slice Proposal; module identity remains a broader frontend/session concern. | Proposed |
+| GA-03 | Function category | Ordinary, non-generic functions only; no methods, closures, async, variadics, traits or generic parameters. | Source overview describes broader forms, but 0002/0072 grammar and 0003 semantics remain Unverified. | Proposed |
+| GA-04 | Type annotation policy | Require explicit parameter and result types; no inference or implicit conversion in the first slice. | 0025 and 0073 are not verified; avoid selecting inference/coercion semantics. | Proposed |
+| GA-05 | Initial scalar type inventory | Do not freeze a type list in Gate A. Resolve the smallest source-level scalar type and representation in a separate type decision after inspecting surviving §3/§30 evidence and the 0025 authority. | Archive overview lists Int8…Int128, UInt variants, Float variants and aliases including Int; this is descriptive evidence only. Overflow, conversions, Bool representation and type identity remain unresolved. 0094 is IR-level and cannot define source types retroactively. | Open / blocking |
+| GA-06 | Calls | Direct calls only; statically resolved target; exact arity and exact type match; no overload selection, indirect calls, function values or dynamic dispatch. | 0003 semantics and 0025 type rules remain Unverified; 0084 requires downstream references to resolved symbol identity and forbids lowering from re-deciding calls. | Proposed |
+| GA-07 | Declaration visibility/order | Require a whole-file declaration collection and resolution pass before body checking; permit calls to any eligible function declared in the same file, independent of textual order. | Proposed implementation-friendly rule; must be checked against surviving source semantics before acceptance. | Open |
+| GA-08 | Recursion | Defer direct and mutual recursion from the first source conformance slice unless existing source semantics explicitly establish it. | Avoid introducing call-graph/fixed-point requirements not needed for the first proof. | Proposed |
+| GA-09 | Return behavior | Require a single straight-line return expression whose type exactly matches the declared result; allow only an existing parameter reference or direct-call result. | 0026 return/fallthrough rules are Unverified; no branches or fallthrough in this slice. | Proposed |
+| GA-10 | Void/unit/never results | Exclude initially; every selected function must have a concrete non-unit scalar result. | Unit/Void/Never semantics are not settled by the available source evidence. | Proposed |
+| GA-11 | Local declarations | Exclude let/var and all local storage from the first slice. | Initialization, mutability, definite assignment and scope rules are not accepted; VSL-02/VSL-04. | Proposed |
+| GA-12 | Expressions/operators | Exclude arithmetic, comparison, boolean operators, unary operators, casts, literals as return expressions and all user-defined operators. | 0025/0026 semantics and evaluation order are unresolved; integer overflow/division/conversion rules remain open. | Proposed |
+| GA-13 | Control flow | One straight-line function body; no if/match/loop/break/continue/defer/panic/exception/early-return constructs. | 0026 is Unverified; 0091 is an IR CFG draft and cannot define source control flow. | Proposed |
+| GA-14 | Name resolution | Resolve every parameter and function reference to a stable declaration identity before typing/lowering; reject unresolved or ambiguous references. | 0084 proposes Symbol ID references; exact source lookup and identity rules remain open. | Proposed |
+| GA-15 | Symbol visibility/linkage | Keep all functions internal to the compilation unit for the first source slice; no exported/public ABI or external declarations until symbol/linkage policy is specified. | External-symbol COFF fixture proves only LLVM/COFF mechanics, not Cyrastra linkage semantics. | Proposed |
+| GA-16 | Diagnostics | Require deterministic error categories for syntax, unresolved/ambiguous function, arity mismatch, argument type mismatch and return type mismatch; defer exact wording and source-coordinate units. | 0084 leaves coordinate units and error recovery open; 0002/0003 unverified. | Proposed |
+
+## 4. Important type decision: do not infer acceptance from the archive
+
+The archive overview describes a broad numeric family and aliases, including `Int` as an alias for `Int64`. The first vertical-slice audit also records that integer literals default to `Int` in the archive summary.
+
+That is insufficient to approve `Int` or `Int64` for the first compiler slice:
+- the standalone 0025 source is Unverified;
+- the archive overview is not a complete normative type contract;
+- type identity, alias normalization, signedness and representation need a source-level owner;
+- the Microsoft x64 ABI family is accepted, but Cyrastra's exact source-type-to-ABI classification is not;
+- CYR-DOC-0094 is an IR type/layout proposal and cannot decide source-language type semantics.
+
+**Recommendation:** leave GA-05 explicitly Open. The next type-verification task should establish whether a fixed-width signed integer such as the archive-described `Int64` can be selected without importing unresolved literal, arithmetic or conversion rules. If not, use a different type only when its source contract and ABI mapping are evidenced. Do not select Bool merely because LLVM has an `i1` type.
+
+## 5. Grammar gate — what is and is not known
+
+The available archive summary mentions function declarations and return types, but does not provide complete productions for:
+- function declaration header;
+- parameter list and parameter type annotation;
+- result type annotation;
+- function body delimiters;
+- return statement/expression;
+- direct call expression and argument list;
+- visibility and declaration ordering.
+
+The unresolved grammar list also includes multiword tokens, trailing block expressions, generic closing tokens, patterns, function/tuple types, aliases and other forms. Those details are not needed if excluded, but they demonstrate that a complete grammar cannot be reconstructed from the overview.
+
+**Required next artifact:** a clause-level grammar evidence sheet for only the seven productions above, with each item classified as (a) verified primary-source text, (b) archive summary only, or (c) absent/open. Until then, source fixtures must be syntax-neutral test plans, not guessed code.
+
+## 6. Gate A exit criteria
+
+Gate A can be marked complete only when all of the following are true:
+
+1. The owner approves or edits GA-01…GA-16.
+2. The exact grammar productions for the selected constructs are supported by verified source evidence or explicitly approved as a new language decision.
+3. The exact source scalar type inventory is approved with source-level semantics and a documented ABI mapping dependency.
+4. Name resolution, declaration ordering, recursion and visibility decisions are explicit.
+5. The selected return and call semantics are explicit, including unsupported forms.
+6. Positive and negative source fixtures can be written without guessing syntax or expected semantics.
+
+Until then, Gate B IR schema work may continue as a dependency review, but it must not freeze source syntax or a scalar type list.
+
+## 7. Immediate engineering recommendation
+
+Proceed with a **source-evidence tranche**, not parser implementation:
+
+1. Reinspect all surviving archive material relevant to grammar §4, type §3/§30, semantics §5 and control-flow §4, recording exact provenance and whether each statement is summary or proposal.
+2. Build the seven-production grammar evidence sheet.
+3. Resolve GA-05 with the source type/layout/ABI authorities.
+4. Present the decision register for owner review.
+5. Only after owner approval, convert the accepted subset into grammar fixtures and the minimal frontend contract.
+
+## 8. Changelog
+
+- **2026-12-22:** Initial Gate A owner-decision proposal. All recommendations remain Draft / Proposed; no language rule, syntax, scalar type or implementation status is accepted by this document.
