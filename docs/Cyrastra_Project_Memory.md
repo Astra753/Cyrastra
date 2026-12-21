@@ -188,3 +188,11 @@ The repository-wide cross-document audit pass was completed on 2026-12-21. See `
 
 
 P1-01 follow-up (2026-12-22): extended COFF global-data checks now cover zero-initialized `.bss` in addition to `.data`/`.rdata`, five global/function symbols, `ADDR64` pointer initialization and code-to-data `REL32`. CI run #28 passed the fixture/harness commit and run #30 passed the subsequent conformance-plan commit: https://github.com/Astra753/Cyrastra/actions/runs/50901857786 and https://github.com/Astra753/Cyrastra/actions/runs/50902151130. Docs CI run #110 passed the conformance-plan/profile/roadmap/memory update: https://github.com/Astra753/Cyrastra/actions/runs/50902183377. A new Draft / Proposed engineering note, `Cyrastra_IR_to_LLVM_Lowering_Boundary_Proposal_2026-12-22.md`, records a bounded lowering pipeline and explicitly separates LLVM/COFF smoke evidence from Cyrastra compiler implementation. Its language and IR contracts remain unapproved.
+
+## First IR slice reconciliation — 2026-12-22
+
+The six relevant Draft / Proposed contracts (CYR-DOC-0084, 0088, 0089, 0094, 0095 and 0096) were reconciled against the proposed first P1-01 function/parameter/direct-call/return slice. No direct contradiction was identified in the available material, but the result is provisional, not a proof of semantic completeness. The new audit is `docs/Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md`.
+
+**Implementation gate order:** (A) confirm authoritative source grammar and exact type/function subset; (B) approve the minimal IR schema, scalar mapping, parameter/return representation, direct-call shape and verifier boundary; (C) define selected-subset lowering and target ABI contracts; (D) implement frontend, IR verifier, LLVM lowering and source-to-object tests. Do not invent syntax, scalar types, opcodes, serialization or ABI rules to get code started.
+
+No compiler source tree, Cyrastra IR verifier, frontend-to-IR lowering, IR-to-LLVM lowering, or source-to-object pipeline has been added by this reconciliation. Existing hand-authored LLVM IR → Windows AMD64 COFF tests remain separate backend conformance evidence only. All six reviewed specifications remain Draft / Proposed; no owner decision was promoted.
