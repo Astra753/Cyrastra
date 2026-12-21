@@ -185,3 +185,6 @@ The repository-wide cross-document audit pass was completed on 2026-12-21. See `
 - Keep technical claims tied to source documents or implementation evidence.
 - Mark proposals as proposals; do not silently convert them into accepted decisions.
 - Keep Cyrastra separate from unrelated user projects.
+
+
+P1-01 follow-up (2026-12-22): extended COFF global-data checks now cover zero-initialized `.bss` in addition to `.data`/`.rdata`, five global/function symbols, `ADDR64` pointer initialization and code-to-data `REL32`. CI run #28 passed the fixture/harness commit and run #30 passed the subsequent conformance-plan commit: https://github.com/Astra753/Cyrastra/actions/runs/50901857786 and https://github.com/Astra753/Cyrastra/actions/runs/50902151130. Docs CI run #110 passed the conformance-plan/profile/roadmap/memory update: https://github.com/Astra753/Cyrastra/actions/runs/50902183377. A new Draft / Proposed engineering note, `Cyrastra_IR_to_LLVM_Lowering_Boundary_Proposal_2026-12-22.md`, records a bounded lowering pipeline and explicitly separates LLVM/COFF smoke evidence from Cyrastra compiler implementation. Its language and IR contracts remain unapproved.
