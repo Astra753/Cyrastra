@@ -226,3 +226,7 @@ Added `docs/Cyrastra_P1_01_Frontend_Stage_Applicability_Proposal_2026-12-22.md`.
 ## Gate B minimal IR contract proposal — 2026-12-22
 
 Added `docs/Cyrastra_Gate_B_Minimal_IR_Contract_Proposal_2026-12-22.md`. This Draft / Proposed document defines abstract minimum IR entities and verifier obligations for the candidate function/parameter/direct-call/return slice. It explicitly avoids approving opcode names, serialized schema, scalar type inventory, source-to-IR mapping, effect lattice, or physical ABI layout. Gate B remains Open and depends on Gate A approval and closure of specified IR, type and ABI decisions. No Cyrastra IR implementation, verifier, frontend or source-to-object pipeline was added; hand-authored LLVM IR → COFF tests remain backend-only evidence.
+
+## Gate B CFG / Place / Smart Passing reconciliation — 2026-12-22
+
+Added `docs/Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md`. Reviewed CYR-DOC-0091 v0.2, 0083 v0.2 and 0074 v0.2 against the Gate B minimal IR proposal. Key constraints: parameter SSA values and source Place identities are distinct; one-block IR is only a restricted CFG profile; same-block SSA ordering remains required; source divergence/exception/cleanup cannot be excluded from shape alone; ownership/Drop omission requires proof from Gate A's exact type/construct inventory; ABI classification is required for physical calls while explicit Smart Passing PPP applicability remains Open. Gate A/Gate B and all reviewed specs remain Draft/Proposed/Open; no implementation claim is added.
