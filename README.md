@@ -47,6 +47,8 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Document Registry](docs/Cyrastra_Document_Registry.md)
 - [Documentation Continuity Policy](docs/Cyrastra_Documentation_Continuity_Policy.md)
 - [Project-Wide Audit](docs/Cyrastra_Project_Wide_Audit.md)
+- [Independent Repository Audit Checkpoint](docs/Cyrastra_Independent_Repository_Audit_2026-12-19.md) — historical repository-state audit with a current-state reconciliation.
+- [Technical Architecture Review](docs/Cyrastra_Technical_Architecture_Review_2026-12-19.md) — cross-layer compiler architecture findings and implementation task map.
 - [Specification Recovery Plan](docs/Cyrastra_Specification_Recovery_Plan.md)
 - [Source Verification Matrix](docs/Cyrastra_Source_Verification_Matrix.md)
 - [Specifications](docs/specifications/)
