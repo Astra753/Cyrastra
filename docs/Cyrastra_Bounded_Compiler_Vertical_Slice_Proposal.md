@@ -18,12 +18,12 @@ The first slice should include only constructs that can be specified and tested 
 
 | Area | Candidate inclusion | Explicit exclusions |
 |---|---|---|
-| Source units | One source file and one entry function | Imports, modules, packages, macros |
+| Source units | One source file containing ordinary non-generic function declarations | Imports, modules, packages, process entry point |
 | Types | Bool, Int32, Int64; explicit type annotations | Float, dynamic, SIMD, user-defined types |
 | Bindings | Immutable and mutable local bindings, if existing syntax can be made unambiguous | Destructuring, pattern bindings |
 | Expressions | Integer literals, local names, parentheses, unary minus, +, -, *, /, comparisons, boolean operators | Overloads, implicit numeric conversions, user-defined operators |
 | Control flow | Blocks, if/else, return | Loops, match, exceptions, defer, async |
-| Functions | Entry function and a small set of ordinary statically typed functions | Generics, traits, closures, variadics, overloads |
+| Functions | A small set of ordinary non-generic statically typed functions | Process entry contract, generics, traits, closures, variadics, overloads |
 | Memory | Scalar values only; no address-taking or heap allocation | References, pointers, ownership transfer, Drop, GC, unsafe |
 | Errors | Compile-time diagnostics for malformed or ill-typed programs; explicit division-by-zero policy | Result/Option propagation, panic/unwind |
 | Interop | None | FFI, Bridge, plugins |
@@ -43,9 +43,9 @@ Every supported construct must have positive and negative fixtures before implem
 
 ### Positive fixture categories
 
-1. Minimal entry function returning a constant integer.
+1. Ordinary function declaration with explicitly typed scalar parameters and a return value (exact source syntax remains blocked on grammar reconciliation).
 2. Typed immutable and mutable scalar bindings.
-3. Integer arithmetic with explicitly defined evaluation order and overflow behavior.
+3. Integer arithmetic fixtures only after overflow, division, conversion and evaluation-order semantics are accepted; excluded from the initial smoke test.
 4. Comparisons and boolean expressions.
 5. Nested if/else and early returns.
 6. Calls between ordinary functions with exact parameter and return types.
@@ -55,7 +55,7 @@ Every supported construct must have positive and negative fixtures before implem
 
 1. Invalid token and malformed syntax.
 2. Undefined name and duplicate local declaration.
-3. Missing return on a path that requires one.
+3. Missing-return diagnostics only after branch/fallthrough/return completeness rules are accepted.
 4. Return type mismatch and argument count/type mismatch.
 5. Invalid operator/type combinations.
 6. Use of a feature deliberately excluded from the selected subset.
@@ -72,7 +72,7 @@ Tests must distinguish frontend rejection from backend/verifier rejection. Golde
 | Integer semantics | Define literal typing, signedness, overflow, division and shift behavior; do not inherit host-language behavior implicitly | Open |
 | Binding semantics | Define initialization, mutability, scope and definite-assignment rules | Open |
 | Evaluation order | Define left-to-right or another explicit rule for operands and call arguments | Open |
-| Entry contract | Define entry function signature and how its result maps to process exit status in the later executable milestone | Open |
+| Entry contract | Defer process entry signature and result-to-exit mapping to the executable/runtime milestone (P1-02/P1-03) | Deferred |
 | Target triple | Choose the first supported target, rather than claiming generic LLVM portability | Owner decision required |
 | Object format | Derive ELF/COFF/Mach-O from the selected target | Open |
 | Calling convention | Define the selected target's function ABI and data layout | Open |
@@ -117,3 +117,21 @@ Executable linking, Runtime startup/shutdown, the `cyrastra` CLI, `cyrastra.toml
 5. Start implementation only after the subset contracts and target profile are sufficiently precise.
 
 **Non-claim:** this proposal does not mean that the subset, target, compiler, object generation, linker or runtime has been approved or implemented.
+
+
+## 8. Reconciliation update — 2026-12-21
+
+The source-grounded review in [First Vertical Slice Reconciliation Audit](Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md) refines the candidate above. This section takes precedence over any conflicting earlier wording in this proposal.
+
+- **P1-01 ends at object emission.** It does not define Cyrastra's process entry point, main signature, startup, shutdown or exit status. Those belong to the executable/Runtime stages P1-02 and P1-03.
+- **No full borrow checker is required solely for a scalar-only subset.** Name resolution, type checking and any explicitly selected local initialization/mutability checks remain necessary. Place/borrow/Drop analysis becomes a gate only when the selected subset admits constructs that require it.
+- **The first smoke test should avoid arithmetic and branching initially.** Typed function signatures, direct calls and return of an existing parameter/call result are a narrower candidate. Integer overflow/division/conversions, Bool operators, comparisons, branch semantics, fallthrough and evaluation order remain decision-gated.
+- **No concrete Cyrastra source examples are normative yet.** The available archive provides syntax summaries, not complete productions. Exact fixture text must wait for grammar reconciliation.
+- **Target selection remains open.** The repository currently has only a documentation-check workflow on ubuntu-latest; this does not establish a compiler build matrix or prove that Linux x86-64 is the right first target.
+
+The revised stage model is:
+1. **Slice A:** grammar-gated frontend/typed-function/IR smoke test.
+2. **Slice B:** after target/ABI approval, LLVM object emission and object inspection.
+3. **Slice C:** executable entry, minimal Runtime, linker and the existing g++-style artifact UX.
+
+All Slice A/B/C items remain Draft / Proposed until the owner approves the relevant decisions. This update does not approve syntax, semantics, target, ABI or implementation.
