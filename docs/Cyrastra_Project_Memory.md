@@ -164,8 +164,6 @@ After source checks for a selected subset, proceed with its bounded grammar/type
 
 This is a dependency-oriented outline, not a claim that earlier items are implemented. The full P0-01B source-verification effort is not a blanket prerequisite for the bounded compiler slice; apply Roadmap §7.3. See the reconciliation audit for the distinction between compile-to-object and executable milestones.
 
-This is a dependency-oriented outline, not a claim that earlier items are implemented. The full P0-01B source-verification effort is not a blanket prerequisite for the bounded compiler slice; apply Roadmap §7.3.
-
 ## 10. Self-hosting plan
 
 - **Stage 0:** initial compiler implemented in an external implementation language.
