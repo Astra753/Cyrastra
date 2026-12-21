@@ -17,3 +17,6 @@ entry:
   %value = load i64, ptr @cyrastra_mutable_global, align 8
   ret i64 %value
 }
+
+; Zero-initialized writable storage should be emitted as uninitialized data.
+@cyrastra_zero_initialized_global = global i64 0, align 8
