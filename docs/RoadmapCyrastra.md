@@ -1,8 +1,9 @@
 # RoadmapCyrastra.md
 
-**Срез:** 20 декабря 2026  
-**Текущая стадия:** архитектурная спецификация и консолидация; переход к закрытию ядра ещё не завершён.  
-**Главный принцип:** сначала закрыть противоречия в ядре языка и контрактах компилятора, затем реализовывать минимальный vertical slice; не расширять периферию раньше времени.
+**Срез:** 21 декабря 2026  
+**Текущая стадия:** сквозной аудит документационного корпуса завершён для текущего Git-репозитория; язык и компилятор остаются на стадии проектирования. Полная проверка первичных источников, закрытие семантики выбранного подмножества и реализация ещё впереди.  
+**Оперативный план:** использовать §7.3 как единственный актуальный порядок работ; P0-01B вести параллельно с подготовкой bounded compiler vertical slice.  
+**Границы доказательств:** в репозитории нет исходников компилятора/Runtime, исполняемого conformance corpus или build pipeline; документация не является доказательством реализации.
 
 ## 1. Карта проекта
 
@@ -73,20 +74,20 @@ Cyrastra
 | Направление | Документировано | Утверждено | Реализовано | Основной долг |
 |---|---|---|---|---|
 | Vision / naming | Да | Имя Cyrastra и общая цель — да | — | Проверка имени юридически не завершена |
-| Grammar / Parser | Частично/широко | Частично | Не подтверждено | Единая EBNF/PEG и тесты |
-| Type System | Широко | Частично | Не подтверждено | Закрыть numeric/dynamic/SIMD/alias semantics |
-| Traits / Generics | Широко | Частично | Не подтверждено | Coherence, GAT, specialization policy |
-| Ownership / Lifetime | Широко | Частично | Не подтверждено | Borrow checker formalization и conformance tests |
-| Cyrastra IR | Реестр/архитектурное описание | Не подтверждено полностью | Не подтверждено | Полная спецификация IR и verifier |
-| LLVM Backend | Архитектурный выбор | LLVM first — да | Не подтверждено | Lowering contract, ABI tests |
-| Runtime | Широко описан | Частично | Не подтверждено | Minimal runtime and task model |
+| Grammar / Parser | Архивные материалы и связанные Draft-документы | Отдельные направления Proposed; полная грамматика не Accepted | Не подтверждено | Единая грамматика для выбранного подмножества, parser diagnostics и fixtures |
+| Type System | Архивные материалы + новые IR/frontend drafts | Базовая направленность есть; точные правила остаются Open/Proposed | Не подтверждено | Числовая семантика, conversions, overflow, dynamic, tuple/Void/Never, SIMD и type identity |
+| Traits / Generics | Архивные материалы + CYR-DOC-0102–0104 и связанные drafts | Static generics/monomorphization — направление; coherence policy не закрыта | Не подтверждено | Orphan/overlap, solver, GAT, specialization, negative/auto traits и object safety |
+| Ownership / Lifetime | Archive-derived §§32/34/36 + CYR-DOC-0083 v0.2 | Draft / Proposed; исходник 0027 отдельно не подтверждён | Не подтверждено | Move/borrow/NLL/Drop, Pin, unsafe/provenance и negative conformance cases |
+| Cyrastra IR | CYR-DOC-0088–0096 v0.2 и связанные frontend drafts | Draft / Proposed; точный opcode/effect/verifier contract не принят | Не подтверждено | Core IR profile, CFG, memory, effects, verifier и transformation invalidation |
+| LLVM Backend | Backend direction and CYR-DOC-0096 | LLVM выбран первым backend; target/toolchain profile не выбран | Не подтверждено | LLVM version/toolchain, target description, ABI lowering and executable tests |
+| Runtime | Архивные и интеграционные документы | Границы первого sequential runtime предложены; детали Task/GC остаются Open | Не подтверждено | Entry/startup/shutdown, allocator, Drop, runtime ABI; conditional GC/concurrency/async |
 | Async I/O / Event Loop | Draft / Proposed v0.2 (`CYR-DOC-0106`) | Нет; 32 решения AIO Open | Не подтверждено | Сверить Task/Scheduler/Ownership/Runtime/ABI; выбрать backend и cancellation policy после аудита |
 | Self-hosting | Draft / Proposed v0.2 (`CYR-DOC-0105`) | Нет; 24 решения SH Open | Не подтверждено | Выбрать Stage 0 language/toolchain и закрыть bootstrap trust/reproducibility gates |
-| ABI / FFI / Bridge | Широко описано | Частично | Не подтверждено | Unified ABI and interop matrix |
-| Build / Package Manager | Широко описано | UX требования зафиксированы | Не подтверждено | Reproducible build and simple output contract |
+| ABI / FFI / Bridge | Архивные материалы + CYR-DOC-0095/0096 drafts | LLVM-first и общий interop direction; конкретный ABI не принят | Не подтверждено | Один target/ABI profile, ownership transfer, callback lifetime, error ABI и FFI tests |
+| Build / Package Manager | Архивные материалы и Roadmap UX contract | Требования к `cyrastra`, `cyrastra.toml`, `cyrastra.lock` и layout зафиксированы | Не подтверждено | Toolchain identity, linker/artifacts, clean build, cache invalidation and reproducibility |
 | Standard Library / Data | Широко описано | JSON/CSV support requested | Не подтверждено | API contracts and serialization semantics |
 | GUI / UI Markup | Есть спецификации/реестр | Не подтверждено полностью | Не подтверждено | Core UI contract and `.cyui` grammar |
-| Diagnostics / IDE / Testing | Широко описано | Частично | Не подтверждено | Diagnostic model and executable tests |
+| Diagnostics / IDE / Testing | Документация и docs-only CI | Диагностики/conformance спроектированы частично; implementation отсутствует | Не подтверждено | Executable harness, fixtures, fuzz/sanitizer strategy, compiler CI and stable diagnostics |
 
 ## 4. Приоритеты
 
@@ -101,7 +102,7 @@ Cyrastra
 | P0-04 | Ownership & Borrow Checker | Type System, CFG, closures, async, Drop | Формальные правила move/borrow/NLL/reborrow/pinning/partial move/cancellation |
 | P0-05 | Trait & Generic Coherence | Grammar, Type Inference, GAT, ABI | Утверждены orphan/overlap/blanket/specialization/negative/auto traits |
 | P0-06 | Type Layout + Smart Passing + ABI | Types, Ownership, FFI | Semantic vs Physical Passing; layout/calling convention/error ABI едины |
-| P0-06A | Smart Passing internal package boundary and API | P0-04, P0-06; CYR-DOC-0074/0075/0076 and frontend/IR contracts | Defined package responsibility, inputs/outputs, pipeline placement, compiler validation, compatibility policy, and conformance criteria; package remains bundled with compiler |
+| P0-06A | Smart Passing package API and compiler integration | P0-04, P0-06; CYR-DOC-0074/0075/0076 and frontend/IR contracts | **Package boundary/delivery model Accepted (2026-12-19).** Define API, semantic inputs/outputs, pipeline placement, strategy legality, compiler validation, compatibility policy, and conformance; package remains bundled with compiler. |
 | P0-07 | Frontend → Cyrastra IR contract | Grammar, semantics, ownership | Typed AST/HIR/IR boundaries; verifier; diagnostics; deterministic lowering |
 | P0-08 | LLVM Backend conformance | IR, ABI, target model | Минимальный backend проходит IR/ABI/conformance tests |
 | P0-09 | Architecture Decision Registry / ADR | P0-01 | Каждое архитектурное решение имеет ID, статус, rationale и links |
@@ -221,18 +222,11 @@ Canonical Registry / ADR
 - [ ] Статус `Documented / Accepted / Implemented / Tested` выставлен раздельно.
 - [ ] Источник и версия каждого утверждения прослеживаются.
 
-## 9. Историческая последовательность (заменена §7.3)
+## 9. Историческая последовательность (архивная запись)
 
-1. **P0-01:** первичная инвентаризация и канонический реестр выполнены; требуется поддерживать его актуальность.
-2. **P0-01B:** завершить проверку полноты/доступности оригиналов 101 исторической записи и provenance пяти дополнительных Canonical ID; disposition всех 106 уже зафиксирован в матрице.
-3. **P0-02:** после сверки источников закрыть грамматику языка целиком, не добавляя новые синтаксические возможности до завершения прохода.
-3. **P0-03:** утвердить базовую семантику типов и арифметики.
-4. **P0-04/P0-05:** провести совместный проход Ownership/Borrow Checker и Traits/Generics.
-5. **P0-06:** согласовать Type Layout, Smart Passing, Calling Convention и FFI ABI.
-6. **P0-07/P0-08:** формализовать Cyrastra IR и LLVM lowering.
-7. Только затем перейти к P1 compiler vertical slice.
+Прежняя стратегия предполагала завершить полную source verification до начала Grammar Completion и только после полного закрытия P0 переходить к compiler vertical slice. Этот порядок **не является действующим планом**.
 
-**Историческая запись:** этот порядок отражает прежнюю стратегию полного source verification до закрытия P0. Для ограниченного первого executable действует dependency-ordered programme в §7.3; source verification остаётся отдельной обязательной работой по provenance.
+Единственный актуальный dependency order — §7.3. Для первого executable закрываются только контракты выбранного подмножества; P0-01B продолжается параллельно и остаётся обязательной работой по происхождению всех 106 Canonical ID. Эта секция сохранена для истории, чтобы не потерять прежнее решение и причину его замены.
 
 
 ## Documentation recovery and continuity
@@ -250,7 +244,7 @@ Canonical Registry / ADR
 - [ ] Establish and verify an independent repository backup outside the chat/Library context.
 - [ ] Add a documentation release snapshot/tag after each reviewed milestone.
 
-The governing procedure is [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md). Do not mark the project-wide audit complete until source disposition and cross-document consistency checks are complete.
+The governing procedure is [Cyrastra Documentation Continuity & Source Preservation Policy](Cyrastra_Documentation_Continuity_Policy.md). The repository-wide cross-document audit pass is recorded as completed on 2026-12-21 in [End-to-End Project Audit](Cyrastra_End_to_End_Project_Audit_2026-12-21.md). This does **not** close P0-01B: primary-source verification, owner decisions, implementation, and conformance remain separate open work.
 
 
 ### Archive-derived generic specifications (2026-12-19)
@@ -561,3 +555,17 @@ The detailed gate checklist and dated evidence snapshot are maintained in [Cyras
 **Current boundary (2026-12-21):** public repository and substantial design documentation exist; an explicit license, implemented compiler/runtime, executable test suite, published releases, and external adoption have not been established by the current audit. Do not treat documentation volume or repository visibility as substitutes for these gates.
 
 License selection is an owner decision and remains open. CI and contributor documentation may begin in parallel with the compiler vertical slice; a public alpha must wait until the bounded path is reproducible and testable.
+
+
+### 7.8 End-to-end audit checkpoint — 2026-12-21
+
+The current repository-wide cross-document pass is complete. Its evidence, findings, and residual risks are recorded in [Cyrastra End-to-End Project Audit](Cyrastra_End_to_End_Project_Audit_2026-12-21.md).
+
+- Repository snapshot audited: `develop` at baseline commit `269d9fc50b821fdf0276b4bbc5e649d4b282db60`.
+- Registry: 106 unique Canonical IDs; source-disposition matrix: 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared (originals), 3 Partial — archive text available.
+- Recovery drafting: 17/17 planned core new editions exist; 0102–0104 are separately tracked archive-derived drafts. Drafting is not source verification or approval.
+- Architecture decision: Smart Passing as a separate internal package bundled with the compiler is Accepted. Its API, pipeline, strategy legality, validation, compatibility, and conformance remain Open.
+- Implementation: no compiler/runtime source, executable test suite, or source-to-executable build pipeline is established in the repository.
+- Current critical path: approve a deliberately bounded language subset and one target/ABI profile; close only the semantic contracts required by that subset; prepare executable positive/negative fixtures; then implement compile-to-object, minimal runtime, and one-target linking. Continue P0-01B in parallel.
+
+The audit pass is **complete for the available Git repository corpus**. It does not claim exhaustive verification of external backups, all historic chat attachments, original WritingBlocks, or source artifacts not available in the audited context.
