@@ -1,6 +1,6 @@
 # Windows x86-64 COFF backend conformance plan
 
-**Status:** Test fixture and harness implemented; Windows CI workflow added; execution result pending  
+**Status:** First Windows CI smoke run passed; repeatability run pending  
 **Date:** 2026-12-21  
 **Target:** `x86_64-pc-windows-msvc`  
 **Scope:** Validate LLVM object emission independently of the Cyrastra frontend and process runtime.
@@ -32,14 +32,14 @@ The fixture deliberately uses only an ordinary function, one 64-bit integer para
 
 Using the pinned LLVM distribution:
 
-**Executable harness:** `tests/toolchain/windows-coff/identity.ll` is the input fixture, `tests/toolchain/windows-coff/verify-coff.ps1` performs the object assertions, and `.github/workflows/windows-coff-smoke.yml` provisions LLVM and runs the check on `windows-2025`. The workflow is not yet verified by a completed successful run; until then the assertions are implemented but unproven.
+**Executable harness:** `tests/toolchain/windows-coff/identity.ll` is the input fixture, `tests/toolchain/windows-coff/verify-coff.ps1` performs the object assertions, and `.github/workflows/windows-coff-smoke.yml` provisions LLVM and runs the check on `windows-2025`. The first run passed on Windows Server 2025 x64, runner image `windows-2025-vs2026` version `20261213.340.1`; see [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309).
 
 **Candidate package:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst`, SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`. Verify the downloaded archive against this digest and its LLVM `.sig`/`.jsonl` provenance assets before extraction. The runner's preinstalled LLVM 20.1.8 is not an acceptable substitute for this pin.
 
 1. Run `llc -mtriple=x86_64-pc-windows-msvc -filetype=obj fixture.ll -o fixture.obj` (or invoke the target machine API directly once the Cyrastra backend exists).
 2. Inspect with `llvm-readobj --file-headers --sections --symbols fixture.obj`.
 3. Inspect disassembly with `llvm-objdump -d fixture.obj`.
-4. Record the exact LLVM version and tool hashes in the test log.
+4. Record the exact LLVM version, archive SHA-256 and provenance-verification result in the test log; per-binary hashes remain a possible additional reproducibility check.
 
 The target triple in the module and explicit command-line target must agree. A mismatch should fail the test rather than silently selecting the host target.
 
@@ -105,11 +105,11 @@ This separation prevents P1-01 from being blocked by SDK/linker decisions that a
 
 ## 7. Acceptance gate
 
-P1-01 target smoke test passes when:
+P1-01 target smoke test's first-run assertions passed in CI run #3 (commit `caba367b734bb0a86deb4426b540e9636e3865c5`; [run link](https://github.com/Astra753/Cyrastra/actions/runs/50897575309)). The run verified LLVM 23.1.7, archive SHA-256 and provenance, AMD64 COFF headers, symbol/section/disassembly, and the ARM64 negative fixture. Full acceptance still requires repeatability evidence. The target smoke test acceptance criteria are:
 - the pinned LLVM toolchain emits a valid AMD64 COFF object from the fixture;
 - the inspection assertions above pass;
 - the tool versions and object-inspection output are preserved in CI;
 - a negative test with a deliberately mismatched target or unsupported object architecture is rejected by the harness;
-- the result is repeatable on the selected Windows CI image.
+- repeated clean runs produce the same passing object-format and architecture assertions on the selected Windows CI image.
 
 This is backend evidence only. It must not be reported as a working Cyrastra compiler until the source frontend and IR verifier are connected.
