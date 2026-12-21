@@ -1,6 +1,6 @@
 # Cyrastra — bounded compiler vertical slice proposal
 
-**Status:** Draft / Proposed; not an accepted language or target decision  
+**Status:** Draft / Proposed for language subset and remaining toolchain details; Windows x86-64 platform/ABI family accepted by ADR  
 **Date:** 2026-12-21  
 **Purpose:** Prepare the first verifiable source-to-object compiler milestone described by Roadmap §7.3.
 
@@ -73,25 +73,30 @@ Tests must distinguish frontend rejection from backend/verifier rejection. Golde
 | Binding semantics | Define initialization, mutability, scope and definite-assignment rules | Open |
 | Evaluation order | Define left-to-right or another explicit rule for operands and call arguments | Open |
 | Entry contract | Defer process entry signature and result-to-exit mapping to the executable/runtime milestone (P1-02/P1-03) | Deferred |
-| Target triple | Choose the first supported target, rather than claiming generic LLVM portability | Owner decision required |
-| Object format | Derive ELF/COFF/Mach-O from the selected target | Open |
-| Calling convention | Define the selected target's function ABI and data layout | Open |
-| Toolchain | Pin supported LLVM version, linker, SDK/sysroot and toolchain identity | Open |
+| Target triple | `x86_64-pc-windows-msvc` | Accepted by ADR |
+| Object format | COFF | Accepted by ADR |
+| Calling convention | Microsoft x64 ABI family | Accepted by ADR; exact lowering/conformance Open |
+| Data layout | Obtain from the selected LLVM target configuration and verify | Open |
+| Toolchain | Pin supported LLVM version, linker, Windows SDK and toolchain identity | Open |
 | Runtime boundary | Confirm that compile-to-object requires no language runtime symbols for this scalar-only slice | Open |
 
-## 5. Initial target profile candidates
+## 5. Selected initial target profile
 
-Do not claim a target until the complete tuple is selected and tested:
+The project owner selected **Windows x86-64**. The platform and ABI family are recorded in [ADR — First compiler target: Windows x86-64](ADR_First_Compiler_Target_Windows_x86_64.md).
 
-`Target Triple + Object Format + Data Layout + Calling Convention + Linker + SDK/Sysroot + LLVM Version`
+| Property | Selected profile |
+|---|---|
+| Operating system | Windows |
+| Architecture | x86-64 / AMD64 |
+| LLVM target triple | `x86_64-pc-windows-msvc` |
+| Object format | COFF |
+| Calling convention / ABI family | Microsoft x64 ABI |
+| First backend | LLVM |
+| P1-01 output | Windows x86-64 COFF object file |
 
-Possible first profiles to evaluate:
+This is the first implementation target, not a claim of general Windows compatibility. The complete toolchain tuple is **not yet pinned**. Exact LLVM version, linker (MSVC linker or `lld-link`), Windows SDK version, deployment baseline, data-layout evidence, symbol policy and CI image remain Open. Do not treat a developer machine's installed toolchain as a project-wide version pin.
 
-- **x86_64 Linux / ELF / System V AMD64 ABI:** useful for a narrow LLVM-first compiler slice with widely available toolchains.
-- **x86_64 Windows / COFF / Windows x64 ABI:** useful if the first user-facing development environment and test infrastructure are Windows-first.
-- **AArch64 Linux / ELF / AAPCS64:** defer unless ARM64 is the explicit first deployment priority.
-
-These are candidates, not current Cyrastra support claims. Compare available CI runners, linker/SDK availability, debugging needs, ABI complexity and the user's intended first development environment before selecting one.
+The existing documentation workflow on `ubuntu-latest` does not prove Windows compiler support. Add a Windows CI job when compiler implementation and reproducible toolchain installation exist. Executable linking and process startup remain P1-02/P1-03, not part of P1-01.
 
 ## 6. Required artifacts and exit criteria
 
@@ -112,7 +117,7 @@ Executable linking, Runtime startup/shutdown, the `cyrastra` CLI, `cyrastra.toml
 
 1. Reconcile the candidate constructs with the authoritative grammar/type/control-flow/ownership sources and their source-verification status.
 2. Produce an owner-review decision table for the exact initial subset, especially integer overflow, evaluation order, local initialization and entry signature.
-3. Compare target profiles against available CI and toolchain infrastructure; record the chosen target in an ADR only after owner approval.
+3. Platform selection is now recorded in the Windows x86-64 ADR; pin LLVM, linker, Windows SDK, deployment baseline and CI image before target conformance implementation.
 4. Derive executable positive/negative fixtures from the accepted decisions.
 5. Start implementation only after the subset contracts and target profile are sufficiently precise.
 
@@ -127,7 +132,7 @@ The source-grounded review in [First Vertical Slice Reconciliation Audit](Cyrast
 - **No full borrow checker is required solely for a scalar-only subset.** Name resolution, type checking and any explicitly selected local initialization/mutability checks remain necessary. Place/borrow/Drop analysis becomes a gate only when the selected subset admits constructs that require it.
 - **The first smoke test should avoid arithmetic and branching initially.** Typed function signatures, direct calls and return of an existing parameter/call result are a narrower candidate. Integer overflow/division/conversions, Bool operators, comparisons, branch semantics, fallthrough and evaluation order remain decision-gated.
 - **No concrete Cyrastra source examples are normative yet.** The available archive provides syntax summaries, not complete productions. Exact fixture text must wait for grammar reconciliation.
-- **Target selection remains open.** The repository currently has only a documentation-check workflow on ubuntu-latest; this does not establish a compiler build matrix or prove that Linux x86-64 is the right first target.
+- **Target selection is resolved at the platform/ABI-family level.** The owner selected Windows x86-64; see the target ADR. The repository's Ubuntu-only documentation workflow still does not establish Windows compiler support. Exact LLVM/linker/SDK versions and a Windows CI image remain open.
 
 The revised stage model is:
 1. **Slice A:** grammar-gated frontend/typed-function/IR smoke test.
