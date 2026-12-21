@@ -26,7 +26,7 @@ LLVM 23.1.8 is the newest stable release observed on the evidence date, but its 
 
 Do not silently substitute LLVM 23.1.8 source or an unofficial third-party Windows build. Re-evaluate the pin when the LLVM project publishes an official 23.1.8 Windows x64 package, or when Cyrastra deliberately adopts a project-built LLVM distribution.
 
-**Exact archive candidate:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst` (262 MB; SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`). The matching `.sig` and `.jsonl` assets are published alongside it. The xz equivalent is 860 MB with SHA-256 `3e54d03209f260e806a303304766ce1c8451b931f846fbfb94938416c632eac0`; it also has matching signature and attestation assets. Prefer zstd for CI transfer size, provided the runner's extraction tool is explicitly checked; otherwise use xz. The `clang+llvm` archive is the correct package family if Cyrastra links against LLVM libraries or needs development headers/tools; the Windows `LLVM-*.msi` is the lighter toolchain-installation path and is not the assumed developer-library distribution. These hashes are release metadata, not a local verification result. CI must verify the downloaded archive against the pinned SHA-256 and run the published provenance verification (`gh attestation verify --repo llvm/llvm-project <archive>` or the bundled JSONL form) before extraction/use.
+**Exact archive candidate:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst` (262 MB; SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`). The matching `.sig` and `.jsonl` assets are published alongside it. The xz equivalent is 860 MB with SHA-256 `3e54d03209f260e806a303304766ce1c8451b931f846fbfb94938416c632eac0`; it also has matching signature and attestation assets. Prefer zstd for CI transfer size, provided the runner's extraction tool is explicitly checked; otherwise use xz. The `clang+llvm` archive is the correct package family if Cyrastra links against LLVM libraries or needs development headers/tools; the Windows `LLVM-*.msi` is the lighter toolchain-installation path and is not the assumed developer-library distribution. These hashes are release metadata. The first successful Windows CI run (#3) independently verified the downloaded zstd archive against the pinned SHA-256 and validated the official LLVM provenance bundle with `gh attestation verify --repo llvm/llvm-project <archive> --bundle <bundle>`. The archive required Zstandard long-window decoding (`--long=30`); extraction and tool startup then succeeded. Evidence: [Windows COFF smoke run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309), commit `caba367b734bb0a86deb4426b540e9636e3865c5`.
 
 Evidence:
 - [LLVM 23.1.8 release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.8)
@@ -93,7 +93,7 @@ Do not introduce a dependency on MSVC's linker merely because MSVC libraries are
 
 The Windows CI plan is split by milestone:
 
-**P1-01 object-only job:** `.github/workflows/windows-coff-smoke.yml` now defines a Windows Server 2025 job. It downloads the official LLVM 23.1.7 x64 `clang+llvm` zstd archive, checks the pinned SHA-256, verifies the published attestation bundle, and runs `tests/toolchain/windows-coff/identity.ll` through `llc`. `verify-coff.ps1` checks AMD64 COFF headers, the function symbol, code section and disassembly, and emits an ARM64 negative fixture to exercise the architecture guard. The workflow and harness are committed but have not yet produced a successful CI result. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
+**P1-01 object-only job:** `.github/workflows/windows-coff-smoke.yml` now defines a Windows Server 2025 job. It downloads the official LLVM 23.1.7 x64 `clang+llvm` zstd archive, checks the pinned SHA-256, verifies the published attestation bundle, and runs `tests/toolchain/windows-coff/identity.ll` through `llc`. `verify-coff.ps1` checks AMD64 COFF headers, the function symbol, code section and disassembly, and emits an ARM64 negative fixture to exercise the architecture guard. The workflow and harness completed their first successful CI run (#3): archive digest and provenance verification passed, the pinned LLVM tools were extracted and started, and the AMD64 COFF plus ARM64 negative assertions passed. See [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309). A second clean run is still needed before treating the job as repeatable. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
 
 **P1-03 executable-link job:** initialize the selected MSVC environment, assert compiler/linker/SDK versions, link against the selected SDK/runtime libraries, and run executable startup/shutdown tests.
 
@@ -105,13 +105,13 @@ This P1-01 job is a backend/toolchain smoke test only. It does not compile Cyras
 
 | ID | Decision | Current status |
 |---|---|---|
-| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; exact archive names and SHA-256 are recorded; CI now performs hash and attestation checks, but a successful run and extracted-package inspection remain pending |
+| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; official zstd archive SHA-256 and provenance verified in successful CI run #3; package extracted and required LLVM tools started successfully |
 | WTP-02 | MSVC 14.52 / 14.52.37029 | Proposed; confirm exact installability and runtime compatibility |
 | WTP-03 | Windows SDK 10.0.26100.9457 | Proposed; confirm exact installer and CI provisioning |
 | WTP-04 | `lld-link` versus `link.exe` | Open; preliminary test preference is `lld-link`; retain `link.exe` as reference until comparative P1-03 tests pass |
 | WTP-05 | Windows deployment baseline | Open; must not be inferred from SDK/runner |
-| WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; latest reviewed inventory snapshot is image `20261213.363.1`; exact image pinning/reproducibility strategy remains Open |
-| WTP-07 | LLVM package format and verified digest | Proposed `clang+llvm` zstd development archive with pinned SHA-256 and attestation; confirm extracted layout and provenance in CI |
+| WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; successful run #3 observed image `windows-2025-vs2026`, version `20261213.340.1`, x64; exact image pinning/reproducibility strategy remains Open |
+| WTP-07 | LLVM package format and verified digest | Proposed `clang+llvm` zstd development archive; pinned SHA-256, provenance, extracted layout and required tools were verified in CI run #3 |
 
 ## 8. Acceptance gate
 
