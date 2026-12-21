@@ -203,7 +203,7 @@ if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for global-data fixture: $
 if ($globalInspection -notmatch "IMAGE_FILE_MACHINE_AMD64") {
     throw "Global-data fixture is not AMD64 COFF: $globalInspection"
 }
-foreach ($symbol in @("cyrastra_mutable_global", "cyrastra_readonly_global", "cyrastra_global_pointer")) {
+foreach ($symbol in @("cyrastra_mutable_global", "cyrastra_readonly_global", "cyrastra_global_pointer", "cyrastra_read_mutable_global", "cyrastra_zero_initialized_global")) {
     if ($globalInspection -notmatch [regex]::Escape($symbol)) {
         throw "Expected global data symbol '$symbol' is missing: $globalInspection"
     }
@@ -213,6 +213,16 @@ if ($globalInspection -notmatch "\.data") {
 }
 if ($globalInspection -notmatch "\.rdata") {
     throw "Expected read-only .rdata section is missing: $globalInspection"
+}
+$bssSection = [regex]::Match($globalInspection, '(?s)Name: \.bss.*?Characteristics \[(.*?)\]')
+if (-not $bssSection.Success) {
+    throw "Could not inspect .bss section characteristics: $globalInspection"
+}
+$bssFlags = $bssSection.Groups[1].Value
+foreach ($flag in @("IMAGE_SCN_ALIGN_8BYTES", "IMAGE_SCN_CNT_UNINITIALIZED_DATA", "IMAGE_SCN_MEM_READ", "IMAGE_SCN_MEM_WRITE")) {
+    if ($bssFlags -notmatch [regex]::Escape($flag)) {
+        throw "Zero-initialized writable .bss is missing expected characteristic '$flag': $bssFlags"
+    }
 }
 $dataSection = [regex]::Match($globalInspection, '(?s)Name: \.data.*?Characteristics \[(.*?)\]')
 if (-not $dataSection.Success) {
@@ -248,5 +258,5 @@ if ($globalInspection -notmatch "cyrastra_read_mutable_global") {
 if ($globalInspection -notmatch "IMAGE_REL_AMD64_REL32 cyrastra_mutable_global") {
     throw "Expected code-to-data AMD64 REL32 relocation to the writable global is missing: $globalInspection"
 }
-Write-Host "Global-data checks passed: .data/.rdata flags and 8-byte section alignment, four global symbols, AMD64 ADDR64 pointer relocation, and code-to-data REL32 relocation."
+Write-Host "Global-data checks passed: .data/.rdata flags and 8-byte section alignment, five global symbols, initialized writable/read-only data, zero-initialized writable .bss, AMD64 ADDR64 pointer relocation, and code-to-data REL32 relocation."
 Write-Host $globalInspection
