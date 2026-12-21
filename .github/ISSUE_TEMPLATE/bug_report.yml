@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible defect in existing repository content or tooling.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for an existing, reproducible defect. For design proposals, use the feature proposal template.
+  - type: input
+    id: location
+    attributes:
+      label: Affected file, branch, commit, or version
+      placeholder: "e.g. docs/RoadmapCyrastra.md, develop, commit SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Explain what is incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps or evidence
+      description: Include exact steps, links, or excerpts where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked that this is not already reported.
+          required: true
+        - label: I have not included secrets or private information.
+          required: true
