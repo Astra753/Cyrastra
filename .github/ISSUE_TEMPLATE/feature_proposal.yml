@@ -1,0 +1,57 @@
+name: Feature or design proposal
+description: Propose a language, compiler, tooling, or project improvement.
+title: "[Proposal]: "
+labels: ["proposal", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are not accepted design decisions. They require dependency, compatibility, and specification review before implementation.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Language syntax or semantics
+        - Type system or generics
+        - Ownership, memory, or safety
+        - Compiler, IR, or backend
+        - Runtime or standard library
+        - Toolchain or build system
+        - Documentation or project process
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives, trade-offs, and compatibility impact
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Related specifications, Roadmap items, or examples
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I understand that this proposal is not an accepted language or architecture decision.
+          required: true
+        - label: I have checked for an existing proposal.
+          required: true
