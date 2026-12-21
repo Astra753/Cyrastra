@@ -93,7 +93,7 @@ Do not introduce a dependency on MSVC's linker merely because MSVC libraries are
 
 The Windows CI plan is split by milestone:
 
-**P1-01 object-only job:** `.github/workflows/windows-coff-smoke.yml` now defines a Windows Server 2025 job. It downloads the official LLVM 23.1.7 x64 `clang+llvm` zstd archive, checks the pinned SHA-256, verifies the published attestation bundle, and runs `tests/toolchain/windows-coff/identity.ll` through `llc`. `verify-coff.ps1` checks AMD64 COFF headers, the function symbol, code section and disassembly, and emits an ARM64 negative fixture to exercise the architecture guard. The workflow and harness completed their first successful CI run (#3): archive digest and provenance verification passed, the pinned LLVM tools were extracted and started, and the AMD64 COFF plus ARM64 negative assertions passed. See [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309). A second clean run is still needed before treating the job as repeatable. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
+**P1-01 object-only job:** `.github/workflows/windows-coff-smoke.yml` now defines a Windows Server 2025 job. It downloads the official LLVM 23.1.7 x64 `clang+llvm` zstd archive, checks the pinned SHA-256, verifies the published attestation bundle, and runs `tests/toolchain/windows-coff/identity.ll` through `llc`. `verify-coff.ps1` checks AMD64 COFF headers, the function symbol, code section and disassembly, and emits an ARM64 negative fixture to exercise the architecture guard. The workflow and harness completed two consecutive successful CI runs (#3 and #4): archive digest and provenance verification passed, the pinned LLVM tools were extracted and started, and the AMD64 COFF plus ARM64 negative assertions passed in both. See [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). A five-argument direct-call/relocation fixture has since been added; its first CI result is pending. MSVC and the Windows SDK are not prerequisites for this object-only fixture.
 
 **P1-03 executable-link job:** initialize the selected MSVC environment, assert compiler/linker/SDK versions, link against the selected SDK/runtime libraries, and run executable startup/shutdown tests.
 
@@ -105,13 +105,13 @@ This P1-01 job is a backend/toolchain smoke test only. It does not compile Cyras
 
 | ID | Decision | Current status |
 |---|---|---|
-| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; official zstd archive SHA-256 and provenance verified in successful CI run #3; package extracted and required LLVM tools started successfully |
+| WTP-01 | LLVM 23.1.7 official Windows x64 package | Proposed; official zstd archive SHA-256 and provenance verified in successful CI runs #3 and #4; package extracted and required LLVM tools started successfully |
 | WTP-02 | MSVC 14.52 / 14.52.37029 | Proposed; confirm exact installability and runtime compatibility |
 | WTP-03 | Windows SDK 10.0.26100.9457 | Proposed; confirm exact installer and CI provisioning |
 | WTP-04 | `lld-link` versus `link.exe` | Open; preliminary test preference is `lld-link`; retain `link.exe` as reference until comparative P1-03 tests pass |
 | WTP-05 | Windows deployment baseline | Open; must not be inferred from SDK/runner |
-| WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; successful run #3 observed image `windows-2025-vs2026`, version `20261213.340.1`, x64; exact image pinning/reproducibility strategy remains Open |
-| WTP-07 | LLVM package format and verified digest | Proposed `clang+llvm` zstd development archive; pinned SHA-256, provenance, extracted layout and required tools were verified in CI run #3 |
+| WTP-06 | CI runner image and pinning model | Proposed `windows-2025`; successful runs #3/#4 observed the Windows Server 2025 x64 hosted image; exact image pinning/reproducibility strategy remains Open; exact image pinning/reproducibility strategy remains Open |
+| WTP-07 | LLVM package format and verified digest | Proposed `clang+llvm` zstd development archive; pinned SHA-256, provenance, extracted layout and required tools were verified in CI runs #3 and #4 |
 
 ## 8. Acceptance gate
 
