@@ -170,3 +170,15 @@ FFI/Bridge, SDK/HAL, Android/iOS/WASM, plugin isolation, dynamic modules, GUI/.c
 - [ ] P0-01B source verification — отдельная незавершённая работа.
 - [ ] Owner approval bounded subset / initial target — отдельные решения.
 - [ ] Compiler/runtime implementation and conformance — будущая реализация.
+
+
+## 11. Финальная проверка GitHub после интеграции аудита
+
+На момент последней проверки перед этой записью:
+- `develop`: `29b8d813c95301fe5ff74942e68278699d2b0bfe`;
+- дерево: 71 entry, 66 файлов, 61 Markdown-файл;
+- `develop` опережает защищённую `main` на 285 коммитов и не отстаёт от неё;
+- PR #5 закрыт без merge; `main` не изменялась;
+- GitHub Actions `Documentation checks`, run #35, завершился успешно: [run #35](https://github.com/Astra753/Cyrastra/actions/runs/50892208555).
+
+Успешный workflow подтверждает локальную Markdown-link validation на указанном commit. Он не подтверждает compiler correctness, язык, внешние ссылки, source verification или реализацию.
