@@ -109,8 +109,8 @@ Repository: `https://github.com/Astra753/Cyrastra`
 
 - `develop` is the current documentation source of truth.
 - `main` is the protected stable branch.
-- The canonical document registry currently has 101 entries.
-- Canonical IDs are `CYR-DOC-0001` through `CYR-DOC-0101`.
+- The canonical document registry currently has 106 unique entries.
+- Canonical IDs are `CYR-DOC-0001` through `CYR-DOC-0106` (101 historical records + 3 archive-derived entries + 2 new editions).
 - Legacy ID collisions identified in the registry: `58326`, `59382`, and `92741`. The ID `82741` is not a collision.
 - Registry presence does not prove that the full original exists, that a design is accepted, or that a feature is implemented.
 - The consolidated archive is a working snapshot; some source texts still require verification.
@@ -118,10 +118,10 @@ Repository: `https://github.com/Astra753/Cyrastra`
 
 ### Current documentation follow-up
 
-- PR #1, `docs: add canonical document registry to README`, was open and not merged at the last confirmed check.
-- README should list the registry and the philosophy/project-memory documents.
-- P0-01B full-original source verification/provenance reconciliation remains open for the 106 Canonical IDs; the current disposition matrix is complete, but no Unverified/Partial status is promoted without evidence.
-- The DOCX archive has a version mismatch (title v1.2, footer v1.1) and a stale historical count of 82 despite 101 registry entries. Do not silently rewrite the original source file.
+- PR #1 is closed without merge; its useful registry-link change was integrated selectively. The current README links the registry and core project documents.
+- P0-01B full-original source verification/provenance reconciliation remains open for the 106 Canonical IDs; the current disposition matrix is complete: 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared originals, 3 Partial — archive text available. No status is promoted without evidence.
+- The historical DOCX archive has a reported version mismatch (title v1.2, footer v1.1) and a stale count of 82 against 101 historical source records. The current Canonical Registry contains 106 records after five additional entries. Do not silently rewrite the original source file.
+- The repository-wide cross-document audit pass was completed on 2026-12-21; see `docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md`.
 
 ## 8. Required engineering workflow
 
@@ -147,12 +147,12 @@ For every registry entry, record:
 - Completeness: full original, partial text, summary only, title/record only, or unavailable.
 - Source verification status and unresolved notes.
 
-After that, proceed with cross-document consistency work and a task map for Grammar Completion. Do not treat archive summaries as complete specifications.
+After source checks for a selected subset, proceed with its bounded grammar/type/ownership/IR contract and conformance plan. Continue P0-01B in parallel; do not treat archive summaries as complete specifications.
 
 ## 9. Critical path (high level)
 
-1. Canonical registry and source verification.
-2. Grammar and parser completion.
+1. Canonical registry maintenance and P0-01B source verification (parallel provenance workstream).
+2. Bounded grammar and parser contract for the owner-approved initial subset.
 3. Core type semantics.
 4. Ownership, lifetime, and borrow checker.
 5. Traits, generics, and coherence.
@@ -166,7 +166,7 @@ After that, proceed with cross-document consistency work and a task map for Gram
 13. Broader standard library, Bridge, GUI, platform support, and tooling.
 14. Self-hosting Stage 1 and Stage 2.
 
-This is a dependency-oriented outline, not a claim that earlier items are implemented.
+This is a dependency-oriented outline, not a claim that earlier items are implemented. The full P0-01B source-verification effort is not a blanket prerequisite for the bounded compiler slice; apply Roadmap §7.3.
 
 ## 10. Self-hosting plan
 
