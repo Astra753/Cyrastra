@@ -99,7 +99,7 @@ The Windows CI plan is split by milestone:
 
 Hosted runner images are updated over time, so the label alone is not a complete reproducibility guarantee. The detailed P1-01 fixture and assertions are in [Windows x86-64 COFF conformance plan](Windows_x86_64_COFF_Conformance_Plan.md).
 
-The current harness includes a global-data fixture that checks writable `.data`, read-only `.rdata`, three global symbols, section characteristics (including 8-byte alignment) and an `IMAGE_REL_AMD64_ADDR64` relocation for a pointer initializer; CI run #23 passed. This P1-01 job is a backend/toolchain smoke test only. It does not compile Cyrastra source and must not be reported as a working Cyrastra compiler. The existing documentation workflow remains documentation-only.
+The current harness includes a global-data fixture that checks writable `.data`, read-only `.rdata`, zero-initialized writable `.bss`, five global/function symbols, section characteristics (including 8-byte alignment), an `IMAGE_REL_AMD64_ADDR64` pointer relocation and a code-to-data `IMAGE_REL_AMD64_REL32` relocation. The extended fixture passed in [CI run #28](https://github.com/Astra753/Cyrastra/actions/runs/50901857786), including LLVM archive SHA-256 and provenance verification. This P1-01 job is a backend/toolchain smoke test only. It does not compile Cyrastra source and must not be reported as a working Cyrastra compiler. The existing documentation workflow remains documentation-only.
 
 ## 7. Decisions still required
 
