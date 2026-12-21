@@ -4,7 +4,7 @@
 
 **Project context:** Cyrastra
 **Audit date:** 2026-12-19 (UTC)
-**Working branch:** `arena/05ddf818-cyrastra`
+**Review source:** PR #5 historical head (superseded; useful findings ported selectively to `develop`)
 **Audited checkout:** `414adfa863251e722ba66b8ee2ab26bef16898c5` (`docs: reconcile registry audit references`)
 **Scope/status:** independently verified checkpoint, not a claim that every historical source artifact or every proposal has been fully verified. This report was originally prepared as a review artifact and was later ported selectively into the current `develop` branch with a dated reconciliation; it does not establish implementation or source verification.
 
@@ -190,7 +190,7 @@ The audit checkpoint in PR #4 also gives a different ahead count (170) than the 
 
 ## 12. Validation record
 
-- `git status`: clean before this report; active branch remains `arena/05ddf818-cyrastra`.
+- `git status`: clean before this report was prepared; this historical checkout is no longer the active project branch.
 - Remote refs fetched; branch/PR metadata read through GitHub CLI/API. No remote writes.
 - `gh pr checks 4`: no checks reported. No CI workflow exists in the checked-out `develop` tree.
 - No compiler/build/test command available or run: no code or project build files exist in checkout.
