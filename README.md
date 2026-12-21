@@ -54,6 +54,7 @@ See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and prioriti
 - [Development Roadmap](docs/RoadmapCyrastra.md)
 - [Smart Passing Architecture Audit](docs/Smart_Passing_Architecture_Audit.md)
 - [Smart Passing Technical Register](docs/Smart_Passing_Technical_Register.md)
+- [Pull Request Integration Review](docs/Cyrastra_PR_Integration_Review_2026-12-21.md)
 
 ## Contributing and project policies
 
