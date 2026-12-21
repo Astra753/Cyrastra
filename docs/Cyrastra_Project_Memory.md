@@ -210,3 +210,7 @@ Added `docs/Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md` an
 ## Gate A owner-decision worksheet — 2026-12-22
 
 Added `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md`. This is a Draft / Proposed decision worksheet, not an accepted language subset. It records nine owner-decision areas and recommends a narrow P1-01 compile-to-object profile. It explicitly preserves the Unverified status of historical source records 0002, 0003, 0025, 0026 and 0072, and prevents archive summaries from being treated as complete grammar/type authorities. Exact source syntax and scalar type inventory remain unresolved. No parser or compiler implementation was added.
+
+### Gate A document authority clarification — 2026-12-22
+
+The canonical Gate A decision register is `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md` (GA-01…GA-16). `docs/Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md` is the evidence inventory. The Gate A worksheet has been reframed as a review checklist mapped to those canonical documents, avoiding competing decision registers. Gate A remains Open; grammar productions and exact scalar type inventory remain unresolved. No parser/compiler implementation was added.
