@@ -319,3 +319,20 @@ Created a new Draft / Proposed edition of Self-Hosting & Compiler Bootstrap, ass
 ## 2026-12-19 — CYR-DOC-0106 v0.2 created
 
 Created a new Draft / Proposed edition of Async I/O & Event Loop, assigned canonical ID CYR-DOC-0106. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. It formalizes Event Loop/Scheduler/Executor/ThreadPool boundaries, readiness/completion abstraction, I/O operation lifecycle, Task integration, cancellation races, ownership/lifetime/Pin/Drop, blocking I/O, fairness/backpressure, platform backends, startup/shutdown, and conformance. AIO-001…AIO-032 remain Open. No runtime or platform implementation is established. The 17/17 recovery denominator is now drafted; source verification, approval, decision closure, implementation, and conformance remain separate work.
+
+
+## 12. Independent repository and architecture audit integration — 21 декабря 2026
+
+В `develop` выборочно перенесены результаты PR #5 из `arena/05ddf818-cyrastra`:
+
+- `docs/Cyrastra_Independent_Repository_Audit_2026-12-19.md` — исторический срез репозитория на commit `414adfa863251e722ba66b8ee2ab26bef16898c5`, дополненный актуальной сверкой состояния на 2026-12-21.
+- `docs/Cyrastra_Technical_Architecture_Review_2026-12-19.md` — архитектурный review Ownership/Place/Provenance, Smart Passing, IR/lowering, ABI/LLVM и Stage 0 с актуализацией статусов.
+
+Важные уточнения относительно исходного PR #5:
+
+- Его README и branch inventory устарели и не заменяют текущий README или Roadmap.
+- Smart Passing package boundary — **Accepted** по решению владельца от 2026-12-19. Открыты API, pipeline, strategy legality, compatibility, source verification и conformance; исходный review ошибочно оставлял само решение о пакете Proposed.
+- P0-01B продолжается параллельно с bounded compiler vertical slice и не является blanket blocker для реализации подмножества, как прямо установлено текущим Roadmap.
+- `ai/arena` совпадает с защищённой `main` и не содержит уникальных коммитов; `arena/05ddf818-cyrastra` содержит один полезный audit-коммит, но основана на устаревшем develop и поэтому переносится выборочно.
+
+Эти документы фиксируют анализ и рекомендации. Они не повышают Draft/Proposed до Accepted, не подтверждают реализацию компилятора и не заменяют P0-01B, P0-06A или критерии Roadmap.
