@@ -1,6 +1,6 @@
 # Windows x86-64 COFF backend conformance plan
 
-**Status:** First Windows CI smoke run passed; repeatability run pending  
+**Status:** Two consecutive Windows CI smoke runs passed; ABI-call/relocation fixture added and its CI run is pending  
 **Date:** 2026-12-21  
 **Target:** `x86_64-pc-windows-msvc`  
 **Scope:** Validate LLVM object emission independently of the Cyrastra frontend and process runtime.
@@ -32,7 +32,7 @@ The fixture deliberately uses only an ordinary function, one 64-bit integer para
 
 Using the pinned LLVM distribution:
 
-**Executable harness:** `tests/toolchain/windows-coff/identity.ll` is the input fixture, `tests/toolchain/windows-coff/verify-coff.ps1` performs the object assertions, and `.github/workflows/windows-coff-smoke.yml` provisions LLVM and runs the check on `windows-2025`. The first run passed on Windows Server 2025 x64, runner image `windows-2025-vs2026` version `20261213.340.1`; see [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309).
+**Executable harness:** `tests/toolchain/windows-coff/identity.ll` is the input fixture, `tests/toolchain/windows-coff/verify-coff.ps1` performs the object assertions, and `.github/workflows/windows-coff-smoke.yml` provisions LLVM and runs the check on `windows-2025`. The first two runs passed on Windows Server 2025 x64; see [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891).
 
 **Candidate package:** `clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.zst`, SHA-256 `525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322`. Verify the downloaded archive against this digest and its LLVM `.sig`/`.jsonl` provenance assets before extraction. The runner's preinstalled LLVM 20.1.8 is not an acceptable substitute for this pin.
 
@@ -57,17 +57,16 @@ The target triple in the module and explicit command-line target must agree. A m
 
 Do not over-specify section ordering, padding, instruction selection or byte-for-byte output unless the exact LLVM build and codegen flags are pinned. The semantic and object-format assertions are the contract.
 
-## 5. Follow-up fixtures
+## 5. ABI call fixture
 
-Add these only when the corresponding IR and ABI contracts are approved:
+`tests/toolchain/windows-coff/abi-calls.ll` now defines two ordinary functions: a five-argument callee that returns its fifth scalar parameter, and a caller that directly invokes it. This exercises the Microsoft x64 integer argument boundary (four register arguments plus a fifth stack-passed argument) and requires a COFF relative-call relocation. The PowerShell harness checks both symbols, AMD64 machine type, `IMAGE_REL_AMD64_REL32`, and caller/callee disassembly. This remains a hand-authored LLVM IR backend test; it does not assert Cyrastra source-language semantics.
 
-1. Two ordinary functions with a direct call, to inspect call lowering and COFF relocation records.
-2. Multiple integer arguments and integer return values, to cover Microsoft x64 argument/return lowering.
-3. Boundary signatures, once Cyrastra's supported scalar type set is fixed.
-4. External symbol reference, only after symbol visibility and linkage rules are defined.
-5. Link-and-run smoke test, only in P1-03 after linker, SDK, Runtime and process-entry contracts are selected.
+The ABI-call fixture was added after the two successful identity-fixture runs. Its first CI execution is pending; do not mark this extended check verified until the run passes.
 
-The first fixture intentionally avoids calling-convention edge cases beyond the basic scalar identity function.
+Further fixtures, only after corresponding contracts are approved:
+1. Boundary signatures, once Cyrastra's supported scalar type set is fixed.
+2. External symbol references, only after symbol visibility and linkage rules are defined.
+3. Link-and-run smoke test, only in P1-03 after linker, SDK, Runtime and process-entry contracts are selected.
 
 ## 6. Toolchain dependencies by milestone
 
@@ -105,7 +104,7 @@ This separation prevents P1-01 from being blocked by SDK/linker decisions that a
 
 ## 7. Acceptance gate
 
-P1-01 target smoke test's first-run assertions passed in CI run #3 (commit `caba367b734bb0a86deb4426b540e9636e3865c5`; [run link](https://github.com/Astra753/Cyrastra/actions/runs/50897575309)). The run verified LLVM 23.1.7, archive SHA-256 and provenance, AMD64 COFF headers, symbol/section/disassembly, and the ARM64 negative fixture. Full acceptance still requires repeatability evidence. The target smoke test acceptance criteria are:
+P1-01 identity-fixture smoke test passed twice: [run #3](https://github.com/Astra753/Cyrastra/actions/runs/50897575309) and [run #4](https://github.com/Astra753/Cyrastra/actions/runs/50897826891). Both verified LLVM 23.1.7, archive SHA-256 and provenance, AMD64 COFF headers, symbol/section/disassembly, and the ARM64 negative fixture. The additional five-argument direct-call/relocation fixture is pending its first CI result. The target smoke test acceptance criteria are:
 - the pinned LLVM toolchain emits a valid AMD64 COFF object from the fixture;
 - the inspection assertions above pass;
 - the tool versions and object-inspection output are preserved in CI;
