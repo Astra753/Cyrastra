@@ -154,4 +154,4 @@ Implementation must not begin before P0 contract closure.
 | Conformance suite | Open |
 | Implementation | Not confirmed |
 
-**Next action:** complete SP-01–SP-03 source verification, then resolve the package boundary/API and strategy legality matrix. Do not draft a replacement Smart Passing formal specification until the original source audit is complete.
+**Next action:** continue SP-01–SP-03 source verification while defining the accepted package architecture's concrete API, semantic inputs/outputs, pipeline placement, strategy legality matrix, compiler validation and conformance. The package boundary itself is already Accepted; no claim of implementation is made.
