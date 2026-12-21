@@ -100,6 +100,52 @@ Write-Host "Five-argument Microsoft x64 call, shadow space/alignment, stack argu
 Write-Host $abiInspection
 Write-Host $abiDisassembly
 
+
+# Six-argument ABI fixture: the fifth and sixth integer arguments are both
+# stack-passed under Microsoft x64. This checks two outgoing stack slots,
+# caller shadow space/alignment, and the callee's sixth-argument offset.
+$sixFixture = Join-Path $PSScriptRoot "abi-six-args.ll"
+$sixObject = Join-Path $outputRoot "abi-six-args-amd64.obj"
+& $LlcPath "-mtriple=x86_64-pc-windows-msvc" "-filetype=obj" $sixFixture "-o" $sixObject
+if ($LASTEXITCODE -ne 0) { throw "llc failed to emit the six-argument ABI fixture" }
+
+$sixInspection = (& $ReadObjPath --file-headers --symbols --relocations $sixObject 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-readobj failed for six-argument ABI fixture: $sixInspection" }
+if ($sixInspection -notmatch "IMAGE_FILE_MACHINE_AMD64" -or
+    $sixInspection -notmatch "cyrastra_abi_six_caller" -or
+    $sixInspection -notmatch "cyrastra_abi_six_callee" -or
+    $sixInspection -notmatch "IMAGE_REL_AMD64_REL32") {
+    throw "Six-argument fixture is missing AMD64 COFF identity, caller/callee symbols, or direct-call relocation: $sixInspection"
+}
+
+$sixDisassembly = (& $ObjDumpPath -d $sixObject 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "llvm-objdump failed for six-argument ABI fixture: $sixDisassembly" }
+$sixCallerMatch = [regex]::Match($sixDisassembly, '(?s)<cyrastra_abi_six_caller>:(.*?)(?=\r?\n\s*\r?\n|$)')
+$sixCalleeMatch = [regex]::Match($sixDisassembly, '(?s)<cyrastra_abi_six_callee>:(.*?)(?=\r?\n\s*\r?\n|$)')
+if (-not $sixCallerMatch.Success -or -not $sixCalleeMatch.Success) {
+    throw "Could not isolate six-argument caller/callee disassembly: $sixDisassembly"
+}
+$sixCallerBody = $sixCallerMatch.Groups[1].Value
+$sixCalleeBody = $sixCalleeMatch.Groups[1].Value
+if ($sixCallerBody -notmatch '0x60\(%rsp\)' -or
+    $sixCallerBody -notmatch '0x68\(%rsp\)' -or
+    $sixCallerBody -notmatch '0x20\(%rsp\)' -or
+    $sixCallerBody -notmatch '0x28\(%rsp\)') {
+    throw "Expected caller to forward both incoming stack arguments to outgoing stack slots: $sixCallerBody"
+}
+if ($sixCallerBody -notmatch 'subq\s+\$0x38,\s*%rsp' -or
+    $sixCallerBody -notmatch 'addq\s+\$0x38,\s*%rsp') {
+    throw "Expected 56-byte caller frame (32-byte shadow space, 16 bytes for two stack arguments, and 8-byte alignment adjustment): $sixCallerBody"
+}
+if ($sixCalleeBody -notmatch '0x30\(%rsp\)' -or
+    $sixCalleeBody -notmatch '%rax' -or
+    $sixCalleeBody -notmatch 'retq') {
+    throw "Expected six-argument callee to load its sixth argument at 0x30(%rsp) and return it through RAX: $sixCalleeBody"
+}
+Write-Host "Six-argument Microsoft x64 ABI checks passed: two stack arguments, 32-byte shadow space, alignment, COFF relocation, and RAX return."
+Write-Host $sixInspection
+Write-Host $sixDisassembly
+
 # Negative architecture guard: LLVM can emit a different COFF architecture,
 # but the Cyrastra Windows x86-64 harness must reject it.
 $arm64Object = Join-Path $outputRoot "identity-arm64.obj"
