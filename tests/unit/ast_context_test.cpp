@@ -39,6 +39,36 @@ TEST(AstContextTest, RejectsMalformedSourceSpans) {
     );
 }
 
+TEST(AstContextTest, ResolvesOnlyIdsRegisteredInThisContext) {
+    cyrastra::ast::AstContext first;
+    cyrastra::ast::AstContext second;
+    const auto* header = first.create_header({cyrastra::source::SourceId::from_raw(1), 0, 3});
+
+    ASSERT_NE(header, nullptr);
+    EXPECT_EQ(first.get(header->id), header);
+    EXPECT_TRUE(first.owns(header->id));
+    EXPECT_EQ(second.get(header->id), nullptr);
+    EXPECT_FALSE(second.owns(header->id));
+    EXPECT_EQ(first.get(cyrastra::ast::AstNodeId{}), nullptr);
+    EXPECT_EQ(first.get(cyrastra::ast::AstNodeId::from_raw(999)), nullptr);
+}
+
+TEST(AstContextTest, ReportsRegisteredNodeCountAndClearsRegistryOnReset) {
+    cyrastra::ast::AstContext context;
+    const auto* first = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
+    const auto* second = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+
+    ASSERT_NE(first, nullptr);
+    ASSERT_NE(second, nullptr);
+    EXPECT_EQ(context.size(), 2U);
+
+    const auto old_id = first->id;
+    context.reset();
+
+    EXPECT_EQ(context.size(), 0U);
+    EXPECT_FALSE(context.owns(old_id));
+}
+
 TEST(AstContextTest, ResetStartsANewIdentityEpoch) {
     cyrastra::ast::AstContext context;
     const auto first = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
