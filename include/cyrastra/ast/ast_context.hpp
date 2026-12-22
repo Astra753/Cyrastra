@@ -48,6 +48,23 @@ struct AstVerificationResult final {
     }
 };
 
+enum class AstTraversalError {
+    None,
+    InvalidRoot,
+    InvalidChildReference,
+    ChildCycle
+};
+
+struct AstTraversalResult final {
+    AstTraversalError error{AstTraversalError::None};
+    AstNodeId node{};
+    std::size_t visited_count{0};
+
+    [[nodiscard]] constexpr bool is_valid() const noexcept {
+        return error == AstTraversalError::None;
+    }
+};
+
 // Owns AST-lifetime storage, context-qualified IDs and ordered child edges.
 // This is a generic acyclic graph substrate, not yet a language-specific tree schema.
 class AstContext final {
@@ -132,6 +149,68 @@ public:
         }
         const auto& list = children_[parent.local_value()];
         return {list.data(), list.size()};
+    }
+
+    // Iterative depth-first preorder traversal. Shared nodes are visited once;
+    // child insertion order is preserved. Callback exceptions propagate.
+    template <typename Visitor>
+    [[nodiscard]] AstTraversalResult walk_preorder(AstNodeId root, Visitor&& visitor) const {
+        if (!owns(root)) {
+            return {AstTraversalError::InvalidRoot, root, 0};
+        }
+
+        using Frame = std::pair<std::size_t, std::size_t>;
+        std::vector<unsigned char> state(headers_.size(), 0);
+        std::vector<Frame> stack;
+
+        const auto root_index = static_cast<std::size_t>(root.local_value());
+        const auto* root_header = headers_[root_index];
+        if (root_header == nullptr || !root_header->is_well_formed() ||
+            root_header->id != root) {
+            return {AstTraversalError::InvalidRoot, root, 0};
+        }
+
+        state[root_index] = 1;
+        std::forward<Visitor>(visitor)(*root_header);
+        std::size_t visited = 1;
+        stack.emplace_back(root_index, 0);
+
+        while (!stack.empty()) {
+            auto& [node_index, child_index] = stack.back();
+            const auto& node_children = children_[node_index];
+
+            if (child_index == node_children.size()) {
+                state[node_index] = 2;
+                stack.pop_back();
+                continue;
+            }
+
+            const auto child = node_children[child_index++];
+            if (!owns(child)) {
+                return {AstTraversalError::InvalidChildReference, child, visited};
+            }
+
+            const auto child_local = static_cast<std::size_t>(child.local_value());
+            if (state[child_local] == 1) {
+                return {AstTraversalError::ChildCycle, child, visited};
+            }
+            if (state[child_local] == 2) {
+                continue;
+            }
+
+            const auto* child_header = headers_[child_local];
+            if (child_header == nullptr || !child_header->is_well_formed() ||
+                child_header->id != child) {
+                return {AstTraversalError::InvalidChildReference, child, visited};
+            }
+
+            state[child_local] = 1;
+            std::forward<Visitor>(visitor)(*child_header);
+            ++visited;
+            stack.emplace_back(child_local, 0);
+        }
+
+        return {AstTraversalError::None, {}, visited};
     }
 
     // Checks registry/header consistency, child references and graph acyclicity.
