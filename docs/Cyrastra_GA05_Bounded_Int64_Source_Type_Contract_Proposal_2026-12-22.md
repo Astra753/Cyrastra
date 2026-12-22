@@ -213,3 +213,8 @@ This document is a decision-ready proposal only. No source type is approved. GA-
 ## 12. Windows x64 ABI follow-up
 
 The target-specific ABI candidate is documented separately in `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. The source contract remains target-independent: source `Int64` identity/width/signedness must not depend on RCX/RDX/R8/R9, stack slots, RAX or LLVM calling-convention details. No ABI decision is approved by the source-type proposal.
+
+
+## 13. Source type identity and value semantics closure follow-up
+
+See the [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md). The audit identifies unresolved owner choices around representation, formal by-value parameter/result semantics, address observability and compiler-checkable Place/ownership applicability. This proposal remains Draft / Proposed; no source type is approved and GA-05 remains Open / blocking.
