@@ -1224,3 +1224,8 @@ The minimal Gate B change-set audit was reconciled with the full TYPE/ABI decisi
 ### Frontend identity and lowering-boundary closure refinement — 2026-12-22
 
 The minimum Gate B change-set review was extended after checking CYR-DOC-0084/0088 and the semantic producer closure package. The bounded contract set must explicitly include frontend declaration/Symbol/Type identity, source provenance and invalidation (TAST-004/005/009/014/015/018, with TAST-010/017 lifecycle only as needed), plus the lowering unit, total source-to-logical-IR mapping, effect/evaluation preservation, Smart Passing/ABI handoff and lowering conformance (LOWER-001/002/007/008/009/014/015/016). CYR-DOC-0085/0086 remain required coordination authorities for pass dependencies and snapshot identity. These contracts are still Draft/Open; this is a completeness correction, not permission to implement VLU, frontend passes or lowering. See §17 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`.
+
+
+### Source-to-IR mapping authority reconciliation — 2026-12-22
+
+A cross-document authority overlap was identified: CYR-DOC-0094 §17 assigns source-to-IR mapping to 0094, while CYR-DOC-0088 LOWER-002 also requires the canonical mapping and ErrorType rejection behavior. The proposed responsibility split is 0094 for logical IR Type semantics, 0088 for total source-boundary mapping/rejection/provenance, and GA-05/AUTH-01 for source Type meaning. This split is not approved; the two specifications must be reconciled explicitly and the mapping table must have one authoritative home. No decision closure or implementation follows. See §17.1 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`.
