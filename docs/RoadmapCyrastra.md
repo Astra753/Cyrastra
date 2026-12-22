@@ -975,3 +975,10 @@ This change is pending Stage 0 CI on the latest code head. Gate A/B remain open;
 Created [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) as a consolidated, non-binding review aid for AUTH-01, GA-01…GA-16, lexical policy and cross-cutting Gate B dependencies. It exposes alternatives, engineering recommendations and downstream consequences without selecting rules on the owner's behalf. The canonical Gate A register remains the only place to record decisions.
 
 **Next checkpoint:** obtain an explicit owner choice for AUTH-01 (historical recovery vs new bounded authority vs defer), then record each GA decision in the canonical register. GA-05 must remain blocking until source types and source-to-IR/ABI mapping are decided. After Gate A choices, close the dependent Gate B contracts (especially value/address identity, call effects, SP-031 result transfer, CFG/verifier and ABI). Do not begin Lexer/Parser or source fixtures before normative approval. This documentation work does not change implementation progress (1/10, 10%).
+
+
+### Gate B result/return transfer closure — 2026-12-22
+
+Added [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md). It distinguishes logical source/IR result semantics from physical ABI result transport and the optional Smart Passing result boundary. SP-031 remains open with three explicit owner alternatives: argument-only PPP (ABI lowering owns result extraction/placement), result-inclusive PPP, or a formally constrained ABI-only path. The audit supplies responsibility boundaries, required invariants and post-approval conformance families; it does not select an option.
+
+**Next checkpoint:** record SP-031 in the canonical Gate B register, then reconcile the selected option with minimal IR, ABI lowering and verifier contracts. GA-05 source type/value semantics remains a hard prerequisite. No implementation authorization or compiler progress change follows from this audit; progress remains 1/10 (10%).
