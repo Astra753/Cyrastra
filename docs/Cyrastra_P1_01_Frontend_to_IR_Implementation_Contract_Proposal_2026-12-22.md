@@ -312,3 +312,8 @@ Draft / Proposed only. This document is an implementation-boundary proposal, not
 ## 16. Changelog
 
 - **2026-12-22:** Initial bounded Frontend-to-IR implementation contract proposal. Recommends a Typed AST-backed read-only Validated Lowering Unit instead of prematurely requiring a separate Frontend IR data structure; defines phase inputs/outputs, VLU evidence, candidate mapping, rejection conditions, verification split and conformance plan.
+
+
+## 15. Evidence lifecycle follow-up — 2026-12-22
+
+The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) adds a candidate contract for immutable snapshot-bound evidence handles, VLU acceptance, IR semantic evidence preservation and pass invalidation. It does not approve the VLU API or change the current Proposed status of the frontend-to-IR contract. Typed frontend facts and all source/ownership semantics remain gated by AUTH-01, GA-05 and the relevant Gate B decisions.
