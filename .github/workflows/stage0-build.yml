@@ -116,7 +116,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          cmake -S . -B .cyrastra/dev-build -G "Visual Studio 17 2022" -A x64 `
+          cmake -S . -B .cyrastra/dev-build -G "Visual Studio 18 2026" -A x64 `
             -DCYRASTRA_BUILD_TESTS=ON `
             -DCYRASTRA_ENABLE_LLVM_LINK_SMOKE=ON `
             -DLLVM_DIR="$env:LLVM_DIR"
