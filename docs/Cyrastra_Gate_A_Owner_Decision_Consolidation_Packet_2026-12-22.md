@@ -397,3 +397,8 @@ A primary-text reread of CYR-DOC-0088 §14 corrected the target IDs in audit §2
 ### Direct-call snapshot/pass authority cross-check — 2026-12-23
 
 Audit §20.10 cross-checks CYR-DOC-0085/0086: 0086 owns canonical session/snapshot identity and artifact publication; 0085 owns frontend pass/fact lifecycle and invalidation coordination; name/scope resolution remains the Symbol fact producer; 0084 owns frontend Symbol-reference representation; 0088 consumes validated Symbol and snapshot context and creates the IR binding/provenance edge; 0089 owns IR Function/call structure. No parallel snapshot ID or per-function transaction API is introduced. SESSION/FRONT decisions remain Open.
+
+
+### Direct-call audit scope clarification — 2026-12-23
+
+The §19 heading and scope statement now explicitly include CYR-DOC-0088 between frontend representation (0084) and core IR (0089). The audit had already analyzed 0088's lowering/binding role; this correction aligns the heading and enumerated primary-text review scope with the actual chain 0084 → 0088 → 0089 → 0094 → 0095.
