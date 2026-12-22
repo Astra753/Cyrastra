@@ -79,7 +79,7 @@ The proposed subset is intentionally narrow:
 - no local declarations, literals, operators, branches, loops, exceptions, panic, defer, async, traits, generics or closures;
 - no imports, modules, packages, FFI or external declarations;
 - no Unit/Void/Never result until their source semantics are approved;
-- source scalar inventory remains empty/unselected until GA-05 closes.
+- the ICP-1 profile direction selects a single signed 64-bit source type, but the exact normative source Type identity/value/alias/transfer contract remains open under GA-05.
 
 These are proposed P1-01 restrictions, not claims about the full Cyrastra language.
 
@@ -275,7 +275,7 @@ Whether whole-file collection and forward calls are accepted remains GA-07 Open.
 - Each argument type exactly matches the corresponding parameter type.
 - Return operand type exactly matches the function result type.
 - No implicit conversion, coercion or overload ranking.
-- GA-05 source type inventory remains unselected and blocking. Do not substitute LLVM i64 for a source-level Int64 decision.
+- ICP-1 Option A direction is accepted, but GA-05 detailed source Type identity/value/alias/transfer contract remains blocking. Do not substitute LLVM i64 for the normative source-level type contract.
 
 ### 6.3 Calls, effects and termination
 
@@ -384,7 +384,7 @@ No implementation begins until these steps are complete:
 | Seven concrete grammar productions | No complete production approved |
 | Lexical contract | Open |
 | Source encoding / coordinate policy | Open |
-| GA-05 source type inventory | Open / blocking |
+| GA-05 detailed source type contract | Open / blocking |
 | Call syntax and argument domain | Open |
 | Forward references / recursion | Open |
 | Effects / termination / cleanup | Open |
@@ -396,8 +396,13 @@ No implementation begins until these steps are complete:
 
 The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) lists the unresolved owner choices, non-binding engineering recommendations and consequences for grammar, AST/frontend, diagnostics and Gate B. It is not a second decision register; record actual decisions only in the canonical [Gate A Source Subset Owner Decision Proposal](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md).
 
-No option is selected by this link or by the recommendations in the sheet. This grammar draft remains Draft / Proposed and non-normative; Path B remains unselected, GA-05 remains blocking, and implementation remains unauthorized.
+No option is selected by this link or by the recommendations in the sheet. This grammar draft remains Draft / Proposed and non-normative; Path B remains unselected, ICP-1 Option A profile direction is accepted, GA-05 detailed contract remains blocking, and implementation remains unauthorized.
 
 ## 13. Changelog
 
 - **2026-12-22:** Linked the consolidated owner decision sheet; no owner decision was recorded. Initial 0.1-draft approval package assembled from existing evidence and proposals. No source rule, token policy, type, diagnostic code, Path B selection or implementation authorization is accepted by this document.
+
+
+## 12. ICP-1 reconciliation — 2026-12-22
+
+This draft predates the ICP-1 owner decision. Any statement that the initial profile direction or Int64 candidate is wholly unselected is historical and superseded by the accepted Option A direction. Path B remains unselected as the AUTH-01 authority route; the accepted ICP-1 profile direction does not itself approve this grammar draft. Exact lexical rules and seven concrete grammar productions remain unapproved, GA-05 detailed contract remains Open, and Gate A remains Open. This document remains non-normative and does not authorize Lexer/Parser implementation.
