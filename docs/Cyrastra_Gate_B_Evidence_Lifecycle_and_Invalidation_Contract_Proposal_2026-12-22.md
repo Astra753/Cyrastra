@@ -307,3 +307,10 @@ No option is selected by this proposal.
 ## 16. Changelog
 
 - **2026-12-22:** Initial 0.1-draft lifecycle proposal. Converts the pipeline audit into candidate evidence identity, outcome, producer, dependency, VLU, IR-preservation, mutation/invalidation and conformance contracts. No owner decision recorded.
+
+
+## 17. Cross-specification authority reconciliation — 2026-12-22
+
+The [Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) clarifies that this proposal must not be interpreted as a single global semantic evidence authority or a replacement pass manager. CYR-DOC-0086 owns compilation snapshot/session identity; CYR-DOC-0085 owns frontend stage/fact lifecycle; CYR-DOC-0083 and other semantic specifications own the facts themselves; CYR-DOC-0088 owns the frontend-to-IR handoff; CYR-DOC-0092 owns the post-IR analysis/pass-manager lifecycle. The session layer coordinates compatibility but does not replace domain invalidation.
+
+The audit also distinguishes normative authority inputs, semantic fact/analysis results and validation verdicts. The generic EvidenceRecord model in this proposal is therefore only conceptual; category-specific result schemas may be required. The proposed preservation certificate is not an existing CYR-DOC-0092 contract and must be reconciled with OPT-010/013 before adoption. No API, schema or authority choice is approved by this addition.
