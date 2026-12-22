@@ -968,3 +968,10 @@ Gate A and Gate B remain open. No Lexer or Parser implementation is authorized b
 A follow-up integration audit found that the generic DiagnosticEngine accepted SourceSpan values without session provenance validation, and CompilationSession exposed its mutable engine. Closed this gap on `develop`: CompilationSession now exposes a const diagnostic view, validates source membership and byte-range containment in its span-bearing `report_diagnostic` overload, provides a location-free overload and `clear_diagnostics`, and rejects foreign/out-of-range spans without recording them. Added integration regression tests for both rejection cases. The standalone DiagnosticEngine remains source-manager-agnostic by design; it is not the validated session reporting interface.
 
 This change is pending Stage 0 CI on the latest code head. Gate A/B remain open; no grammar or source-to-IR implementation is introduced.
+
+
+### Gate A owner decision sheet — 2026-12-22
+
+Created [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) as a consolidated, non-binding review aid for AUTH-01, GA-01…GA-16, lexical policy and cross-cutting Gate B dependencies. It exposes alternatives, engineering recommendations and downstream consequences without selecting rules on the owner's behalf. The canonical Gate A register remains the only place to record decisions.
+
+**Next checkpoint:** obtain an explicit owner choice for AUTH-01 (historical recovery vs new bounded authority vs defer), then record each GA decision in the canonical register. GA-05 must remain blocking until source types and source-to-IR/ABI mapping are decided. After Gate A choices, close the dependent Gate B contracts (especially value/address identity, call effects, SP-031 result transfer, CFG/verifier and ABI). Do not begin Lexer/Parser or source fixtures before normative approval. This documentation work does not change implementation progress (1/10, 10%).
