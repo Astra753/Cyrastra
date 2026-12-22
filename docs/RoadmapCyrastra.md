@@ -853,3 +853,7 @@ An ordered child-edge store has also been added to `AstContext`, with checked sa
 ### AST structural verifier
 
 Added a generic `AstContext::verify_structure()` pass with structured result codes for malformed node headers, invalid child references and child cycles. It uses iterative depth-first traversal, avoiding recursive stack growth. Shared children are accepted for now; single-parent tree shape, edge labels, node-kind arity, span containment and reachability are not imposed because the language-specific AST contract is still pending. Unit tests cover empty and acyclic graphs, direct/indirect cycles and shared children. The verifier is infrastructure only, not a parser or typed AST implementation.
+
+### AST deterministic traversal
+
+Added a generic iterative pre-order traversal API to `AstContext`. It follows child insertion order, visits shared reachable nodes once, and reports invalid roots, malformed headers, invalid child references and cycles. The callback receives a const node header; callback exceptions propagate. This remains a generic graph traversal substrate, not a language-specific AST visitor hierarchy. New tests cover order, shared-child handling, invalid root and cycles; CI is pending.

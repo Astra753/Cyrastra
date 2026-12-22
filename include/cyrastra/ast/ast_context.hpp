@@ -5,13 +5,32 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <limits>
 #include <span>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
 namespace cyrastra::ast {
+
+enum class AstTraversalError {
+    None,
+    InvalidRoot,
+    MalformedNodeHeader,
+    InvalidChildReference,
+    ChildCycle
+};
+
+struct AstTraversalResult final {
+    AstTraversalError error{AstTraversalError::None};
+    AstNodeId node{};
+
+    [[nodiscard]] constexpr bool is_valid() const noexcept {
+        return error == AstTraversalError::None;
+    }
+};
 
 enum class AstVerificationError {
     None,
@@ -172,6 +191,67 @@ public:
                 state[child_local] = 1;
                 stack.emplace_back(child_local, 0);
             }
+        }
+
+        return {};
+    }
+
+
+    // Visits each reachable node once in deterministic pre-order. Shared children
+    // are visited at their first encounter; cycles and invalid references fail.
+    // Visitor exceptions propagate to the caller.
+    template <typename Visitor>
+    [[nodiscard]] AstTraversalResult walk_preorder(AstNodeId root, Visitor&& visitor) const {
+        if (!owns(root)) {
+            return {AstTraversalError::InvalidRoot, root};
+        }
+
+        using Frame = std::pair<std::size_t, std::size_t>;
+        std::vector<unsigned char> state(headers_.size(), 0);
+        std::vector<Frame> stack;
+
+        const auto root_index = static_cast<std::size_t>(root.local_value());
+        const auto* root_header = headers_[root_index];
+        if (root_header == nullptr || !root_header->is_well_formed() ||
+            root_header->id != root) {
+            return {AstTraversalError::MalformedNodeHeader, root};
+        }
+
+        state[root_index] = 1;
+        std::invoke(visitor, static_cast<const AstNodeHeader&>(*root_header));
+        stack.emplace_back(root_index, 0);
+
+        while (!stack.empty()) {
+            auto& [node_index, child_index] = stack.back();
+            const auto& node_children = children_[node_index];
+            if (child_index == node_children.size()) {
+                state[node_index] = 2;
+                stack.pop_back();
+                continue;
+            }
+
+            const auto child = node_children[child_index++];
+            if (!owns(child)) {
+                return {AstTraversalError::InvalidChildReference, child};
+            }
+
+            const auto child_index_value = static_cast<std::size_t>(child.local_value());
+            if (state[child_index_value] == 1) {
+                return {AstTraversalError::ChildCycle, child};
+            }
+            if (state[child_index_value] == 2) {
+                continue;
+            }
+
+            const auto* child_header = headers_[child_index_value];
+            if (child_header == nullptr || !child_header->is_well_formed() ||
+                child_header->id != child) {
+                return {AstTraversalError::MalformedNodeHeader, child};
+            }
+
+            state[child_index_value] = 1;
+            std::invoke(visitor, static_cast<const AstNodeHeader&>(*child_header));
+            stack.emplace_back(child_index_value, 0);
         }
 
         return {};
