@@ -138,3 +138,8 @@ No decision is closed by this register. No Cyrastra IR, Type registry, verifier,
 ## 6. GA-05 source type candidate and ABI dependency follow-up — 2026-12-22
 
 See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The source archive's Int64/Int alias evidence is Proposed/overview only; CYR-DOC-0025 remains Unverified. A candidate one-type profile (canonical Int64 only) is not approved. If selected, Gate B must separately define its IR Type identity/equality and source mapping, then ABI classification under the accepted Windows x64 profile, including parameter/result behavior and extension rules. Existing hand-authored LLVM IR COFF fixtures do not establish this source-to-IR mapping or a compiler ABI classifier. Gate A GA-05 remains Open and is a hard prerequisite for B2/B6 closure.
+
+
+## 7. GA-05 bounded Int64 proposal dependency refinement — 2026-12-22
+
+The decision-ready candidate is recorded in `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`. If and only if the owner approves it, the bounded Gate B dependency set is TYPE-001/002/003/005/006/007/022/028 and ABI-001/002/003/004/005/006/007/008/010/015/016, plus explicit SP-010/013/014/020 disposition. TYPE-005 can defer arithmetic/overflow/conversion semantics only while such operations remain excluded; it must still preserve signedness and width. Place/ownership/Drop omission remains conditional on explicit approval of the plain-scalar/no-Drop/no-reference properties and CYR-DOC-0083 reconciliation. This is dependency mapping, not Gate B closure.
