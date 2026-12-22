@@ -663,3 +663,10 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Direct-call audit scope clarification — 23 декабря 2026
 
 Уточнены заголовок и scope §19 Gate B аудита: явно включены CYR-DOC-0088 §§4–7, 9–11 и 14 между 0084 и 0089. Это исправляет неполное перечисление документов в заголовке/scope; роль 0088 уже анализировалась в содержании §19–20. Решения не менялись.
+
+
+## Call effects, termination and result-transfer boundary audit — 23 декабря 2026
+
+В §21 Gate B Minimal Normative Change-Set Audit проверены первичные тексты CYR-DOC-0089/0091/0092/0095/0074 и связанные P1-01 аудиты. Сформирована точная карта IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024, SP-024/031. Подтверждено: один блок и один синтаксический return не доказывают normal return. Кандидатное доказательство требует утверждённого ограниченного профиля, полного call graph, acyclicity при запрете recursion, актуальных compiler-owned effect/exit summaries и fail-closed обработки неизвестных фактов.
+
+Уточнена граница SP-031 по CYR-DOC-0074 §18: это решение о Smart Passing на non-call transfer boundaries (returns, aggregates, closure/task captures), а не владелец call-effect inference или всей физической обработки call result. Logical call-result creation принадлежит IR; caller extraction/callee result placement — ABI-008/CYR-DOC-0095; source return semantics — Gate A. SP-024 отдельно отвечает за panic/unwind/abort cleanup. Все решения остаются Open; нормативные спецификации и реализация не менялись.
