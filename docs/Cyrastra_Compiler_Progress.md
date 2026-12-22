@@ -155,3 +155,6 @@ The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_She
 
 
 The [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) clarifies the unresolved SP-031 boundary between logical call results/returns, physical ABI result transport and Smart Passing. It records owner alternatives and required verifier/conformance evidence without selecting a policy. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
+
+
+The [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md) defines the proof obligation for omitting Place/initialization/Move/Borrow/Drop facts and the compiler evidence required to validate it. The audit does not prove non-applicability. GA-05 remains blocking; Gate A/B remain open; no ownership or Smart Passing implementation is claimed. Progress remains 1/10 (10%).
