@@ -382,3 +382,8 @@ The Gate B minimal normative change-set audit §18 now cross-checks TYPE-001/003
 ### End-to-end direct-call identity chain audit — 2026-12-23
 
 Gate B minimal change-set audit §19 traces CYR-DOC-0084 → 0088 → 0089 → 0094 → 0095 and backend/linkage boundary. It distinguishes Source Symbol ID, IR Function ID, IR Type ID, LogicalSignatureId, SSA Value ID, ABI-lowered signature identity and backend symbol/linkage identity. The direct-call verifier's minimum invariants and negative fixtures are recorded. Current drafts do not yet define the complete source Symbol → IR Function binding edge or the exact Function/LogicalSignatureId relationship. TAST/LOWER/TYPE/IR/ABI decisions remain Open; GA-05/AUTH-01 remain blocking. No normative spec or implementation was changed.
+
+
+### Direct-call identity clause redline proposal — 2026-12-23
+
+Gate B minimal change-set audit §20 proposes a bounded P1-01 direct-call identity model: each IR Function has one LogicalSignatureId; multiple functions may share a signature; a direct call references FunctionId and ordered SSA operands/result, obtaining its signature through the Function entity. CYR-DOC-0094 Function Type is proposed as a wrapper/reference to LogicalSignatureId, subject to owner approval. CYR-DOC-0088 owns the validated SourceSymbolId → IR FunctionId provenance/binding edge; 0089 owns Function/call structure and verifier; 0095 owns logical signature identity and ABI derivation. This is owner-review redline only; no normative spec changed and TAST/LOWER/TYPE/IR/ABI decisions remain Open.
