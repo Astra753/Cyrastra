@@ -370,3 +370,7 @@ Added after the initial E2 CI checkpoint:
 - Added tests for arena construction/alignment/reset, name interning/UTF-8 byte preservation/stable views, and compile-time NameId/SymbolId separation.
 
 These components are implementation scaffolding, not approved language semantics. The new tests await Windows CI verification.
+
+## 17. AST context registry update — 2026-12-22
+
+After CI #46 passed (27/27 tests), `AstContext` was extended with a context-local registry indexed by `AstNodeId`, checked mutable/const lookup, ownership queries, registered-node count and registry reset. New tests verify successful lookup, rejection of unknown/invalid IDs, cross-context isolation, count and reset behavior. This remains AST identity/provenance infrastructure only: no node-kind taxonomy, child-edge model, expression/declaration hierarchy, visitor API, parser, or concrete grammar-dependent AST shape has been introduced. The new tests await CI verification.
