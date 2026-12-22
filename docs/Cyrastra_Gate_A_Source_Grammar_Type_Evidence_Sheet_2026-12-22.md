@@ -138,3 +138,14 @@ The v0.2 changelogs state that original v0.1 editions are Lost — Owner Declare
 Microsoft's official x64 calling-convention documentation confirms the target-side integer convention relevant to the proposed Int64-only candidate: integer arguments in the first four parameter positions use RCX/RDX/R8/R9; later arguments use the stack; scalar results fitting in 64 bits use RAX; caller shadow space is reserved for the register parameter positions. References: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention and https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions.
 
 This is platform ABI evidence only. It does not approve Cyrastra Int64, source signedness, alias identity, Cyrastra IR Type ID, LLVM mapping or compiler-generated lowering. The master archive's Int64/Int alias evidence remains overview/Draft; CYR-DOC-0025 remains Unverified. See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. GA-05 remains Open.
+
+
+## 15. Windows x64 Int64 ABI profile and Smart Passing boundary — 2026-12-22
+
+The bounded profile proposal is recorded in `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. It applies only if the owner approves the GA-05 signed-Int64 source contract and the conditional Gate B IR type profile.
+
+Microsoft Learn confirms the platform-side rules: positional integer arguments 1–4 use RCX/RDX/R8/R9; later arguments use the stack; the caller reserves 32-byte shadow/home space; stack alignment and outgoing argument layout follow the x64 ABI; scalar results fitting in 64 bits use RAX; register preservation is defined by volatile/nonvolatile sets. This is target ABI evidence, not source type evidence.
+
+The proposal compares three Smart Passing modes: PPP for every call; direct ABI classification for formally trivial scalar calls; and a uniform Smart Passing boundary producing a canonical identity plan. It recommends considering the uniform identity-plan option only after the owner approves plain-scalar/by-value semantics and authoritative evidence that ownership/Place/Drop transformations are not applicable. No option is selected.
+
+GA-05, Gate A and Gate B remain Open. The platform family is accepted, but this project-specific ABI profile and the related ABI/SP decisions remain Proposed/Open. Existing LLVM fixtures remain hand-authored backend smoke tests, not compiler-generated source conformance.
