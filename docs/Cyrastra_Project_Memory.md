@@ -435,7 +435,7 @@ Created `docs/Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md`. It 
 
 ## 26. Full repository audit and current baseline — 2026-12-22
 
-The full repository audit is recorded in `docs/Cyrastra_Full_Project_Audit_2026-12-22.md`. The complete navigation inventory for all 96 Markdown files under `docs/` is `docs/Cyrastra_Project_Document_Index_2026-12-22.md`. These are supporting audit/navigation artifacts, not normative specifications or new owner decisions.
+The full repository audit is recorded in `docs/Cyrastra_Full_Project_Audit_2026-12-22.md`. The complete navigation inventory for all 98 Markdown files under `docs/` is `docs/Cyrastra_Project_Document_Index_2026-12-22.md`. These are supporting audit/navigation artifacts, not normative specifications or new owner decisions.
 
 Current repository snapshot: `develop` is the source of truth; `main` remains protected and untouched; `ai/arena` is experimental and was aligned with `main` at the audited snapshot. Preserve the exact project context phrase **“Astra 6.3 in arena ai”**. The audited tree contained 150 tracked files, 96 Markdown files under `docs/`, 20 standalone specification documents, 17 public headers, 8 C++ implementation files and 17 test/toolchain files.
 
