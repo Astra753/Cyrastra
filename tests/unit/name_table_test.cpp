@@ -48,7 +48,7 @@ TEST(NameTableTest, ExistingSpellingViewsRemainStableWhenInterningMoreNames) {
 TEST(NameTableTest, InvalidOrUnknownIdsReturnEmptySpelling) {
     cyrastra::names::NameTable names;
     EXPECT_TRUE(names.spelling(cyrastra::names::NameId{}).empty());
-    EXPECT_TRUE(names.spelling(cyrastra::names::NameId::from_parts(1, 100)).empty());
+    const auto known = names.intern("known");\n    EXPECT_TRUE(names.spelling(cyrastra::names::NameId::from_parts(known.table_value(), 100)).empty());
 }
 
 TEST(NameTableTest, RejectsIdentifiersIssuedByAnotherTable) {
