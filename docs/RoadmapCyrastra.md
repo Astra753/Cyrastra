@@ -1269,3 +1269,12 @@ Added §20.10 to the direct-call identity audit after reviewing CYR-DOC-0085/008
 ### Direct-call audit scope clarification — 2026-12-23
 
 Corrected §19 heading and primary-text scope to explicitly include CYR-DOC-0088 §§4–7, 9–11 and 14 between 0084 and 0089. This aligns the audit label with the actual reviewed chain 0084 → 0088 → 0089 → 0094 → 0095. No decision status changed.
+
+
+### Call effects, termination and result-transfer boundary — 2026-12-23
+
+Added §21 to the Gate B Minimal Normative Change-Set Audit. It maps the exact P1-01 obligations across IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024 and SP-024/031.
+
+Key clarification: a one-block function with one syntactic return is not proof of normal return. A candidate normal-return-only proof needs an owner-approved restricted body/operation profile, complete direct-call graph, acyclicity if recursion is excluded, current compiler-owned effect/exit summaries for every reachable callee, and fail-closed handling of unknown/stale facts. Otherwise exceptional/diverging/cleanup behavior must be represented or the call rejected.
+
+SP-031 is specifically the Smart Passing decision for non-call transfer boundaries (returns, aggregates, closure/task captures). It does not own call-effect inference or all physical call-result extraction. Logical call-result creation is IR-owned; physical caller extraction/callee result placement is ABI-008/CYR-DOC-0095-owned; source return semantics remain Gate A-owned. SP-024 remains the separate panic/unwind/abort cleanup dependency. No decision closed and no implementation authorized.
