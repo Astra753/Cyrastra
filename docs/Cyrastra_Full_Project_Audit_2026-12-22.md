@@ -482,7 +482,7 @@ The accepted profile direction does **not** close the detailed GA-05 source Type
 
 ### 13.2 Live repository snapshot
 
-- develop HEAD: 0fe3c0048cae84d3be02803265a1efa98dfe0746 — docs: index ICP-1 owner decision.
+- develop HEAD at the original audit checkpoint: 0fe3c0048cae84d3be02803265a1efa98dfe0746 — docs: index ICP-1 owner decision. Subsequent documentation-only reconciliation commits are recorded below.
 - main: ddad7ff7db119be788a178318b68848ce66c38fa, protected and untouched.
 - The latest ICP-1 decision sequence is recorded in commits 81db043, 1ac19d4, fa4a0d2, 2e76828, d7c3c2d, eb7fae0, 21c5577, 2baa4c2 and 0fe3c00.
 - The latest Documentation checks run for 0fe3c00 completed successfully (run 51086811171).
@@ -513,3 +513,9 @@ No source Lexer/Parser, typed frontend, VLU, Cyrastra IR builder/verifier, ABI c
 ### 13.5 Documentation reconciliation head — 2026-12-22
 
 After the ICP-1 reconciliation, the following current-state sources were corrected on develop: RoadmapCyrastra, Project Memory, Full Project Audit, canonical Gate A register, Gate B dependency register, Compiler Progress, CONTRIBUTING and Project History. The document index snapshot metadata was refreshed. The current head before this index-only update was 80835edac494b56ee223d860e82e95ba5fd5b3f1; all changes were confined to documentation and did not modify compiler code or main. The documentation checks for the preceding reconciliation passed; the index refresh triggers another link-validation run.
+
+
+
+### 13.6 Full decision-artifact reconciliation — 2026-12-22
+
+A further cross-document pass identified stale pre-ICP-1 status language in owner review artifacts, the historical authority recovery check, GA-05 closure audit, grammar approval draft and Document Registry. These artifacts were updated to preserve the original historical analysis while explicitly applying the later owner decision: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B unselected; detailed GA-05 Open / blocking; Gate A/B Open. The recovery audit's result is unchanged: no standalone originals for CYR-DOC-0001/0002/0003/0025/0026/0072 were located in connected Library/repository sources, but they are not declared permanently lost. No compiler code was changed and no source frontend implementation was authorized. The compiler progress remains 1/10 (10%).
