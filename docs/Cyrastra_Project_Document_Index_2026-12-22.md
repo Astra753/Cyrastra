@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `dd0baf99c2d68b059703a309229b7c9b9873d2de`  
-**Scope:** all 107 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `ba56826db17fe5d71e3c9f12bdae1a7eb56d3403`  
+**Scope:** all 108 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -137,9 +137,11 @@ This is a navigation inventory, not a normative authority list. A document's exi
 
 - [`Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md`](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) — proposed typed evidence lifecycle, VLU handoff and pass invalidation contract.
 
+- [`Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md`](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) — cross-spec authority map for evidence lifecycle and invalidation.
+
 ## Inventory totals
 
-- Markdown files under `docs/`: **107**.
+- Markdown files under `docs/`: **108**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
