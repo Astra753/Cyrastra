@@ -73,3 +73,10 @@ This verifies the infrastructure contracts and tests only. It does not add a lex
 ## 7. Conclusion
 
 The session/frontend ownership boundary is now implemented and CI-verified: source provenance is manager-qualified, spans are validated at the invocation boundary, AST/NameTable ownership is per invocation, and source/diagnostic state is session-owned. The generic AST and Arena contracts remain intentionally narrow. The next design work is the representation and destruction policy for future non-trivial AST payloads, plus source encoding/coordinate semantics. These are separate from Gate A grammar/type decisions and Gate B IR decisions, which remain open.
+
+
+### 4.5 Diagnostic source provenance — remaining integration boundary
+
+`DiagnosticEngine` is intentionally source-manager-agnostic and accepts an optional `SourceSpan` without validating it. `CompilationSession::diagnostics()` currently exposes the mutable engine, so a caller can append a foreign-session or out-of-range span even though `FrontendInvocation::create_node_header` rejects the same span. This is not a dangling-pointer defect: diagnostics store the value-type span, not a borrowed source pointer. It is, however, an unresolved provenance-validation boundary for future frontend producers.
+
+Before diagnostics become a trusted cross-phase input, choose and implement one explicit policy: route session diagnostics through a validating `CompilationSession` reporting API; validate every diagnostic span at the producer boundary and verify it before rendering; or keep the engine explicitly provisional and prohibit downstream consumers from assuming its spans are valid. Add negative tests for foreign SourceId and out-of-range spans under the selected policy. Do not silently treat the generic `DiagnosticEngine::report` overload as a validated session API.
