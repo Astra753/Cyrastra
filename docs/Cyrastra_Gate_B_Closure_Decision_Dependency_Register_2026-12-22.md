@@ -176,3 +176,10 @@ The audit proposes a dependency-ordered minimum owner decision set and implement
 The detailed P1-01 relevance classification for IR-001…IR-018, CFG-001…CFG-022, TYPE-001…TYPE-030, ABI-001…ABI-034, PLACE-001…PLACE-025, SP-001…SP-032 and LOWER-001…LOWER-018 is recorded in [Gate B P1-01 Decision-ID Scope and Readiness Audit](Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md).
 
 The audit does not change the Open status of any decision. It distinguishes full-specification priority from P1-01 slice relevance: a general algorithm may be deferred while the bounded semantic invariant or exclusion proof remains mandatory. In particular, same-block SSA ordering, direct-call identity, source provenance, call effects, non-returning/exceptional behavior, type mapping, target ABI classification and verifier conformance remain bounded-slice requirements. Place/ownership and Smart Passing are conditional on the owner-approved source semantics and pipeline choice. ABI classification remains mandatory even if PPP is omitted.
+
+
+## 13. Result and return transfer closure audit — 2026-12-22
+
+The [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) separates logical result semantics, logical IR call-result/return validation, physical ABI result classification, caller extraction/callee placement and Smart Passing scope.
+
+SP-031 remains Open. The audit identifies three non-binding owner alternatives: argument-only PPP with ABI lowering owning result transfer; PPP extended to result/return; or a strictly specified ABI-only path. It recommends none as an accepted decision. If argument-only PPP is selected, result-side ownership and verifier obligations must be explicit in ABI/IR contracts. GA-05 remains Open / blocking; Gate A/B remain Open.
