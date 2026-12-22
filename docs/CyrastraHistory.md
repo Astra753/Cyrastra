@@ -484,3 +484,10 @@ AUTH-01 не выбран, GA-05 остаётся blocking, Gate A/B откры�
 Проведён отдельный аудит GA-05: разделены доказательства из архивного обзора, Draft-раздела §30, кандидатного Int64-контракта и downstream IR/ABI/Smart Passing/Place-предложений. Выделены независимые незакрытые решения по Type identity, representation, alias policy, by-value параметрам/результатам, address observability и ownership/Drop.
 
 Подтверждено: ABI Windows x64 не утверждает исходный тип Cyrastra, LLVM i64 не является определением source type, а отсутствие синтаксиса указателей само по себе не доказывает неприменимость Place/ownership. CYR-DOC-0025 остаётся Unverified, AUTH-01 не выбран, GA-05 блокирует дальнейшую реализацию. Прогресс 1/10 (10%).
+
+
+## GA-05 Decision Simulation — 22 декабря 2026
+
+Сравнены три варианта: узкий immutable by-value Int64 с typed proof неприменимости Place/ownership; Int64 с реальными Place/ownership facts; отказ от Int64 в текущем P1-01 с обязательным пересмотром границ milestone. Для каждого описаны Gate A/Gate B последствия, относительная стоимость, риски и условия остановки.
+
+Инженерная рекомендация — Option A только при явном утверждении всех ограничений и compiler-checkable proof. Это не решение владельца. Option B нужен, если подмножество должно поддерживать addressability/borrowing/observable aliases/cleanup. Option C требует явного изменения P1-01 scope. AUTH-01 и GA-05 остаются открытыми; прогресс 1/10 (10%).
