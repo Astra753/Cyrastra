@@ -407,3 +407,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Создан [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md). Он сводит варианты решений по authority path, GA-01…GA-16, лексической политике и зависимостям Gate B; отдельно показывает инженерные рекомендации и последствия для grammar/AST/diagnostics/IR. Это вспомогательный документ, а не второй реестр решений: единственным canonical Gate A decision register остаётся Gate A Source Subset Owner Decision Proposal.
 
 Ни один вариант не выбран, owner decisions не записаны. Path A/Path B остаётся unselected, GA-05 — Open / blocking, Gate A/B — Open. Lexer/Parser и source-to-IR implementation не разрешены; compiler progress остаётся 1/10 (10%).
+
+
+## Gate B result/return transfer closure audit — 22 декабря 2026
+
+Добавлен [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md). Он разделяет logical result semantics, IR call-result/return validation, physical ABI result classification и Smart Passing scope. Для SP-031 описаны три варианта: argument-only PPP с передачей ответственности за result path в ABI lowering; расширение PPP на result/return; либо строго ограниченный ABI-only путь.
+
+Это audit, не решение владельца. SP-031 остаётся Open, GA-05 — Open / blocking, Gate A/B — Open. Реализация result lowering/PPP validator не заявляется; прогресс компилятора остаётся 1/10 (10%).
