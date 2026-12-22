@@ -9,7 +9,6 @@
 #include <limits>
 #include <span>
 #include <stdexcept>
-#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -26,6 +25,7 @@ enum class AstTraversalError {
 struct AstTraversalResult final {
     AstTraversalError error{AstTraversalError::None};
     AstNodeId node{};
+    std::size_t visited_count{0};
 
     [[nodiscard]] constexpr bool is_valid() const noexcept {
         return error == AstTraversalError::None;
@@ -48,25 +48,8 @@ struct AstVerificationResult final {
     }
 };
 
-enum class AstTraversalError {
-    None,
-    InvalidRoot,
-    InvalidChildReference,
-    ChildCycle
-};
-
-struct AstTraversalResult final {
-    AstTraversalError error{AstTraversalError::None};
-    AstNodeId node{};
-    std::size_t visited_count{0};
-
-    [[nodiscard]] constexpr bool is_valid() const noexcept {
-        return error == AstTraversalError::None;
-    }
-};
-
 // Owns AST-lifetime storage, context-qualified IDs and ordered child edges.
-// This is a generic acyclic graph substrate, not yet a language-specific tree schema.
+// This is a generic acyclic graph substrate, not a language-specific AST schema.
 class AstContext final {
 public:
     explicit AstContext(std::size_t initial_arena_size = 4096)
@@ -100,8 +83,8 @@ public:
             children_.resize(previous_size);
             throw;
         }
-        headers_[next_id_] = header;
 
+        headers_[next_id_] = header;
         if (next_id_ == std::numeric_limits<AstNodeId::value_type>::max()) {
             next_id_ = 0;
         } else {
@@ -111,17 +94,11 @@ public:
     }
 
     [[nodiscard]] AstNodeHeader* get(AstNodeId id) noexcept {
-        if (!owns(id)) {
-            return nullptr;
-        }
-        return headers_[id.local_value()];
+        return owns(id) ? headers_[id.local_value()] : nullptr;
     }
 
     [[nodiscard]] const AstNodeHeader* get(AstNodeId id) const noexcept {
-        if (!owns(id)) {
-            return nullptr;
-        }
-        return headers_[id.local_value()];
+        return owns(id) ? headers_[id.local_value()] : nullptr;
     }
 
     [[nodiscard]] bool owns(AstNodeId id) const noexcept {
@@ -151,8 +128,7 @@ public:
         return {list.data(), list.size()};
     }
 
-    // Iterative depth-first preorder traversal. Shared nodes are visited once;
-    // child insertion order is preserved. Callback exceptions propagate.
+    // Iterative depth-first preorder. Child order is stable and shared nodes are visited once.
     template <typename Visitor>
     [[nodiscard]] AstTraversalResult walk_preorder(AstNodeId root, Visitor&& visitor) const {
         if (!owns(root)) {
@@ -167,18 +143,17 @@ public:
         const auto* root_header = headers_[root_index];
         if (root_header == nullptr || !root_header->is_well_formed() ||
             root_header->id != root) {
-            return {AstTraversalError::InvalidRoot, root, 0};
+            return {AstTraversalError::MalformedNodeHeader, root, 0};
         }
 
         state[root_index] = 1;
-        visitor(*root_header);
+        std::invoke(visitor, static_cast<const AstNodeHeader&>(*root_header));
         std::size_t visited = 1;
         stack.emplace_back(root_index, 0);
 
         while (!stack.empty()) {
             auto& [node_index, child_index] = stack.back();
             const auto& node_children = children_[node_index];
-
             if (child_index == node_children.size()) {
                 state[node_index] = 2;
                 stack.pop_back();
@@ -201,11 +176,11 @@ public:
             const auto* child_header = headers_[child_local];
             if (child_header == nullptr || !child_header->is_well_formed() ||
                 child_header->id != child) {
-                return {AstTraversalError::InvalidChildReference, child, visited};
+                return {AstTraversalError::MalformedNodeHeader, child, visited};
             }
 
             state[child_local] = 1;
-            visitor(*child_header);
+            std::invoke(visitor, static_cast<const AstNodeHeader&>(*child_header));
             ++visited;
             stack.emplace_back(child_local, 0);
         }
@@ -213,25 +188,28 @@ public:
         return {AstTraversalError::None, {}, visited};
     }
 
-    // Checks registry/header consistency, child references and graph acyclicity.
-    // Shared children are allowed; language-specific parent/arity rules are deferred.
+    // Verifies every registered node and every edge, including disconnected components.
+    // Shared children are allowed; cycles and stale/foreign references are rejected.
     [[nodiscard]] AstVerificationResult verify_structure() const {
+        if (headers_.empty() || children_.size() != headers_.size()) {
+            return {AstVerificationError::MalformedNodeHeader, {}};
+        }
+
         std::vector<unsigned char> state(headers_.size(), 0);
         using Frame = std::pair<std::size_t, std::size_t>;
 
         for (std::size_t root = 1; root < headers_.size(); ++root) {
-            if (headers_[root] == nullptr) {
+            const auto* root_header = headers_[root];
+            if (root_header == nullptr) {
                 continue;
+            }
+            if (!root_header->is_well_formed() ||
+                root_header->id.context_value() != context_identity_ ||
+                root_header->id.local_value() != root) {
+                return {AstVerificationError::MalformedNodeHeader, root_header->id};
             }
             if (state[root] == 2) {
                 continue;
-            }
-
-            const auto& root_header = *headers_[root];
-            if (!root_header.is_well_formed() ||
-                root_header.id.context_value() != context_identity_ ||
-                root_header.id.local_value() != root) {
-                return {AstVerificationError::MalformedNodeHeader, root_header.id};
             }
 
             std::vector<Frame> stack;
@@ -241,7 +219,6 @@ public:
             while (!stack.empty()) {
                 auto& [node_index, child_index] = stack.back();
                 const auto& node_children = children_[node_index];
-
                 if (child_index == node_children.size()) {
                     state[node_index] = 2;
                     stack.pop_back();
@@ -275,75 +252,16 @@ public:
         return {};
     }
 
-
-    // Visits each reachable node once in deterministic pre-order. Shared children
-    // are visited at their first encounter; cycles and invalid references fail.
-    // Visitor exceptions propagate to the caller.
-    template <typename Visitor>
-    [[nodiscard]] AstTraversalResult walk_preorder(AstNodeId root, Visitor&& visitor) const {
-        if (!owns(root)) {
-            return {AstTraversalError::InvalidRoot, root};
-        }
-
-        using Frame = std::pair<std::size_t, std::size_t>;
-        std::vector<unsigned char> state(headers_.size(), 0);
-        std::vector<Frame> stack;
-
-        const auto root_index = static_cast<std::size_t>(root.local_value());
-        const auto* root_header = headers_[root_index];
-        if (root_header == nullptr || !root_header->is_well_formed() ||
-            root_header->id != root) {
-            return {AstTraversalError::MalformedNodeHeader, root};
-        }
-
-        state[root_index] = 1;
-        std::invoke(visitor, static_cast<const AstNodeHeader&>(*root_header));
-        stack.emplace_back(root_index, 0);
-
-        while (!stack.empty()) {
-            auto& [node_index, child_index] = stack.back();
-            const auto& node_children = children_[node_index];
-            if (child_index == node_children.size()) {
-                state[node_index] = 2;
-                stack.pop_back();
-                continue;
-            }
-
-            const auto child = node_children[child_index++];
-            if (!owns(child)) {
-                return {AstTraversalError::InvalidChildReference, child};
-            }
-
-            const auto child_index_value = static_cast<std::size_t>(child.local_value());
-            if (state[child_index_value] == 1) {
-                return {AstTraversalError::ChildCycle, child};
-            }
-            if (state[child_index_value] == 2) {
-                continue;
-            }
-
-            const auto* child_header = headers_[child_index_value];
-            if (child_header == nullptr || !child_header->is_well_formed() ||
-                child_header->id != child) {
-                return {AstTraversalError::MalformedNodeHeader, child};
-            }
-
-            state[child_index_value] = 1;
-            std::invoke(visitor, static_cast<const AstNodeHeader&>(*child_header));
-            stack.emplace_back(child_index_value, 0);
-        }
-
-        return {};
-    }
-
+    // Reset starts a fresh identity epoch. Old IDs cannot resolve to new nodes.
     void reset() {
         const auto new_context_identity = allocate_ast_context_identity();
+        std::vector<AstNodeHeader*> new_headers(1, nullptr);
+        std::vector<std::vector<AstNodeId>> new_children(1);
+
         arena_.reset();
+        headers_.swap(new_headers);
+        children_.swap(new_children);
         context_identity_ = new_context_identity;
-        headers_.clear();
-        headers_.push_back(nullptr);
-        children_.clear();
-        children_.emplace_back();
         next_id_ = 1;
     }
 
