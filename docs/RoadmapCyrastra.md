@@ -736,3 +736,8 @@ Created `docs/Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md`. It consol
 ### Gate A owner decision consolidation — 2026-12-22
 
 Created `docs/Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md` as a compact review aid over the canonical GA-01…GA-16 register. It distinguishes project-policy decisions that can be explicitly selected, decisions requiring precise grammar/semantic contracts, and GA-05 as a hard source-type/ABI blocker. It groups coupled decisions and defines the owner decision-recording protocol. No decisions were approved and Gate A remains Open. Conforming frontend implementation remains blocked pending exact grammar, source types/ABI, call/return semantics, diagnostics and Gate B closure.
+
+
+### GA-05 scalar type and Windows ABI investigation — 2026-12-22
+
+Created `docs/Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The master archive lists Int64 and proposes Int = Int64, but CYR-DOC-0025 remains Unverified and the evidence is not Accepted. Int64 is the strongest minimal candidate for owner review, not an approved source type. The investigation separates source identity, IR type, layout and ABI classification; records Gate B TYPE/ABI dependencies; and distinguishes existing hand-authored LLVM IR → COFF tests from compiler conformance. GA-05 remains Open; no scalar type or mapping was approved.
