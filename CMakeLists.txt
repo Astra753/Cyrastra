@@ -19,7 +19,12 @@ function(cyrastra_enable_warnings target)
     endif()
 endfunction()
 
-add_library(cyrastra_support STATIC src/support/version.cpp)
+add_library(cyrastra_support STATIC
+    src/support/version.cpp
+    src/source/source_file.cpp
+    src/source/source_manager.cpp
+    src/diagnostics/diagnostic_engine.cpp
+)
 target_include_directories(cyrastra_support PUBLIC
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
 )
@@ -55,7 +60,11 @@ if(CYRASTRA_BUILD_TESTS)
     )
     FetchContent_MakeAvailable(googletest)
 
-    add_executable(cyrastra_unit_tests tests/unit/version_test.cpp)
+    add_executable(cyrastra_unit_tests
+        tests/unit/version_test.cpp
+        tests/unit/source_manager_test.cpp
+        tests/unit/diagnostic_engine_test.cpp
+    )
     target_link_libraries(cyrastra_unit_tests PRIVATE cyrastra_support GTest::gtest_main)
     target_compile_features(cyrastra_unit_tests PRIVATE cxx_std_20)
     cyrastra_enable_warnings(cyrastra_unit_tests)
