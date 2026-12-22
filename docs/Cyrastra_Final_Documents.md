@@ -1940,3 +1940,15 @@ v1.2 — 2026-12-15: выполнен Architecture Consistency & Completion Audi
 - **Not Implemented / Implementation unverified** — реализация не подтверждена.
 
 Нельзя повышать статус спецификации до Accepted только потому, что она включена в этот архив.
+
+
+## P1-01 bounded Int64 / Windows x64 decision proposals — 2026-12-22
+
+The following new supporting proposals are Draft / Proposed and do not replace the historical source authorities or close Gate A/Gate B:
+
+- `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md` — source evidence and candidate analysis.
+- `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md` — candidate source-level Int64 contract.
+- `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md` — conditional logical IR type profile.
+- `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md` — conditional versioned Windows x64 physical ABI profile and Smart Passing integration alternatives.
+
+The original CYR-DOC-0025 and original v0.1 editions of the newer IR/ABI receiver specifications remain Unverified or Owner-Declared Lost as stated in the Source Verification Matrix. The proposals do not authorize a parser, type checker, IR type registry, ABI classifier, Smart Passing package API, LLVM lowering, or end-to-end compiler implementation.
