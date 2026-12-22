@@ -207,6 +207,7 @@ These records were added after identifying complete Draft / Proposed sections 16
 | [P1-01 Frontend-to-IR Implementation Contract Proposal](Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md) | Implementation-boundary proposal | Draft / Proposed | Not implemented |
 | [P1-01 Pre-Gate Engineering Scaffolding Readiness Audit](Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md) | Repository/readiness audit | Draft / Proposed | Not implemented |
 | [P1-01 Owner Decision Packet](Cyrastra_P1_01_Owner_Decision_Packet_2026-12-22.md) | Gate A/Gate B owner decision consolidation | Draft / Proposed | Not implemented |
+| [Gate B P1-01 Decision-ID Scope and Readiness Audit](Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md) | P1-01 scope audit across IR/CFG/TYPE/ABI/PLACE/SP/LOWER decision IDs | Draft / Proposed | Not implemented |
 
 Эти supporting artifacts не являются новыми canonical CYR-DOC specifications и не меняют статусы исходных authority documents, Gate A или Gate B.
 
