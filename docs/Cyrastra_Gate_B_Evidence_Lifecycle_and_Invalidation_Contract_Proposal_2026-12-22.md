@@ -314,3 +314,8 @@ No option is selected by this proposal.
 The [Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) clarifies that this proposal must not be interpreted as a single global semantic evidence authority or a replacement pass manager. CYR-DOC-0086 owns compilation snapshot/session identity; CYR-DOC-0085 owns frontend stage/fact lifecycle; CYR-DOC-0083 and other semantic specifications own the facts themselves; CYR-DOC-0088 owns the frontend-to-IR handoff; CYR-DOC-0092 owns the post-IR analysis/pass-manager lifecycle. The session layer coordinates compatibility but does not replace domain invalidation.
 
 The audit also distinguishes normative authority inputs, semantic fact/analysis results and validation verdicts. The generic EvidenceRecord model in this proposal is therefore only conceptual; category-specific result schemas may be required. The proposed preservation certificate is not an existing CYR-DOC-0092 contract and must be reconciled with OPT-010/013 before adoption. No API, schema or authority choice is approved by this addition.
+
+
+## 18. VLU closure refinement — 2026-12-22
+
+The [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) separates four layers that must not be collapsed into one evidence record: frontend artifacts, producer-owned semantic facts, the VLU acceptance verdict and the read-only lowering capability. It also requires canonical snapshot identity from CYR-DOC-0086, transitive dependency closure, module-context validation, safe lifetime and atomic acceptance. This proposal remains a conceptual lifecycle model; no schema or VLU API is approved.
