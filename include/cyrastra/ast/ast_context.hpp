@@ -8,12 +8,29 @@
 #include <limits>
 #include <span>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 namespace cyrastra::ast {
 
+enum class AstVerificationError {
+    None,
+    MalformedNodeHeader,
+    InvalidChildReference,
+    ChildCycle
+};
+
+struct AstVerificationResult final {
+    AstVerificationError error{AstVerificationError::None};
+    AstNodeId node{};
+
+    [[nodiscard]] constexpr bool is_valid() const noexcept {
+        return error == AstVerificationError::None;
+    }
+};
+
 // Owns AST-lifetime storage, context-qualified IDs and ordered child edges.
-// Edge policy beyond context membership and insertion order is intentionally deferred.
+// This is a generic acyclic graph substrate, not yet a language-specific tree schema.
 class AstContext final {
 public:
     explicit AstContext(std::size_t initial_arena_size = 4096)
@@ -89,6 +106,68 @@ public:
         }
         const auto& list = children_[parent.local_value()];
         return {list.data(), list.size()};
+    }
+
+    // Checks registry/header consistency, child references and graph acyclicity.
+    // Shared children are allowed; language-specific parent/arity rules are deferred.
+    [[nodiscard]] AstVerificationResult verify_structure() const {
+        std::vector<unsigned char> state(headers_.size(), 0);
+        using Frame = std::pair<std::size_t, std::size_t>;
+
+        for (std::size_t root = 1; root < headers_.size(); ++root) {
+            if (headers_[root] == nullptr) {
+                continue;
+            }
+            if (state[root] == 2) {
+                continue;
+            }
+
+            const auto& root_header = *headers_[root];
+            if (!root_header.is_well_formed() ||
+                root_header.id.context_value() != context_identity_ ||
+                root_header.id.local_value() != root) {
+                return {AstVerificationError::MalformedNodeHeader, root_header.id};
+            }
+
+            std::vector<Frame> stack;
+            state[root] = 1;
+            stack.emplace_back(root, 0);
+
+            while (!stack.empty()) {
+                auto& [node_index, child_index] = stack.back();
+                const auto& node_children = children_[node_index];
+
+                if (child_index == node_children.size()) {
+                    state[node_index] = 2;
+                    stack.pop_back();
+                    continue;
+                }
+
+                const auto child = node_children[child_index++];
+                if (!owns(child)) {
+                    return {AstVerificationError::InvalidChildReference, child};
+                }
+
+                const auto child_local = static_cast<std::size_t>(child.local_value());
+                if (state[child_local] == 1) {
+                    return {AstVerificationError::ChildCycle, child};
+                }
+                if (state[child_local] == 2) {
+                    continue;
+                }
+
+                const auto* child_header = headers_[child_local];
+                if (child_header == nullptr || !child_header->is_well_formed() ||
+                    child_header->id != child) {
+                    return {AstVerificationError::MalformedNodeHeader, child};
+                }
+
+                state[child_local] = 1;
+                stack.emplace_back(child_local, 0);
+            }
+        }
+
+        return {};
     }
 
     void reset() noexcept {
