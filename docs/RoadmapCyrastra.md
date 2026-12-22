@@ -707,3 +707,8 @@ Added `docs/Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.
 ### Concrete syntax evidence refinement — 2026-12-22
 
 A targeted review of the surviving master archive §24.2 found the generic function example `function identity<T>(value: T) returns T { return value }`. This is partial Draft / Proposed evidence for function declarations, parenthesized parameters, `name: Type`, `returns Type`, braces and `return value`. It is not a verified non-generic grammar production; removing generic parameters is an owner-reviewed adaptation. No complete direct-call expression example/production was found, so `callee(argument)` remains a candidate only. Visibility defaults, declaration ordering, forward references, separators and statement termination remain open. The evidence sheet and bounded source proposal now record these distinctions; Gate A remains Open.
+
+
+### Direct-call grammar reconciliation — 2026-12-22
+
+The bounded source contract now includes a direct-call syntax options analysis (§16). The archive has no suitable ordinary call example or complete call production; `callee(args)` is recommended only as a candidate by analogy with parameter-list syntax. The proposal separates callee form, argument grammar/domain, arity/type checking, name resolution, forward references, recursion, evaluation order and call effects. CYR-DOC-0084/0088 provide semantic and lowering constraints, not surface grammar. No owner decision is closed and parser implementation remains unauthorized.
