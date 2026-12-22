@@ -50,3 +50,16 @@ TEST(NameTableTest, InvalidOrUnknownIdsReturnEmptySpelling) {
     EXPECT_TRUE(names.spelling(cyrastra::names::NameId{}).empty());
     EXPECT_TRUE(names.spelling(cyrastra::names::NameId::from_raw(100)).empty());
 }
+
+TEST(NameTableTest, RejectsIdentifiersIssuedByAnotherTable) {
+    cyrastra::names::NameTable first;
+    cyrastra::names::NameTable second;
+
+    const auto first_id = first.intern("alpha");
+    const auto second_id = second.intern("beta");
+
+    EXPECT_EQ(first_id.local_value(), second_id.local_value());
+    EXPECT_NE(first_id, second_id);
+    EXPECT_EQ(first.spelling(second_id), "");
+    EXPECT_EQ(second.spelling(first_id), "");
+}
