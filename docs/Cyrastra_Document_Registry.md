@@ -278,3 +278,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) | Gate A source type identity/value/ownership evidence audit | Audit / Proposed; no owner decision | Separates source Type identity, representation, alias policy, parameter/result transfer, address observability and ownership/Drop; no type approved. |
+
+
+| [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) | Gate A/Gate B option comparison for the bounded P1-01 source type profile | Engineering comparison / Proposed; no owner decision | Compares narrow by-value Int64, Int64 with Place/ownership facts, and deferral with P1-01 re-scope; recommendation is not a decision. |
