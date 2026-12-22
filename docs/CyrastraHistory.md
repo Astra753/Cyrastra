@@ -400,3 +400,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Создан [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md). Документ сводит candidate EBNF, минимальный lexical-decision inventory, semantic constraints, diagnostics/recovery requirements и traceability к Gate A/Gate B. Для direct-call syntax и statement terminator оставлены явные OPEN productions: архив не подтверждает их конкретную форму. Включены открытые решения по encoding/BOM/newlines/byte coordinates, identifiers/keywords/trivia, source types, declaration order/recursion, effects, diagnostics и ABI transfer.
 
 Документ имеет статус Draft / Proposed и не является нормативной грамматикой. Path B не выбран, исторические источники не заменены, GA-05 остаётся Open / blocking, Gate A/B остаются Open. Source fixtures и Lexer/Parser implementation по-прежнему заблокированы до owner approval. Compiler progress остаётся 1/10 (10%).
+
+
+## P1-01 Gate A owner decision sheet — 22 декабря 2026
+
+Создан [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md). Он сводит варианты решений по authority path, GA-01…GA-16, лексической политике и зависимостям Gate B; отдельно показывает инженерные рекомендации и последствия для grammar/AST/diagnostics/IR. Это вспомогательный документ, а не второй реестр решений: единственным canonical Gate A decision register остаётся Gate A Source Subset Owner Decision Proposal.
+
+Ни один вариант не выбран, owner decisions не записаны. Path A/Path B остаётся unselected, GA-05 — Open / blocking, Gate A/B — Open. Lexer/Parser и source-to-IR implementation не разрешены; compiler progress остаётся 1/10 (10%).
