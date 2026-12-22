@@ -400,3 +400,10 @@ All decisions below remain Open.
 ## 22. P1-01 evidence pipeline reconciliation — 2026-12-22
 
 The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) maps the P1-01 candidate evidence lifecycle to this specification's frontend stage/fact ownership. Frontend semantic facts and their invalidation remain in the frontend domain; CYR-DOC-0086 owns snapshot/session identity, CYR-DOC-0088 owns the lowering handoff and CYR-DOC-0092 owns the post-IR analysis/pass-manager lifecycle. This is a cross-link only; FRONT-001…025 remain Open and this v0.2 edition remains Draft / Proposed.
+
+
+## 23. P1-01 semantic fact producer matrix — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) operationalizes §9 as an audit checklist: every downstream fact needs a semantic authority, identifiable producer, subject/scope, snapshot/revision, prerequisites, validity/invalidation contract, representation/query interface and failure/unknown state.
+
+The matrix distinguishes semantic authority from producer and from this specification's lifecycle-coordination role. It identifies incomplete producer interfaces for binding, typing, call graph, CFG/effects, Place/ownership and provenance. FRONT-001…025 remain Open; this v0.2 edition remains Draft / Proposed and does not claim a frontend pass manager or producer implementation exists.
