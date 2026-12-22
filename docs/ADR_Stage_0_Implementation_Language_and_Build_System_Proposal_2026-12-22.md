@@ -1,15 +1,15 @@
 # ADR Proposal — Stage 0 Implementation Language and Build System — 2026-12-22
 
-**Status:** Draft / Proposed — owner decision required  
+**Status:** Accepted by owner on 2026-12-22; implementation in progress  
 **Decision scope:** Stage 0 bootstrap compiler implementation language and build/test infrastructure  
 **Related authority:** CYR-DOC-0105 v0.2 (SH-001, SH-004, SH-005, SH-011), P1-01 Pre-Gate Engineering Scaffolding Readiness Audit  
 **Branch:** `develop`
 
 ## 1. Decision summary
 
-**Recommendation for owner review: C++20 + CMake + LLVM C++ API + CTest/GoogleTest.**
+**Approved Stage 0 stack: C++20 + CMake + LLVM C++ API + CTest/GoogleTest.**
 
-This is a recommendation, not an accepted decision. The repository has no compiler implementation/build system today, and the available project records explicitly leave the Stage 0 language and toolchain Open (CYR-DOC-0105 §13; SH-001 and SH-004). No production source tree or root build files should be committed until the owner approves or changes this proposal.
+The owner explicitly approved the complete E0 recommendation on 2026-12-22. E1 implementation is now authorized. The repository had no compiler implementation/build system before E1; implementation status must be reported only after CI evidence.
 
 The recommendation is based primarily on the first backend being LLVM and the project needing a practical Windows x86-64 bootstrap compiler. It is not based on a claim that C++ is inherently faster, safer or better than Rust for compiler implementation.
 
@@ -78,7 +78,7 @@ Other languages remain possible, but they would need a demonstrated LLVM integra
 
 | Concern | Recommendation | Qualification |
 |---|---|---|
-| Stage 0 implementation language | C++20 | Owner approval required |
+| Stage 0 implementation language | C++20 | Approved by owner |
 | Primary build system | CMake | One primary generator/build description; no parallel build systems |
 | Build backend | Ninja for CI/developer builds where available | Generator choice should remain configurable |
 | LLVM integration | LLVM C++ libraries/API behind a narrow backend adapter | Pin exact LLVM release and components separately |
@@ -192,18 +192,18 @@ Do not claim Linux host support from source portability alone. It requires a rea
   5. compiler-generated source-to-object end-to-end tests only when the full path exists.
 - Do not treat the current hand-authored LLVM IR fixtures as compiler tests.
 
-The exact test framework is still owner-selectable. A tiny custom harness could reduce dependencies, but GoogleTest is recommended for discoverability, assertions, fixtures and long-term maintenance.
+GoogleTest v1.15.2 is pinned to the official release archive SHA-256 `7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926`.
 
 ## 9. E0 approval checklist
 
 Owner approval is required for:
 
-- [ ] C++20 as Stage 0 host implementation language.
-- [ ] CMake as the single primary build system.
-- [ ] LLVM C++ API/library integration behind a backend adapter.
-- [ ] CTest + GoogleTest as the test stack.
-- [ ] Windows x86-64 as the first verified host CI baseline, with portable architecture and later Linux validation.
-- [ ] Dependency pinning/provenance policy described above.
+- [x] C++20 as Stage 0 host implementation language.
+- [x] CMake as the single primary build system.
+- [x] LLVM C++ API/library integration behind a backend adapter.
+- [x] CTest + GoogleTest as the test stack.
+- [x] Windows x86-64 as the first verified host CI baseline, with portable architecture and later Linux validation.
+- [x] Dependency pinning/provenance policy described above.
 
 The owner may approve the recommendation as a whole or change individual items. No box is considered approved by silence or by this document's creation.
 
@@ -218,13 +218,17 @@ The owner may approve the recommendation as a whole or change individual items. 
 
 ## 11. Status and non-claims
 
-- Draft / Proposed; owner approval is required.
-- SH-001, SH-004 and SH-005 remain Open until explicitly approved and reflected in the canonical self-hosting decision register.
+- Accepted by owner on 2026-12-22; E1 implementation is in progress.
+- SH-001 accepted: C++20 Stage 0 implementation language.
+- SH-004 accepted: in-process LLVM C++ API behind the backend adapter; exact LLVM release/library integration is validated separately by CI.
+- SH-005 accepted for the initial E1 host baseline only: Windows x86-64 CI; the complete supported host matrix remains open.
+- SH-011 remains Open: this ADR's dependency pinning does not by itself settle the complete bootstrap trust root.
 - Gate A and Gate B remain Open.
-- No C++ source, CMake build, GoogleTest integration, LLVM C++ library link, compiler executable or source-to-object path is claimed to exist.
+- E1 source/build/test skeleton is authorized; implementation claims are limited to files and successful CI evidence actually present.
 - Existing LLVM 23.1.7 Windows archive and COFF workflow prove command-line toolchain artifact/provenance/COFF checks, not LLVM C++ API link compatibility.
 - The prior C++17/CMake/nlohmann_json experiment belonged to a separate project branch and is not treated as an explicit Cyrastra host-language decision.
 
 ## 12. Changelog
 
-- **2026-12-22:** Initial E0 recommendation. Compares C++20, Rust and C; recommends C++20/CMake/LLVM C++ API/CTest/GoogleTest for owner review; separates host and target, specifies backend boundary, artifact layout, dependency policy and approval checklist.
+- **2026-12-22:** Initial E0 recommendation comparing C++20, Rust and C.
+- **2026-12-22:** Owner approved C++20/CMake/LLVM C++ API/CTest/GoogleTest and the initial Windows x86-64 host CI baseline; E1 authorized.
