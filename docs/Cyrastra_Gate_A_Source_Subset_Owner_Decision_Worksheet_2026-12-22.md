@@ -12,7 +12,7 @@ This file is a compact review checklist for the existing Gate A decision proposa
 
 Use the **Owner Decision Proposal** as the canonical register for GA-01…GA-16. Use the **Evidence Sheet** for the source-backed grammar/type findings. This checklist maps the required review topics to those canonical records and identifies the closure evidence needed before implementation.
 
-All recommendations remain Draft / Proposed. No source grammar or type semantics are accepted by this checklist.
+This worksheet's recommendations remain Draft / Proposed. It does not approve source grammar or detailed type semantics. The later owner decision accepts the ICP-1 Option A profile direction only; see §12.
 
 ## 2. Review checklist
 
@@ -146,3 +146,9 @@ The archive materially improves traceability but does not close Gate A. The next
 ## 6. Consolidated owner review packet — 2026-12-22
 
 For a compact decision sequence and per-item recommended disposition, see `Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md`. This remains a review aid, not a second canonical register. Record all final dispositions, owner/date, evidence and linked normative clauses in the canonical Owner Decision Proposal only. No GA status changes are implied.
+
+
+
+## 12. ICP-1 reconciliation — 2026-12-22
+
+This worksheet predates the owner decision. The ICP-1 Option A profile direction is Accepted; this does not approve the worksheet's candidate syntax, lexical policy, detailed GA-05 Type contract or any other GA item. AUTH-01 Path A/Path B remains unselected. Historical source authorities remain Unverified. Gate A/Gate B and conforming frontend implementation remain blocked pending their documented closure conditions.
