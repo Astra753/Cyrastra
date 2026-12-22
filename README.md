@@ -74,6 +74,7 @@ Stage 0 CI #116 passed: https://github.com/Astra753/Cyrastra/actions/runs/510573
 ## Documentation
 
 - [Compiler Progress Dashboard](docs/Cyrastra_Compiler_Progress.md)
+- [Gate A Source Grammar and Semantic Authority Audit](docs/Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md) — why the first Lexer/Parser implementation remains blocked and what must be approved first.
 - [Project Philosophy and Positioning](docs/Cyrastra_Philosophy_and_Positioning.md)
 - [Short Language Overview](docs/Cyrastra_Language_Overview.md)
 - [End-to-End Project Audit](docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md)
