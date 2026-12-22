@@ -266,3 +266,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [P1-01 Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) | P1-01 semantic fact producer and authority audit | Audit / Proposed; no owner decision | Maps VLU-required fact families to authority, producer responsibility, identity, prerequisites, validity and closure status; no producer implementation is claimed. |
+
+
+| [P1-01 Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) | P1-01 semantic applicability and exclusion-proof audit | Audit / Proposed; no owner decision | Defines mandatory fact families and proof requirements before Place/ownership/effect/cleanup facts may be excluded; no proof producer or implementation is claimed. |
