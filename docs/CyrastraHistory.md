@@ -559,3 +559,8 @@ Option B отложен для последующих профилей, если
 ## 35. AUTH-01 foundational/grammar/type evidence — 2026-12-22
 
 Archive §§1–13 are broad synopsis material for CYR-DOC-0001, not an authenticated full v1.0. CYR-DOC-0002's §14 row points to a “user-edited edition” as source, but the referenced artifact is not identified in the archive; §27 is a later Draft/Proposed grammar resolution pass (v0.7 addition), not recovered original text. CYR-DOC-0025's §30 is a later Draft/Proposed Type Semantics resolution pass (v0.8 addition), not authenticated v0.1; its IntN/UIntN proposals do not supersede ICP-1. CYR-DOC-0072's §27 is later Draft/Proposed, not complete EBNF. Legacy ID 58326 is duplicated between CYR-DOC-0012 and CYR-DOC-0072; canonical IDs remain distinct. All four remain Unverified. Next recovery lead: the user-edited CYR-DOC-0002 edition. See traceability audit §11.
+
+
+## AUTH-01 prior-conversation source recovery check — 2026-12-22
+
+Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited edition” referenced by archive §14. No filename, location, version, excerpt or provenance record was found. Earlier P0-01B discussion had already separated consolidated grammar content from an authenticated standalone original. General historical DOCX unavailability is not treated as an owner declaration of loss for this specific record. Keep CYR-DOC-0002 Unverified. No Path B or implementation gate decision is inferred.
