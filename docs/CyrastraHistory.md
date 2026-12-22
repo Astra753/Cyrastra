@@ -598,3 +598,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## 13. Gate A / Gate B dependency crosswalk — 22 декабря 2026
 
 В Gate A Owner Decision Consolidation Packet добавлен §17 с привязкой GA-06/07/08/09/13 к Gate B decision IDs и обязательствам IR, TYPE, ABI, CFG, PLACE и SP. Отдельного Gate B ID для recursion в проверенном dependency register не найдено; recursion остаётся Gate A call-graph policy с downstream IR/effect/termination последствиями. SP-031, ABI и Smart Passing решения не закрыты. Это crosswalk, а не закрытие Gate B.
+
+
+## Gate B readiness review for Gate A options — 22 декабря 2026
+
+Проведена проверка Gate B по каждому варианту GA-06/07/08/09/13 с просмотром decision tables CYR-DOC-0089/0091/0094/0095/0083/0074 v0.2 и действующих readiness/reconciliation audits. Вывод: тематическое покрытие в Draft/Proposed документах есть, но ни один вариант не готов к реализации или закрытию Gate B. GA-06/07/09/13 имеют частичное и зависящее от выбора покрытие; отдельного Gate B decision ID для recursion не найдено. Разделены owner-level ограничения профиля и технические/normative контракты с обязательными verifier/evidence/conformance требованиями. Создан `Cyrastra_Gate_B_Readiness_GA06_GA07_GA08_GA09_GA13_Options_Audit_2026-12-22.md`; в Gate A packet добавлен §18. Ни один owner option не выбран, Gate A/B открыты, реализация не разрешена, прогресс остаётся 1/10 (10%).
