@@ -435,3 +435,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Добавлен [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md). Документ конкретизирует candidate-модель typed evidence handles, producer authority, explicit outcome states, immutable compilation snapshots, dependency graph, VLU acceptance, IR evidence preservation, mutation classes и invalidation/preservation certificates.
 
 Это Draft / Proposed, не утверждённый API. Не выбраны producer PlaceNonApplicability, schema, VLU lifecycle или pass-manager protocol. GA-05 остаётся blocking, Gate A/B открыты, прогресс остаётся 1/10 (10%).
+
+
+## Gate B evidence pipeline authority reconciliation — 22 декабря 2026
+
+Проведена сверка evidence lifecycle proposal с CYR-DOC-0083/0085/0086/0088/0092. Зафиксировано разделение ответственности: 0086 — snapshot/session identity; 0085 — frontend stage/fact lifecycle; 0083 и семантические спецификации — авторитетные semantic facts; 0088 — frontend-to-IR handoff; 0092 — post-IR analysis preservation/invalidation. Evidence ledger не должен становиться общей semantic authority или заменой pass manager.
+
+Также уточнено, что v0.2 документы 0085/0086/0092 — новые Draft / Proposed редакции после owner-declared loss v0.1, а не восстановленные оригиналы. Решения не закрыты, реализация не начата, прогресс остаётся 1/10 (10%).
