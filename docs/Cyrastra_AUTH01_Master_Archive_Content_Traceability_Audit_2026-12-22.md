@@ -141,3 +141,24 @@ A complete heading inventory of the 1,985-line `Cyrastra_Final_Documents.md` sna
 ### 9.3 Search boundary and conclusion
 
 The pass covered the full visible heading inventory and registry of the consolidated Markdown archive, not every historical DOCX/WritingBlock byte or external backup. It therefore supports the bounded conclusion that no dedicated full source section for 0003 or 0026 is present in this archive snapshot; it does not prove permanent loss. No normative rules are inferred from absence. AUTH-01 remains Open; Path B remains unselected; no implementation gate is closed.
+
+
+## 10. Clause-level provenance assessment — 2026-12-22
+
+A targeted exact-identifier/title search of the full archive found the historical IDs 59317 and 81537 and the exact titles of CYR-DOC-0003 and CYR-DOC-0026 only in §14's registry rows. The strings `CYR-DOC-0003` and `CYR-DOC-0026` do not occur in the archive body. This means the archive itself does not provide an explicit clause-to-source-ID citation chain for either historical authority.
+
+| Evidence area | Material actually present | What can be attributed | What cannot be attributed |
+| --- | --- | --- | --- |
+| CYR-DOC-0003 / semantic analysis | §14 registry row; §36 frontend pass model and gaps; §§32/34 ownership/borrow-checking proposals; §39 summarized records 84–88 | The archive author associates the registry record with type checking/inference, trait resolution, ownership checking and semantic validation. Later materials address overlapping topics. | No clause-level evidence that any particular rule in §§32/34/36 or records 84–88 was copied from or approved by the historical 59317 source. |
+| CYR-DOC-0026 / control flow | §14 registry row; §36 evaluation order, divergence, suspension and CFG; §38 lifecycle gaps; §41 runtime startup/shutdown | The archive author associates the registry record with evaluation order, scopes, branches, loops, return, defer, panic, async/await, closures and CFG. Later material covers selected adjacent concerns. | No clause-level evidence that §§36/38/41 preserve the historical 81537 source text or its exact decisions. |
+
+### 10.1 Provenance classification
+
+- **Direct identity evidence:** only the §14 registry title/ID/summary rows.
+- **Topical correspondence:** later sections address topics overlapping the registry summaries. This establishes subject-matter relevance, not source derivation.
+- **Explicit source lineage:** not found. No original author/date/version metadata, source-file checksum, verbatim excerpt mapping, revision history or per-clause citation chain is present in the inspected archive material for these two records.
+- **Normative status:** §32 and §34 are explicitly Draft/Proposed and contain Open decisions. §36 and §38 are explicitly Draft/Proposed audits. §41 is Draft/Proposed. None can be promoted to historical normative authority by topical similarity.
+
+### 10.2 Consequence for recovery and specification work
+
+Do not label any clause in §§32/34/36/38/41 as “recovered from CYR-DOC-0003/0026” without a source artifact or reliable provenance record. These sections may be used as candidate material for a future owner-authorized reconciliation, but they must retain their current proposal/audit status and be independently reviewed against ICP-1. The next recovery step is to seek original exports or metadata from the owner/external backups; absent that, Path B still requires explicit owner authorization. No source rule, clause, or implementation gate is changed by this assessment.
