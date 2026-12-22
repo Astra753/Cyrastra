@@ -289,3 +289,8 @@ Created `docs/Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md`
 ### GA-05 scalar type investigation — 2026-12-22
 
 Created `docs/Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. Archive §3 lists Int64 and describes Int = Int64; §30.2 proposes fixed-width ranges and aliases, but both are overview/Draft material. CYR-DOC-0025 remains Unverified. Int64 is the strongest single-type candidate for owner review only; no source type is approved. Keep source type identity, Cyrastra IR type, layout, and Windows x64 ABI classification separate. Existing hand-authored LLVM IR → COFF fixtures do not establish source mapping or compiler ABI implementation. GA-05 remains Open.
+
+
+### GA-05 type/ABI dependency refinement — 2026-12-22
+
+Reviewed current repository editions CYR-DOC-0094/0095/0074 v0.2. They separate source type meaning (CYR-DOC-0025), source-to-IR mapping (CYR-DOC-0088), IR Type identity/layout (CYR-DOC-0094), target ABI classification (CYR-DOC-0095), and Smart Passing validation (CYR-DOC-0074). Original v0.1 editions of 0094/0095 are Lost — Owner Declared; v0.2 are new editions, not reconstructions. Relevant TYPE-003/005/006, ABI-001/002/003/004/005/007/008/010/015/016 and SP-008/010/013/014/020/021 remain Open. `Int64` is a candidate for owner review only; no type or source-to-IR mapping is approved. GA-05 remains Open.
