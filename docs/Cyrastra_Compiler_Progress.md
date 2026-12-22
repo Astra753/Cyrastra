@@ -173,3 +173,6 @@ The [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Revi
 
 
 The [Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) audits all upstream facts required by VLU and separates semantic authority, producer, representation owner, coordinator, validator and consumer. It identifies incomplete producer interfaces across binding, types, call graph, CFG/effects, Place/ownership, provenance and source-to-IR mapping. GA-05 remains blocking; no producer or VLU implementation is claimed; Gate A/B remain open; progress remains 1/10 (10%).
+
+
+The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) confirms that narrow syntax and one-return bodies do not eliminate semantic fact obligations. Place/ownership/borrow/Drop require actual facts or an approved typed profile proof; call effects/termination and module call graph remain mandatory. GA-05 remains blocking; no implementation is authorized; progress remains 1/10 (10%).
