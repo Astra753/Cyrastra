@@ -176,3 +176,6 @@ At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef37
 
 
 - AUTH-01 traceability audit now includes a second pass over master archive §§36 and 38 for CYR-DOC-0003 (Semantic Analysis) and CYR-DOC-0026 (Control Flow & Execution). These are later integration-audit evidence only, not recovered originals; both records remain Unverified.
+
+
+- **AUTH-01 archive-wide sweep:** full heading inventory and §14 registry review found no dedicated complete archive section for CYR-DOC-0003 or CYR-DOC-0026. Adjacent sections 32/34/36/38/39/41 are partial proposals, registry summaries or later integration/runtime material; §39 explicitly says frontend/IR records 84–88 were added from summaries and their full texts were not reconstructed. Both historical records remain Unverified. See [AUTH-01 Master Archive Content Traceability Audit](Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md), §9.
