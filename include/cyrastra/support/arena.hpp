@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <memory_resource>
+#include <stdexcept>
 #include <new>
 #include <type_traits>
 #include <utility>
@@ -10,6 +11,7 @@ namespace cyrastra::support {
 
 // Compilation-lifetime storage for objects that do not require individual destruction.
 // The current contract deliberately accepts only trivially destructible types.
+// Every pointer is invalidated by reset() or Arena destruction.
 class Arena final {
 public:
     explicit Arena(std::size_t initial_size = 4096)
@@ -29,6 +31,9 @@ public:
     }
 
     [[nodiscard]] void* allocate_bytes(std::size_t size, std::size_t alignment) {
+        if (alignment == 0 || (alignment & (alignment - 1)) != 0) {
+            throw std::invalid_argument("Arena allocation alignment must be a nonzero power of two");
+        }
         return resource_.allocate(size, alignment);
     }
 
