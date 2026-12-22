@@ -162,3 +162,45 @@ A targeted exact-identifier/title search of the full archive found the historica
 ### 10.2 Consequence for recovery and specification work
 
 Do not label any clause in §§32/34/36/38/41 as “recovered from CYR-DOC-0003/0026” without a source artifact or reliable provenance record. These sections may be used as candidate material for a future owner-authorized reconciliation, but they must retain their current proposal/audit status and be independently reviewed against ICP-1. The next recovery step is to seek original exports or metadata from the owner/external backups; absent that, Path B still requires explicit owner authorization. No source rule, clause, or implementation gate is changed by this assessment.
+
+
+## 11. Foundational, grammar and type authority provenance — 2026-12-22
+
+This pass reviewed archive §§1–15, §14's full registry, the v0.1/v0.2 changelog fragment in §17, and the full later resolution sections §§27 and 30 with their changelog entries.
+
+### 11.1 CYR-DOC-0001 — Technical Language Specification v1.0 (legacy 73184)
+
+- §§1–13 are a broad architecture/language synopsis: vision, compiler pipeline, types, syntax, ownership, traits, runtime, FFI, build, platforms, standard library, GUI and tooling.
+- §14 contains only the registry summary for the historical v1.0 document.
+- §17 records the consolidated archive's early v0.1/v0.2 editorial history, but does not identify a source artifact or map synopsis clauses to the original v1.0.
+
+**Finding:** foundational content survives as a summary, but no authenticated complete CYR-DOC-0001 v1.0 source or clause-level provenance is established. Keep Unverified.
+
+### 11.2 CYR-DOC-0002 — Lexer & Parser Specification v0.1 (legacy 84621)
+
+- §14 describes lexer, tokens, grammar, parser and AST, with the note: “Использовать пользовательскую редакцию как исходную.”
+- The note is a provenance lead, not the user-edited source itself. The inspected archive does not identify that edition by filename, date, revision, checksum or location.
+- §27 is a later Core Grammar Resolution Phase 1, explicitly Draft/Proposed and explicitly not a complete EBNF or final grammar. Its changelog §29 records it as a later v0.7 addition.
+
+**Finding:** a user-edition dependency is recorded but the referenced artifact is not identified or present in this archive. §27 is not proof of recovery of CYR-DOC-0002. Keep Unverified; next recovery lead is the owner's original user-edited lexer/parser edition and its history.
+
+### 11.3 CYR-DOC-0025 — Type Semantics Specification v0.1 (legacy 74629)
+
+- §14 provides a topic summary only.
+- §30 is a substantive Type Semantics Resolution Phase 1, explicitly Draft/Proposed. Its 14 TSR decisions include multiple Open items; it is a later resolution pass, not an authenticated original v0.1.
+- §31 records this material as a v0.8 addition. The changelog establishes later archive insertion, not derivation from legacy 74629.
+- §30's broad IntN/UIntN family and alias proposals must not be imported wholesale into the accepted ICP-1 initial compiler profile.
+
+**Finding:** useful later proposal material exists, but no source lineage or complete original is authenticated. Keep Unverified and preserve ICP-1's narrower accepted direction separately.
+
+### 11.4 CYR-DOC-0072 — Language Grammar Completion Specification v0.1 (legacy 58326)
+
+- §14 provides a registry summary; it describes a complete grammar model and lists unresolved await/spawn, block, generic and pattern issues.
+- §27 is a later Core Grammar Resolution Phase 1, explicitly Draft/Proposed and explicitly not a complete EBNF. Its GRR decisions remain proposals/open items. §29 records it as a v0.7 addition.
+- The legacy ID 58326 is also assigned to CYR-DOC-0012 (Security & Safety Specification) in the source registry. This is a confirmed legacy-ID collision in the archive registry, not a reason to merge the records or change either canonical ID. The registry already records duplicate legacy IDs as an issue.
+
+**Finding:** §27 is relevant later grammar work, not an authenticated v0.1 source. Keep Unverified; preserve canonical identity and track the legacy-ID collision independently.
+
+### 11.5 Cross-record provenance boundary
+
+The evidence classes differ: 0001 has broad synopsis content; 0002 has an unresolved pointer to a user-edited source edition; 0025 and 0072 have detailed later Draft/Proposed resolution passes. None of these establishes the original full text or clause-level derivation. No source status is promoted. The exact user-edited edition referenced by §14 row 2 is the highest-value recovery lead in this group. No grammar/type implementation gate is closed by this pass.
