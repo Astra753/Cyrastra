@@ -260,3 +260,8 @@ These are not selected by this audit.
 ## 13. Changelog
 
 - **2026-12-22:** Added compiler-owned evidence pipeline audit. Mapped evidence authorities and consumers, proposed snapshot-bound lifecycle and invalidation, separated phase responsibilities, and enumerated negative conformance families. No owner decision or implementation status changed.
+
+
+## 14. Evidence lifecycle follow-up — 2026-12-22
+
+The [Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) expands the audit into a candidate record shape, producer-authority table, dependency graph, explicit outcomes, snapshot lifecycle, mutation classes, preservation-certificate requirements, VLU acceptance conditions and IR/PPP/ABI handoffs. It is a non-normative follow-up, not an accepted API. The original audit findings and all open statuses remain unchanged.
