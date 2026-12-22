@@ -53,9 +53,16 @@ public:
         const auto id = AstNodeId::from_parts(context_identity_, next_id_);
         auto* header = arena_.create<AstNodeHeader>(AstNodeHeader{id, span});
         const auto required = static_cast<std::size_t>(next_id_) + 1;
-        if (headers_.size() < required) {
-            headers_.resize(required, nullptr);
-            children_.resize(required);
+        const auto previous_size = headers_.size();
+        try {
+            if (previous_size < required) {
+                headers_.resize(required, nullptr);
+                children_.resize(required);
+            }
+        } catch (...) {
+            headers_.resize(previous_size);
+            children_.resize(previous_size);
+            throw;
         }
         headers_[next_id_] = header;
 
@@ -170,8 +177,10 @@ public:
         return {};
     }
 
-    void reset() noexcept {
+    void reset() {
+        const auto new_context_identity = allocate_ast_context_identity();
         arena_.reset();
+        context_identity_ = new_context_identity;
         headers_.clear();
         headers_.push_back(nullptr);
         children_.clear();
@@ -181,7 +190,7 @@ public:
 
 private:
     support::Arena arena_;
-    const std::uint64_t context_identity_;
+    std::uint64_t context_identity_;
     std::vector<AstNodeHeader*> headers_{1, nullptr};
     std::vector<std::vector<AstNodeId>> children_{1};
     AstNodeId::value_type next_id_{1};
