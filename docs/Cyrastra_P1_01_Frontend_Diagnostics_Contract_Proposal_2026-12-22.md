@@ -206,3 +206,10 @@ No source fixture should be considered valid Cyrastra syntax until Gate A approv
 ## 12. Status
 
 This document is Draft / Proposed and non-normative. It does not close GA-16, define concrete grammar, select source types, or authorize implementation. Gate A remains Open. The exact coordinate unit and error-recovery model remain unresolved. The full CYR-DOC-0008 authority must be reconciled before adoption.
+
+
+## 13. CYR-DOC-0008 source recovery review — 2026-12-22
+
+The source-recovery review is recorded in `Cyrastra_Diagnostics_Spec_Source_Recovery_Review_2026-12-22.md`. The available master archive lists the legacy title *Diagnostics & Error Handling Specification v0.2* with numeric document ID 68421, but contains no literal CYR-DOC-0008 identifier and no full diagnostic specification text. Its opening note explicitly warns that summaries do not replace unavailable original WritingBlock texts.
+
+The archive's §27.4 parser/source-span summary and CSI-GAP-005 / CSI-006 are useful cross-cutting evidence, not the missing specification. In particular, its semicolon recovery point is not adopted for P1-01 because semicolon syntax remains unapproved. No diagnostic code namespace, severity taxonomy, localization/rendering contract, or full error policy was recovered. All fields/categories in this document remain proposals pending either recovery of the original source or owner approval of a newly versioned authority.
