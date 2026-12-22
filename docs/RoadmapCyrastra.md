@@ -843,3 +843,9 @@ This is still infrastructure only. No AST node model, parser token model, symbol
 ### AST context registry follow-up
 
 Following successful CI #46 (27/27 tests), `AstContext` now maintains a context-local registry of allocated node headers. It provides checked lookup by `AstNodeId`, ownership checks, node count and registry reset. Tests cover invalid/unknown IDs, cross-context isolation and reset. This does not yet constitute an AST tree model: node kinds, child relationships, typed node hierarchy, visitors and grammar-dependent structure remain deliberately undefined pending language-contract approval. New tests await CI.
+
+### AST identity correction and child-edge substrate
+
+Stage 0 CI #48 passed for the preceding registry implementation. A code review then found a real collision case: local node ID 1 from one context could be mistaken for local node ID 1 from another context. `AstNodeId` is now context-qualified (process-unique context identity + local sequence), and lookup checks both components. The context identity allocator is atomic; IDs remain unique across simultaneous contexts and across reset epochs.
+
+An ordered child-edge store has also been added to `AstContext`, with checked same-context insertion and read-only span access. It intentionally does not yet impose single-parent, acyclic-tree, duplicate-edge, arity, or semantic-label rules. Those constraints remain pending the AST structural contract. Tests cover identity collisions, reset invalidation, edge ordering, foreign IDs and edge clearing. The new code awaits CI verification.
