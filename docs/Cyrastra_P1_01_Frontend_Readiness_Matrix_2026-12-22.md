@@ -157,11 +157,12 @@ Only after both gates close should the team start the first conforming parser �
 - Type checker: not implemented.
 - Control-flow frontend validation: not implemented.
 - Ownership/Place analysis: not implemented for this source subset.
-- Typed AST / Frontend IR implementation: not implemented.
+- Generic AST/source/session infrastructure: implemented and Stage 0 CI-verified; language-specific typed AST / Frontend IR: not implemented.
 - Cyrastra IR builder/verifier: not implemented.
 - Cyrastra IR → LLVM lowering: not implemented.
 - End-to-end source → COFF: not implemented.
 - Windows COFF smoke tests: hand-authored LLVM IR → COFF only; the tested backend mechanics do not establish Cyrastra compiler functionality.
+- E2 infrastructure: SourceManager, manager-qualified SourceId, immutable SourceFile storage, SourceSpan validation at FrontendInvocation boundary, session-owned diagnostics, per-invocation AstContext/NameTable, generic AST identity/child-edge/traversal/verifier substrate, and unit/integration tests are implemented. Stage 0 CI #102 passed. These are scaffolding contracts, not a conforming language frontend.
 
 ## 10. Status
 
@@ -177,7 +178,7 @@ The detailed investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_
 
 ## 12. Repository / pre-Gate engineering scaffolding audit — 2026-12-22
 
-See `Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md`. A fresh repository-root inspection confirms no `src/`, `include/`, root build-system manifest, compiler executable or frontend/unit test harness is present. The only current test tree is the hand-authored LLVM IR → Windows AMD64 COFF toolchain suite. Documentation CI validates local Markdown links only.
+See `Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md`. The initial repository-root inspection recorded here was superseded by subsequent E0/E2 implementation work. The repository now has `src/`, `include/`, a root CMake build, a compiler driver, unit tests and frontend/session integration tests. Stage 0 CI #102 builds the C++20 bootstrap project, runs CTest and smoke-tests the driver. This does not change Gate A/B readiness or establish source-language compilation.
 
 This refines §5's safe-preparation list:
 - after host implementation language/build generator selection: repository build/test skeleton and CI;
@@ -186,3 +187,10 @@ This refines §5's safe-preparation list:
 - blocked as conforming implementation: decoder/public SourceSpan, lexer/parser, resolver/type checker, effect/ownership analysis, trusted VLU, IR builder/verifier, ABI classifier/Smart Passing and source-to-COFF.
 
 The checked-in project material does not settle host implementation language, build generator, production LLVM integration mode, or test framework. These are E0 engineering choices, separate from Gate A/B. The audit defines E0–E4 and an E1 Definition of Done. Gate A/B remain Open; no implementation status is upgraded.
+
+
+## 13. E2 infrastructure implementation update — 2026-12-22
+
+The generic source/session/AST infrastructure described as safe pre-Gate scaffolding in earlier sections is now implemented on `develop` and verified by Stage 0 CI #102. In particular, SourceId is manager-qualified; SourceManager rejects foreign IDs; CompilationSession owns multiple stable FrontendInvocation objects; each invocation owns an AstContext and NameTable; and node-header creation validates source membership and byte-range containment. Integration tests cover multiple source files and invocations, cross-session isolation, diagnostics sharing/clearing, and invocation address stability.
+
+This update changes only the implementation-evidence column for engineering scaffolding. It does not close Gate A or Gate B and does not change the blocked status of a conforming lexer, parser, resolver, type checker, control-flow frontend, ownership analysis, Cyrastra IR builder/verifier, LLVM lowering, or source-to-COFF pipeline. Stage 0 CI #102 is infrastructure verification, not a Cyrastra source conformance result. See [Stage 0 CI #102](https://github.com/Astra753/Cyrastra/actions/runs/51031510832) and the updated AST/source ownership audit.
