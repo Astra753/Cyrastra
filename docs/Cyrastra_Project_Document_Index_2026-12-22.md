@@ -166,3 +166,7 @@ Several pre-ICP-1 review documents were reconciled after the accepted owner deci
 ## Repository checkpoint
 
 At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e`, protected `main` is unchanged at `ddad7ff7db119be788a178318b68848ce66c38fa`, and Documentation checks run `51091330621` succeeded on current develop HEAD. `develop` is 995 commits ahead of `main`; no merge is authorized or implied. Branch enumeration does not prove exhaustive historical-source absence. AUTH-01 remains Open; Path B has not been selected.
+
+
+
+- [AUTH-01 Master Archive Content Traceability Audit](Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md) — record-by-record evidence map for the six historical source authorities; distinguishes archive-derived later resolution material from authenticated originals; non-normative.
