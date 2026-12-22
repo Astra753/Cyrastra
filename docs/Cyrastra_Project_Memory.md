@@ -2,7 +2,7 @@
 
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
-**Project stage:** Stage 0 host stack approved; E1 C++20 bootstrap skeleton has passed Windows CI #10 (compiler build, LLVM C++ API link, 3/3 tests, driver smoke check). E2 source/diagnostic/session infrastructure is now implemented in initial form on `develop`; its expanded test suite is awaiting CI verification. Source-to-object compiler functionality and runtime remain unimplemented.  
+**Project stage:** Stage 0 host stack approved; E1 C++20 bootstrap skeleton has passed Windows CI #10 (compiler build, LLVM C++ API link, 3/3 tests, driver smoke check). E2 source/diagnostic/session infrastructure is implemented and passed Windows CI #27 (13/13 CTest cases, including LLVM C++ API and compiler driver smoke checks). Source-to-object compiler functionality and runtime remain unimplemented.  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -358,4 +358,4 @@ Implemented code on `develop`:
 - `CompilationSession`: owns independent SourceManager and DiagnosticEngine state; no process-global compilation state.
 - Unit tests cover identity, slicing, line indexing, source pointer stability, diagnostic ordering/count/clear, and session isolation.
 
-This is implementation infrastructure only. It does not settle canonical source grammar, display-coordinate conventions, diagnostic wording/codes, parser recovery, error precedence, AST arena design or type/semantic rules. The expanded E2 code and tests require a successful Stage 0 CI run before being marked Tested.
+This is implementation infrastructure only. It does not settle canonical source grammar, display-coordinate conventions, diagnostic wording/codes, parser recovery, error precedence, AST arena design or type/semantic rules. The expanded E2 code and tests passed Stage 0 Windows CI #27 on commit `3d98f7e05f0ad301db0f250371a14bf2c32661bd`: C++ build succeeded, CTest reported 13/13 passing, and the compiler driver smoke check passed. Evidence: https://github.com/Astra753/Cyrastra/actions/runs/51005780981. This is the first Tested status for the E2 infrastructure; it is not evidence of source compilation.
