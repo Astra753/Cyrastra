@@ -174,3 +174,9 @@ The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Cal
 - **GA-16:** cycle diagnostics are conditional on GA-08 and require deterministic grouping/primary-edge/precedence rules under the eventual diagnostic authority.
 
 These are dependency clarifications, not owner decisions. All affected statuses remain Proposed/Open as listed; GA-05 remains Open / blocking; Gate A remains Open. The canonical register remains the only place to record owner dispositions.
+
+## 17. Seven-production grammar closure audit — 2026-12-22
+
+See [Gate A Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md). The audit distinguishes partial evidence from complete productions: function declaration, parameter list, result annotation, body/statement and return areas have partial examples/summary evidence; direct-call grammar and visibility/declaration ordering remain unresolved. The syntax-neutral abstract grammar in the bounded source proposal is a category inventory, not concrete EBNF; it leaves lexical terminals, separators, token rules and recovery unspecified.
+
+No production is closed. The audit identifies a required lexical appendix in addition to the seven production areas and recommends selecting the authority path before creating a new normative grammar. This does not select Path A or Path B, approve syntax, or change any GA status. GA-05 remains Open / blocking; Gate A remains Open; conforming Lexer/Parser implementation remains unauthorized.
