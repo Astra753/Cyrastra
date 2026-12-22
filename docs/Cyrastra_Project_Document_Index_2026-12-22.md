@@ -160,3 +160,9 @@ This is a navigation inventory, not a normative authority list. A document's exi
 ## Current-state note
 
 Several pre-ICP-1 review documents were reconciled after the accepted owner decision. Read their dated reconciliation addenda before relying on earlier status summaries. Current state: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B unselected; detailed GA-05 and Gate A/Gate B Open. Historical source authorities remain Unverified and have not been declared lost.
+
+
+
+## Repository checkpoint
+
+At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e`, protected `main` is unchanged at `ddad7ff7db119be788a178318b68848ce66c38fa`, and Documentation checks run `51091330621` succeeded on current develop HEAD. `develop` is 995 commits ahead of `main`; no merge is authorized or implied. Branch enumeration does not prove exhaustive historical-source absence. AUTH-01 remains Open; Path B has not been selected.
