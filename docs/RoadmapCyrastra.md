@@ -1170,3 +1170,8 @@ Reviewed archive §§1–15, §17, §§27/29 and §§30/31. CYR-DOC-0001 has onl
 ### AUTH-01 prior-conversation recovery check — 2026-12-22
 
 A targeted search of prior Cyrastra conversations for the §14 “user-edited edition” reference for CYR-DOC-0002 found no filename, location, version, content excerpt or provenance record. Earlier P0-01B work had already noted that consolidated grammar content exists but standalone source provenance/completeness are unconfirmed. Do not treat general unavailability of historical DOCX snapshots as a specific owner declaration that CYR-DOC-0002 is Lost; keep it Unverified. The next recovery lead remains the referenced user-edited edition, but its identity is not yet known.
+
+
+### AUTH-01 registry integrity follow-up — legacy-ID collisions — 2026-12-22
+
+A full scan of all 106 Document Registry records confirms three duplicate Legacy ID groups: 58326 (CYR-DOC-0012 / 0072), 59382 (CYR-DOC-0052 / 0081), and 92741 (CYR-DOC-0024 / 0031). Canonical IDs remain unique and unchanged. The 58326 collision means the Legacy ID cannot uniquely identify CYR-DOC-0072 without original-source evidence. Do not silently reassign legacy metadata. See AUTH-01 traceability audit §13 and Document Registry.
