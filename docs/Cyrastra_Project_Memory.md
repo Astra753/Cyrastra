@@ -280,3 +280,7 @@ The full standalone Diagnostics & Error Handling Specification v0.2 was not reco
 ### P1-01 Frontend Readiness Matrix — 2026-12-22
 
 Created `docs/Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md`. It consolidates frontend/backend-boundary stage readiness and per-stage implementation entry criteria. Main blockers remain Gate A source grammar/type/call/control-flow decisions, missing full CYR-DOC-0008 diagnostic authority, and Gate B IR/type/effect/ABI/verifier closure. No compiler stages are implemented. Existing Windows COFF CI still tests hand-authored LLVM IR fixtures only. Non-normative scaffolding may proceed only if clearly labelled as prototype work and not claimed as Cyrastra conformance.
+
+### Gate A owner decision consolidation — 2026-12-22
+
+Created `docs/Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md` as a review aid, not a second register. Canonical GA-01…GA-16 remains in `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md`. Recommended project-policy approvals are separated from contract-dependent decisions; GA-05 remains a hard source-type/ABI blocker. Coupled call/lookup/recursion/symbol decisions and body/return decisions must be reviewed together. No owner decision was recorded or status changed. Gate A and Gate B remain Open.
