@@ -155,13 +155,13 @@ See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.m
 
 ## 14. Decision-ready GA-05 candidate contract — 2026-12-22
 
-See `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`. It is a proposed owner-review contract for one canonical signed fixed-width `Int64` type in P1-01, with aliases excluded, exact type identity, parameter/result-only use and forwarding-only expressions. The no-Drop/no-reference plain-scalar category is explicitly an owner decision, not an assumption. The proposal maps Gate B TYPE/ABI/Smart Passing dependencies and conformance requirements. No approval or status change is recorded; GA-05 remains Open.
+See `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`. It is a proposed detailed contract for one canonical signed fixed-width `Int64` type in P1-01, with aliases excluded, exact type identity, parameter/result-only use and forwarding-only expressions. The owner has since accepted the ICP-1 Option A profile direction, including the narrow immutable by-value/no-observable-address-identity boundary. This proposal's detailed Type identity/value/alias/transfer clauses remain Draft / Proposed; GA-05 remains Open / blocking pending normative closure and Gate B mapping.
 
 ## 15. Call graph, effects and termination closure audit — 2026-12-22
 
 See [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md). The audit identifies a remaining ambiguity in the direct-call argument domain (parameter references only versus nested call results), confirms that a one-return body does not by itself prove normal-returning calls, and traces the dependency between GA-07 forward calls and GA-08 recursion exclusion. If forward calls and recursion exclusion are both selected, every cycle in the resolved call graph must be rejected. Acyclicity supports a bounded termination argument only when internal-only calls, restricted bodies/arguments, no exceptional or cleanup behavior, and approved plain-value type semantics are also established.
 
-The audit recommends parameter-reference-only call arguments for P1-01 as the narrowest candidate, but this is not an accepted rule. It also keeps argument PPP separate from call-result/return handling while SP-031 remains open. Record any final owner decisions only in this canonical register. GA-06…GA-09 and GA-13 remain Proposed/Open; GA-05 remains Open / blocking. No Gate A/B status changes.
+The audit recommends parameter-reference-only call arguments for P1-01 as the narrowest candidate, but this is not an accepted rule. It also keeps argument PPP separate from call-result/return handling while SP-031 remains open. Record any final owner decisions only in this canonical register. GA-06…GA-09 and GA-13 remain Proposed/Open; detailed GA-05 remains Open / blocking. No Gate A/B status changes.
 
 ## 16. Call-argument, call-graph and normal-return clarification — 2026-12-22
 
@@ -245,3 +245,9 @@ The [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_De
 ### 25. Register reconciliation after ICP-1 owner decision — 2026-12-22
 
 Section 24 is the latest owner disposition and supersedes older GA-05 recommendations and earlier status summaries in §§3–4 and §§20–23. Historical statements in those sections describe the state when written, not the current decision. GA-05 must now be read as two layers: **ICP-1 Option A direction is Accepted**, while the detailed normative source Type identity/value/alias/transfer contract remains **Open / blocking**. AUTH-01 remains Open; the original source authorities remain Unverified; Gate A and Gate B remain Open. This distinction prevents both errors: treating Int64 as wholly unselected, and treating the detailed GA-05 contract as closed merely because the profile direction was selected.
+
+
+
+### 26. Current-status reminder for historical register entries — 2026-12-22
+
+Earlier sections that say “no source type selected” or “Option A not approved” describe the state before §24 and are superseded for the initial compiler profile direction. Current disposition: ICP-1 Option A direction Accepted; detailed GA-05 contract remains Open / blocking; AUTH-01 remains Open / unselected; Gate A and Gate B remain Open. No other GA item is blanket-approved by ICP-1. No conforming frontend or source-to-IR implementation is authorized.
