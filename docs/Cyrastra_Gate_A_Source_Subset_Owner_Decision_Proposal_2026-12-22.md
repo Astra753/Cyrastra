@@ -136,3 +136,8 @@ GA-07 and GA-08 require joint review. The archive's §36.2 and CYR-DOC-0084 §8 
 ## 11. Frontend diagnostics contract follow-up — 2026-12-22
 
 A separate non-normative proposal, `Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md`, now reconciles CYR-DOC-0084 diagnostic/provenance constraints with the bounded P1-01 profile. It proposes diagnostic categories, pass gating, cascade control, deterministic ordering, source-span conventions and conformance families. It does not close GA-16. Exact source coordinate units, severity/code taxonomy, wording, error precedence and parser recovery remain open. The standalone CYR-DOC-0008 authority was not found in the current `docs/specifications` directory and must be reconciled before adoption.
+
+
+## 12. Owner decision consolidation packet — 2026-12-22
+
+Added `Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md` as a review aid. The canonical GA-01…GA-16 register in this document remains authoritative. The packet classifies project-policy decisions, contract-dependent decisions and the GA-05 type/ABI blocker; groups coupled decisions; and defines the owner decision-recording protocol. It does not approve any item or change any status. Gate A remains Open.
