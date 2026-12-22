@@ -154,6 +154,12 @@ The currently accessible personal Library listing was checked recursively. It ex
 Accordingly, keep all six records **Unverified**. Do not change them to Lost without an explicit owner declaration or a verified source-disposition record. The original source documents may still be recoverable from the user's historical exports or another storage location.
 
 
+## 8.3 Updated historical-authority availability check — 2026-12-22
+
+The separate [Historical Authority Recovery Check](Cyrastra_Gate_A_Historical_Authority_Recovery_Check_2026-12-22.md) rechecked current Library title search/listing and repository trees/search. No standalone original for CYR-DOC-0001/0002/0003/0025/0026/0072 was found in the connected corpus. The consolidated archive remains the only located source carrying the partial/summary evidence used above.
+
+This narrows the operational status of Path A: it is not presently retrievable from connected sources, but may still be completed if the owner supplies an original export or verified external locator. This does not justify changing any record to Lost. Path B remains an owner-authorized new-authority option, not an automatic fallback. The canonical Gate A register remains the decision authority; no path is selected by this audit.
+
 ## 9. Conclusion
 
 The blocker is now precisely identified: the repository has a syntax overview and a set of new downstream representation proposals, but not verified source grammar and semantic authorities for the bounded slice. The next valid milestone is **authority recovery or explicit owner approval of a new bounded contract**, not speculative parser code.
