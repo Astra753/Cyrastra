@@ -223,3 +223,10 @@ The recommendations are non-binding. No Gate B decision is closed; GA-05 remains
 ## 19. P1-01 semantic fact minimum-set audit — 2026-12-22
 
 The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) identifies mandatory P1-01 evidence families and the proof obligations for excluding Place/ownership/borrow/Drop, effects and cleanup. It confirms that source-to-IR mapping, CFG/effects, call graph and lowering preservation remain mandatory; grammar exclusions and one-return syntax are not sufficient proofs. GA-05 remains blocking; SP-031 and PPP-vs-ABI-only remain open. No Gate B decision is closed.
+
+
+## 20. P1-01 frontend fact dependency graph and stage barriers — 2026-12-22
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) maps the P1-01 fact families into a candidate prerequisite graph and B0–B7 barrier checklist. It identifies module call graph, CFG/effects, Place/ownership and VLU acceptance dependencies, as well as possible semantic cycles requiring explicit iteration/convergence contracts.
+
+This proposal does not close any Gate B decision or authorize pass implementation. GA-05 remains blocking; FRONT/SESSION/PLACE/LOWER dependencies remain open.
