@@ -225,3 +225,8 @@ Exact identifier/title search of the full master archive found CYR-DOC-0003 (593
 - **0072:** §27 is a later Draft/Proposed grammar resolution pass, not a complete EBNF or authenticated v0.1. Legacy ID 58326 collides with CYR-DOC-0012 in the source registry; preserve distinct canonical IDs and track the collision separately.
 
 All four remain Unverified. The §14 pointer to the user-edited CYR-DOC-0002 edition is the next high-value recovery lead. See traceability audit §11.
+
+
+### CYR-DOC-0002 prior-conversation recovery check — 2026-12-22
+
+A targeted prior-conversation search found no filename, location, version, excerpt or provenance record for the “user-edited edition” referenced by archive §14. P0-01B had already noted that consolidated grammar material exists but the standalone source and completeness are unconfirmed. General unavailability of historical DOCX snapshots is not treated as a specific owner declaration that CYR-DOC-0002 is Lost. Keep status **Unverified**. See traceability audit §12.
