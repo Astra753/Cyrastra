@@ -890,3 +890,16 @@ Added `docs/Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md`. It pr
 ### FrontendInvocation ownership implementation — 2026-12-22
 
 The owner approved a session-owned, invocation-scoped frontend composition model. `CompilationSession` owns zero or more `FrontendInvocation` instances; each invocation owns its own `AstContext` and `NameTable`, while borrowing the session's immutable `SourceManager`. The session therefore bounds invocation lifetime. `FrontendInvocation::create_node_header` validates that a SourceId belongs to the session and that the half-open byte span lies within the corresponding source file before registering an AST header. The invocation exposes AST inspection as const and routes child-edge mutation through `append_child`, so the frontend API does not expose a mutable `AstContext` that could bypass source validation. Multiple invocations are supported and their AST contexts are identity-isolated. `NameId` now carries a table identity plus a local index, and `NameTable::spelling` rejects foreign-table IDs; `NameTable` is non-copyable/non-movable to prevent duplicated identity domains. Added implementation/header, session ownership and indexed accessors, CMake registration, and unit tests for independent invocations, source membership/range rejection, and indexed access. The exact final commit still requires Stage 0 CI; this infrastructure does not implement a lexer, parser, typed AST, grammar, or source-to-IR compilation. Gate A and Gate B remain Open.
+
+
+### Source identity and frontend-session integration — 2026-12-22
+
+Stage 0 CI #92 passed on commit `1140c260`: MSVC x64 / C++20 configuration, compiler and unit-test build, LLVM C++ link smoke, CTest, and compiler-driver smoke test all completed successfully. That run verifies the preceding FrontendInvocation and NameId changes only; it predates the SourceId identity correction below.
+
+A follow-up integration audit found that `SourceId` was only a manager-local integer. Two independent `SourceManager` instances could both issue local ID 1, and a span created by one session could accidentally resolve against the other session's source file. This violated the documented session provenance boundary.
+
+Corrected `SourceId` to carry a process-unique SourceManager identity plus a manager-local index. `SourceManager::get` now rejects foreign-manager IDs even when their local indices match. SourceManager is non-copyable and non-movable so its identity domain cannot be duplicated. Added regression coverage for cross-manager rejection and cross-session FrontendInvocation span validation.
+
+Added `frontend_session_integration_test.cpp` to cover multiple frontend invocations sharing session-owned sources and diagnostics, cross-session isolation, stable invocation addresses across owner-vector growth, and diagnostic clearing without invalidating source or AST state. Updated the frontend composition proposal to record the resolved SourceId provenance contract.
+
+**Current verification:** all SourceId changes, added tests and documentation are on `develop`; a fresh Stage 0 CI run is required. Do not mark this slice Tested until that exact head passes. Gate A and Gate B remain Open. No Lexer, Parser, grammar, typed AST or source-to-IR pipeline is implemented.
