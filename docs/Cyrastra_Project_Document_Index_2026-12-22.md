@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `ea5c8281b83e326a587acf5f3698df535861d422`  
+**Source tree commit:** `132858c7d0101df52112a4ce750174c2cc289e46`  
 **Scope:** all 112 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
