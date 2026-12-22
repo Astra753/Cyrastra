@@ -2,7 +2,7 @@
 
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
-**Project stage:** Stage 0 host stack approved; E1 C++20 bootstrap skeleton has passed Windows CI #10 (compiler build, LLVM C++ API link, 3/3 tests, driver smoke check). E2 source/diagnostic/session infrastructure is implemented and passed Windows CI #27 (13/13 CTest cases, including LLVM C++ API and compiler driver smoke checks). Source-to-object compiler functionality and runtime remain unimplemented.  
+**Project stage:** Stage 0 C++20/CMake/LLVM bootstrap infrastructure is implemented and CI-verified on Windows x64. Stage 0 CI #116 passed 56/56 CTest cases, including LLVM C++ API link smoke and driver smoke checks. This is not Cyrastra source compilation: Lexer/Parser, semantic frontend, Cyrastra IR, source-to-COFF, Runtime and executable linking remain unimplemented.  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -36,7 +36,7 @@ Do not claim that Cyrastra is faster, safer, or simpler than established languag
 | Errors | Result/Option direction | Exact error and panic semantics require consistency audit |
 | Compiler IR | Dedicated Cyrastra IR | Full IR specification/verifier not confirmed complete |
 | Backend | LLVM as first backend | Backend interface should not make LLVM part of language semantics |
-| Smart Passing | Separate semantic passing from physical machine-level passing; implemented as an internal, separately maintained package bundled with the compiler | Must preserve ownership, copy semantics, values, and lifetimes; package API and pipeline boundary remain to be specified |
+| Smart Passing | Accepted architecture: separate internal package, independently developed/tested and bundled with the compiler | Package code is not implemented; API, plan schema, strategy legality, pipeline, validator, compatibility and conformance remain Open |
 | Concurrency | Task distinct from Thread; async task does not imply a new OS thread | Scheduler, cancellation, and FFI integration need formal contracts |
 | Interoperability | FFI/ABI plus Cyrastra Bridge | Do not imply universal automatic library conversion |
 | Syntax | Clean and readable; semicolons optional in documented direction | Canonical grammar is not yet closed |
@@ -121,7 +121,8 @@ Repository: `https://github.com/Astra753/Cyrastra`
 - PR #1 is closed without merge; its useful registry-link change was integrated selectively. The current README links the registry and core project documents.
 - P0-01B full-original source verification/provenance reconciliation remains open for the 106 Canonical IDs; the current disposition matrix is complete: 78 Unverified, 8 Partial / Missing, 17 Lost — Owner Declared originals, 3 Partial — archive text available. No status is promoted without evidence.
 - The historical DOCX archive has a reported version mismatch (title v1.2, footer v1.1) and a stale count of 82 against 101 historical source records. The current Canonical Registry contains 106 records after five additional entries. Do not silently rewrite the original source file.
-- The repository-wide cross-document audit pass was completed on 2026-12-21; see `docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md`.
+- The 2026-12-21 cross-document audit is a historical snapshot. The current repository-wide synthesis is `docs/Cyrastra_Full_Project_Audit_2026-12-22.md`.
+- The complete 96-file documentation navigation index is `docs/Cyrastra_Project_Document_Index_2026-12-22.md`.
 
 ## 8. Required engineering workflow
 
@@ -431,3 +432,17 @@ Stage 0 CI #70 passed 40/40 tests on its own earlier commit. The subsequent Aren
 ## 25. Frontend context composition proposal — 2026-12-22
 
 Created `docs/Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md`. It maps existing components and proposes a grammar-independent composition boundary: CompilationSession owns SourceManager/DiagnosticEngine; a future scoped FrontendInvocation may own AstContext/NameTable. This is intentionally not implemented because session-owned vs invocation-owned AST lifetime, multiple invocation behavior, NameTable lifetime, source snapshot ownership and partial-AST validity need an explicit API choice. The note establishes dependency direction (session/source resolution → lexing → parsing/AST → name interning/diagnostics) and invariants: validate source IDs and span bounds, never retain borrowed SourceFile views in long-lived records, keep AST and Source IDs distinct, and preserve the current Arena trivial-destruction restriction. No tokens, grammar, AST node kinds, or source diagnostics were defined; Gate A/B remain open.
+
+## 26. Full repository audit and current baseline — 2026-12-22
+
+The full repository audit is recorded in `docs/Cyrastra_Full_Project_Audit_2026-12-22.md`. The complete navigation inventory for all 96 Markdown files under `docs/` is `docs/Cyrastra_Project_Document_Index_2026-12-22.md`. These are supporting audit/navigation artifacts, not normative specifications or new owner decisions.
+
+Current repository snapshot: `develop` is the source of truth; `main` remains protected and untouched; `ai/arena` is experimental and was aligned with `main` at the audited snapshot. Preserve the exact project context phrase **“Astra 6.3 in arena ai”**. The audited tree contained 150 tracked files, 96 Markdown files under `docs/`, 20 standalone specification documents, 17 public headers, 8 C++ implementation files and 17 test/toolchain files.
+
+Stage 0 CI #116 passed on code commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`: official LLVM 23.1.7 hash/provenance, CMake configuration, compiler/test/LLVM C++ link smoke build, CTest 56/56 and driver smoke checks. A comparison from that code commit to the current audit head found documentation-only changes; the code paths are unchanged since the verified run. This remains bootstrap infrastructure only.
+
+Accepted decisions: Stage 0 host stack C++20/CMake/LLVM C++ API/CTest/GoogleTest; initial target family Windows x86-64 COFF/Microsoft x64 ABI; Smart Passing separate internal package boundary. Smart Passing package implementation/API/conformance are not established. Exact target toolchain details remain open.
+
+Gate A and Gate B remain Open. GA-05 source type inventory is unselected; Int64 remains a candidate, not an accepted source type. The Gate B P1-01 Decision-ID Scope and Readiness Audit is a supporting applicability review and closes no decision IDs. No Lexer/Parser, typed frontend, Cyrastra IR/verifier, source-to-COFF path, Runtime or executable linker has been implemented. Overall compiler milestone progress remains 1/10 (10%).
+
+The 2026-12-21 End-to-End Project Audit and older Project-Wide Audit/Recovery snapshots are historical and must not override this current status. The Stage 0 ADR and Source Verification Matrix were reconciled with current CI/provenance evidence during the 2026-12-22 full audit.
