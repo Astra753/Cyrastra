@@ -251,3 +251,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md) | Gate B semantic proof audit | Audit / Proposed; no owner decision | Defines proof obligations and compiler-checkable evidence for omitting Place/ownership/initialization/Move/Borrow/Drop facts in the bounded P1-01 profile. Does not claim non-applicability is proven. |
+
+
+| [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md) | Gate B architecture / evidence lifecycle audit | Audit / Proposed; no owner decision | Maps evidence producers/consumers, trust boundaries, snapshot-bound lifecycle, verifier handoffs and invalidation. No concrete API or implementation is approved. |
