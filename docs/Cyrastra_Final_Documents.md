@@ -1962,3 +1962,8 @@ The original CYR-DOC-0025 and original v0.1 editions of the newer IR/ABI receive
 ## Сквозной аудит P1-01 Int64 Source / IR / ABI / Smart Passing — 2026-12-22
 
 - `Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md` — согласованность четырёх bounded proposals, семь unresolved findings, минимальный набор owner decisions и зависимый порядок реализации. Audit / Proposed; не закрывает Gate A/B и не меняет implementation status.
+
+
+## P1-01 Frontend-to-IR implementation boundary — 2026-12-22
+
+- `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md` — conditional implementation handoff from Typed AST through a snapshot-bound Validated Lowering Unit to bounded logical Cyrastra IR. Includes phase contract, required evidence, source-to-IR type mapping boundary, candidate lowering, rejection/verification and conformance obligations. Draft / Proposed; does not approve syntax/types or claim implementation.
