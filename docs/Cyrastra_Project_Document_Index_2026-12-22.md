@@ -210,3 +210,6 @@ undefined
 - [`Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`](Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md) — ID-by-ID minimum amendments to existing v0.2 Gate B drafts; separates reusable invariants, missing normative contracts, conditional obligations and upstream blockers.
 
 - Gate A Owner Decision Consolidation Packet §19 links the change-set review. No owner option or Gate B ID was closed; AUTH-01 and detailed GA-05 remain open; no implementation authorized.
+
+
+- Gate B minimal normative change-set audit §15 now reconciles the full physical target closure: TYPE-016/017/018/019 and ABI-014/015/016 are explicit requirements for emitted P1-01 calls; ABI-012/013 require explicit profile exclusions to defer; ABI-034 supplies executable target conformance. This is an audit refinement, not ABI selection or Gate B closure.
