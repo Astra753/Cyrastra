@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-22  
 **Branch:** `develop`  
-**Scope:** `CompilationSession`, `FrontendInvocation`, `SourceManager`, `AstContext`, and `DiagnosticEngine`.
+**Scope:** `CompilationSession`, `FrontendInvocation`, `SourceManager`, `AstContext`, `DiagnosticEngine`, and the AST arena.
 
 ## Findings from current implementation
 
@@ -36,15 +36,23 @@ Current `FrontendInvocation` exposes its AST only as const, so callers cannot re
 
 - `NameTable` stores interned spellings in a `std::deque<std::string>`. Appending more names preserves references to existing elements, so existing spelling views remain stable while the table lives. The unit test `ExistingSpellingViewsRemainStableWhenInterningMoreNames` covers this contract.
 - The table identity allocator now uses a saturating compare/exchange loop. Once the 32-bit identity space is exhausted, it continues rejecting new tables instead of allowing the 64-bit counter to wrap and potentially reuse an old identity. Stage 0 CI #112 passed for this allocator change.
-- `intern()` preserves exact byte sequences, including embedded NUL bytes, and safely accepts a `string_view` obtained from the same table. Dedicated unit tests now cover both cases.
+- `intern()` preserves exact byte sequences, including embedded NUL bytes, and safely accepts a `string_view` obtained from the same table. Dedicated unit tests cover both cases.
 - The insertion sequence is exception-safe: if appending the owned spelling to the deque fails, the map is untouched; if map insertion fails after the deque append, the appended spelling is removed before propagating the exception.
-
-
-
 - `AstContext::children()` returns a non-owning `std::span` over a node's child vector. The span is invalidated when that vector is modified (e.g. by a later `append_child` to the same parent), or when the context is reset/destroyed. Callers must not retain it across such operations.
 - `DiagnosticEngine::diagnostics()` returns a const reference to its vector. References/iterators into it may be invalidated by later reports that reallocate the vector and are invalidated by `clear()` or engine destruction.
 - `clear_diagnostics()` clears only diagnostic records and the error count. It does not modify source files, AST contexts, or name tables. The existing integration test verifies that source slicing and AST ownership still work after clearing diagnostics.
 - Diagnostic primary spans are values, not pointers into source text. They remain meaningful while the owning session's source manager remains alive; the session-level reporting boundary rejects foreign and out-of-range spans.
+
+### 5. Arena allocation and lifetime
+
+- `Arena` delegates raw allocation to `std::pmr::monotonic_buffer_resource`. `allocate_bytes()` explicitly rejects zero or non-power-of-two alignment; it does not impose a separate zero-byte size policy and forwards the size to the PMR resource.
+- `create<T>()` requires `T` to be trivially destructible. This is intentional: `reset()` releases storage without invoking individual destructors. Do not remove this restriction without introducing a destructor-tracking design or a separate storage domain.
+- If a `T` constructor throws after storage has been allocated, the allocation remains consumed until arena reset/destruction. The exception propagates and the arena remains usable; this is consistent with monotonic allocation.
+- `reset()` calls `monotonic_buffer_resource::release()`. All pointers into the arena are invalidated, and subsequent allocations use the resource again.
+- The resource is not synchronized for concurrent access. The current AST context explicitly has a single-thread-confined contract; sharing an arena concurrently requires external synchronization.
+- The initial buffer size is passed directly to the PMR resource. No separate project-level policy currently constrains zero or unusually large initial sizes.
+
+No confirmed overflow or alignment defect was found in the current wrapper. Size/alignment overflow handling for upstream PMR allocation remains delegated to the standard-library implementation.
 
 ## Audit conclusion
 
@@ -52,7 +60,7 @@ No concrete dangling-reference bug was established in the current ownership path
 
 `CompilationSession -> SourceManager / DiagnosticEngine / FrontendInvocation -> AstContext / NameTable`
 
-The main remaining risk is API misuse by retaining non-owning views (AST child spans, diagnostic vector references, raw AST header pointers) across their documented invalidation events. The AST and diagnostic API declarations now state the relevant invalidation rules explicitly.
+The main remaining risk is API misuse by retaining non-owning views (AST child spans, diagnostic vector references, raw AST header pointers) across their documented invalidation events. The AST and diagnostic API declarations state the relevant invalidation rules explicitly.
 
 ## Follow-up
 
