@@ -454,3 +454,10 @@ Smart Passing may be called implemented only when a package implementation, comp
 - Added SP-001…SP-032 as Open decisions.
 - Added provisional cross-specification findings and source-verification gaps.
 - No package implementation, compiler validator, executable conformance corpus, or passing tests are claimed.
+
+
+## 22. Bounded P1-01 Int64 identity-plan proposal — 2026-12-22
+
+See `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. This is a conditional application proposal, not an amendment that closes SP decisions. It requires explicit approval of the source type's plain by-value/no-Drop/no-reference semantics and authoritative evidence for the exact call/snapshot. The candidate `DirectValueIdentity` plan introduces no address, temporary, copy, move, borrow, split, coercion or storage reuse. It does not assign physical registers/stack slots; the ABI classifier owns those facts independently.
+
+The proposal distinguishes the package's untrusted plan proposal from compiler-owned validation/acceptance, specifies evidence scope and invalidation, and fails closed on unknown/stale facts. A direct ABI-only fallback is not implicitly authorized. Initial result/return transfer scope remains open under SP-031; the conservative candidate is argument-only. SP-008/009/010/011/013/014/015/020/031 remain Open.
