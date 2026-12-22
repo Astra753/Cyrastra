@@ -35,7 +35,9 @@ Current `FrontendInvocation` exposes its AST only as const, so callers cannot re
 ### 4. Name-table views, child spans and diagnostic views
 
 - `NameTable` stores interned spellings in a `std::deque<std::string>`. Appending more names preserves references to existing elements, so existing spelling views remain stable while the table lives. The unit test `ExistingSpellingViewsRemainStableWhenInterningMoreNames` covers this contract.
-- The table identity allocator now uses a saturating compare/exchange loop. Once the 32-bit identity space is exhausted, it continues rejecting new tables instead of allowing the 64-bit counter to wrap and potentially reuse an old identity.
+- The table identity allocator now uses a saturating compare/exchange loop. Once the 32-bit identity space is exhausted, it continues rejecting new tables instead of allowing the 64-bit counter to wrap and potentially reuse an old identity. Stage 0 CI #112 passed for this allocator change.
+- `intern()` preserves exact byte sequences, including embedded NUL bytes, and safely accepts a `string_view` obtained from the same table. Dedicated unit tests now cover both cases.
+- The insertion sequence is exception-safe: if appending the owned spelling to the deque fails, the map is untouched; if map insertion fails after the deque append, the appended spelling is removed before propagating the exception.
 
 
 
@@ -46,7 +48,7 @@ Current `FrontendInvocation` exposes its AST only as const, so callers cannot re
 
 ## Audit conclusion
 
-No concrete dangling-reference bug was established in the current ownership path under its intended single-thread-confined usage. The ownership graph is coherent:
+No concrete dangling-reference bug was established in the current ownership path under its intended single-thread-confined usage. The reviewed `NameTable::intern()` and `SourceManager::add_source()` insertion paths preserve their container invariants when allocation throws. The AST header-registration path rolls back its index vectors if index growth or arena allocation fails. The ownership graph is coherent:
 
 `CompilationSession -> SourceManager / DiagnosticEngine / FrontendInvocation -> AstContext / NameTable`
 
