@@ -218,3 +218,8 @@ CYR-DOC-0085/0086/0092 v0.2 are new Draft / Proposed editions after owner-declar
 The [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) identifies the unresolved VLU boundary decisions: lowering-unit granularity/module context, Typed AST versus Frontend IR, acceptance-state model, canonical snapshot binding, dependency closure, lifetime, atomic publication, target independence and evidence-to-IR preservation. It reconciles the proposal with CYR-DOC-0084/0085/0086/0088/0092.
 
 The recommendations are non-binding. No Gate B decision is closed; GA-05 remains blocking; SP-031 and PPP-vs-ABI-only remain open. VLU implementation is not authorized.
+
+
+## 19. P1-01 semantic fact minimum-set audit — 2026-12-22
+
+The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) identifies mandatory P1-01 evidence families and the proof obligations for excluding Place/ownership/borrow/Drop, effects and cleanup. It confirms that source-to-IR mapping, CFG/effects, call graph and lowering preservation remain mandatory; grammar exclusions and one-return syntax are not sufficient proofs. GA-05 remains blocking; SP-031 and PPP-vs-ABI-only remain open. No Gate B decision is closed.
