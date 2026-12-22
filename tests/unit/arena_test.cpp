@@ -3,6 +3,7 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <stdexcept>
 #include <string_view>
 
 TEST(ArenaTest, CreatesObjectsWithConstructorArguments) {
@@ -45,4 +46,26 @@ TEST(ArenaTest, CanBeResetAndReused) {
     const auto* second = arena.create<int>(9);
     ASSERT_NE(second, nullptr);
     EXPECT_EQ(*second, 9);
+}
+
+TEST(ArenaTest, RejectsInvalidRawAllocationAlignment) {
+    cyrastra::support::Arena arena;
+    EXPECT_THROW((void)arena.allocate_bytes(8, 0), std::invalid_argument);
+    EXPECT_THROW((void)arena.allocate_bytes(8, 3), std::invalid_argument);
+}
+
+TEST(ArenaTest, RemainsUsableAfterConstructorThrows) {
+    cyrastra::support::Arena arena;
+    struct Throwing final {
+        explicit Throwing(bool should_throw) {
+            if (should_throw) {
+                throw std::runtime_error("construction failed");
+            }
+        }
+    };
+
+    EXPECT_THROW((void)arena.create<Throwing>(true), std::runtime_error);
+    const auto* value = arena.create<int>(73);
+    ASSERT_NE(value, nullptr);
+    EXPECT_EQ(*value, 73);
 }
