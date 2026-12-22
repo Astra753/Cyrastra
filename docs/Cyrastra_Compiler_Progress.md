@@ -167,3 +167,6 @@ The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate
 
 
 The [Gate B Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) separates semantic fact authority, frontend fact lifecycle (CYR-DOC-0085), session/snapshot identity (CYR-DOC-0086), lowering handoff (CYR-DOC-0088) and IR analysis lifecycle (CYR-DOC-0092). It prevents the proposed evidence ledger from becoming a competing semantic authority or pass manager. No source or Gate B decision is closed; progress remains 1/10 (10%).
+
+
+The [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) has separated VLU artifacts, semantic facts, acceptance verdict and read-only capability, and identified 11 owner decisions covering granularity, module context, snapshot identity, dependency closure, lifetime, atomicity and evidence preservation. VLU remains unimplemented; GA-05 is blocking; Gate A/B remain open; progress remains 1/10 (10%).
