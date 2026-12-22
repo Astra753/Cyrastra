@@ -50,6 +50,25 @@ Evidence categories are kept separate:
 
 This is a repository audit. It does not prove that no additional source exists in inaccessible historical chats, external backups or other storage.
 
+### 2.1 Current authority and navigation map
+
+| Need | Current source of truth | Boundary |
+|---|---|---|
+| Project orientation | `README.md` | High-level status; links to detailed sources. |
+| Active implementation order | `docs/RoadmapCyrastra.md` §7.3 | The old §9 sequence is historical; do not treat it as the active order. |
+| Compiler milestone/progress | `docs/Cyrastra_Compiler_Progress.md` | Verified milestone count, evidence and implementation backlog. |
+| Durable working context | `docs/Cyrastra_Project_Memory.md` | Continuity summary, not normative language authority. |
+| 106 canonical document identities | `docs/Cyrastra_Document_Registry.md` | Provenance, design and implementation statuses are separate. |
+| Source completeness/provenance | `docs/Cyrastra_Source_Verification_Matrix.md` | Does not approve design or implementation. |
+| Gate A decisions GA-01…GA-16 | `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md` | Canonical Gate A register. |
+| Gate B dependency IDs | `docs/Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md` | Canonical Gate B dependency register. |
+| P1-01 cross-register navigation | `docs/Cyrastra_P1_01_Owner_Decision_Packet_2026-12-22.md` | Index only; not a second decision register. |
+| Gate B P1-01 applicability | `docs/Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md` | Scope audit only; closes no IDs. |
+| Complete document navigation | `docs/Cyrastra_Project_Document_Index_2026-12-22.md` | Lists files; does not determine authority. |
+| Current repository-wide synthesis | This document | Findings and risks; not a normative language specification. |
+
+When two supporting documents appear to disagree, use the canonical register/ADR and latest explicit owner decision. Do not infer acceptance from a proposal, a cross-audit, a test fixture or a file's presence.
+
 ---
 
 ## 3. Repository and governance state
