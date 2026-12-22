@@ -133,3 +133,8 @@ No decision is closed by this register. No Cyrastra IR, Type registry, verifier,
 ## 10. Changelog
 
 - **2026-12-22:** Initial consolidated Gate B dependency register, mapping the Open decisions in CYR-DOC-0089/0094/0095/0091/0083/0074 to the bounded P1-01 slice and its Gate A prerequisites.
+
+
+## 6. GA-05 source type candidate and ABI dependency follow-up — 2026-12-22
+
+See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The source archive's Int64/Int alias evidence is Proposed/overview only; CYR-DOC-0025 remains Unverified. A candidate one-type profile (canonical Int64 only) is not approved. If selected, Gate B must separately define its IR Type identity/equality and source mapping, then ABI classification under the accepted Windows x64 profile, including parameter/result behavior and extension rules. Existing hand-authored LLVM IR COFF fixtures do not establish this source-to-IR mapping or a compiler ABI classifier. Gate A GA-05 remains Open and is a hard prerequisite for B2/B6 closure.
