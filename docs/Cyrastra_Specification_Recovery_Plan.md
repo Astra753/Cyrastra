@@ -464,3 +464,11 @@ Created [CYR-DOC-0105 v0.2 — Self-Hosting & Compiler Bootstrap](specifications
 Created [CYR-DOC-0106 v0.2 — Async I/O & Event Loop](specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md) as a new Draft / Proposed edition. Original v0.1 remains Lost — Owner Declared; v0.2 is not a reconstruction. The document defines Event Loop/Scheduler/Executor/ThreadPool authority boundaries, readiness/completion abstraction, I/O operation lifecycle, Task integration, cancellation races, ownership/lifetime/Pin/Drop obligations, blocking I/O, fairness/backpressure, platform providers, startup/shutdown, and conformance. AIO-001…AIO-032 remain Open. Provisional review against archive summaries and available 0083/0085/0086/0088/0091/0095/0096 contracts found no direct contradiction; source-level runtime/concurrency/FFI dependencies remain Unverified or Partial / Missing. No implementation or passing platform tests are claimed.
 
 **Recovery progress:** 17 of 17 planned core recovery documents are drafted. This closes the drafting denominator only; source reconciliation, owner review, decision closure, implementation, and conformance remain outstanding.
+
+## Gate A historical source authority availability recheck — 2026-12-22
+
+The connected-source recheck is recorded in [Gate A Historical Authority Recovery Check](Cyrastra_Gate_A_Historical_Authority_Recovery_Check_2026-12-22.md). The connected Library currently exposes the consolidated master archive and project navigation documents, but no independently retrievable original copies for CYR-DOC-0001/0002/0003/0025/0026/0072. Exact title-oriented search returned no standalone records; repository tree/search checks likewise found no standalone originals.
+
+This is not a permanent-loss declaration. All six source records remain Unverified. Path A can be reopened if the owner supplies an exact historical export or verified external source locator. If no such source is available, Path B requires explicit approval of a new versioned bounded P1-01 authority; do not silently reconstruct or relabel the archive as the original.
+
+No source authority has been recovered or replaced by this check. Gate A/B remain Open, GA-05 remains blocking, and conforming Lexer/Parser implementation remains unauthorized.
