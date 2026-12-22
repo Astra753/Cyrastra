@@ -17,6 +17,15 @@ The repository already has canonical Gate A and Gate B registers. This packet mu
 | Gate A closure readiness | [Gate A Closure Dependency Evidence Readiness Review](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md) | Evidence blockers and closure dependencies |
 | Gate A compact checklist | [Gate A Source Subset Owner Decision Worksheet](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md) | Review aid only |
 | Gate B dependencies | [Gate B Closure Decision Dependency Register](Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md) | Canonical Gate B dependency register |
+| Gate B scope audit | [Gate B P1-01 Decision-ID Scope and Readiness Audit](Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md) | P1-01 relevance classification for IR/CFG/TYPE/ABI/PLACE/SP/LOWER IDs; no decisions closed |
+| Core IR v0.2 | [CYR-DOC-0089 v0.2](specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.2.md) | Draft / Proposed new edition; original v0.1 status unchanged |
+| CFG v0.2 | [CYR-DOC-0091 v0.2](specifications/CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md) | Draft / Proposed new edition; original v0.1 status unchanged |
+| Type/layout v0.2 | [CYR-DOC-0094 v0.2](specifications/CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md) | Draft / Proposed new edition; original v0.1 lost |
+| ABI v0.2 | [CYR-DOC-0095 v0.2](specifications/CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md) | Draft / Proposed new edition; original v0.1 lost |
+| Place/Borrow v0.2 | [CYR-DOC-0083 v0.2](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md) | Draft / Proposed new edition; original v0.1 lost |
+| Smart Passing v0.2 | [CYR-DOC-0074 v0.2](specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md) | Draft / Proposed new edition; original v0.1 lost |
+| Typed frontend v0.2 | [CYR-DOC-0084 v0.2](specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md) | Draft / Proposed new edition; original v0.1 lost |
+| Lowering boundary v0.2 | [CYR-DOC-0088 v0.2](specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md) | Draft / Proposed new edition; original v0.1 lost |
 | Gate B reconciliation | [CFG, Place and Smart Passing Reconciliation](Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md) | Cross-contract constraints |
 | Source/IR/ABI/PPP consistency | [P1-01 Int64 Cross-Contract Audit](Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md) | Consistency findings; no decisions closed |
 | Source subset | [P1-01 Bounded Source Language Contract Proposal](Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md) | Proposed source contract |
@@ -106,7 +115,7 @@ For source grammar/type/semantic authorities and diagnostics, preserve the two-p
 - **Path A — recover originals:** preserve exact source, provenance, version and checksum; verify clauses before using them.
 - **Path B — approve new bounded authority:** create a new versioned P1-01 contract, label each adopted rule as a new owner decision, and explicitly state that it does not reconstruct or replace the Unverified historical source.
 
-Do not mix archive summaries, Draft proposals and recovered text without provenance labels. In particular, CYR-DOC-0001/0002/0003/0025/0026/0072 and CYR-DOC-0008 retain their recorded verification status until evidence changes it.
+Do not mix archive summaries, Draft proposals and recovered text without provenance labels. CYR-DOC-0001/0002/0003/0025/0026/0072 and CYR-DOC-0008 remain Unverified in the current registry. Separately, the registry records the original v0.1 editions of CYR-DOC-0074 and CYR-DOC-0083…0096 as Lost — Owner Declared; their standalone v0.2 files are new Draft / Proposed editions, not recovered originals. CYR-DOC-0089 and CYR-DOC-0091 v0.2 are also Draft / Proposed new editions and do not close their Open decision IDs.
 
 ## 6. Implementation authorization
 
