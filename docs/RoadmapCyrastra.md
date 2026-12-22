@@ -766,3 +766,12 @@ Created `docs/Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.
 ### Minimal Smart Passing contract for bounded Int64 — 2026-12-22
 
 Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. It defines a conditional `DirectValueIdentity` candidate for the bounded direct-call argument boundary, with explicit plain-by-value/no-Drop/no-reference preconditions, authoritative evidence requirements, a minimal in-memory PPP conceptual record, compiler-owned validation, fail-closed handling for unknown/stale evidence, and invalidation dependencies. ABI register/stack placement remains owned by the independent ABI classifier. The proposal does not authorize an ABI-only fallback and leaves result/return scope open under SP-031. No package API, PPP schema, validator or compiler implementation exists yet; Gate A/B and relevant SP/ABI decisions remain Open.
+
+
+### Сквозной аудит Int64 Source → IR → Windows ABI → Smart Passing — 2026-12-22
+
+Создан `Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md`. Между четырьмя bounded proposals прямых противоречий в разделении ответственности не найдено: source type identity, logical IR type/signature, physical ABI classification и Smart Passing proposal остаются отдельными уровнями; compiler-owned validator утверждает PPP, а ABI classifier независимо определяет физическую передачу.
+
+Найдены семь пунктов, которые нельзя считать закрытыми: (F-01) формальное by-value и address-identity semantics в GA-05; (F-02) доказательство сохранения signed Int64 value при mapping в LLVM `i64`; (F-03) compiler-owned Place/ownership/Drop non-applicability proof; (F-04) владелец call-result/return boundary при argument-only PPP и открытом SP-031; (F-05) обязательность PPP против ABI-only пути; (F-06) call effects/divergence/exception/cleanup для one-block slice; (F-07) versioned ABI profile и независимые toolchain/layout/cache fingerprints.
+
+Добавлен dependency-ordered minimum owner-decision set и последовательность реализации после утверждения. Gate A/Gate B остаются Open; все четыре контракта Draft / Proposed. Это аудит согласованности, а не утверждение семантики или implementation readiness.
