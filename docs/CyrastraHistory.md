@@ -623,3 +623,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Source-to-IR mapping authority overlap — 22 декабря 2026
 
 При cross-check CYR-DOC-0084/0088/0094 выявлена неоднозначность: CYR-DOC-0094 §17 относит source-to-IR type mapping к 0094, а CYR-DOC-0088 LOWER-002 требует canonical mapping и ErrorType rejection. В §17.1 minimal change-set audit зафиксировано предложение: 0094 владеет logical IR Type semantics; 0088 — boundary mapping/rejection/provenance; GA-05/AUTH-01 — source Type meaning. Это только proposed split, не принятое изменение authority. Требуется явная согласованная правка обоих документов; дублирующая mapping table недопустима. Gate B не закрыт.
+
+
+## Correction to source-to-IR mapping authority audit — 22 декабря 2026
+
+Повторная проверка первичного текста исправила предыдущую формулировку: CYR-DOC-0094 §17 назначает mapping документу 0088, однако CYR-DOC-0088 §6.1 и §13.2 LOWER-CF-02 относят exact/concrete mapping к 0094; LOWER-002 отдельно требует canonical mapping и ErrorType rejection. Кандидат согласования: одна canonical mapping table в 0094; 0088 задаёт total consumption/rejection/provenance/version validation; 0084 — frontend references и ErrorType lifecycle; GA-05/AUTH-01 — source meaning и admitted inventory. Это рекомендация для owner review, не утверждённая смена authority. Требуется согласовать 0094 §17 и 0088 §§4/6.1/13.2/LOWER-002. Предыдущая запись о конфликте заменена этим уточнением.
