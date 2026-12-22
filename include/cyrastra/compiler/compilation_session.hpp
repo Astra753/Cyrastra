@@ -1,11 +1,17 @@
 #pragma once
 
+#include "cyrastra/compiler/frontend_invocation.hpp"
 #include "cyrastra/diagnostics/diagnostic_engine.hpp"
 #include "cyrastra/source/source_manager.hpp"
 
+#include <cstddef>
+#include <memory>
+#include <vector>
+
 namespace cyrastra::compiler {
 
-// Owns per-compilation source and diagnostic state. No process-global state is used.
+// Owns per-compilation source/diagnostic state and all frontend invocations.
+// FrontendInvocation objects cannot outlive this session.
 class CompilationSession final {
 public:
     [[nodiscard]] source::SourceManager& sources() noexcept;
@@ -14,9 +20,15 @@ public:
     [[nodiscard]] diagnostics::DiagnosticEngine& diagnostics() noexcept;
     [[nodiscard]] const diagnostics::DiagnosticEngine& diagnostics() const noexcept;
 
+    [[nodiscard]] FrontendInvocation& create_frontend_invocation();
+    [[nodiscard]] FrontendInvocation* frontend_invocation(std::size_t index) noexcept;
+    [[nodiscard]] const FrontendInvocation* frontend_invocation(std::size_t index) const noexcept;
+    [[nodiscard]] std::size_t frontend_invocation_count() const noexcept;
+
 private:
     source::SourceManager sources_;
     diagnostics::DiagnosticEngine diagnostics_;
+    std::vector<std::unique_ptr<FrontendInvocation>> frontend_invocations_;
 };
 
 } // namespace cyrastra::compiler
