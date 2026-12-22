@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `d42d21ff6d0a0efeab8ec0d5cee5eb6f1848cbe4`  
+**Source tree commit:** `26ac384c19696af43b2e07d14fd352c0f262d6d7`  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -228,3 +228,6 @@ undefined
 
 
 - Gate B Minimal Normative Change-Set Audit §18 reviews TYPE-001/003/005/006/007/022 against ABI-001/002. It separates source type, IR type, declaration, logical signature, ABI-lowered signature and backend function-type identity domains; TYPE-022 ↔ ABI-001/002 ownership remains unresolved and all decisions remain Open. No normative specification or implementation was changed.
+
+
+- Gate B Minimal Normative Change-Set Audit §19 traces the end-to-end direct-call identity chain across CYR-DOC-0084/0088/0089/0094/0095 and backend/linkage. It distinguishes source Symbol, IR Function, IR Type, LogicalSignature, SSA Value, ABI-lowered signature and backend linkage identities. Symbol-to-Function binding and Function-to-LogicalSignatureId relationship remain unresolved; all related decisions remain Open.
