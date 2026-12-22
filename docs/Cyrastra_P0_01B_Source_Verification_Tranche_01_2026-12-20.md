@@ -56,3 +56,9 @@ If no standalone original can be established, retain the current source disposit
 **P0-01B progress:** four core-language records received an initial evidence pass. No record was promoted to Verified. The current source-disposition totals remain unchanged.
 
 This is a bounded documentation/provenance checkpoint, not completion of P0-01B and not approval of the underlying language semantics.
+
+
+
+## 7. Follow-up content-level archive audit — 2026-12-22
+
+The initial tranche above was deliberately limited to four records and did not constitute a complete six-record AUTH-01 review. A follow-up audit now examines the actual content of `docs/Cyrastra_Final_Documents.md` for CYR-DOC-0001/0002/0003/0025/0026/0072. It finds registry descriptions for all six; detailed later grammar resolution content in §27 relevant to 0002/0072; detailed later Type Semantics resolution content in §30 relevant to 0025; and broad foundational/integration material relevant to 0001/0003/0026. §§27 and 30 are explicitly Draft / Proposed and neither is authenticated as the corresponding historical original. The archive's provenance note states it was transformed from the consolidated DOCX and that not all original WritingBlock texts are present as standalone files. No status is upgraded. See `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md` for the record-by-record analysis.
