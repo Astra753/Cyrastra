@@ -263,3 +263,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) | P1-01 VLU closure and cross-specification review | Audit / Proposed; no owner decision | Separates artifacts, semantic facts, acceptance verdict and VLU capability; identifies 11 closure decisions and conformance requirements. |
+
+
+| [P1-01 Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) | P1-01 semantic fact producer and authority audit | Audit / Proposed; no owner decision | Maps VLU-required fact families to authority, producer responsibility, identity, prerequisites, validity and closure status; no producer implementation is claimed. |
