@@ -874,3 +874,7 @@ Preorder traversal now establishes an RAII active-traversal guard. Public contex
 ### AST allocation safety and deep-graph validation
 
 Node registration now prepares registry and child-slot capacity before allocating the Arena header. If either allocation phase throws, registry vectors roll back and the node is not published; the ID counter advances only after successful registration. A 4,096-node linear graph test covers iterative traversal and whole-context verification. A duplicate visitor-exception test was removed while retaining guard cleanup coverage. These changes are not verified by the earlier successful CI #65 and require a new Stage 0 run.
+
+### Arena lifetime and allocation contract
+
+Arena accepts only trivially destructible object types; it does not run individual destructors. All pointers become invalid after reset or Arena destruction. Raw allocation now rejects zero/non-power-of-two alignment. Tests cover invalid alignment and continued usability after an object constructor throws. A failed constructor may consume monotonic storage until reset, but the resource remains usable. This is a deliberate compilation-lifetime storage policy, not a general-purpose object container.
