@@ -7,7 +7,6 @@
 #include <string>
 #include <string_view>
 #include <unordered_map>
-#include <vector>
 
 namespace cyrastra::names {
 
@@ -18,9 +17,17 @@ public:
 
     [[nodiscard]] NameId intern(std::string_view spelling);
     [[nodiscard]] std::string_view spelling(NameId id) const noexcept;
-    [[nodiscard]] std::size_t size() const noexcept;\n\n    NameTable(const NameTable&) = delete;\n    NameTable& operator=(const NameTable&) = delete;\n    NameTable(NameTable&&) = delete;\n    NameTable& operator=(NameTable&&) = delete;
+    [[nodiscard]] std::size_t size() const noexcept;
+
+    NameTable(const NameTable&) = delete;
+    NameTable& operator=(const NameTable&) = delete;
+    NameTable(NameTable&&) = delete;
+    NameTable& operator=(NameTable&&) = delete;
 
 private:
+    static NameId::value_type allocate_table_identity();
+
+    NameId::value_type table_identity_;
     std::unordered_map<std::string, NameId> ids_by_spelling_;
     std::deque<std::string> spellings_{1};
 };
