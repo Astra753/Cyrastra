@@ -13,7 +13,7 @@ Primary authorities reviewed:
 - CYR-DOC-0089 v0.2 — IR core and SSA value model (IR-001…IR-018).
 - CYR-DOC-0094 v0.2 — IR types and layout (TYPE-001…TYPE-030).
 - CYR-DOC-0095 v0.2 — logical function signatures and ABI (ABI-001…ABI-034).
-- CYR-DOC-0091 v0.2 — CFG and dominance (CFG-001…CFG-021).
+- CYR-DOC-0091 v0.2 — CFG and dominance (CFG-001…CFG-022).
 - CYR-DOC-0083 v0.2 — Place, ownership, borrow, initialization and Drop contract.
 - CYR-DOC-0074 v0.2 — Smart Passing semantics and plan validation (SP-001…SP-032).
 - CYR-DOC-0084/0088 v0.2 — typed frontend facts and lowering boundary.
@@ -133,6 +133,7 @@ No decision is closed by this register. No Cyrastra IR, Type registry, verifier,
 ## 10. Changelog
 
 - **2026-12-22:** Initial consolidated Gate B dependency register, mapping the Open decisions in CYR-DOC-0089/0094/0095/0091/0083/0074 to the bounded P1-01 slice and its Gate A prerequisites.
+- **2026-12-22:** Corrected the CYR-DOC-0091 decision range to CFG-001…CFG-022 after checking the v0.2 source decision table; CFG-022 is P1/deferred for the one-block positive profile, not absent from the source specification.
 
 
 ## 6. GA-05 source type candidate and ABI dependency follow-up — 2026-12-22
