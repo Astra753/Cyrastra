@@ -221,14 +221,14 @@ This is a work-order and acceptance checklist, not a second decision register. N
 
 The [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) separates the unresolved source-type decisions: type identity/domain, representation model, aliases, legal positions, value transfer, address observability, ownership/Drop and exact compatibility. It reconciles the bounded Int64 candidate with logical IR, ABI, Place and Smart Passing dependencies.
 
-This is supporting evidence, not a second decision register. CYR-DOC-0025 remains Unverified, AUTH-01 remains unselected, and GA-05 remains Open / blocking. No source type or by-value/address-identity rule is approved.
+This is supporting evidence, not a second decision register. Historical status when written: CYR-DOC-0025 remained Unverified, AUTH-01 was unselected, and GA-05 was Open / blocking. **Superseded in part by owner decision §24:** ICP-1 Option A direction is now Accepted, including immutable logical by-value parameter/result semantics and no observable source address identity for the initial profile. CYR-DOC-0025 remains Unverified; AUTH-01 and the detailed GA-05 contract remain Open / blocking.
 
 
 ## 23. GA-05 decision simulation — 2026-12-22
 
 The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares three coherent alternatives: (A) narrow immutable by-value Int64 with explicit compiler-checked non-applicability proof; (B) Int64 with applicable Place/ownership facts; and (C) defer Int64 and explicitly re-scope P1-01. It records relative Gate A/Gate B consequences, implementation risks and owner prompts.
 
-Engineering recommendation: Option A, conditional on explicit approval of every exclusion and a complete typed proof. This is not an owner selection. AUTH-01 remains unselected; GA-05 remains Open / blocking. Final dispositions must be recorded here, in this canonical register.
+Historical recommendation before the owner decision in §24: Option A was recommended conditionally and was not yet selected. **Superseded by §24:** ICP-1 Option A direction is Accepted. AUTH-01 remains unselected and GA-05 detailed contract remains Open / blocking. Final dispositions and subsequent refinements must be recorded here, in this canonical register.
 
 
 ## 24. Owner decision — Option A for the initial compiler profile — 2026-12-22
@@ -244,4 +244,4 @@ The [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_De
 
 ### 25. Register reconciliation after ICP-1 owner decision — 2026-12-22
 
-Section 24 is the latest owner disposition and supersedes the older GA-05 recommendation in §§3–4 and the earlier status summaries in §§20–23. GA-05 must now be read as two layers: **ICP-1 Option A direction is Accepted**, while the detailed normative source Type identity/value/alias/transfer contract remains **Open / blocking**. AUTH-01 remains Open; the original source authorities remain Unverified; Gate A and Gate B remain Open. This distinction prevents both errors: treating Int64 as wholly unselected, and treating the detailed GA-05 contract as closed merely because the profile direction was selected.
+Section 24 is the latest owner disposition and supersedes older GA-05 recommendations and earlier status summaries in §§3–4 and §§20–23. Historical statements in those sections describe the state when written, not the current decision. GA-05 must now be read as two layers: **ICP-1 Option A direction is Accepted**, while the detailed normative source Type identity/value/alias/transfer contract remains **Open / blocking**. AUTH-01 remains Open; the original source authorities remain Unverified; Gate A and Gate B remain Open. This distinction prevents both errors: treating Int64 as wholly unselected, and treating the detailed GA-05 contract as closed merely because the profile direction was selected.
