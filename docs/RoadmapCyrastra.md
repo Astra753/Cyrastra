@@ -751,3 +751,8 @@ A direct review of CYR-DOC-0094/0095/0074 v0.2 has been added to the GA-05 inves
 ### GA-05 bounded Int64 contract proposal — 2026-12-22
 
 Created `docs/Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md` as a decision-ready proposal, not an approved language rule. It proposes one canonical signed fixed-width `Int64` for P1-01, no aliases, parameter/result-only use, exact type identity and forwarding-only expressions. It explicitly treats no-Drop/no-reference scalar semantics as an owner decision. The proposal maps Gate B TYPE/ABI/Smart Passing dependencies and conformance tests. GA-05 remains Open; no implementation status changes.
+
+
+### Conditional Gate B Int64 IR type profile — 2026-12-22
+
+Created `docs/Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md` as a conditional Gate B proposal aligned with the candidate GA-05 source contract. It describes one signed 64-bit logical IR primitive, exact bounded-profile equality, source-to-IR mapping, signature/call/return verifier obligations and required tests. It deliberately leaves Type ID schema, opcode/serialization, layout, LLVM attributes and ABI lowering Open. This is not Gate B approval or implementation; Gate A and Gate B remain Open.
