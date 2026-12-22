@@ -419,3 +419,11 @@ Added a 4,096-node linear graph test that exercises iterative preorder traversal
 ## 23. Arena contract audit — 2026-12-22
 
 The Arena contract is now explicit: it accepts only trivially destructible object types; individual objects are not destroyed by Arena reset/destruction; all returned pointers are invalidated by reset or Arena destruction. Raw byte allocation validates alignment as a nonzero power of two before calling the PMR resource. Tests cover invalid alignment and successful subsequent allocation after a placement-constructor exception. A constructor exception can consume monotonic storage until reset, but does not poison the resource; this is inherent in the monotonic allocation model and is documented as such. Existing over-aligned object and reset/reuse tests remain.
+
+## 24. AST / Source ownership boundary audit — 2026-12-22
+
+Created `docs/Cyrastra_AST_Source_Ownership_Boundary_Audit_2026-12-22.md`. It records the current ownership split: CompilationSession owns SourceManager and DiagnosticEngine; SourceManager owns immutable SourceFile objects; SourceSpan carries SourceId plus half-open byte offsets; AstContext owns AST header storage/edges; AstNodeHeader stores only AstNodeId and SourceSpan; Arena is monotonic and currently limited to trivially destructible types.
+
+The audit identifies the key integration constraints: low-level AstContext validates span shape but cannot validate SourceId membership/range against a SourceManager; the future frontend/session boundary must do that. AST context ownership is not yet attached to CompilationSession and should not be silently added before lifetime/API choice. SourceFile string_views are transient borrows and must not be stored in AST/diagnostic/symbol/IR records. Non-trivial AST node members cannot be placed directly in the current Arena without changing its destructor policy or using side storage. The note recommends keeping AstContext decoupled from SourceManager and deciding session-owned AST vs owned frontend result before grammar-dependent nodes.
+
+Stage 0 CI #70 passed 40/40 tests on its own earlier commit. The subsequent Arena alignment and throwing-constructor tests plus explicit test include cleanup require a fresh CI run on the final head.
