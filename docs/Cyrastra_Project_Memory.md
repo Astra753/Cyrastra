@@ -497,3 +497,6 @@ The full heading inventory and §14 registry of `Cyrastra_Final_Documents.md` we
 ## 34. AUTH-01 clause-level provenance — 2026-12-22
 
 Exact identifier/title search found the two historical IDs and titles only in the archive's §14 registry rows; literal CYR-DOC-0003/0026 identifiers do not occur in the archive body. No clause-level citation chain, original metadata, checksum or revision lineage links later sections 32/34/36/38/41 to either historical source. Their topical overlap is not proof of derivation. Preserve their Draft/Proposed status and both source records as Unverified; do not claim historical recovery. See traceability audit §10.
+
+
+- **AUTH-01 foundational/grammar/type pass:** §§1–13 are only synopsis evidence for CYR-DOC-0001; CYR-DOC-0002's registry row points to an unidentified user-edited edition; §§27/30 are later Draft/Proposed grammar/type resolution passes, not authenticated originals for CYR-DOC-0002/0072 or 0025. Legacy ID 58326 collides between CYR-DOC-0012 and 0072; canonical IDs remain distinct. All four records remain Unverified. See traceability audit §11.
