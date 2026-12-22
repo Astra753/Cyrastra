@@ -488,3 +488,8 @@ The following decisions remain Open and must not be treated as approved merely b
 - Added OPT-001…OPT-030 as Open decisions.
 - Added provisional cross-specification review and explicit unresolved dependencies.
 - No implementation or passing conformance-test completion is claimed.
+
+
+## 22. P1-01 evidence pipeline reconciliation — 2026-12-22
+
+The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) maps the candidate evidence lifecycle to this specification's post-IR analysis validity, preservation and invalidation authority. It does not create a second IR analysis manager or replace the current proposed preservation categories (fully preserved, preserved after incremental update, invalidated, unavailable/unknown). The proposed preservation-certificate format remains unresolved and must be reconciled with OPT-010/013. Source-level Place non-applicability remains owned by CYR-DOC-0083 and approved source semantics, not by this pass manager. OPT-001…030 remain Open; this v0.2 edition remains Draft / Proposed.
