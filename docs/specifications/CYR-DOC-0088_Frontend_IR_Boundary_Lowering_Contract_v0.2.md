@@ -455,3 +455,10 @@ This review is not an owner decision and does not close LOWER-001/002/014/015/01
 The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) enumerates the upstream facts required by lowering and distinguishes their producer authority from the lowering consumer. Lowering may validate presence, scope, snapshot and compatibility, but must not resolve a name again, select an overload, infer a type or Place, grant a borrow, invent a Drop obligation, or treat Unknown as proof.
 
 LOWER-001/002/003/004/005/006/007/014/017 remain open. The matrix does not define a concrete VLU schema or producer API and does not authorize implementation.
+
+
+## 20. P1-01 frontend fact dependency and barrier proposal — 2026-12-22
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](../Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) identifies the proposed B0–B7 prerequisite chain for VLU acceptance and lowering. It requires module-wide call context, typed facts, CFG/effects, Place/ownership facts or approved typed non-applicability proof, source-to-IR mapping, provenance and complete dependency freshness before lowering.
+
+These barriers are proposed and do not close LOWER-001…018 or authorize a VLU API/implementation.
