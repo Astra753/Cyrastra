@@ -234,3 +234,10 @@ These records were added after identifying complete Draft / Proposed sections 16
 | [Stage 0 Implementation Language and Build System Proposal](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md) | Architecture Decision Record | Accepted by owner 2026-12-22 | E1 bootstrap skeleton implemented; Stage 0 CI #116 passed |
 
 Фиксирует принятое решение C++20/CMake/LLVM C++ API/CTest/GoogleTest и initial Windows x64 host CI baseline. Stage 0 CI #116 подтверждает bootstrap skeleton и LLVM C++ link smoke; документ не закрывает Gate A/B и не доказывает компиляцию исходников Cyrastra.
+
+
+## Дополнительно зарегистрированный Gate A decision aid
+
+| Документ | Тип | Статус | Содержание / границы |
+|---|---|---|---|
+| [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) | Owner decision review aid | Draft / Proposed; non-binding; no decisions recorded | Consolidates AUTH-01, GA-01…GA-16, lexical decisions and Gate B cross-contract questions with options, recommendations and consequences. The canonical Gate A register remains authoritative. |
