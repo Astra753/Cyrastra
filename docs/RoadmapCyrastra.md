@@ -702,3 +702,8 @@ Added `docs/Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12
 ### P1-01 bounded source contract proposal — 2026-12-22
 
 Added `docs/Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. This is a syntax-neutral Draft / Proposed contract for the first source subset: ordinary explicitly typed functions, parameter references/direct calls, and one straight-line return. It does not invent concrete function/parameter/call spelling and leaves GA-05 type identity and Windows x64 ABI mapping unresolved. It defines two possible source-authority paths: recover historical originals or approve a new bounded contract. No parser implementation is authorized; Gate A remains Open.
+
+
+### Concrete syntax evidence refinement — 2026-12-22
+
+A targeted review of the surviving master archive §24.2 found the generic function example `function identity<T>(value: T) returns T { return value }`. This is partial Draft / Proposed evidence for function declarations, parenthesized parameters, `name: Type`, `returns Type`, braces and `return value`. It is not a verified non-generic grammar production; removing generic parameters is an owner-reviewed adaptation. No complete direct-call expression example/production was found, so `callee(argument)` remains a candidate only. Visibility defaults, declaration ordering, forward references, separators and statement termination remain open. The evidence sheet and bounded source proposal now record these distinctions; Gate A remains Open.
