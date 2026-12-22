@@ -653,3 +653,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Correction to direct-call LOWER decision mapping — 23 декабря 2026
 
 Повторная проверка CYR-DOC-0088 §14 показала, что LOWER-001 отвечает только за granularity lowering unit (function/module/region), а не за binding source declaration к IR Function. Исправлен §20.3 аудита: binding/provenance относится к §§5, 6.2, 7.2, 9–11 и LOWER-014/015/016; LOWER-009 применяется к call/return handoff. LOWER-002 остаётся только source-to-IR Type mapping. Исправление отражено в §20.9 основного аудита; решений не закрывали.
+
+
+## Direct-call snapshot/pass authority cross-check — 23 декабря 2026
+
+§20.10 основного Gate B аудита дополнен проверкой CYR-DOC-0085/0086. 0086 владеет canonical session/snapshot identity и artifact publication; 0085 — frontend pass/fact lifecycle и invalidation coordination; name/scope resolution остаётся producer Symbol facts; 0084 представляет Symbol references; 0088 потребляет проверенные ссылки и snapshot context, создавая IR binding/provenance; 0089 владеет IR Function/call structure. Не вводится параллельный Snapshot ID или per-function transaction API. SESSION/FRONT decisions остаются Open.
