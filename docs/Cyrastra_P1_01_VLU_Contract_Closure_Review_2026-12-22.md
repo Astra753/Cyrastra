@@ -272,3 +272,10 @@ The matrix distinguishes semantic authority, concrete producer, representation o
 ## 12. Minimum semantic fact and exclusion-proof audit — 2026-12-22
 
 The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) distinguishes facts mandatory for P1-01 from semantic families that may be omitted only after an approved typed proof. It finds that snapshot, binding, types, callee identity, call graph, CFG/effects, provenance, source-to-IR mapping and preservation remain mandatory. Place/ownership/borrow/Drop cannot be marked NotApplicable from grammar exclusions alone; a proof producer or actual analysis facts are required. A one-return body does not establish normal termination of a callee. GA-05 and SP-031 remain open; no implementation authorization changes.
+
+
+## 13. Frontend fact dependency graph and stage barriers — 2026-12-22
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) derives a candidate B0–B7 chain and clarifies that a function VLU requires a validated module context for declaration inventory, call graph and transitive effect premises. It also identifies potential cycles in type/trait resolution, CFG/ownership, call/effect summaries and incremental invalidation.
+
+No total pass order is selected. Cycles require explicit iteration, convergence and failure contracts under CYR-DOC-0085; all stage barriers remain proposed and unimplemented.
