@@ -402,3 +402,10 @@ Audit §20.10 cross-checks CYR-DOC-0085/0086: 0086 owns canonical session/snapsh
 ### Direct-call audit scope clarification — 2026-12-23
 
 The §19 heading and scope statement now explicitly include CYR-DOC-0088 between frontend representation (0084) and core IR (0089). The audit had already analyzed 0088's lowering/binding role; this correction aligns the heading and enumerated primary-text review scope with the actual chain 0084 → 0088 → 0089 → 0094 → 0095.
+
+
+### Call effects, termination and SP-031 boundary review — 2026-12-23
+
+Gate B audit §21 now maps IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024 and SP-024/031 to their required P1-01 evidence. A one-block body with one return does not prove normal return; a candidate bounded proof requires a complete acyclic direct-call graph (if recursion is excluded), restricted local operations, current compiler-owned callee effect/exit summaries and fail-closed handling of unknown evidence.
+
+A primary-text clarification also narrows SP-031: CYR-DOC-0074 §18 defines it as Smart Passing over non-call transfer boundaries (returns, aggregates, closure/task captures). Logical call-result creation remains IR-owned; physical call-result extraction and callee placement remain ABI-008/CYR-DOC-0095-owned; source return semantics remain Gate A-owned. No source rule or Gate B decision has been approved by this audit.
