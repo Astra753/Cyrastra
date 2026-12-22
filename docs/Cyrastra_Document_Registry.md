@@ -275,3 +275,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [P1-01 Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) | P1-01 semantic producer closure sequence and implementation authorization checklist | Draft / Proposed; no owner decision | Defines decision order, minimum producer contract fields, typed non-applicability proof requirements and conformance/implementation gates; no API or implementation claimed. |
+
+
+| [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) | Gate A source type identity/value/ownership evidence audit | Audit / Proposed; no owner decision | Separates source Type identity, representation, alias policy, parameter/result transfer, address observability and ownership/Drop; no type approved. |
