@@ -468,9 +468,9 @@ Steps 1–5 are prerequisites for freezing the typed direct-call contract. Physi
 This audit supplements §§17–17.2. It does not supersede the owning decision tables or the Gate B Dependency Register.
 
 
-## 19. End-to-end direct-call identity chain audit: CYR-DOC-0084 → 0089 → 0094 → 0095
+## 19. End-to-end direct-call identity chain audit: CYR-DOC-0084 → 0088 → 0089 → 0094 → 0095
 
-**Scope:** bounded primary-text review of CYR-DOC-0084 §§3–4, 8–9, 18; CYR-DOC-0089 §§3–6, 12–16; CYR-DOC-0094 §§3–8, 20; CYR-DOC-0095 §§3–6, 9–11, 23; and Gate B Dependency Register §§3–5. This audit traces direct calls only. Indirect calls, overload selection, cross-module linking, FFI and stable external ABI remain outside the positive P1-01 slice unless Gate A admits them.
+**Scope:** bounded primary-text review of CYR-DOC-0084 §§3–4, 8–9, 18; CYR-DOC-0088 §§4–7, 9–11, 14; CYR-DOC-0089 §§3–6, 12–16; CYR-DOC-0094 §§3–8, 20; CYR-DOC-0095 §§3–6, 9–11, 23; and Gate B Dependency Register §§3–5. This audit traces direct calls only. Indirect calls, overload selection, cross-module linking, FFI and stable external ABI remain outside the positive P1-01 slice unless Gate A admits them.
 
 ### 19.1 End-to-end chain and current ownership
 
