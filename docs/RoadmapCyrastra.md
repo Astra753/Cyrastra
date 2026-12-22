@@ -857,3 +857,8 @@ Added a generic `AstContext::verify_structure()` pass with structured result cod
 ### AST deterministic traversal
 
 Added a generic iterative pre-order traversal API to `AstContext`. It follows child insertion order, visits shared reachable nodes once, and reports invalid roots, malformed headers, invalid child references and cycles. The callback receives a const node header; callback exceptions propagate. This remains a generic graph traversal substrate, not a language-specific AST visitor hierarchy. New tests cover order, shared-child handling, invalid root and cycles; CI is pending.
+
+
+### AST preorder traversal
+
+Added iterative depth-first preorder traversal to `AstContext`. Child insertion order is preserved; shared DAG nodes are visited once; cycles, invalid roots and invalid child references produce explicit traversal errors. The traversal uses an explicit stack rather than recursive calls and exposes a visited-node count. Callback exceptions propagate. This is generic infrastructure only; no node-kind visitor dispatch or grammar-specific AST hierarchy has been introduced. Tests cover order, shared children, invalid root and cycles; CI is pending.
