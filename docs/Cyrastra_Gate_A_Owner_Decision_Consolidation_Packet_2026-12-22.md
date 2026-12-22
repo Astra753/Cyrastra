@@ -118,7 +118,7 @@ Do not combine the paths by presenting archive summaries or Draft / Proposed exa
 7. **Diagnostics:** GA-16 — after choosing the CYR-DOC-0008 recovery/new-authority path.
 8. Convert every approved choice into exact grammar/semantic clauses and positive/negative test cases. Then re-evaluate Gate A exit criteria.
 
-## 10. Call graph/effects closure clarification — 2026-12-22
+## 6.1 Call graph/effects closure clarification — 2026-12-22
 
 The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) adds the following explicit review requirements to §4.2 and §4.3:
 
