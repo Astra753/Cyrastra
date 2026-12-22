@@ -254,3 +254,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md) | Gate B architecture / evidence lifecycle audit | Audit / Proposed; no owner decision | Maps evidence producers/consumers, trust boundaries, snapshot-bound lifecycle, verifier handoffs and invalidation. No concrete API or implementation is approved. |
+
+
+| [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) | Gate B lifecycle / invalidation contract proposal | Draft / Proposed; non-normative; no owner decision | Candidate typed evidence, producer authority, immutable snapshot, dependency, VLU, IR preservation and pass invalidation contract. No API or implementation approved. |
