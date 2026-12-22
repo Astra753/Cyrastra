@@ -176,3 +176,6 @@ The [Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fa
 
 
 The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) confirms that narrow syntax and one-return bodies do not eliminate semantic fact obligations. Place/ownership/borrow/Drop require actual facts or an approved typed profile proof; call effects/termination and module call graph remain mandatory. GA-05 remains blocking; no implementation is authorized; progress remains 1/10 (10%).
+
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) defines a proposed B0–B7 prerequisite chain and flags semantic cycles that need explicit convergence contracts. It is not an implemented pass order or barrier system. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
