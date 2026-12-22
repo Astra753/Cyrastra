@@ -564,3 +564,8 @@ A decision-ID-level delta review of CYR-DOC-0089/0091/0094/0095/0083/0074 v0.2 r
 ## ABI target-profile completeness refinement — 2026-12-22
 
 The minimal Gate B change-set audit was corrected to state that physical P1-01 call emission requires more than Windows x64 profile identity and Int64 parameter/result classification. The exact admitted signature range also needs TYPE-016/017/018/019 (layout-environment identity, target-specific layout facts, Int64 size/alignment and query semantics) and ABI-014/015/016 (caller/callee frame responsibilities, register assignment and preserved/clobbered sets, stack alignment and outgoing argument area), plus ABI-024 phase ordering and ABI-034 executable target conformance. ABI-012/013 may be deferred only with explicit exclusion of hidden parameters/indirect results and negative fixtures; ABI-031 is conditional on target-feature dependence. No ABI profile or decision was selected/closed; Gate B remains Open and implementation unauthorized.
+
+
+## Frontend identity and lowering-boundary closure refinement — 2026-12-22
+
+The minimal Gate B change-set was extended after checking CYR-DOC-0084/0088 and the P1-01 Semantic Producer Closure Package. The original set omitted explicit ownership for frontend declaration/Symbol/Type identity, provenance/invalidation and the receiving lowering contract. §17 now maps applicable TAST-004/005/009/010/011/012/014/015/017/018 and LOWER-001/002/007/008/009/014/015/016, coordinated with CYR-DOC-0085/0086. This is a completeness correction only: no TAST/LOWER decision is closed, no VLU/producer API or implementation is authorized, and AUTH-01, detailed GA-05 and Gate A/B remain open.
