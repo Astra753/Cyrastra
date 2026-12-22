@@ -584,3 +584,8 @@ The earlier audit wording was inaccurate. CYR-DOC-0094 §17 assigns source-to-IR
 ## Clause-level mapping authority reconciliation proposal — 2026-12-22
 
 The Gate B minimal change-set audit §17.2 now contains a concrete owner-review redline proposal for CYR-DOC-0094/0088/0084. Proposed split: 0094 owns one canonical mapping definition/table; 0088 owns total mapping consumption, revision validation, rejection, provenance and conformance; 0084 owns frontend reference-domain separation and ErrorType lifecycle. Source semantic Type identity must remain distinct from logical IR Type ID. Proposed clauses target 0094 §17 and TYPE decisions, 0088 §§4/6.1/13.2/LOWER-002, and 0084 TAST-005/007/018. No normative specifications were edited; no decisions closed; GA-05/AUTH-01 remain blocking and Gate A/B remain open.
+
+
+## TYPE / ABI logical identity interaction audit — 2026-12-22
+
+Gate B minimal change-set audit §18 reviews TYPE-001/003/005/006/007/022 against ABI-001/002. Keep distinct identity domains: SourceTypeId, logical IR Type ID, function declaration/Symbol ID, LogicalSignatureId, ABI-lowered signature identity and backend/LLVM function type. Unresolved boundary: TYPE-022 function-type constructor versus ABI-001 logical callable signature schema and ABI-002 signature identity. Proposed owner-review split: 0094 owns function-type IR constructor; 0095 owns logical signature record/identity and physical ABI derivation; 0089 IR-013 owns call operation structure; 0084 owns source declaration identity. All decisions remain Open; GA-05/AUTH-01 remain blocking; no normative spec or implementation was changed.
