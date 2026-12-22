@@ -98,3 +98,10 @@ Do not attempt to reconstruct missing EBNF from the short archive overview. Do n
 ## 9. Bounded source contract alternative — 2026-12-22
 
 Added `Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. It provides a syntax-neutral semantic contract for the proposed P1-01 subset and records the archive-derived candidate vocabulary without freezing concrete grammar. It does not close any of the seven missing productions: concrete function, parameter, result, body, return, call and visibility syntax remains open pending historical source recovery or explicit owner approval of new syntax. GA-05 remains blocked; no source scalar type or ABI mapping is selected. The new proposal is Draft / Proposed and must not be used as a parser implementation grammar.
+
+
+## 10. Additional concrete syntax evidence — 2026-12-22
+
+A targeted review of the surviving master archive §24.2 found the example `function identity<T>(value: T) returns T { return value }` and related generic examples. This provides partial Draft / Proposed evidence for the function introducer, parenthesized parameter list, `name: Type` parameter annotation, `returns Type` result clause, braced body and `return value` form. It does not establish a complete non-generic function production: removing `<T>` is a bounded adaptation requiring owner approval. Archive §27.3 only proposes `ReturnStatement = "return" [ Expression ]`; it does not settle whether the P1-01 return operand is mandatory.
+
+No suitable explicit ordinary direct-call example or complete call-expression production was found in the reviewed archive. Therefore `callee(argument)` remains a candidate, not recovered grammar. Visibility/defaults and declaration ordering/forward-reference rules also remain unresolved. The seven production gaps remain open; the evidence is partial and Draft / Proposed, not normative.
