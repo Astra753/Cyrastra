@@ -118,6 +118,20 @@ Do not combine the paths by presenting archive summaries or Draft / Proposed exa
 7. **Diagnostics:** GA-16 — after choosing the CYR-DOC-0008 recovery/new-authority path.
 8. Convert every approved choice into exact grammar/semantic clauses and positive/negative test cases. Then re-evaluate Gate A exit criteria.
 
+## 10. Call graph/effects closure clarification — 2026-12-22
+
+The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) adds the following explicit review requirements to §4.2 and §4.3:
+
+- GA-06 must select whether direct-call arguments are parameter references only or may include nested call results; exact arity/type matching does not settle this.
+- GA-07 and GA-08 must be reviewed together. If forward references are allowed and recursion excluded, every cycle in the resolved call graph must be rejected.
+- GA-09 and GA-13 must define whether all admitted calls return normally and whether panic, exception, divergence, cleanup or Drop can occur. One return statement and one-block CFG are not proofs of these properties.
+- GA-14 must provide stable resolved declaration identities for call-graph edges.
+- GA-16 must define deterministic cycle/call diagnostic behavior after the diagnostic authority path is selected.
+
+The audit's parameter-reference-only argument domain is a narrow recommendation, not an accepted decision. Acyclicity only supports a conditional termination argument when all other admitted operations and types have no hidden effects or ownership obligations. If this cannot be proven from the approved source contract, the required Gate B effect/CFG/Place analysis must not be omitted.
+
+This clarification changes neither the canonical GA register nor any decision status. The canonical register remains the only place to record owner dispositions.
+
 ## 7. Minimum implementation release gate
 
 Even if the owner approves all project-policy recommendations, **do not start conforming frontend implementation** until all of these are available:
