@@ -171,7 +171,7 @@ public:
         }
 
         state[root_index] = 1;
-        std::forward<Visitor>(visitor)(*root_header);
+        visitor(*root_header);
         std::size_t visited = 1;
         stack.emplace_back(root_index, 0);
 
@@ -205,7 +205,7 @@ public:
             }
 
             state[child_local] = 1;
-            std::forward<Visitor>(visitor)(*child_header);
+            visitor(*child_header);
             ++visited;
             stack.emplace_back(child_local, 0);
         }
