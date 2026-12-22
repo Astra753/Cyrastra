@@ -356,3 +356,11 @@ Created a new Draft / Proposed edition of Async I/O & Event Loop, assigned canon
 Stage 0 host stack C++20/CMake/LLVM C++ API/CTest/GoogleTest is owner-accepted. Stage 0 CI #116 passed 56/56 CTest cases, LLVM C++ link smoke and driver smoke checks on the verified code commit; Stage 0 CI #118 later revalidated the unchanged code after a docs-only ADR update and passed the same checks. The first target family Windows x86-64/COFF/Microsoft x64 ABI is owner-accepted; exact linker, SDK, deployment baseline and full toolchain profile remain Open. Smart Passing's separate internal package boundary remains Accepted, but package code/API/validator/conformance are not implemented.
 
 Gate A and Gate B remain Open. GA-05 source type inventory remains unselected; Int64 is a candidate only. No Lexer/Parser, typed frontend, Cyrastra IR/verifier, source-to-COFF compiler path, Runtime or executable linker exists. Compiler milestone progress remains 1/10 (10%). The 2026-12-21 end-to-end audit and earlier project-wide checkpoints are historical snapshots and now carry explicit current-state corrections. `main` remains untouched. Preserve the project context phrase **“Astra 6.3 in arena ai”**.
+
+## Roadmap execution order and dependency-register reconciliation — 22 декабря 2026
+
+Roadmap §7.3.1 уточнён до конкретного порядка P1-01: authority path → GA-01…GA-16 (GA-05 остаётся blocking) → source semantic proof bundle → минимальные IR/CFG decisions → type/signature и ABI → conditional Place/ownership и PPP-vs-ABI-only/SP-031 → verifier/conformance → разрешение conforming implementation. Это уточнение порядка, не новое owner decision; Gate A и Gate B остаются Open, compiler progress — 1/10 (10%).
+
+В Gate B dependency register исправлен диапазон решений CYR-DOC-0091: CFG-001…CFG-022 (включая CFG-022, который deferred для one-block positive profile). В Document Registry исправлено описание Project Document Index: в audited snapshot он содержит 98 Markdown-файлов под `docs/`. Изменения прошли Documentation checks run #51068499463: Validate local Markdown links — success.
+
+Текущая веточная граница подтверждена: `develop` содержит документационные изменения; protected `main` и экспериментальная `ai/arena` остаются на прежнем commit `ddad7ff7db119be788a178318b68848ce66c38fa`.
