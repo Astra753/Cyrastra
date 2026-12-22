@@ -304,3 +304,8 @@ Created `docs/Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-
 ### Conditional Gate B Int64 IR type profile — 2026-12-22
 
 Created `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md`. It is conditional on Gate A approval and proposes one logical signed 64-bit IR primitive, exact bounded-profile equality, explicit source-to-IR mapping, function signature/call/return verifier obligations and tests. Source identity, IR Type ID, LLVM `i64`, and ABI classification remain distinct. It does not settle Type ID schema, opcodes, layout, LLVM attributes or ABI lowering. Gate B remains Open.
+
+
+### Windows x64 Int64 ABI profile proposal — 2026-12-22
+
+Created `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. It proposes a versioned, bounded Windows x64 ABI profile for the candidate signed Int64-only P1-01 slice: positional integer registers RCX/RDX/R8/R9, stack arguments beyond position four, 32-byte shadow/home area, 16-byte stack alignment outside prolog/epilog regions subject to platform exceptions, RAX scalar return up to 64 bits, and relevant GPR volatile/nonvolatile sets. This remains a proposal and is separate from target-independent logical IR type identity. The document compares PPP-every-call, ABI-only trivial path, and uniform Smart Passing identity-plan options; none is approved. Gate A/B and ABI/SP decisions remain Open.
