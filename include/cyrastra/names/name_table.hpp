@@ -3,6 +3,7 @@
 #include "cyrastra/names/name_id.hpp"
 
 #include <cstddef>
+#include <deque>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -19,7 +20,7 @@ public:
 
 private:
     std::unordered_map<std::string, NameId> ids_by_spelling_;
-    std::vector<std::string> spellings_{1};
+    std::deque<std::string> spellings_{1};
 };
 
 } // namespace cyrastra::names
