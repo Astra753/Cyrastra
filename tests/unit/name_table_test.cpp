@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-#include <string_view>
+#include <string>\n#include <string_view>
 
 TEST(NameTableTest, InternsIdenticalByteSequencesToSameId) {
     cyrastra::names::NameTable names;
@@ -30,6 +30,19 @@ TEST(NameTableTest, PreservesExactUtf8ByteSequences) {
     const auto id = names.intern(spelling);
 
     EXPECT_EQ(names.spelling(id), spelling);
+}
+
+TEST(NameTableTest, ExistingSpellingViewsRemainStableWhenInterningMoreNames) {
+    cyrastra::names::NameTable names;
+    const auto id = names.intern("short");
+    const auto view = names.spelling(id);
+
+    for (int index = 0; index < 128; ++index) {
+        (void)names.intern("a-longer-name-that-forces-container-growth-" + std::to_string(index));
+    }
+
+    EXPECT_EQ(view, "short");
+    EXPECT_EQ(names.spelling(id), "short");
 }
 
 TEST(NameTableTest, InvalidOrUnknownIdsReturnEmptySpelling) {
