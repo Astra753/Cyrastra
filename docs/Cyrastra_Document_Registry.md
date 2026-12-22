@@ -214,6 +214,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 | Документ | Тип | Статус дизайна | Статус реализации |
 |---|---|---|---|
-| [Stage 0 Implementation Language and Build System Proposal](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md) | Architecture Decision Record proposal | Draft / Proposed — owner decision required | Not implemented |
+| [Stage 0 Implementation Language and Build System Proposal](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md) | Architecture Decision Record | Accepted by owner 2026-12-22 | E1 implementation in progress |
 
 Предлагает C++20/CMake/LLVM C++ API/CTest/GoogleTest; не закрывает SH-001/SH-004/SH-005 и не разрешает создание compiler source tree до явного решения владельца.
