@@ -151,3 +151,6 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
+
+- [`Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md`](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) — canonical owner decision selecting ICP-1 Option A for the first working compiler only.
+- [`Cyrastra_Full_Project_Audit_2026-12-22.md`](Cyrastra_Full_Project_Audit_2026-12-22.md) — current consolidated project audit and implementation/CI status reconciliation.
