@@ -1110,9 +1110,15 @@ ICP-1 selection does **not** close AUTH-01, the detailed GA-05 contract, Gate A 
 
 ### Current repository snapshot
 
-At develop HEAD 0fe3c0048cae84d3be02803265a1efa98dfe0746, the ICP-1 owner decision is present in the canonical Gate A register, Gate B dependency register, project history, progress dashboard, document registry and document index. The latest commit only updates the document index; it does not alter compiler code. main remains protected at ddad7ff7db119be788a178318b68848ce66c38fa and untouched.
+Historical snapshot at develop HEAD 0fe3c0048cae84d3be02803265a1efa98dfe0746: the ICP-1 owner decision was present in the canonical registers and navigation documents. Subsequent documentation-only reconciliation commits updated additional pre-ICP-1 Gate A review artifacts, the recovery check, Registry and owner decision aids. No compiler code was changed. main remains protected at ddad7ff7db119be788a178318b68848ce66c38fa and untouched.
 
 
 ### Documentation reconciliation follow-up — 2026-12-22
 
 A second consistency pass corrected pre-ICP-1 wording in the canonical Gate A and Gate B registers. Earlier candidate/recommendation text is now explicitly labeled as historical where it could be read as contradicting the later accepted ICP-1 Option A direction. The current rule remains: ICP-1 profile direction Accepted; AUTH-01 path unselected; detailed GA-05, Gate A and Gate B Open; no source frontend or source-to-IR implementation authorized. The repository snapshot recorded in §7.3.4 (0fe3c004...) is historical and is superseded by subsequent documentation-only commits. No compiler implementation progress change; still 1/10 (10%).
+
+
+
+### Full owner-decision artifact reconciliation — 2026-12-22
+
+The continuation audit found that several pre-ICP-1 owner review artifacts still described the profile direction as wholly unselected. These were reconciled without rewriting their historical recommendations: the P1-01 Owner Decision Packet, Gate A Consolidation Packet, Gate A Owner Decision Sheet, GA-05 Source Type Identity/Value Semantics Audit, Gate A Evidence Readiness Review, Bounded Source Grammar Approval Draft, Historical Authority Recovery Check, Gate A Worksheet and Document Registry now distinguish the accepted ICP-1 direction from still-open detailed closure. The recovery result remains bounded: six original authorities are Unverified and not presently retrievable from connected sources; this is not a permanent-loss declaration. AUTH-01 Path A/Path B remains unselected. Gate A/B remain Open; compiler progress remains 1/10 (10%). No frontend or source-to-IR implementation is authorized.
