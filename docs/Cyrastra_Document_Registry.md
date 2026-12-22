@@ -290,3 +290,9 @@ These records were added after identifying complete Draft / Proposed sections 16
 ### Current decision-state note — 2026-12-22
 
 The Registry records both historical review artifacts and later owner decisions. The accepted ICP-1 decision supersedes pre-decision status summaries only for the initial compiler profile direction. AUTH-01 Path A/Path B remains unselected; the detailed GA-05 contract and Gate A/Gate B remain open. Draft/proposal documents remain non-normative unless explicitly approved in the canonical decision record.
+
+
+
+### AUTH-01 archive content traceability audit — 2026-12-22
+
+Added `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md`, a non-normative audit mapping surviving consolidated-archive evidence for CYR-DOC-0001/0002/0003/0025/0026/0072. This does not change any Source Verification Matrix status. Archive §§27 and 30 are later Draft / Proposed resolution passes, not authenticated originals; all six historical records remain Unverified.
