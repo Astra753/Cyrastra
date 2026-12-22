@@ -477,3 +477,8 @@ The repository currently exposes nine branches. Tip trees for `develop` and all 
 ## 30. AUTH-01 consolidated archive content traceability — 2026-12-22
 
 A content-level audit of `Cyrastra_Final_Documents.md` now supplements the earlier branch-tip path scan. The archive contains registry descriptions for all six AUTH-01 records. §27 is a detailed but explicitly Draft/Proposed grammar resolution pass relevant to CYR-DOC-0002/0072; §30 is a detailed but explicitly Draft/Proposed Type Semantics resolution pass relevant to CYR-DOC-0025. CYR-DOC-0001/0003/0026 have broad foundational, registry and integration evidence, but no independently authenticated complete original was established in this pass. All six remain Unverified. Archive content is not proof of verbatim historical source identity. The audit is `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md`. Path B remains unselected; no frontend implementation authorized; progress 1/10 (10%).
+
+
+## 31. Current Library inventory evidence — 2026-12-22
+
+A recursive inventory of the currently visible Library returned 45 items. It includes the consolidated Markdown archive but not the referenced `Cyrastra_Full_Technical_Documentation_v1.2.docx` or its `(1)` duplicate, nor standalone source-specification DOCX files for the six AUTH-01 target records. The DOCX metadata stated by the Markdown archive was not independently revalidated from source bytes in this pass. This is bounded to the visible Library inventory and does not rule out external cloud copies/backups/exports. Keep all six records Unverified, AUTH-01 Open and Path B unselected.
