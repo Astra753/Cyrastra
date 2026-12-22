@@ -210,3 +210,8 @@ The consolidated dependency register is `docs/Cyrastra_Gate_B_Closure_Decision_D
 ## 15. Minimal structural contract proposal — 2026-12-22
 
 Added `Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.md` for IR-001/002/004/005/009. It proposes a bounded Module → Function → one Region → one Block profile, parameter and direct-call-result SSA definitions, same-block use ordering, a normal-return positive profile with explicit unresolved divergence/exception/cleanup gating, a direct-call-only operation inventory, and four logical verifier outcomes (structural, type, semantic-preservation, target/ABI). No opcode spelling, serialized schema, source type, effect lattice or ABI layout is approved. Gate A remains a hard prerequisite and Gate B remains Open.
+
+
+## 14. Conditional Int64 type-profile follow-up — 2026-12-22
+
+See `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md` for the candidate logical type needed if Gate A approves the bounded Int64 source contract. The candidate is a signed 64-bit logical IR primitive with source identity kept separate from IR Type ID, LLVM `i64`, and ABI classification. It does not settle the Type entity schema, ID scope, opcode schema, layout or ABI lowering. Gate B remains Open.
