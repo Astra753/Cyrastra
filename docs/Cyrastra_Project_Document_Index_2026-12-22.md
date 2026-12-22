@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `67b6664c31d919ade3bd84bb9d1839e9a9d830e4`  
+**Source tree commit:** `4fe7712f1db7d6f0f56532b6251f8550275b1a11`  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -219,3 +219,6 @@ undefined
 
 
 - Gate B minimal normative change-set audit §17.1 records an unresolved authority overlap: CYR-DOC-0094 §17 vs CYR-DOC-0088 LOWER-002 for source-to-IR type mapping. Proposed split (0094 logical IR Type semantics; 0088 boundary mapping/rejection/provenance; GA-05/AUTH-01 source meaning) is not approved; both documents require reconciliation.
+
+
+- Correction to Gate B minimal change-set audit §17.1: the real conflict is between CYR-DOC-0094 §17 (mapping owner = 0088) and CYR-DOC-0088 §6.1 / §13.2 (mapping delegated to 0094), with LOWER-002 requiring consumer behavior. Candidate owner-review resolution: 0094 owns the sole canonical mapping table; 0088 owns total consumption/rejection/provenance/version validation; 0084 owns frontend references/ErrorType lifecycle; GA-05/AUTH-01 own source meaning/inventory. Not approved; amend both specs consistently before closure.
