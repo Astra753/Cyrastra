@@ -470,3 +470,10 @@ GA-05 остаётся blocking, SP-031 открыт, Gate A/B не закрыт
 На основе producer matrix построен кандидатный dependency graph и набор барьеров B0–B7: snapshot → syntax/declarations → binding → typed facts → flow/call context → ownership applicability → lowering evidence → VLU acceptance. Отдельно отмечены потенциальные циклы type/trait, CFG/ownership, call/effect и incremental invalidation; произвольный порядок pass-ов не допускается.
 
 Граф и барьеры Proposed, не реализованы. AUTH-01, GA-05 и Gate A/B решения остаются открытыми; прогресс 1/10 (10%).
+
+
+## P1-01 semantic producer closure package — 22 декабря 2026
+
+Собран closure package: порядок owner-решений, минимальный шаблон producer contract, матрица producer families, требования к typed non-applicability proof, отдельные вопросы call/effect/termination и checklist допуска реализации. Зафиксировано, что отсутствие фактов не означает NotApplicable, а GA-05 и source value/address semantics блокируют типизацию, Place applicability и source-to-IR mapping.
+
+AUTH-01 не выбран, GA-05 остаётся blocking, Gate A/B открыты. Producer API и VLU не реализованы; прогресс 1/10 (10%).
