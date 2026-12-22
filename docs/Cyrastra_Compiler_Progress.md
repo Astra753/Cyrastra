@@ -140,4 +140,7 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 
 ## Immediate next action
 
+The existing P1-01 proposals have now been consolidated into [P1-01 Owner Decision Packet](Cyrastra_P1_01_Owner_Decision_Packet_2026-12-22.md). It groups the seven grammar productions, Gate A semantic decisions, source-coordinate/diagnostic decisions and minimum Gate B contracts without promoting any proposal to Accepted. Use it as the single review checklist; keep implementation blocked until the relevant decisions are explicitly approved.
+
+
 Gate A authority audit is recorded in [Source Grammar and Semantic Authority Audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). The master archive contains partial grammar fragments and Draft / Proposed GRR decisions, but not a complete accepted grammar for the bounded P1-01 slice. A recursive check of the currently accessible Library listing found the consolidated archive, registry, history and roadmap, but no standalone copies of CYR-DOC-0001/0002/0003/0025/0026/0072; those originals remain Unverified, not Lost. The next valid step is to recover the originals from historical exports or obtain an explicit owner decision to author a new bounded P1-01 contract reusing the surviving fragments. Then close Gate B's minimum IR/type/call/return/verifier decisions. Start the lexer only after exact productions and source-coordinate rules are accepted. No speculative lexer/parser implementation is to be counted as progress.
