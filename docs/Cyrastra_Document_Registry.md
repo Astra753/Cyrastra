@@ -296,3 +296,8 @@ The Registry records both historical review artifacts and later owner decisions.
 ### AUTH-01 archive content traceability audit — 2026-12-22
 
 Added `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md`, a non-normative audit mapping surviving consolidated-archive evidence for CYR-DOC-0001/0002/0003/0025/0026/0072. This does not change any Source Verification Matrix status. Archive §§27 and 30 are later Draft / Proposed resolution passes, not authenticated originals; all six historical records remain Unverified.
+
+
+### AUTH-01 evidence refinement — CYR-DOC-0003 and CYR-DOC-0026
+
+The Source Verification Matrix now records additional archive evidence from §§36 and 38: later semantic frontend stage/invariant material for CYR-DOC-0003 and later evaluation-order/CFG/divergence/suspension integration material for CYR-DOC-0026. These sections are Draft/Proposed integration-audit content, not authenticated original specifications. Both records remain Unverified.
