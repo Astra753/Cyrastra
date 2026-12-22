@@ -78,3 +78,40 @@ Compiler implementation progress remains 1/10 (10%).
 ## 7. Current Library inventory check — 2026-12-22
 
 The visible personal Library inventory was enumerated recursively (45 items). It contains `Cyrastra_Final_Documents.md`, `Cyrastra_Document_Registry.md`, `CyrastraHistory.md` and `RoadmapCyrastra.md`, but no `.docx` file named `Cyrastra_Full_Technical_Documentation_v1.2.docx` or its `(1)` duplicate, and no separate source-specification `.docx` for the six target records. This establishes only that these files are not present in the currently visible Library inventory; it does not rule out an external Drive/OneDrive copy, an older Library location not in scope, an export, or an archive payload. The master DOCX is therefore still referenced by the Markdown archive's provenance note, but its bytes were not independently inspected in this pass. Do not claim its checksum, paragraph/table counts or original content were freshly verified here.
+
+
+## 8. Additional semantic-analysis and control-flow traceability — 2026-12-22
+
+A targeted second pass examined archive §§36 and 38 and the adjacent registry entries. This adds later integration evidence for CYR-DOC-0003 and CYR-DOC-0026; it does not recover either original.
+
+### 8.1 CYR-DOC-0003 — Semantic Analysis Specification
+
+The §14 registry entry describes the source record's intended scope as type checking/inference, trait resolution, ownership checking and semantic validation. Archive §36.2 later provides a frontend stage model:
+- Type Inference / Checking consumes Resolved AST plus constraints and produces Typed AST.
+- Trait / Overload Resolution produces resolved calls with deterministic resolution.
+- Control Flow Analysis produces CFG and flow facts.
+- Ownership Analysis consumes CFG and typed places and produces ownership-checked AST/IR.
+- Smart Passing consumes checked semantic operations and must preserve ownership, aliasing, lifetime and observable Drop behavior.
+
+Sections 36.3–36.8 add cross-pass invariants, integration gaps and a test matrix. Explicit open gaps include a unified Place/Projection model, conversion/overload ranking, Result propagation, ErrorType/recovery, async suspension, Drop/partial initialization, unsafe provenance, trait coherence and pass verification order. Section 38.2 acknowledges that architecture and semantic pipeline are documented across separate specifications, while §38.6 says they are only partially formalized and implementation is unconfirmed.
+
+**Classification:** archive registry description plus later Draft/Proposed integration model. It is not a dedicated, complete Semantic Analysis specification and cannot establish the exact historical CYR-DOC-0003 rules. No pass order or invariant from §36 is promoted to Accepted by this audit.
+
+### 8.2 CYR-DOC-0026 — Control Flow & Execution Semantics
+
+The §14 registry describes evaluation order, scopes, if/match, loops, return, defer, panic, async/await, closures and CFG. Section 36 adds later integration-level evidence:
+- evaluation order and side-effect preservation (CSI-INV-003);
+- divergence and absence of a normal successor after a diverging point (CSI-INV-007);
+- async suspension representation and ownership facts (CSI-INV-008);
+- open grammar/CFG gaps for statement termination and block tail expressions, await/spawn precedence and suspension edges, loop expressions/break values/Never;
+- proposed CFG-to-Never and Async-to-Ownership conformance tests.
+
+Section 38 further records unresolved startup/shutdown interactions involving async main, task cancellation, panic and cleanup. It explicitly treats these as cross-document audit findings rather than accepted rules.
+
+**Classification:** registry summary plus later cross-subsystem Draft/Proposed integration evidence. It does not contain a complete source-level control-flow contract, and it does not prove that the historical CYR-DOC-0026 original is preserved.
+
+### 8.3 Authority boundary
+
+The §36 introduction explicitly says the audit concerns available consolidated documentation and is not a line-by-line verification of every original WritingBlock specification. Its method distinguishes confirmed decisions, proposals and open questions; it does not treat Proposed as Accepted. This limitation is decisive: §§36 and 38 can be used to trace dependencies and locate unresolved questions, but not as replacements for CYR-DOC-0003 or CYR-DOC-0026.
+
+The Source Verification Matrix evidence descriptions for 0003 and 0026 have been refined to mention these archive sections. Both statuses remain **Unverified**. This audit does not close AUTH-01, select Path B, approve frontend pass order, or authorize compiler implementation.
