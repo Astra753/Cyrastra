@@ -154,7 +154,7 @@ The currently accessible personal Library listing was checked recursively. It ex
 Accordingly, keep all six records **Unverified**. Do not change them to Lost without an explicit owner declaration or a verified source-disposition record. The original source documents may still be recoverable from the user's historical exports or another storage location.
 
 
-## 8. Conclusion
+## 10. Conclusion
 
 The blocker is now precisely identified: the repository has a syntax overview and a set of new downstream representation proposals, but not verified source grammar and semantic authorities for the bounded slice. The next valid milestone is **authority recovery or explicit owner approval of a new bounded contract**, not speculative parser code.
 
