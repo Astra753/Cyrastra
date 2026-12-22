@@ -641,3 +641,17 @@ The audit confirmed:
 The Roadmap now treats §7.3 as the sole active implementation order. P0-01B continues in parallel with a bounded compiler vertical slice and is not a blanket prerequisite for all compiler work. The old sequence in §9 is explicitly historical.
 
 **Closeout boundary:** the repository-wide cross-document audit pass is complete. Full-original source verification, owner decisions, implementation, tests, release readiness, and external source searches remain open and are not represented as complete.
+
+## Current-state correction — 2026-12-22
+
+The 2026-12-21 closeout above is a historical repository snapshot, not the current status. The current synthesis is [Cyrastra Full Project Audit (2026-12-22)](Cyrastra_Full_Project_Audit_2026-12-22.md), and all 96 Markdown files under `docs/` are indexed in [Cyrastra Project Document Index](Cyrastra_Project_Document_Index_2026-12-22.md).
+
+Corrections to the 2026-12-21 checkpoint:
+- The first target family is now owner-accepted: Windows x86-64, COFF, Microsoft x64 ABI. Exact linker/SDK/deployment/data-layout details remain Open.
+- Stage 0 host stack is owner-accepted: C++20/CMake/LLVM C++ API/CTest/GoogleTest.
+- Stage 0 bootstrap support code exists. CI #116 passed 56/56 CTest cases, LLVM C++ link smoke and driver smoke checks. This is not a Cyrastra source compiler.
+- The separate Windows COFF fixture workflow exists but has no run found in the current `develop` Actions history; hand-authored LLVM IR fixtures are not source compiler conformance.
+- The Registry and Source Verification Matrix contain 106 unique IDs with the same normalized source-disposition totals: 78 Unverified, 8 Partial / Missing, 17 Lost original versions, 3 Partial — archive text available. Twelve Lost-original provenance descriptions were aligned in the matrix on 2026-12-22.
+- The current implementation progress remains 1/10 (10%); Gate A and Gate B remain Open; GA-05 source type inventory is unselected.
+
+Historical rows in this document that describe “no source tree/build/CI”, “no initial target selected”, or old repository counts must be read as dated snapshots, not current facts. No historical owner decision or source-provenance classification is changed by this correction.
