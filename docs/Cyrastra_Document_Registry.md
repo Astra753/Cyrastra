@@ -257,3 +257,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) | Gate B lifecycle / invalidation contract proposal | Draft / Proposed; non-normative; no owner decision | Candidate typed evidence, producer authority, immutable snapshot, dependency, VLU, IR preservation and pass invalidation contract. No API or implementation approved. |
+
+
+| [Gate B Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) | Gate B cross-specification authority audit | Audit / Proposed; no owner decision | Reconciles evidence lifecycle with CYR-DOC-0083/0085/0086/0088/0092; separates semantic, frontend, session, lowering and IR pass-manager authority. |
