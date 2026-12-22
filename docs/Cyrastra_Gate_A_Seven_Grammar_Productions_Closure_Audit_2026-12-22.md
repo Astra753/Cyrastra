@@ -183,6 +183,27 @@ Before parser implementation, the selected authority path must produce one versi
 - [ ] Every grammar production traced to a canonical owner decision.
 - [ ] Positive/negative fixture set approved after the authority decision.
 
+## 8.2 Production-to-decision traceability map
+
+The following is a review map, not a new decision register. The canonical GA register remains authoritative.
+
+| Production area | Primary Gate A decisions | Cross-cutting decisions / downstream contract families |
+|---|---|---|
+| Function declaration header | GA-01, GA-02, GA-03, GA-15 | GA-07 declaration visibility/order; GA-16 diagnostics; declaration identity and internal linkage |
+| Parameter list/declarations | GA-03, GA-04, GA-05 | GA-06 call arity/type; GA-14 resolved parameter identity; type/signature and ABI classification |
+| Result type annotation | GA-04, GA-05, GA-10 | GA-09 return compatibility; GA-16 type diagnostics; source type identity, IR type and ABI return mapping |
+| Function body/statements | GA-09, GA-11, GA-12, GA-13 | GA-16 syntax/recovery; CFG shape, reachability, effects, Place/ownership applicability |
+| Return statement/expression | GA-09, GA-10, GA-12, GA-13 | GA-05 type identity; call effects/normal-return; logical return and physical ABI result transfer |
+| Direct-call/argument list | GA-06, GA-07, GA-08, GA-14 | GA-05 type identity; GA-09 result compatibility; GA-13 effects; GA-16 cycle/call diagnostics; IR call and ABI classification |
+| Visibility/declaration ordering | GA-03, GA-07, GA-14, GA-15 | GA-08 recursion/cycle policy; GA-16 duplicate/unresolved/cycle diagnostics; resolved symbol and linkage contract |
+
+Additional cross-cutting constraints:
+- **GA-16** applies to all seven areas, but cannot be closed from category labels alone; it depends on diagnostic authority, source coordinates, recovery and cascade policy.
+- **GA-05** blocks any production that names a source type from becoming semantically complete.
+- **GA-14** is required before downstream call/type/IR stages can consume references without repeating textual lookup.
+- Gate B must not infer source grammar or type rules from IR/ABI structures. It consumes only owner-approved Gate A facts.
+- This mapping does not resolve any row, add new canonical IDs or alter decision status.
+
 ## 9. Recommended next action
 
 Do not start Lexer/Parser implementation. First ask the project owner to select the authority path. If Path B is selected, create a **new normative, versioned P1-01 Grammar and Lexical Contract** as a separate owner-review artifact, derived from explicit decisions—not by silently promoting the current proposal. That contract should be reviewed alongside GA-01…GA-16 and the diagnostics authority.
