@@ -516,3 +516,9 @@ Option B отложен для последующих профилей, если
 ## Полная сверка owner decision artifacts — 22 декабря 2026
 
 Расширен аудит до owner review artifacts и recovery/GA-05 материалов. Устранены противоречия между принятым ICP-1 и старыми статусами в P1-01 Owner Decision Packet, Gate A Consolidation Packet, Owner Decision Sheet, GA-05 Closure Audit, Readiness Review, Bounded Grammar Draft, Historical Authority Recovery Check, Gate A Worksheet и Document Registry. Исторические рекомендации сохранены как исторические. Текущий статус: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B не выбран; шесть исторических спецификаций остаются Unverified; детальный GA-05, Gate A и Gate B открыты. Код компилятора не менялся, реализация frontend не разрешена, прогресс 1/10 (10%).
+
+
+
+## Репозиторий и CI — контрольная точка 22 декабря 2026
+
+Повторно проверен GitHub: `develop` = `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e`; защищённая `main` = `ddad7ff7db119be788a178318b68848ce66c38fa`, без изменений. Documentation checks run `51091330621` успешно завершился для текущего HEAD develop. В списке веток присутствуют `ai/arena`, `arena/05ddf818-cyrastra`, `develop`, документационные ветки и `main`. `develop` опережает `main` на 995 коммитов; слияние не выполнялось и не подразумевается. Перечень веток сам по себе не доказывает отсутствие исторических исходников во всех старых коммитах, поэтому AUTH-01 остаётся открытым. Path B не выбран и не разрешён. Прогресс реализации — 1/10 (10%).
