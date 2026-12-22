@@ -242,3 +242,44 @@ Approval should be recorded against the canonical GA-01…GA-16 register. This d
 ## 14. Changelog
 
 - **2026-12-22:** Initial syntax-neutral bounded source contract proposal. Separates semantic subset from unresolved concrete syntax and source type decisions.
+
+
+## 15. Concrete syntax evidence review — 2026-12-22
+
+A targeted review of the surviving master archive found a concrete generic function declaration example in §24.2:
+
+```text
+function identity<T>(value: T) returns T { return value }
+```
+
+The same declaration shape appears in other generic examples in §24.2. This is direct evidence that the archive has proposed the following surface elements together: `function` introducer, identifier, parenthesized parameters, parameter annotation with `: Type`, result clause `returns Type`, braced body and `return` statement. It is still evidence from a **Draft / Proposed** section, not accepted normative grammar. The example is generic, while the P1-01 candidate excludes generics. Removing `<T>` is a reasonable bounded adaptation for owner review, not a historically verified non-generic production.
+
+Candidate declaration form for review only:
+
+```text
+function function_name(parameter_name: ApprovedType) returns ApprovedType {
+    return parameter_name
+}
+```
+
+This is a candidate example, not approved syntax. In particular, whitespace/newline/semicolon rules, empty parameter lists, multiple parameters, visibility, comments, identifier constraints and exact body grammar remain governed by the missing full productions and owner decisions.
+
+### 15.1 Evidence strength by production
+
+| Production | Evidence now available | Status and remaining gap |
+|---|---|---|
+| Ordinary function declaration header | Generic declaration examples in archive §24.2; trait method examples in §20.2 and §22. | Partial, Draft / Proposed only. Non-generic top-level form and complete production not verified. |
+| Parameter list and declarations | Examples use `name: Type` inside parentheses; multiple parameters appear in generic examples. | Partial. Separators, trailing comma, empty list, patterns/defaults and attributes not settled. |
+| Result type annotation | Examples use `returns Type`. | Partial. Placement shown, but complete production and interaction with omitted result type not settled. |
+| Function body and statements | Examples use braces and `return value`. | Partial. Statement termination and full body grammar unresolved. |
+| Return statement/expression | §27.3 proposes `return` [Expression]; examples show `return value`. | Proposed fragment only; operand requirement and terminator remain open. |
+| Direct-call expression and arguments | No suitable explicit ordinary direct-call example or complete call production found in the reviewed archive. | Unresolved. Do not treat `callee(arg)` as recovered evidence; it remains a candidate requiring approval. |
+| Visibility and declaration ordering | `public` appears in the language overview. | Unresolved. Default visibility, top-level declaration ordering and forward references remain open. |
+
+### 15.2 Direct-call syntax must remain an explicit owner choice
+
+The archive's examples establish parenthesized parameter lists but do not establish the exact expression grammar for calls. The familiar candidate `callee(argument)` is plausible but cannot be promoted to recovered Cyrastra syntax from the available evidence. Before parser work, the owner must approve callee form, argument separators, empty argument list, trailing comma, evaluation order, and whether calls may refer forward or recursively.
+
+### 15.3 Status
+
+This evidence review narrows uncertainty but does not close any of the seven required productions. It does not change Gate A status, approve concrete syntax or authorize parser implementation.
