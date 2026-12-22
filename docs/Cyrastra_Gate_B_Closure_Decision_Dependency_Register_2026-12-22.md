@@ -169,3 +169,9 @@ The proposal makes plain by-value/no-Drop/no-reference semantics explicit precon
 The integrated review is recorded in `Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md`. It found no direct contradiction among the candidate source type, logical IR type, Windows x64 ABI and Smart Passing proposals, but identified seven unresolved closure areas: explicit source by-value/address-identity semantics; source-to-LLVM signed-value preservation; compiler-owned Place/ownership/Drop non-applicability evidence; call-result/return ownership under SP-031; PPP mandatory versus ABI-only path; call effects/divergence/exception/cleanup for the one-block profile; and deterministic ABI profile versus toolchain/layout/cache identity.
 
 The audit proposes a dependency-ordered minimum owner decision set and implementation order. It does not close any Gate A/Gate B/TYPE/ABI/SP decision. All proposals remain Draft / Proposed.
+
+## 12. P1-01 decision-ID scope audit — 2026-12-22
+
+The detailed P1-01 relevance classification for IR-001…IR-018, CFG-001…CFG-022, TYPE-001…TYPE-030, ABI-001…ABI-034, PLACE-001…PLACE-025, SP-001…SP-032 and LOWER-001…LOWER-018 is recorded in [Gate B P1-01 Decision-ID Scope and Readiness Audit](Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md).
+
+The audit does not change the Open status of any decision. It distinguishes full-specification priority from P1-01 slice relevance: a general algorithm may be deferred while the bounded semantic invariant or exclusion proof remains mandatory. In particular, same-block SSA ordering, direct-call identity, source provenance, call effects, non-returning/exceptional behavior, type mapping, target ABI classification and verifier conformance remain bounded-slice requirements. Place/ownership and Smart Passing are conditional on the owner-approved source semantics and pipeline choice. ABI classification remains mandatory even if PPP is omitted.
