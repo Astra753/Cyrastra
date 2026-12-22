@@ -535,7 +535,7 @@ This split is proposed for owner review. It does not override existing decision 
 | TAST-005 | Frontend reference to canonical logical IR Type IDs | Canonical Type ID authority and source mapping Open |
 | TAST-007 | Explicit unresolved/ErrorType/ErrorNode state | Error-state schema and rejection lifecycle Open |
 | TAST-018 | Typed cross-domain references and snapshot ownership | Exact cross-reference schema Open |
-| LOWER-001/002 and relevant provenance IDs | Validate and hand off declaration/type identity; preserve source provenance | Mapping consumer and declaration-binding edge need explicit contract |
+| LOWER-002, LOWER-009, LOWER-014/015/016 as applicable | Validate type mapping and call/return handoff; preserve declaration binding, source provenance and fact freshness | Mapping consumer, declaration-binding edge and conformance/invalidation evidence need explicit contract; LOWER-001 only determines lowering-unit granularity |
 | TYPE-001/003/005/006/007 | Valid Type IDs, admitted inventory, value contract, equality/canonicalization | All remain Open; GA-05/AUTH-01 block positive fixtures |
 | TYPE-022 | Function-type constructor/reference relationship | Must select relation to LogicalSignatureId |
 | IR-001/002 | Module/function/value identity and SSA definitions | Function ID linkage to source declaration/signature not specified |
@@ -608,7 +608,7 @@ Recommended minimal P1-01 relation: each IR Function has exactly one LogicalSign
 
 ### 20.3 Proposed clause for CYR-DOC-0088 — declaration binding during lowering
 
-**Target:** §4 authority map, lowering preconditions/outputs, LOWER-001 and relevant provenance decision.
+**Target:** §4 authority map; §§5, 6.2, 7.2, 9–11; LOWER-014/015/016 and LOWER-009 where call/return handoff is affected. LOWER-001 is only the lowering-unit granularity decision and is not the declaration-binding owner.
 
 > For each admitted resolved direct callable declaration, lowering must consume the validated frontend Symbol reference and create or reference exactly one destination IR Function entity for that declaration within the active IR module. The resulting IR Function must retain an explicit provenance/binding edge to the source declaration identity and must reference the approved LogicalSignatureId derived from the validated source semantic signature facts. Lowering must not recover declaration identity from source spelling, must not merge distinct declarations because their signatures are equal, and must reject missing, ambiguous, stale or foreign-domain binding facts. The binding edge and signature reference must be published atomically with the lowered function entity.
 
@@ -674,7 +674,7 @@ The invalidation contract must be integrated with frontend snapshot ownership (0
 | Decision | Redline target | Status |
 |---|---|---|
 | TAST-004/018 | Typed source declaration references and identity-domain separation | Open |
-| LOWER-001 / provenance | SourceSymbolId → IR FunctionId binding edge | Open |
+| LOWER-014/015/016 and LOWER-009 as applicable | SourceSymbolId → IR FunctionId binding/provenance, call/return handoff and conformance | Open; LOWER-001 remains only lowering-unit granularity |
 | TYPE-022 | Function TypeId → LogicalSignatureId relation | Open |
 | IR-001/002/005/009/012/013 | Function identity, direct-call tuple and verifier | Open |
 | ABI-001/002/006/024 | LogicalSignatureId schema/identity, direct-call association and phase order | Open |
@@ -682,3 +682,8 @@ The invalidation contract must be integrated with frontend snapshot ownership (0
 | ABI-033 | Backend symbol/linkage identity | Deferred for in-memory P1-01; required before stable external/linkage contract |
 
 **Disposition:** owner-review redline only. No normative specification was edited. No function identity schema, signature interner, IR call builder/verifier or ABI lowering implementation is authorized. GA-05 detailed contract and AUTH-01 remain blocking; Gate A/B remain Open.
+
+
+### 20.9 Correction after CYR-DOC-0088 primary-text review
+
+A targeted reread of CYR-DOC-0088 §14 found that the earlier §20.3 target label was too broad: **LOWER-001 is exclusively the lowering-unit granularity decision** (function/module/region scope). It does not own declaration-to-function binding. The declaration-binding proposal is therefore targeted to the existing semantic-preservation, call-lowering, provenance, validation and invalidation clauses (§§5, 6.2, 7.2, 9–11), with LOWER-014/015/016 and LOWER-009 as applicable. LOWER-002 remains exclusively the source-to-IR Type mapping decision. No new decision ID is invented, and no existing ID is closed. This correction supersedes the earlier LOWER-001 reference in §20.3.
