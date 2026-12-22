@@ -70,6 +70,19 @@ Gate A remains **Open** until:
 
 Until then, do not implement a parser against inferred syntax. Gate B may continue as a dependency review only; it must not freeze source syntax or a scalar type list.
 
+## 8. Call graph and effects review questions — 2026-12-22
+
+Use the [Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) alongside GA-06…GA-09 and GA-13. Before those decisions can be closed, the owner review must explicitly answer:
+
+1. Are direct-call arguments limited to parameter references, or may they contain nested call results?
+2. If forward calls are permitted, is every cycle rejected when recursion is excluded?
+3. Must every admitted callee return normally, and how is this guaranteed or verified?
+4. Are exceptional exits, divergence, panic, cleanup and Drop excluded from the bounded profile, or represented in Gate B?
+5. Does argument-only PPP remain separate from call-result and function-return transfer while SP-031 is open?
+6. What deterministic cycle diagnostic policy is required if GA-08 excludes recursion?
+
+The parameter-reference-only argument option is recommended for review but is not accepted. These questions add no new canonical IDs and do not change any decision status.
+
 ## 6. Changelog
 
 - **2026-12-22:** Reframed this file as a review checklist to avoid duplicating the canonical GA-01…GA-16 register. The decision proposal and evidence sheet remain the sources of truth. No owner decision was made or promoted.
