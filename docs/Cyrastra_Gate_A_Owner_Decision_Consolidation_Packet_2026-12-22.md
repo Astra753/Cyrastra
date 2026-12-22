@@ -314,3 +314,20 @@ This crosswalk was checked against the current Gate B Closure Decision Dependenc
 - **Smart Passing versus ABI:** argument semantic passing and physical register/stack placement are distinct. The packet does not choose PPP, ABI-only or any Smart Passing mode.
 
 The crosswalk does not close IR, CFG, TYPE, ABI, PLACE or SP decisions. Gate B remains Open.
+
+
+## 18. Gate B readiness by owner option — 2026-12-22
+
+The option-by-option review is recorded in [Gate B Readiness — GA-06 / GA-07 / GA-08 / GA-09 / GA-13 Options Audit](Cyrastra_Gate_B_Readiness_GA06_GA07_GA08_GA09_GA13_Options_Audit_2026-12-22.md).
+
+| Gate A item | Gate B readiness finding |
+|---|---|
+| GA-06 | Partial and option-dependent. Drafts cover call shape, identity, effects, signatures and ABI boundaries, but not a closed source argument/evaluation/result contract. Nested call results add explicit evaluation-order and sequencing requirements. |
+| GA-07 | Partial. IR-013 and ABI-001/002 consume stable resolved identities; they do not define source visibility, declaration collection or forward-reference policy. |
+| GA-08 | No dedicated Gate B recursion decision ID found. Acyclicity proof is required if recursion is prohibited; recursive runtime/call semantics are required if it is admitted. |
+| GA-09 | Partial. Return terminator, logical type and ABI result boundaries are represented in drafts, but exact source grammar, fallthrough/all-path behavior and callee normal-return guarantee remain open. |
+| GA-13 | Partial and option-dependent. General effect, exceptional-exit and cleanup concepts exist, but no closed source effect set or compiler-owned proof establishes the straight-line restricted profile. |
+
+**Decision boundary:** owner profile restrictions can choose which constructs are admitted, but still require normative wording, deterministic rejection and conformance tests. IR/TYPE/ABI/CFG/PLACE/SP schemas, verifier obligations, evidence lifecycle and target classification require technical specification and proof; they cannot be closed by owner preference alone.
+
+No option is selected by this review. ICP-1 Option A remains Accepted as a profile direction only; detailed GA-05, Gate A and Gate B remain Open. No Gate B decision ID is closed and no implementation is authorized.
