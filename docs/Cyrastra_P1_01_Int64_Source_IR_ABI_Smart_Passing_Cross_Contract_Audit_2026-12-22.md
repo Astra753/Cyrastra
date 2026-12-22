@@ -163,3 +163,8 @@ This ordering does not require the entire ownership system, generic solver, asyn
 ## 8. Status
 
 No direct contradiction was found, but the four-contract chain is not implementation-ready until the owner decisions in §5 are recorded. Gate A and Gate B remain Open. All four source/IR/ABI/Smart Passing proposals remain Draft / Proposed. No parser, type checker, IR type registry/verifier, ABI classifier, Smart Passing package/API/validator, LLVM lowering, or end-to-end source-to-object pipeline is claimed as implemented.
+
+
+## 9. P1-01 semantic fact minimum-set follow-up — 2026-12-22
+
+The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) generalizes the findings in F-01/F-03/F-06: Place/ownership non-applicability requires an approved typed proof, and a one-return body does not prove normal-return/effect properties of callees. The audit keeps source Type, by-value/address-identity, call-effect and ownership proof obligations separate from PPP and ABI. GA-05, SP-031 and PPP-vs-ABI-only remain open.
