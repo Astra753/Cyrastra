@@ -11,7 +11,7 @@ NameId NameTable::intern(std::string_view spelling) {
         return found->second;
     }
 
-    if (spellings_.size() > static_cast<std::size_t>(NameId::value_type(-1))) {
+    if (spellings_.size() > static_cast<std::size_t>(std::numeric_limits<NameId::value_type>::max())) {
         throw std::overflow_error("name identifier space exhausted");
     }
 
