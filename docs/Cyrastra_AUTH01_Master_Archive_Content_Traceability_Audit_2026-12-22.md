@@ -204,3 +204,10 @@ This pass reviewed archive §§1–15, §14's full registry, the v0.1/v0.2 chang
 ### 11.5 Cross-record provenance boundary
 
 The evidence classes differ: 0001 has broad synopsis content; 0002 has an unresolved pointer to a user-edited source edition; 0025 and 0072 have detailed later Draft/Proposed resolution passes. None of these establishes the original full text or clause-level derivation. No source status is promoted. The exact user-edited edition referenced by §14 row 2 is the highest-value recovery lead in this group. No grammar/type implementation gate is closed by this pass.
+
+
+## 12. Prior-conversation recovery check for the CYR-DOC-0002 user edition — 2026-12-22
+
+A targeted search of prior Cyrastra conversations was performed for the exact “user-edited edition” pointer in archive §14 row 2. Earlier discussion on 2026-12-22 (P0-01B) had already established that grammar content survives in the consolidated archive but that standalone source provenance and completeness were not confirmed. The prior project conversations `Cyrastra main 3` and `Cyrastra main 4` were also reviewed in the context search; no filename, storage location, version, text excerpt or provenance record for the referenced user-edited CYR-DOC-0002 edition was found.
+
+A general prior statement that historical DOCX snapshots v0.1–v1.1 were unavailable is not treated as an owner declaration that this specific CYR-DOC-0002 source is permanently lost. The current record remains **Unverified**, not Lost. This search does not rule out an external file or an artifact not represented in prior conversation context. The exact user-edited edition remains a recovery lead, but no new artifact identity is available from the conversation history.
