@@ -456,3 +456,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Проведён сквозной аудит producer responsibilities для фактов, необходимых VLU: snapshot, syntax/recovery, binding, source types, selected operations, call graph, CFG/effects, Place, Move/init, borrow/reborrow, Drop, provenance и source-to-IR mapping.
 
 Разделены semantic authority, producer, representation owner, lifecycle coordinator, validator и consumer. Выявлено, что authority map уже есть, но конкретные producer contracts, IDs/APIs, scope, prerequisites, dependency closure и unknown/error states не закрыты. GA-05 остаётся blocking; реализация не начата; Gate A/B открыты; прогресс 1/10 (10%).
+
+
+## P1-01 semantic fact minimum set and exclusion-proof audit — 22 декабря 2026
+
+Проверено, какие semantic facts обязательны для bounded P1-01 и какие могут быть исключены только через owner-approved typed proof. Snapshot, binding, source types, callee identity, call graph, CFG/effects, provenance, source-to-IR mapping и lowering preservation обязательны. Place/ownership/borrow/Drop нельзя объявить NotApplicable только на основании узкой грамматики; один return не доказывает нормальное завершение вызываемой функции.
+
+GA-05 остаётся blocking, SP-031 открыт, Gate A/B не закрыты. Никаких producer APIs или реализаций не утверждено; прогресс 1/10 (10%).
