@@ -377,3 +377,8 @@ The Gate B minimal change-set audit §17.2 now provides a bounded clause-level p
 ### Type and logical-signature identity interaction audit — 2026-12-22
 
 The Gate B minimal normative change-set audit §18 now cross-checks TYPE-001/003/005/006/007/022 against ABI-001/002. It separates SourceTypeId, logical IR Type ID, function declaration/Symbol ID, LogicalSignatureId, ABI-lowered signature identity and backend/LLVM function type. It identifies the unresolved TYPE-022 ↔ ABI-001/002 relationship: 0094 should own the function-type constructor; 0095 should own the logical callable signature record and its identity, subject to owner approval. P1-01 minimum closure cases and dependency order are recorded. All decisions remain Open; this audit does not infer detailed GA-05 semantics or authorize implementation.
+
+
+### End-to-end direct-call identity chain audit — 2026-12-23
+
+Gate B minimal change-set audit §19 traces CYR-DOC-0084 → 0088 → 0089 → 0094 → 0095 and backend/linkage boundary. It distinguishes Source Symbol ID, IR Function ID, IR Type ID, LogicalSignatureId, SSA Value ID, ABI-lowered signature identity and backend symbol/linkage identity. The direct-call verifier's minimum invariants and negative fixtures are recorded. Current drafts do not yet define the complete source Symbol → IR Function binding edge or the exact Function/LogicalSignatureId relationship. TAST/LOWER/TYPE/IR/ABI decisions remain Open; GA-05/AUTH-01 remain blocking. No normative spec or implementation was changed.
