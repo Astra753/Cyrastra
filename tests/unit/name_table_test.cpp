@@ -73,7 +73,7 @@ TEST(NameTableTest, PreservesEmbeddedNullBytes) {
     const std::string_view expected{spelling.data(), spelling.size()};
 
     ASSERT_TRUE(id.is_valid());
-    EXPECT_EQ(names.spelling(id), expected);
+    EXPECT_EQ((names.spelling(id)), (expected));
     const auto same_id = names.intern(expected);
     EXPECT_EQ(same_id, id);
 }
