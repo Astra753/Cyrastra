@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Tree commit:** `0e0ac55e2172c987470fe200ea3b260485065efd`  
-**Scope:** all 96 tracked Markdown files under `docs/` at the snapshot above.
+**Source tree commit:** `fd50f95a24a01dee5b77820c31529ec7953dc406`  
+**Scope:** all 98 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -25,6 +25,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_Language_Overview.md`](Cyrastra_Language_Overview.md)
 - [`Cyrastra_Open_Source_Project_Readiness.md`](Cyrastra_Open_Source_Project_Readiness.md)
 - [`Cyrastra_Philosophy_and_Positioning.md`](Cyrastra_Philosophy_and_Positioning.md)
+- [`Cyrastra_Project_Document_Index_2026-12-22.md`](Cyrastra_Project_Document_Index_2026-12-22.md)
 - [`Cyrastra_Project_Memory.md`](Cyrastra_Project_Memory.md)
 - [`Cyrastra_Source_Verification_Matrix.md`](Cyrastra_Source_Verification_Matrix.md)
 - [`RoadmapCyrastra.md`](RoadmapCyrastra.md)
@@ -43,11 +44,12 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Smart_Passing_Architecture_Audit.md`](Smart_Passing_Architecture_Audit.md)
 - [`Smart_Passing_Technical_Register.md`](Smart_Passing_Technical_Register.md)
 
-## Compiler slice and Gate A/B
+## Compiler slice, Gate A/B and full audit
 
 - [`Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md`](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md)
 - [`Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md`](Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md)
 - [`Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md`](Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md)
+- [`Cyrastra_Full_Project_Audit_2026-12-22.md`](Cyrastra_Full_Project_Audit_2026-12-22.md)
 - [`Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`](Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md)
 - [`Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`](Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md)
 - [`Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md)
@@ -123,7 +125,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 
 ## Inventory totals
 
-- Markdown files under `docs/`: **96**.
+- Markdown files under `docs/`: **98**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
