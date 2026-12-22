@@ -1264,3 +1264,8 @@ Primary-text review of CYR-DOC-0088 §14 corrected §20.3 of the direct-call red
 ### Direct-call snapshot/pass authority cross-check — 2026-12-23
 
 Added §20.10 to the direct-call identity audit after reviewing CYR-DOC-0085/0086. Authority split: 0086 owns canonical session/snapshot identity and artifact publication; 0085 owns frontend pass/fact lifecycle and invalidation coordination; name/scope resolution produces Symbol facts; 0084 represents Symbol references; 0088 consumes validated references/snapshot and creates IR binding/provenance; 0089 owns IR Function/call structure. The direct-call proposal must reference 0086's canonical snapshot identity, not invent another. SESSION-001/002/007/008 and FRONT-005/008/009/010 remain Open. No implementation authorized.
+
+
+### Direct-call audit scope clarification — 2026-12-23
+
+Corrected §19 heading and primary-text scope to explicitly include CYR-DOC-0088 §§4–7, 9–11 and 14 between 0084 and 0089. This aligns the audit label with the actual reviewed chain 0084 → 0088 → 0089 → 0094 → 0095. No decision status changed.
