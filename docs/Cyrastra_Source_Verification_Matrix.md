@@ -210,3 +210,8 @@ A new standalone Draft / Proposed edition was created at `docs/specifications/CY
 ## AUTH-01 evidence refinement — archive-wide heading sweep — 2026-12-22
 
 A full heading inventory and §14 registry sweep found no dedicated complete archive section for CYR-DOC-0003 or CYR-DOC-0026. For 0003, §§32/34 are adjacent ownership proposals and §39 lists frontend/IR records 84–88 from summaries only, explicitly without full source text. For 0026, §§36/38/41 are later integration/runtime lifecycle evidence, not a complete source-level contract. This is an archive-snapshot finding only. Both Matrix records remain **Unverified**; no status promotion or normative inference is made.
+
+
+## AUTH-01 provenance refinement — 2026-12-22
+
+Exact identifier/title search of the full master archive found CYR-DOC-0003 (59317) and CYR-DOC-0026 (81537) only in §14 registry rows; the literal CYR-DOC identifiers do not occur in the archive body. No clause-level source citation, original metadata, checksum or revision lineage connects §§32/34/36/38/41 to either historical source. Those sections have topical correspondence only and remain Draft/Proposed material. Do not describe them as recovered clauses. Both historical records remain Unverified.
