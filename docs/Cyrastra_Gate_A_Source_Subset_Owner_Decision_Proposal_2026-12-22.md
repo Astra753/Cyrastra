@@ -156,3 +156,9 @@ See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.m
 ## 14. Decision-ready GA-05 candidate contract — 2026-12-22
 
 See `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`. It is a proposed owner-review contract for one canonical signed fixed-width `Int64` type in P1-01, with aliases excluded, exact type identity, parameter/result-only use and forwarding-only expressions. The no-Drop/no-reference plain-scalar category is explicitly an owner decision, not an assumption. The proposal maps Gate B TYPE/ABI/Smart Passing dependencies and conformance requirements. No approval or status change is recorded; GA-05 remains Open.
+
+## 15. Call graph, effects and termination closure audit — 2026-12-22
+
+See [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md). The audit identifies a remaining ambiguity in the direct-call argument domain (parameter references only versus nested call results), confirms that a one-return body does not by itself prove normal-returning calls, and traces the dependency between GA-07 forward calls and GA-08 recursion exclusion. If forward calls and recursion exclusion are both selected, every cycle in the resolved call graph must be rejected. Acyclicity supports a bounded termination argument only when internal-only calls, restricted bodies/arguments, no exceptional or cleanup behavior, and approved plain-value type semantics are also established.
+
+The audit recommends parameter-reference-only call arguments for P1-01 as the narrowest candidate, but this is not an accepted rule. It also keeps argument PPP separate from call-result/return handling while SP-031 remains open. Record any final owner decisions only in this canonical register. GA-06…GA-09 and GA-13 remain Proposed/Open; GA-05 remains Open / blocking. No Gate A/B status changes.
