@@ -829,3 +829,13 @@ Implemented on `develop`:
 - Unit tests for these invariants.
 
 The byte offset is an internal source-storage coordinate only. User-facing line/column encoding, Unicode display width, diagnostic catalogue/text, ordering/precedence across compiler phases, parser recovery, and arena/AST identity policy remain open. No normative language semantics or grammar are introduced by this infrastructure. E2 passed Windows CI #27 on `3d98f7e05f0ad301db0f250371a14bf2c32661bd`: build succeeded, CTest reported 13/13 passing, and the driver smoke check passed. Evidence: https://github.com/Astra753/Cyrastra/actions/runs/51005780981. This verifies only the implemented infrastructure and does not imply source-to-object compilation.
+
+### E2 continuation — arena and identity primitives
+
+Added to `develop`:
+- A monotonic `support::Arena` backed by the standard PMR resource. The initial contract permits only trivially destructible objects; reset invalidates all allocations. This avoids silently omitting destructor calls for non-trivial objects.
+- Generic `StrongId<Tag>` with distinct `NameId` and `SymbolId` domains.
+- `NameTable` interns exact byte sequences and returns stable IDs/views. It intentionally performs no case folding, Unicode normalization, identifier validation, or namespace lookup.
+- Tests cover aligned allocations, reset/reuse, exact spelling, UTF-8 byte preservation, stable views after container growth, and ID-domain separation.
+
+This is still infrastructure only. No AST node model, parser token model, symbol resolution policy, or language-level identifier semantics have been approved or implemented. New E2 tests are pending Windows CI.
