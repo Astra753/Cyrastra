@@ -160,6 +160,10 @@ The separate [Historical Authority Recovery Check](Cyrastra_Gate_A_Historical_Au
 
 This narrows the operational status of Path A: it is not presently retrievable from connected sources, but may still be completed if the owner supplies an original export or verified external locator. This does not justify changing any record to Lost. Path B remains an owner-authorized new-authority option, not an automatic fallback. The canonical Gate A register remains the decision authority; no path is selected by this audit.
 
+## 8.4 Bounded grammar approval draft — 2026-12-22
+
+The [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md) was added as a review package, not as a normative authority. It contains candidate EBNF, explicit OPEN productions for unverified call syntax/statement termination, a lexical decision inventory and semantic/diagnostic/traceability requirements. This work does not select Path B or close any Gate A decision. Historical authorities remain Unverified; GA-05 remains blocking; no Lexer/Parser implementation is authorized.
+
 ## 9. Conclusion
 
 The blocker is now precisely identified: the repository has a syntax overview and a set of new downstream representation proposals, but not verified source grammar and semantic authorities for the bounded slice. The next valid milestone is **authority recovery or explicit owner approval of a new bounded contract**, not speculative parser code.
