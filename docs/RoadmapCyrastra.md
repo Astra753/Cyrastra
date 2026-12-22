@@ -746,3 +746,8 @@ Created `docs/Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_202
 ### GA-05 receiver-specification reconciliation — 2026-12-22
 
 A direct review of CYR-DOC-0094/0095/0074 v0.2 has been added to the GA-05 investigation and evidence sheet. These editions explicitly separate source type meaning, source-to-IR mapping, IR type/layout, target ABI classification and Smart Passing validation. The original v0.1 editions of 0094/0095 are marked Lost — Owner Declared; v0.2 are new editions, not recovered originals. `Int64` remains a candidate only. TYPE-003/005/006, ABI logical-signature/classification/extension/register/stack decisions, and PPP-related SP decisions remain Open. The Windows ABI family and hand-authored LLVM i64 fixtures do not establish source mapping or a compiler ABI classifier. GA-05 remains Open.
+
+
+### GA-05 bounded Int64 contract proposal — 2026-12-22
+
+Created `docs/Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md` as a decision-ready proposal, not an approved language rule. It proposes one canonical signed fixed-width `Int64` for P1-01, no aliases, parameter/result-only use, exact type identity and forwarding-only expressions. It explicitly treats no-Drop/no-reference scalar semantics as an owner decision. The proposal maps Gate B TYPE/ABI/Smart Passing dependencies and conformance tests. GA-05 remains Open; no implementation status changes.
