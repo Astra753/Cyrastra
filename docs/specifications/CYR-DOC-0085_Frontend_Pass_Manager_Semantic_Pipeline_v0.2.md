@@ -395,3 +395,8 @@ All decisions below remain Open.
 - Added FRONT-001…FRONT-025 as Open decisions.
 - Added provisional cross-specification review and explicit unresolved dependencies.
 - No implementation or passing conformance-test completion is claimed.
+
+
+## 22. P1-01 evidence pipeline reconciliation — 2026-12-22
+
+The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) maps the P1-01 candidate evidence lifecycle to this specification's frontend stage/fact ownership. Frontend semantic facts and their invalidation remain in the frontend domain; CYR-DOC-0086 owns snapshot/session identity, CYR-DOC-0088 owns the lowering handoff and CYR-DOC-0092 owns the post-IR analysis/pass-manager lifecycle. This is a cross-link only; FRONT-001…025 remain Open and this v0.2 edition remains Draft / Proposed.
