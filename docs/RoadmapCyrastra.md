@@ -1128,3 +1128,9 @@ The continuation audit found that several pre-ICP-1 owner review artifacts still
 ### Repository/CI checkpoint — 2026-12-22
 
 Fresh GitHub verification: `develop` HEAD `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e`; protected `main` remains `ddad7ff7db119be788a178318b68848ce66c38fa`; Documentation checks run `51091330621` succeeded on the current develop HEAD. The repository branch inventory includes `ai/arena`, `arena/05ddf818-cyrastra`, `develop`, documentation branches and `main`. `develop` is 995 commits ahead of `main`; this is not a request or authorization to merge. Historical-source recovery has not been exhaustively proven impossible by branch-name enumeration. Keep AUTH-01 open and do not select Path B without explicit owner approval. Continue non-normative evidence and consistency audits; do not begin gated frontend implementation. Compiler progress remains 1/10 (10%).
+
+
+
+### AUTH-01 branch-tip evidence extension — 2026-12-22
+
+Expanded the historical Git reference check to all nine currently listed branches and the repository's tag refs. No standalone file path for CYR-DOC-0001/0002/0003/0025/0026/0072 was found in the checked branch-tip trees; tag enumeration returned no refs. This is stronger bounded evidence, not proof that no original content exists in any historical commit, archive payload or external backup. AUTH-01 remains Open; all six records remain Unverified. Next safe action is to continue evidence/provenance checks and trace existing master-archive sections without promoting them to original authority. Path B still requires explicit owner approval.
