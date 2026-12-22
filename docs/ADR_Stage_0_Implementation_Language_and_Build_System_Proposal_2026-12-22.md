@@ -1,6 +1,6 @@
 # ADR Proposal — Stage 0 Implementation Language and Build System — 2026-12-22
 
-**Status:** Accepted by owner on 2026-12-22; implementation in progress  
+**Status:** Accepted by owner on 2026-12-22; E1 bootstrap skeleton implemented and Stage 0 CI-verified; source compilation not implemented  
 **Decision scope:** Stage 0 bootstrap compiler implementation language and build/test infrastructure  
 **Related authority:** CYR-DOC-0105 v0.2 (SH-001, SH-004, SH-005, SH-011), P1-01 Pre-Gate Engineering Scaffolding Readiness Audit  
 **Branch:** `develop`
@@ -9,7 +9,7 @@
 
 **Approved Stage 0 stack: C++20 + CMake + LLVM C++ API + CTest/GoogleTest.**
 
-The owner explicitly approved the complete E0 recommendation on 2026-12-22. E1 implementation is now authorized. The repository had no compiler implementation/build system before E1; implementation status must be reported only after CI evidence.
+The owner explicitly approved the complete E0 recommendation on 2026-12-22. E1 implementation was authorized and the bootstrap skeleton has since passed Stage 0 CI #116. This evidence is limited to the Stage 0 host infrastructure; source-to-object compiler functionality remains unimplemented.
 
 The recommendation is based primarily on the first backend being LLVM and the project needing a practical Windows x86-64 bootstrap compiler. It is not based on a claim that C++ is inherently faster, safer or better than Rust for compiler implementation.
 
@@ -218,7 +218,7 @@ The owner may approve the recommendation as a whole or change individual items. 
 
 ## 11. Status and non-claims
 
-- Accepted by owner on 2026-12-22; E1 implementation is in progress.
+- Accepted by owner on 2026-12-22; E1 bootstrap skeleton implemented and Stage 0 CI-verified; source compilation is not implemented.
 - SH-001 accepted: C++20 Stage 0 implementation language.
 - SH-004 accepted: in-process LLVM C++ API behind the backend adapter; exact LLVM release/library integration is validated separately by CI.
 - SH-005 accepted for the initial E1 host baseline only: Windows x86-64 CI; the complete supported host matrix remains open.
