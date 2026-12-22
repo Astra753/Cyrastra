@@ -160,7 +160,8 @@ jobs:
 
           $help = & $compiler --help
           if ($LASTEXITCODE -ne 0) { throw "cyrastra --help failed" }
-          Write-Host $help
-          if ($help -notmatch "Source compilation is not implemented yet") {
+          $helpText = $help -join "`n"
+          Write-Host $helpText
+          if ($helpText -notlike "*Source compilation is not implemented yet*") {
             throw "Driver must explicitly identify itself as a skeleton"
           }
