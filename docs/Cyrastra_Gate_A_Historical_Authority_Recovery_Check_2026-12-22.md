@@ -66,7 +66,7 @@ The consolidated archive preserves useful but incomplete material:
 These materials are evidence for reconstruction and owner review, not substitutes for complete historical normative originals. In particular:
 - archive §27 explicitly describes a grammar-resolution pass and incomplete fragments;
 - the seven-production audit found no complete concrete production;
-- GA-05 source scalar inventory remains unselected and blocking;
+- ICP-1 Option A profile direction is now Accepted; GA-05 detailed source Type identity/value/alias/transfer contract remains Open / blocking;
 - CYR-DOC-0008 diagnostics authority remains Unverified.
 
 No content was silently promoted from the archive to Accepted source semantics.
@@ -118,7 +118,7 @@ This is a recommendation, not an owner decision. Path A/Path B remains unselecte
 - CYR-DOC-0001/0002/0003/0025/0026/0072: **Unverified**.
 - Path A: **Not presently retrievable from connected sources; external recovery remains possible**.
 - Path B: **Available as an owner-authorized new-authority route; not approved**.
-- GA-05: **Open / blocking**.
+- GA-05: **profile direction Accepted; detailed contract Open / blocking**.
 - Gate A: **Open**.
 - Gate B: **Open**.
 - Lexer/Parser: **Not implemented; conforming implementation not authorized**.
@@ -128,3 +128,9 @@ This is a recommendation, not an owner decision. Path A/Path B remains unselecte
 ## 9. Changelog
 
 - **2026-12-22:** Rechecked Library title search/listing and GitHub repository trees/search. Recorded bounded availability evidence and clarified that Path A is not presently retrievable from connected sources, without declaring originals lost.
+
+
+
+## 10. ICP-1 reconciliation — 2026-12-22
+
+This availability audit predates the accepted ICP-1 owner decision. Its statement that the source scalar/profile direction is unselected is historical and superseded by ICP-1 Option A. Current status: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B remains unselected; all six historical authority records remain Unverified; detailed GA-05 remains Open / blocking. The recovery result is unchanged: no standalone originals were found in the connected Library/repository corpus, but external recovery remains possible. Path B requires explicit owner approval and has not been selected.
