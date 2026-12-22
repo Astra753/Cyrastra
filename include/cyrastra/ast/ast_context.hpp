@@ -62,7 +62,8 @@ public:
     AstContext(AstContext&&) = delete;
     AstContext& operator=(AstContext&&) = delete;
 
-    // Returned header pointers remain valid until reset() or context destruction.\n    [[nodiscard]] const AstNodeHeader* create_header(source::SourceSpan span) {
+    // Returned header pointers remain valid until reset() or context destruction.
+    [[nodiscard]] const AstNodeHeader* create_header(source::SourceSpan span) {
         ensure_not_traversing();
         if (!span.is_well_formed()) {
             throw std::invalid_argument("AST node source span is not well-formed");
@@ -130,7 +131,9 @@ public:
         return true;
     }
 
-    // The returned view is non-owning and is invalidated by mutation of this\n    // parent's child list, reset(), or context destruction.\n    [[nodiscard]] std::span<const AstNodeId> children(AstNodeId parent) const noexcept {
+    // The returned view is non-owning and is invalidated by mutation of this
+    // parent's child list, reset(), or context destruction.
+    [[nodiscard]] std::span<const AstNodeId> children(AstNodeId parent) const noexcept {
         if (!owns(parent)) {
             return {};
         }
@@ -263,7 +266,8 @@ public:
         return {};
     }
 
-    // Reset starts a fresh identity epoch. Old IDs cannot resolve to new nodes.\n    // All previously returned header pointers and child spans are invalidated.
+    // Reset starts a fresh identity epoch. Old IDs cannot resolve to new nodes.
+    // All previously returned header pointers and child spans are invalidated.
     void reset() {
         ensure_not_traversing();
         const auto new_context_identity = allocate_ast_context_identity();
