@@ -133,7 +133,7 @@ After Gate A closes, implement lexer/parser and semantic checks against the appr
 
 - Gate A: **Open**.
 - Gate B: **Open**.
-- GA-05 source scalar inventory: **unselected / blocking**.
+- GA-05 profile direction: **ICP-1 Option A accepted**; detailed source Type identity/value/alias/transfer contract: **Open / blocking**.
 - GA-07 declaration-order policy: **Open**.
 - GA-16 diagnostics authority: **Open**.
 - PPP-vs-ABI-only and PPP result/return scope: **Open**.
