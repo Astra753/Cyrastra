@@ -15,8 +15,8 @@ public:
     FrontendInvocation(FrontendInvocation&&) = delete;
     FrontendInvocation& operator=(FrontendInvocation&&) = delete;
 
-    [[nodiscard]] ast::AstContext& ast() noexcept;
     [[nodiscard]] const ast::AstContext& ast() const noexcept;
+    [[nodiscard]] bool append_child(ast::AstNodeId parent, ast::AstNodeId child);
 
     [[nodiscard]] names::NameTable& names() noexcept;
     [[nodiscard]] const names::NameTable& names() const noexcept;
