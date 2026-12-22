@@ -1952,3 +1952,8 @@ The following new supporting proposals are Draft / Proposed and do not replace t
 - `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md` — conditional versioned Windows x64 physical ABI profile and Smart Passing integration alternatives.
 
 The original CYR-DOC-0025 and original v0.1 editions of the newer IR/ABI receiver specifications remain Unverified or Owner-Declared Lost as stated in the Source Verification Matrix. The proposals do not authorize a parser, type checker, IR type registry, ABI classifier, Smart Passing package API, LLVM lowering, or end-to-end compiler implementation.
+
+
+## Smart Passing bounded Int64 proposal — 2026-12-22
+
+- `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md` — conditional proposal for the first Smart Passing identity plan, its evidence, validation, invalidation and test obligations. Draft / Proposed; no package API or implementation.
