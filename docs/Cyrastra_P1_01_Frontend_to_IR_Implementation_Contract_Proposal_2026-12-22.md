@@ -317,3 +317,10 @@ Draft / Proposed only. This document is an implementation-boundary proposal, not
 ## 15. Evidence lifecycle follow-up — 2026-12-22
 
 The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) adds a candidate contract for immutable snapshot-bound evidence handles, VLU acceptance, IR semantic evidence preservation and pass invalidation. It does not approve the VLU API or change the current Proposed status of the frontend-to-IR contract. Typed frontend facts and all source/ownership semantics remain gated by AUTH-01, GA-05 and the relevant Gate B decisions.
+
+
+## 17. VLU contract closure review — 2026-12-22
+
+The [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) identifies the additional closure conditions before this proposal can become an implementation contract: one-function versus module context, canonical CYR-DOC-0086 snapshot binding, separation of candidate/accepted verdict/handle, transitive producer-owned dependency closure, retained immutable lifetime, atomic acceptance, target independence and explicit per-fact IR preservation.
+
+The review recommends (non-binding) a function-scoped VLU plus immutable module-validation context and a Typed AST-backed view for P1-01. It does not settle TAST-010/TAST-017, LOWER-001 or any owner decision. This proposal remains Draft / Proposed; no VLU API or implementation is approved.
