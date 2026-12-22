@@ -221,6 +221,23 @@ The owner must explicitly approve, edit or reject:
 
 Approval should be recorded against the canonical GA-01…GA-16 register. This document must not be treated as an implicit approval mechanism.
 
+## 18. Call-argument domain and normal-return proof reconciliation — 2026-12-22
+
+The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) identified a material ambiguity in §§3, 4 and 8: the return operand may be a direct call, but the grammar/semantic contract does not unambiguously state whether arguments of that call may themselves be nested call results.
+
+Two candidate interpretations remain:
+
+- **Narrow candidate:** every argument is a parameter reference in the caller's parameter scope.
+- **Broader candidate:** an argument may be a nested direct-call result or another expression category, which would require explicit evaluation-order, nested-call typing, provenance and effect rules.
+
+The narrow candidate is recommended for owner review because it limits each admitted function body to at most one call operation. It is not accepted and must not be used as an implementation assumption.
+
+The same audit establishes that a single return statement does not prove that the called function returns normally. If GA-07 whole-file forward calls and GA-08 recursion exclusion are selected together, the compiler must resolve the complete direct-call graph and reject every cycle. Even graph acyclicity is only a conditional bounded termination argument: the admitted operations, types and callees must also be proven free of exceptional exits, divergence, cleanup/Drop and hidden ownership effects, or those effects must be represented in Gate B IR/CFG and verified.
+
+The argument/result boundary remains separate. Argument-only PPP does not establish call-result or function-return transfer while SP-031 is open. Logical call-result creation/type checking and ABI return extraction retain their own owners unless an explicit later decision extends PPP scope.
+
+**Required owner closure:** update GA-06 with the selected argument domain and evaluation-order rule; decide GA-07/GA-08 together with the call-graph cycle policy; close GA-09/GA-13 with normal-return/effect/cleanup semantics; and align GA-16 cycle and call diagnostics. Until then, §§3, 4 and 8 remain proposed and non-normative.
+
 ## 12. Relationship to other project contracts
 
 - CYR-DOC-0084 v0.2 remains the proposed Typed AST/Frontend IR boundary; it does not supply missing source grammar.
