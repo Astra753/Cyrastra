@@ -324,3 +324,10 @@ Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-2
 ### Frontend-to-IR implementation boundary proposal — 2026-12-22
 
 Created `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. Candidate first-slice architecture: keep Typed AST as the source-oriented semantic authority and expose a read-only, compilation-snapshot-bound Validated Lowering Unit (VLU) view over one function and authoritative dependencies; do not require a separate materialized/serialized Frontend IR until justified. VLU must carry resolved Symbol identities, total type results, source provenance, explicit call effects/termination, required Place/ownership facts or authoritative profile-scoped non-applicability evidence, and freshness dependencies. Lowering maps only approved source Types to logical IR Types, emits the bounded function/parameter/direct-call/result/return structure, and rejects unknown/stale facts. TAST-010/TAST-017/LOWER-001 remain Open; Gate A/B remain Open; no implementation status changes.
+
+
+### P1-01 Pre-Gate engineering scaffolding readiness — 2026-12-22
+
+Создан `Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md`. Свежая проверка repository root: отсутствуют `src/`, `include/`, root build manifest, compiler executable и frontend/unit test harness; текущие tests ограничены hand-authored LLVM IR → Windows AMD64 COFF fixtures. Docs CI проверяет Markdown links.
+
+Следующий шаг E0 — явное решение host implementation language, build generator, LLVM integration mode и test framework; проверенные project docs пока не фиксируют эти инженерные choices. После E0 можно создать build/test skeleton и CI (E1). До Gate A/B допускаются только provisional semantics-neutral prototypes: immutable raw-byte source buffer с opaque identity/revision, in-process session IDs, provisional diagnostic transport, fixture metadata. Lexer/parser, public source coordinates, semantic resolver/type checker, trusted VLU, Cyrastra IR builder/verifier, ABI/Smart Passing и source-to-COFF остаются blocked as conforming implementation. Gate A/B Open; implementation status не повышен.
