@@ -449,3 +449,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Проведена сверка VLU с CYR-DOC-0084/0085/0086/0088/0092. Разделены frontend artifacts, authoritative semantic facts, VLU acceptance verdict и read-only capability. Зафиксированы 11 owner decisions: granularity/module context, representation, acceptance model, snapshot identity, dependency closure, lifetime, atomicity, target independence и evidence preservation.
 
 Добавлены требования к транзитивному dependency closure, безопасному lifetime и атомарной публикации Accepted VLU. Рекомендации не являются решениями. GA-05 остаётся blocking, Gate A/B открыты, VLU не реализован, прогресс остаётся 1/10 (10%).
+
+
+## P1-01 frontend semantic fact producer matrix — 22 декабря 2026
+
+Проведён сквозной аудит producer responsibilities для фактов, необходимых VLU: snapshot, syntax/recovery, binding, source types, selected operations, call graph, CFG/effects, Place, Move/init, borrow/reborrow, Drop, provenance и source-to-IR mapping.
+
+Разделены semantic authority, producer, representation owner, lifecycle coordinator, validator и consumer. Выявлено, что authority map уже есть, но конкретные producer contracts, IDs/APIs, scope, prerequisites, dependency closure и unknown/error states не закрыты. GA-05 остаётся blocking; реализация не начата; Gate A/B открыты; прогресс 1/10 (10%).
