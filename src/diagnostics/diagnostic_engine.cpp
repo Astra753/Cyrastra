@@ -5,13 +5,22 @@
 namespace cyrastra::diagnostics {
 
 void DiagnosticEngine::report(Severity severity, std::string code, std::string message) {
-    report(severity, std::move(code), std::move(message), std::nullopt);
+    if (severity == Severity::error || severity == Severity::fatal) {
+        ++error_count_;
+    }
+    diagnostics_.push_back(Diagnostic{
+        severity, std::move(code), std::move(message), std::nullopt
+    });
 }
 
 void DiagnosticEngine::report(Severity severity, std::string code, std::string message,
                               source::SourceSpan primary_span) {
-    report(severity, std::move(code), std::move(message),
-           std::optional<source::SourceSpan>{primary_span});
+    if (severity == Severity::error || severity == Severity::fatal) {
+        ++error_count_;
+    }
+    diagnostics_.push_back(Diagnostic{
+        severity, std::move(code), std::move(message), primary_span
+    });
 }
 
 const std::vector<Diagnostic>& DiagnosticEngine::diagnostics() const noexcept {
