@@ -146,3 +146,8 @@ Added `Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md` as a r
 ## 13. GA-05 source scalar and Windows ABI investigation — 2026-12-22
 
 See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The archive lists Int64 and proposes Int = Int64, but CYR-DOC-0025 remains Unverified and the archive material is not Accepted. Int64 is the strongest candidate for owner review, not an approved type. The proposed minimal profile would admit only canonical Int64, no aliases/literals/arithmetic/conversions, with parameter/call-result forwarding. GA-05 remains Open pending an approved source type contract, source-to-IR mapping, and Windows x64 parameter/return classification.
+
+
+## 13. GA-05 source scalar and Windows ABI investigation — 2026-12-22
+
+See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. Int64 is the strongest candidate for a one-type P1-01 profile, but only for owner review: CYR-DOC-0025 remains Unverified, archive alias/integer rules are Draft / Proposed, and source-to-IR mapping is not closed. Microsoft's official x64 ABI documentation supports the platform-side integer argument registers (RCX/RDX/R8/R9), stack passing for later arguments and RAX for scalar results up to 64 bits. This does not approve a Cyrastra source type or mapping. GA-05 remains Open.
