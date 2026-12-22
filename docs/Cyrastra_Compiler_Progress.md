@@ -152,3 +152,6 @@ The [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_
 
 
 The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) now groups unresolved authority, GA-01…GA-16, lexical and Gate B decisions with options and engineering consequences. It is non-binding; the canonical Gate A register remains the only decision authority. No owner choice has been made, GA-05 remains blocking, Gate A/B remain open, and no Lexer/Parser or source-to-IR implementation is authorized. Progress remains 1/10 (10%).
+
+
+The [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) clarifies the unresolved SP-031 boundary between logical call results/returns, physical ABI result transport and Smart Passing. It records owner alternatives and required verifier/conformance evidence without selecting a policy. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
