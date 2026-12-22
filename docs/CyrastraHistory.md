@@ -564,3 +564,8 @@ Archive §§1–13 are broad synopsis material for CYR-DOC-0001, not an authenti
 ## AUTH-01 prior-conversation source recovery check — 2026-12-22
 
 Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited edition” referenced by archive §14. No filename, location, version, excerpt or provenance record was found. Earlier P0-01B discussion had already separated consolidated grammar content from an authenticated standalone original. General historical DOCX unavailability is not treated as an owner declaration of loss for this specific record. Keep CYR-DOC-0002 Unverified. No Path B or implementation gate decision is inferred.
+
+
+## AUTH-01 registry integrity — 22 декабря 2026
+
+Проведён полный поиск повторяющихся Legacy ID по всем 106 записям `Cyrastra_Document_Registry.md`. Подтверждены три группы: 58326 — CYR-DOC-0012/0072; 59382 — CYR-DOC-0052/0081; 92741 — CYR-DOC-0024/0031. Canonical ID остаются уникальными и не меняются. Для CYR-DOC-0072 Legacy ID 58326 не является уникальным идентификатором до проверки оригинальных источников. Исторические ID нельзя исправлять предположением. Статусы Source Verification не изменены.
