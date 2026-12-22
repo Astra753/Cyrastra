@@ -453,3 +453,10 @@ All decisions below remain Open.
 ## 23. P1-01 evidence pipeline reconciliation — 2026-12-22
 
 The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) clarifies that evidence records and VLU/IR artifacts must reference this specification's session/snapshot identity rather than invent a competing CompilationSnapshotId scheme. Session coordination validates snapshot compatibility but does not replace frontend or IR-domain fact invalidation. SESSION-001…028 remain Open; this v0.2 edition remains Draft / Proposed.
+
+
+## 24. P1-01 semantic fact producer matrix — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) treats CYR-DOC-0086 as the authority for canonical session/snapshot identity and compatibility, not for semantic fact production. Frontend and IR facts must reference the canonical snapshot and declare their own artifact/fact revisions and dependencies; the session layer coordinates compatibility and invalidation but does not compute binding, type, CFG, Place or ownership facts.
+
+SESSION-001…028 remain Open. Identity allocation/encoding, dependency schema, cache validity, reuse granularity and publication/lifetime details are not closed by this cross-link.
