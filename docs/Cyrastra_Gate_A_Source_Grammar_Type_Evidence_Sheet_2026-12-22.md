@@ -165,3 +165,14 @@ The P1-01 Call Graph, Effects and Termination Closure Audit adds the following e
 The narrow candidate of parameter-reference-only call arguments is a recommendation, not source evidence and not an accepted rule. Acyclicity is only one part of a bounded termination proof; it does not replace proof of effect-free, normal-returning callees and approved plain-value semantics.
 
 No historical source record is promoted. GA-05 remains Open / blocking; Gate A remains Open. This section does not authorize concrete source fixtures or parser implementation.
+
+## 16. Seven-production closure classification — 2026-12-22
+
+The focused [Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md) refines the evidence classification:
+
+- Five areas have partial archive examples/summary evidence: function declaration, parameter syntax, result annotation, body delimiters/statements and return syntax.
+- Two areas remain unresolved from the reviewed archive: direct-call expression/argument-list grammar and visibility/declaration ordering.
+- None of the seven has a complete concrete production.
+- The syntax-neutral abstract grammar is intentionally non-parseable and leaves lexical terminals, separators, comments, whitespace, tokenization and recovery open.
+
+This classification does not promote any archive example to normative status. The authority path remains unselected, GA-05 remains Open / blocking and no source fixtures or parser implementation are authorized.
