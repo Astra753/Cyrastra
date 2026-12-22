@@ -376,3 +376,9 @@ Roadmap §7.3.1 ссылается на аудит в составе source sema
 После проверки canonical Gate A register, P1-01 bounded source proposal, closure readiness review и owner consolidation packet внесены согласующие уточнения. В bounded source proposal явно зафиксирована неоднозначность call argument domain (parameter references only либо nested call results); узкий вариант рекомендован, но не принят. Readiness review и owner packet теперь отдельно требуют совместного рассмотрения GA-07/GA-08, проверки ацикличности resolved call graph при запрете рекурсии, доказательства normal-return/effect/cleanup semantics для GA-09/GA-13 и стабильной идентичности call edges для GA-14. Diagnostics proposal уточняет, что cycle diagnostics условны и остаются неутверждёнными до GA-08 и выбора CYR-DOC-0008 recovery/new authority path.
 
 Обновлены только Draft / Proposed документы. Canonical GA-01…GA-16 dispositions не изменены; Gate A/B остаются Open; GA-05 остаётся blocking; никаких frontend компонентов или source type не реализовано/выбрано.
+
+## Canonical Gate A register and evidence-sheet reconciliation — 22 декабря 2026
+
+В canonical Gate A register уточнены GA-06, GA-07, GA-08, GA-09, GA-13 и GA-16: domain call arguments и evaluation order не закрыты; forward calls + recursion exclusion требуют проверки ацикличности; единичный return не доказывает normal-return callee; exceptional/cleanup/Drop effects должны быть исключены контрактом или представлены в Gate B; cycle diagnostics условны и остаются открытыми. Evidence Sheet и Owner Decision Worksheet дополнены теми же зависимостями; bounded source proposal, readiness review, owner packet и diagnostics proposal согласованы с ними.
+
+Все уточнения являются dependency/evidence clarifications, не owner approvals. GA-05 остаётся Open / blocking, Gate A/B остаются Open. Source syntax и scalar type не выбраны; Lexer/Parser не реализованы.
