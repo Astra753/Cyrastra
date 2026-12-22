@@ -176,3 +176,9 @@ The focused [Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Gram
 - The syntax-neutral abstract grammar is intentionally non-parseable and leaves lexical terminals, separators, comments, whitespace, tokenization and recovery open.
 
 This classification does not promote any archive example to normative status. The authority path remains unselected, GA-05 remains Open / blocking and no source fixtures or parser implementation are authorized.
+
+## 17. Bounded grammar approval draft — 2026-12-22
+
+The [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md) consolidates a candidate EBNF for function declarations, parameters, result annotations and braced return bodies, while keeping direct-call syntax and statement termination explicitly open. It also provides the lexical-contract inventory covering encoding, BOM, newlines, byte coordinates, identifiers, keywords, trivia, punctuation, tokenization and invalid input.
+
+The draft does not upgrade evidence strength: the five archive-backed production areas remain partial; direct-call and visibility/declaration ordering remain unresolved; none of the seven is approved as a complete production. GA-05 remains unselected/blocking. The document is an approval aid, not normative grammar or parser authorization.
