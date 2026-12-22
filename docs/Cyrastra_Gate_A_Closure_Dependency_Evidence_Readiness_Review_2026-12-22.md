@@ -34,7 +34,7 @@ The labels above describe the work needed, not acceptance status. Some decisions
 | GA-02 | Owner-decidable | Restrict P1-01 to one source file and no imports/packages/cross-file lookup. | Explicit approval; a source-unit identity rule for diagnostics/build invocation. |
 | GA-03 | Owner-decidable + grammar-dependent | Restrict to ordinary, non-generic functions and exclude methods/closures/async/variadics/traits/generics. | Exact ordinary-function declaration production, or an owner-approved new bounded grammar. |
 | GA-04 | Owner-decidable + type-dependent | Require explicit parameter and result annotations; exclude inference/coercions. | Parameter and result annotation productions and source type authority. |
-| GA-05 | Blocking | No exact type set can be approved from current evidence alone. | Verified CYR-DOC-0025 source or a new owner-approved source type spec; canonical identity/aliases, source spelling, value semantics and Windows ABI mapping. |
+| GA-05 detailed contract | Blocking | ICP-1 Option A direction is accepted, but the exact source Type contract is not closed. | Verified CYR-DOC-0025 source or a new owner-approved source type specification; canonical identity/aliases, source spelling, value semantics and Windows ABI mapping. |
 | GA-06 | Coupled + grammar-dependent | Exclude overloads, indirect calls and dynamic dispatch; direct calls only is a viable bounded policy. | Call-expression/argument-list grammar, argument evaluation order, name binding and exact arity/type rules. |
 | GA-07 | Owner decision + evidence gap | Choose declaration collection and forward-reference policy explicitly. | Historical authority or new rule for visibility, declaration order, scope and same-file forward calls. |
 | GA-08 | Owner-decidable | Exclude direct and mutual recursion from first conformance profile, if desired. | Explicit restriction and a testable call-graph rule; if included, recursion semantics and termination are separate. |
@@ -174,3 +174,8 @@ This update does not change any GA status, select a source type, approve PPP, or
 ## 9. Changelog
 
 - **2026-12-22:** Initial decision-by-decision readiness and dependency analysis for GA-01…GA-16. Preserves the canonical Gate A register and evidence sheet as sources of truth.
+
+
+## 10. ICP-1 status reconciliation — 2026-12-22
+
+This readiness review predates the owner decision selecting ICP-1 Option A direction. Its statement that the profile/type direction is unselected is historical. Current status: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B unselected; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. The accepted profile direction narrows the source-type decision but does not replace the required normative Type identity/value/alias/transfer contract, ABI mapping, grammar, diagnostics or Place/ownership proof.
