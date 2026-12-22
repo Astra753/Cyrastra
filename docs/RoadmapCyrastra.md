@@ -846,9 +846,9 @@ Following successful CI #46 (27/27 tests), `AstContext` now maintains a context-
 
 ### AST identity correction and child-edge substrate
 
-Stage 0 CI #48 passed for the preceding registry implementation. A code review then found a real collision case: local node ID 1 from one context could be mistaken for local node ID 1 from another context. `AstNodeId` is now context-qualified (process-unique context identity + local sequence), and lookup checks both components. The context identity allocator is atomic; IDs remain unique across simultaneous contexts and across reset epochs.
+Stage 0 CI #48 passed for the preceding registry implementation. A code review then found a real collision case: local node ID 1 from one context could be mistaken for local node ID 1 from another context. `AstNodeId` is now context-qualified (process-unique context identity + local sequence), and lookup checks both components. The context identity allocator is atomic; IDs remain unique across simultaneous contexts and across reset epochs. Reset obtains a fresh context identity before restarting the local sequence, so stale IDs cannot be reused.
 
-An ordered child-edge store has also been added to `AstContext`, with checked same-context insertion and read-only span access. It intentionally does not yet impose single-parent, acyclic-tree, duplicate-edge, arity, or semantic-label rules. Those constraints remain pending the AST structural contract. Tests cover identity collisions, reset invalidation, edge ordering, foreign IDs and edge clearing. The new code awaits CI verification.
+An ordered child-edge store has also been added to `AstContext`, with checked same-context insertion and read-only span access. It intentionally does not yet impose single-parent, acyclic-tree, duplicate-edge, arity, or semantic-label rules. Those constraints remain pending the AST structural contract. Tests cover identity collisions, reset invalidation, edge ordering, foreign IDs, edge clearing and malformed node headers. A follow-up review corrected reset to obtain a fresh context identity (rather than reusing the old context identity with local IDs restarting at one). Registry vector growth also rolls back if allocation fails. The new code awaits CI verification.
 
 ### AST structural verifier
 
