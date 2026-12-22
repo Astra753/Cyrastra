@@ -492,3 +492,8 @@ Master archive §§36 and 38 were examined for CYR-DOC-0003 and CYR-DOC-0026. §
 ## 33. AUTH-01 archive-wide heading sweep — 2026-12-22
 
 The full heading inventory and §14 registry of `Cyrastra_Final_Documents.md` were reviewed. No dedicated complete source section for CYR-DOC-0003 or CYR-DOC-0026 was found. Sections 32/34 provide adjacent ownership proposals; §39 lists frontend/IR records 84–88 from summaries only and explicitly says full texts were not reconstructed. Sections 36/38/41 provide later semantic integration and runtime lifecycle evidence, not the full historical source-level control-flow contract. Keep both records Unverified and AUTH-01 Open; do not infer permanent loss or select Path B. See the traceability audit §9.
+
+
+## 34. AUTH-01 clause-level provenance — 2026-12-22
+
+Exact identifier/title search found the two historical IDs and titles only in the archive's §14 registry rows; literal CYR-DOC-0003/0026 identifiers do not occur in the archive body. No clause-level citation chain, original metadata, checksum or revision lineage links later sections 32/34/36/38/41 to either historical source. Their topical overlap is not proof of derivation. Preserve their Draft/Proposed status and both source records as Unverified; do not claim historical recovery. See traceability audit §10.
