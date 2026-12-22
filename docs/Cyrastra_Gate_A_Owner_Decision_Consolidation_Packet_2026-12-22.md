@@ -292,3 +292,25 @@ This packet now provides decision-ready alternatives and acceptance criteria, bu
 - AUTH-01 Path A/Path B: unselected.
 - Gate A and Gate B: Open.
 - No normative source rule, conformance fixture or implementation permission is created by this packet.
+
+
+## 17. Gate B decision-ID crosswalk — 2026-12-22
+
+This crosswalk was checked against the current Gate B Closure Decision Dependency Register. It is a dependency map, not a declaration that every listed item must be fully implemented for the one-block slice. The owning specification and Gate B register retain authority.
+
+| Gate A item | Gate B decision IDs / obligations | Closure interpretation |
+|---|---|---|
+| GA-06 — calls | IR-005/006/013; ABI-006; TYPE-022; ABI-007/008 before physical call emission; SP-010/013/020 and ABI-025 if Smart Passing is selected; SP-031 for result/return transfer | Define call operation, resolved callee identity, ordered logical arguments, result association, conservative effects, logical signature compatibility and physical classification. SP-031 is not closed by an argument-only contract. |
+| GA-07 — declaration order | IR-013; ABI-001/002; stable resolved declaration identity consumed by typed frontend and IR | Gate B must receive a resolved function identity. It must not repeat textual name lookup. Cross-unit visibility would expand module/linkage requirements and is not implied by this packet. |
+| GA-08 — recursion | No dedicated recursion decision ID was identified in the checked Gate B register; downstream dependencies include IR-013, IR-006 and the applicable CFG termination/effect obligations | If recursion is prohibited, Gate A/frontend must validate call-graph acyclicity and carry trustworthy validation evidence. If recursion is admitted, no finite-termination guarantee may be inferred from graph acyclicity; recursive call/effect/runtime behavior needs an explicit contract. |
+| GA-09 — return | IR-004/005/009; TYPE-022; ABI-001/002/006/007/008; SP-031 | Define logical return terminator, call result shape, result type compatibility, verifier handoff and physical result transfer. SP-031 remains Open. |
+| GA-13 — effects/control flow | IR-004/006/009/014/016/017; CFG-003/004/007/011/017/021 as applicable; IR-007/008 and CYR-DOC-0083 for Place/ownership facts; PLACE-013/014 for Drop/cleanup where applicable | The one-block positive profile still needs explicit normal-return, divergence, exceptional-exit and cleanup policy. Excluding a source construct is not enough unless the approved type/operation inventory and compiler-owned evidence prove the corresponding facts inapplicable. |
+
+### 17.1 Gate B boundaries that remain separate
+
+- **Logical source/IR result versus physical ABI result:** GA-09 defines source-level return behavior; Gate B owns logical call/result representation and physical classification. SP-031 remains open.
+- **Call graph versus CFG:** GA-07/08 determine declaration visibility and recursion policy. CFG/effect contracts determine function-local control flow and call effects. Acyclicity alone does not prove absence of panic, divergence, exceptional exits or cleanup.
+- **SSA versus Place:** a resolved SSA value is not proof that Place/ownership facts are inapplicable. IR-007/008 and CYR-DOC-0083 remain conditional obligations.
+- **Smart Passing versus ABI:** argument semantic passing and physical register/stack placement are distinct. The packet does not choose PPP, ABI-only or any Smart Passing mode.
+
+The crosswalk does not close IR, CFG, TYPE, ABI, PLACE or SP decisions. Gate B remains Open.
