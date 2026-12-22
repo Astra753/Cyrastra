@@ -539,3 +539,8 @@ A bounded cross-contract audit of the semantic fact producer matrix, minimum sem
 ## GA-06/07/08/09/13 source-authority audit — 2026-12-22
 
 A bounded audit of the canonical Gate A register, P1-01 grammar/source proposals, Source Verification Matrix and master archive §§27/36 found no complete authenticated source authority closing direct-call argument semantics, declaration ordering/forward references, recursion, return/fallthrough or call/control-flow effects. §36.2–36.4 remain Draft / Proposed integration material. GA-07/08, GA-06/13 and GA-09/13 dependencies are recorded; no owner choices were inferred. The earlier Call Graph audit was reconciled with the later accepted ICP-1 Option A direction; detailed GA-05 remains Open / blocking. AUTH-01 and Gate A/B remain Open; no implementation was authorized. See `Cyrastra_GA06_GA07_GA08_GA09_GA13_Source_Authority_Evidence_Audit_2026-12-22.md`.
+
+
+## Gate A owner-review package — 2026-12-22
+
+The existing Gate A Owner Decision Consolidation Packet was expanded with explicit decision alternatives and acceptance criteria for GA-06/07/08/09/13. It now includes conformance cases, Gate B consequences, conditional dependency logic and a decision-record template. The P1-01 Gate A Owner Decision Sheet links to the expanded packet. No option or owner disposition was inferred; the canonical Gate A register remains authoritative. AUTH-01 Path A/Path B remains unselected; ICP-1 Option A direction is Accepted while detailed GA-05 remains Open / blocking; Gate A/B remain Open; no frontend implementation is authorized.
