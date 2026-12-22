@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `84de6ab9b8b4606f21de35620d47b02f8d91b73f`  
-**Scope:** all 113 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `3780956a28e17ee7f2079ffd8b6f374bc2c38a93`  
+**Scope:** all 114 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -50,6 +50,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md`](Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md)
 - [`Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md`](Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md)
 - [`Cyrastra_Full_Project_Audit_2026-12-22.md`](Cyrastra_Full_Project_Audit_2026-12-22.md)
+- [`Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md`](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) — GA-05 source Type identity, representation, value-transfer and ownership evidence audit.
 - [`Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`](Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md)
 - [`Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`](Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md)
 - [`Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md)
@@ -144,7 +145,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 
 ## Inventory totals
 
-- Markdown files under `docs/`: **113**.
+- Markdown files under `docs/`: **114**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
