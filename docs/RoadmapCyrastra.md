@@ -1054,3 +1054,10 @@ Added [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closu
 Added [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md). The audit separates source Type identity/domain, representation, alias policy, legal positions, parameter/result transfer, address observability and ownership/Drop from downstream IR/ABI/PPP choices. It confirms that archive summaries, Microsoft ABI evidence and LLVM `i64` cannot independently approve a Cyrastra source type.
 
 **Next checkpoint:** record AUTH-01 and GA-05 owner dispositions in the canonical Gate A register. If a new bounded authority is selected, explicitly approve the source type and value/address semantics before opening type-checker, Place-proof or source-to-IR API design. Keep SP-031 and ABI classification as separate Gate B decisions. Progress remains 1/10 (10%).
+
+
+### GA-05 decision simulation — 2026-12-22
+
+Added [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md), comparing: (A) narrow immutable by-value Int64 plus typed non-applicability proof; (B) Int64 with actual Place/ownership facts; and (C) defer Int64 and re-scope P1-01. The comparison covers Gate A/Gate B dependencies, relative engineering cost, risks and stop conditions.
+
+**Engineering recommendation (not an owner decision):** Option A, only if the owner approves all exclusions and a compiler-checkable proof. If addressability, borrowing, observable aliases or cleanup-bearing values are required in P1-01, Option B is the honest path. If no new source authority is approved and CYR-DOC-0025 remains unavailable, Option C requires an explicit milestone re-scope. AUTH-01 and GA-05 remain open; no implementation is authorized. Progress remains 1/10 (10%).
