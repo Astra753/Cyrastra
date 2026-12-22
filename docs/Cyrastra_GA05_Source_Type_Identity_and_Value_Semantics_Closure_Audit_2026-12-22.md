@@ -18,7 +18,7 @@ The evidence supports only these limited statements:
 - Current IR, ABI and Smart Passing documents are conditional proposals, not source-language authorities.
 
 Therefore:
-- GA-05 remains **Open / blocking**.
+- GA-05 detailed contract remains **Open / blocking**; the ICP-1 Option A profile direction has since been accepted by the owner.
 - `Int64` remains a candidate, not an approved source type.
 - `Int = Int64` remains unapproved.
 - LLVM `i64` is not a source type definition.
@@ -86,7 +86,7 @@ Owner must decide independently:
 5. Is parameter binding mutable/addressable in the admitted profile?
 6. Can source code observe the identity/address of parameter or result storage?
 
-The recommended bounded option for owner review is immutable logical by-value parameter/result semantics with no observable storage identity and no borrowing. This is only an engineering recommendation. If not selected, the profile requires corresponding Place/ownership/borrow/alias facts.
+The bounded Option A direction described here was subsequently accepted by the owner as ICP-1: immutable logical by-value parameter/result semantics and no observable source address identity for the initial profile. This acceptance does not close the detailed Type identity/value/alias/transfer contract. If any proposed exclusion cannot be proven from the final source contract, the corresponding Place/ownership/borrow/alias facts remain required.
 
 ### 4.3 Ownership, Drop and hidden cleanup
 
@@ -232,7 +232,7 @@ If the owner does not want these restrictions, do not force the one-type profile
 
 ## 11. Status and non-claims
 
-- AUTH-01 remains unselected.
+- AUTH-01 Path A/Path B remains unselected.
 - CYR-DOC-0025 remains Unverified.
 - GA-05 remains Open / blocking.
 - No source type, alias, representation or by-value/address-identity rule is approved.
@@ -248,4 +248,9 @@ If the owner does not want these restrictions, do not force the one-type profile
 
 ## 13. Decision simulation follow-up
 
-The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the narrow by-value Int64 profile, Int64 with actual Place/ownership facts, and deferral with a P1-01 scope change. The recommended Option A is conditional and is not an owner decision. This audit's conclusions remain unchanged: AUTH-01 unselected, GA-05 Open / blocking, and no source type approved.
+The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the narrow by-value Int64 profile, Int64 with actual Place/ownership facts, and deferral with a P1-01 scope change. The recommended Option A was subsequently accepted as the ICP-1 profile direction by the owner. This does not close GA-05's detailed contract: AUTH-01 Path A/Path B remains unselected, GA-05 detailed closure remains Open / blocking, and the exact source Type identity/value/alias/transfer rules are still not normative.
+
+
+## 14. ICP-1 reconciliation — 2026-12-22
+
+The audit's original recommendations are historical where superseded by `Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md`. Current status: ICP-1 Option A direction Accepted; AUTH-01 unselected; detailed GA-05 Open / blocking. No claim is made that the recovered historical authority has been found or that the exact source Type contract, Place/ownership proof, IR mapping or ABI classifier is closed.
