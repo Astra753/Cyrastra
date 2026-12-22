@@ -134,3 +134,11 @@ This is a recommendation, not an owner decision. Path A/Path B remains unselecte
 ## 10. ICP-1 reconciliation — 2026-12-22
 
 This availability audit predates the accepted ICP-1 owner decision. Its statement that the source scalar/profile direction is unselected is historical and superseded by ICP-1 Option A. Current status: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B remains unselected; all six historical authority records remain Unverified; detailed GA-05 remains Open / blocking. The recovery result is unchanged: no standalone originals were found in the connected Library/repository corpus, but external recovery remains possible. Path B requires explicit owner approval and has not been selected.
+
+
+
+## 11. Expanded Git reference-scope check — 2026-12-22
+
+The branch inventory was expanded beyond `main` and `develop`. The repository currently exposes these nine branches: `main`, `develop`, `ai/arena`, `arena/05ddf818-cyrastra`, `docs/add-document-registry-to-readme`, `docs/cyrastra-vision-and-project-memory`, `docs/progress-checkpoint-2026-12-20`, `docs/project-wide-documentation-audit`, and `docs/smart-passing-internal-package-audit`. Tree snapshots were inspected for `develop` and each non-main historical/documentation branch. No path naming any of the six required historical authority IDs (`CYR-DOC-0001`, `0002`, `0003`, `0025`, `0026`, `0072`) was present in those checked trees. The `ai/arena` branch currently points to the same commit as `main`; the arena and documentation snapshots inspected contain only their listed limited project/documentation files, with no standalone authority file paths. Git tag reference enumeration returned an empty set.
+
+This expands the bounded negative evidence but is still not an exhaustive audit of every historical commit object, every external backup, or every connected account/export. A filename/path scan does not prove that authority text is absent inside unrelated archive files. The current conclusion therefore remains exactly bounded: no standalone authority files located in the checked branch-tip trees or tags; Path A is not presently actionable from the checked corpus; external recovery remains possible; all six source records remain Unverified. Do not mark them Lost and do not infer missing normative rules from absence.
