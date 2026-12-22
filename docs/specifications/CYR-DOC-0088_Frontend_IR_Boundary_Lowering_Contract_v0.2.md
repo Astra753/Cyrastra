@@ -441,3 +441,10 @@ No downstream implementation should treat unresolved Open decisions as settled b
 See `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. It proposes a function-scoped, read-only Validated Lowering Unit view over Typed AST and authoritative analysis results, followed by a bounded logical IR adapter. It narrows LOWER-001 for owner review without selecting a serialized Frontend IR or concrete API.
 
 The proposal separates frontend validation, VLU freshness/evidence checks, logical IR production, structural/type/semantic verification and target/ABI verification. It requires an approved source-Type-to-logical-IR-Type mapping and explicit call effect/termination facts. A normal-return terminator may be emitted only after the admitted source/call profile proves it correct. No concrete source syntax, Type mapping, effect lattice, opcode schema, or implementation is approved.
+
+
+## 18. P1-01 VLU contract closure review — 2026-12-22
+
+The [P1-01 VLU Contract Closure Review](../Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) reconciles the Typed AST-backed VLU proposal with this specification and CYR-DOC-0084/0085/0086/0092. It distinguishes frontend artifacts, authoritative semantic facts, the VLU acceptance verdict and the read-only VLU capability. It identifies open decisions for lowering-unit granularity, module context, snapshot identity, dependency closure, lifetime, atomic acceptance, target independence and evidence-to-IR preservation.
+
+This review is not an owner decision and does not close LOWER-001/002/014/015/016/017. CYR-DOC-0088 v0.2 remains Draft / Proposed; no VLU API or implementation is approved.
