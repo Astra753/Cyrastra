@@ -1234,3 +1234,8 @@ A cross-document authority overlap was identified: CYR-DOC-0094 §17 assigns sou
 ### Correction to source-to-IR mapping authority finding — 2026-12-22
 
 Primary-text verification corrected the earlier audit wording. CYR-DOC-0094 §17 assigns mapping to 0088, but CYR-DOC-0088 §6.1 and §13.2 LOWER-CF-02 defer exact/concrete mapping to 0094; LOWER-002 separately requires canonical mapping and ErrorType rejection. Candidate reconciliation for owner review: 0094 owns the single canonical mapping table; 0088 owns total consumption/rejection/provenance/version validation; 0084 owns frontend references and ErrorType lifecycle; GA-05/AUTH-01 own source meaning and admitted inventory. This is not an accepted authority change. Amend 0094 §17 and 0088 §§4/6.1/13.2/LOWER-002 consistently before closure. The correction is recorded in §17.1 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`.
+
+
+### Clause-level mapping authority reconciliation proposal — 2026-12-22
+
+Completed a bounded redline proposal in §17.2 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`. Proposed ownership: CYR-DOC-0094 defines the canonical mapping table; CYR-DOC-0088 owns total consumer validation/rejection/provenance/revision checks; CYR-DOC-0084 owns frontend source-Type/IR-Type reference separation and ErrorType lifecycle. Proposed clause targets include 0094 §17 and TYPE decisions, 0088 §§4/6.1/13.2/LOWER-002, and 0084 TAST-005/007/018. The proposal explicitly distinguishes source semantic Type identity from logical IR Type ID and avoids inferring the detailed Int64 mapping from ICP-1 direction alone. No normative spec was edited and no decision was closed; owner review, GA-05 and AUTH-01 remain prerequisites.
