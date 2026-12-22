@@ -414,3 +414,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Добавлен [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md). Он разделяет logical result semantics, IR call-result/return validation, physical ABI result classification и Smart Passing scope. Для SP-031 описаны три варианта: argument-only PPP с передачей ответственности за result path в ABI lowering; расширение PPP на result/return; либо строго ограниченный ABI-only путь.
 
 Это audit, не решение владельца. SP-031 остаётся Open, GA-05 — Open / blocking, Gate A/B — Open. Реализация result lowering/PPP validator не заявляется; прогресс компилятора остаётся 1/10 (10%).
+
+
+## Gate B Place / ownership non-applicability proof audit — 22 декабря 2026
+
+Добавлен [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md). Документ разделяет source binding, semantic Place, logical SSA Value, physical address, Smart Passing carrier и ABI location. Определены требования к доказательству отсутствия Place/ownership/initialization/Move/Borrow/Drop obligations: утверждённый профиль типов и операций, точная область действия, compiler-owned evidence и fail-closed invalidation.
+
+Это не доказательство, что Place/ownership неприменимы. Варианты архитектуры оставлены на решение владельца. GA-05 остаётся blocking, Gate A/B открыты, SP-031 отдельно открыт, прогресс остаётся 1/10 (10%).
