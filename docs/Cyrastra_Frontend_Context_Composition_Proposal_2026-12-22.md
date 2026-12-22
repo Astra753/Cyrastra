@@ -1,7 +1,7 @@
 # Cyrastra Frontend Context Composition Proposal
 
 **Date:** 2026-12-22  
-**Status:** Draft / Proposed; non-normative  
+**Status:** Owner-approved architecture; implementation added on `develop`, pending CI verification  
 **Depends on:** Gate A source subset approval; AST / Source ownership boundary audit
 
 ## 1. Purpose
@@ -23,7 +23,7 @@ No current component implements a Lexer, Parser, typed AST, semantic resolver, o
 
 ## 3. Candidate frontend invocation boundary
 
-Proposed conceptual ownership:
+Approved ownership model:
 
 ```text
 CompilationSession
@@ -34,7 +34,7 @@ CompilationSession
         └── NameTable
 ```
 
-This shape is a proposal, not an implementation requirement. An alternative is to make the AST context a session member. The choice should be based on whether ASTs must remain available after one frontend invocation and whether a session may compile multiple source units independently.
+`CompilationSession` owns zero or more `FrontendInvocation` objects. Each invocation owns exactly one `AstContext` and one `NameTable`. The session stores invocations through `unique_ptr`, so vector growth does not move invocation objects. An invocation borrows the session's `SourceManager`; therefore the session must outlive every invocation. Multiple invocations are supported, each with independent AST and name-ID domains.
 
 ## 4. Dependency direction
 
@@ -90,4 +90,4 @@ Do not add concrete token kinds, grammar productions, AST node kinds, or source 
 
 ## 8. Status
 
-This proposal does not close Gate A or Gate B and does not authorize parser implementation. The current Stage 0 bootstrap compiler remains a skeleton; the current tests verify infrastructure, not source compilation.
+This composition decision does not close Gate A or Gate B and does not authorize parser implementation. The Stage 0 bootstrap compiler remains a skeleton; the new tests verify infrastructure only, not source compilation.
