@@ -120,6 +120,53 @@ TEST(AstContextTest, RejectsChildEdgesWithForeignOrUnknownIds) {
     EXPECT_TRUE(first.children(parent->id).empty());
 }
 
+TEST(AstContextTest, VerifiesEmptyAndAcyclicContexts) {
+    cyrastra::ast::AstContext context;
+    EXPECT_TRUE(context.verify_structure().is_valid());
+
+    const auto* root = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 5});
+    const auto* left = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    const auto* right = context.create_header({cyrastra::source::SourceId::from_raw(1), 3, 4});
+    ASSERT_NE(root, nullptr);
+    ASSERT_NE(left, nullptr);
+    ASSERT_NE(right, nullptr);
+
+    ASSERT_TRUE(context.append_child(root->id, left->id));
+    ASSERT_TRUE(context.append_child(root->id, right->id));
+    EXPECT_TRUE(context.verify_structure().is_valid());
+}
+
+TEST(AstContextTest, VerifierRejectsDirectAndIndirectCycles) {
+    cyrastra::ast::AstContext direct;
+    const auto* only = direct.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
+    ASSERT_NE(only, nullptr);
+    ASSERT_TRUE(direct.append_child(only->id, only->id));
+    EXPECT_EQ(direct.verify_structure().error, cyrastra::ast::AstVerificationError::ChildCycle);
+
+    cyrastra::ast::AstContext indirect;
+    const auto* first = indirect.create_header({cyrastra::source::SourceId::from_raw(1), 0, 3});
+    const auto* second = indirect.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    ASSERT_NE(first, nullptr);
+    ASSERT_NE(second, nullptr);
+    ASSERT_TRUE(indirect.append_child(first->id, second->id));
+    ASSERT_TRUE(indirect.append_child(second->id, first->id));
+    EXPECT_EQ(indirect.verify_structure().error, cyrastra::ast::AstVerificationError::ChildCycle);
+}
+
+TEST(AstContextTest, VerifierAllowsSharedChildrenWithoutCycles) {
+    cyrastra::ast::AstContext context;
+    const auto* first_parent = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 5});
+    const auto* second_parent = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 4});
+    const auto* child = context.create_header({cyrastra::source::SourceId::from_raw(1), 2, 3});
+    ASSERT_NE(first_parent, nullptr);
+    ASSERT_NE(second_parent, nullptr);
+    ASSERT_NE(child, nullptr);
+
+    ASSERT_TRUE(context.append_child(first_parent->id, child->id));
+    ASSERT_TRUE(context.append_child(second_parent->id, child->id));
+    EXPECT_TRUE(context.verify_structure().is_valid());
+}
+
 TEST(AstContextTest, ResetClearsChildEdges) {
     cyrastra::ast::AstContext context;
     const auto* parent = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 3});
