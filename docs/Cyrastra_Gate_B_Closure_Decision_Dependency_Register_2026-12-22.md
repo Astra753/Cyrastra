@@ -244,3 +244,10 @@ No Gate B decision is closed by this package. GA-05 remains blocking; SP-031 and
 The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the downstream dependency cost of a typed non-applicability proof (Option A), actual Place/ownership facts (Option B), or deferring the Int64 source path and re-scoping P1-01 (Option C). It explicitly preserves TYPE, PLACE, ABI, SP, SP-031, CFG/effect and VLU dependencies.
 
 No Gate B decision is closed by the simulation. GA-05 remains blocking; SP-031 and the PPP/ABI boundary remain open.
+
+
+## 23. Owner-selected initial compiler profile — 2026-12-22
+
+The owner selected Option A for the first working compiler (ICP-1): narrow immutable by-value Int64, with no observable address identity, borrowing/references, ownership-bearing payload, Drop or hidden cleanup in the initial profile. This is a temporary profile boundary, not a permanent restriction on Cyrastra; later profiles must add the documented richer language semantics when their authorities/contracts are closed.
+
+Gate B consequences remain mandatory: exact source/logical Type identity and mapping, typed profile/snapshot-bound Place/ownership non-applicability proof, call/effect/termination validation, ABI classification and SP-031 result/return transfer closure. The compiler architecture must preserve extension points for later Place/ownership/borrow/Drop/effect facts. No producer API is authorized yet. AUTH-01 remains open; GA-05 detailed closure remains blocking; Gate A/B remain open.
