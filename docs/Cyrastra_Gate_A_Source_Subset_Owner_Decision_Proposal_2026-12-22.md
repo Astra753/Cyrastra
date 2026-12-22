@@ -200,21 +200,21 @@ Owner review remains required for all seven production areas, lexical rules, GA-
 
 The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) consolidates options, non-binding engineering recommendations and downstream consequences for AUTH-01, GA-01…GA-16, the lexical contract and cross-cutting Gate B dependencies.
 
-This is a review aid only. The present document remains the sole canonical Gate A decision register. No option in the sheet is selected by default; owner decisions must be recorded here with rationale and status. Path A/Path B remains unselected, GA-05 remains Open / blocking, and Gate A/B remain Open.
+This is a review aid only. The present document remains the sole canonical Gate A decision register. No option in the sheet is selected by default; owner decisions must be recorded here with rationale and status. Historical status when written: Path A/Path B and ICP-1 were unselected. Current status: ICP-1 Option A is Accepted under §24; AUTH-01 Path A/Path B remains unselected; detailed GA-05, Gate A and Gate B remain Open.
 
 
 ## 20. P1-01 semantic fact minimum-set audit — 2026-12-22
 
 The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) maps the bounded source profile to mandatory semantic facts and identifies which families could be omitted only by an approved profile-scoped proof. It explicitly rejects deriving Place/ownership/Drop non-applicability from grammar exclusions or inferring normal termination from one return statement.
 
-This is supporting analysis, not a second decision register. GA-05 remains Open / blocking; AUTH-01 and GA-01…GA-16 decisions are not changed by the audit.
+This is supporting analysis, not a second decision register. Historical status when written: GA-05 was Open / blocking and no owner decisions were changed by that audit. Current status is governed by §24–25: ICP-1 Option A direction is Accepted; detailed GA-05 remains Open / blocking; AUTH-01 and the remaining GA-01…GA-16 decisions remain unresolved unless explicitly dispositioned in this register.
 
 
 ## 21. P1-01 semantic producer closure package — 2026-12-22
 
 The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) consolidates the required closure sequence before producer APIs can be specified. It identifies AUTH-01 and GA-05 as first blockers, then groups declaration/binding, control flow/calls, effects/cleanup and Place/ownership applicability decisions. It also defines a minimum producer contract template and a fail-closed typed proof requirement for any non-applicability claim.
 
-This is a work-order and acceptance checklist, not a second decision register. No Gate A option is selected; GA-05 remains Open / blocking.
+This is a work-order and acceptance checklist, not a second decision register. Historical status when written: no Gate A option had been selected. Current status under §24: ICP-1 Option A direction is Accepted; detailed GA-05 remains Open / blocking.
 
 
 ## 22. GA-05 source type identity and value semantics closure audit — 2026-12-22
