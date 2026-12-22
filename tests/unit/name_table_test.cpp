@@ -1,0 +1,39 @@
+#include "cyrastra/names/name_table.hpp"
+
+#include <gtest/gtest.h>
+
+#include <string_view>
+
+TEST(NameTableTest, InternsIdenticalByteSequencesToSameId) {
+    cyrastra::names::NameTable names;
+    const auto first = names.intern("alpha");
+    const auto second = names.intern(std::string_view{"alpha"});
+
+    EXPECT_TRUE(first.is_valid());
+    EXPECT_EQ(first, second);
+    EXPECT_EQ(names.size(), 1U);
+}
+
+TEST(NameTableTest, PreservesDistinctSpellingsWithoutCaseFolding) {
+    cyrastra::names::NameTable names;
+    const auto lower = names.intern("alpha");
+    const auto upper = names.intern("Alpha");
+
+    EXPECT_NE(lower, upper);
+    EXPECT_EQ(names.spelling(lower), "alpha");
+    EXPECT_EQ(names.spelling(upper), "Alpha");
+}
+
+TEST(NameTableTest, PreservesExactUtf8ByteSequences) {
+    cyrastra::names::NameTable names;
+    const std::string_view spelling = "имя";
+    const auto id = names.intern(spelling);
+
+    EXPECT_EQ(names.spelling(id), spelling);
+}
+
+TEST(NameTableTest, InvalidOrUnknownIdsReturnEmptySpelling) {
+    cyrastra::names::NameTable names;
+    EXPECT_TRUE(names.spelling(cyrastra::names::NameId{}).empty());
+    EXPECT_TRUE(names.spelling(cyrastra::names::NameId::from_raw(100)).empty());
+}
