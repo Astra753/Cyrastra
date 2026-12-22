@@ -567,3 +567,7 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## AUTH-01 registry integrity — 22 декабря 2026
 
 Проведён полный поиск повторяющихся Legacy ID по всем 106 записям `Cyrastra_Document_Registry.md`. Подтверждены три группы: 58326 — CYR-DOC-0012/0072; 59382 — CYR-DOC-0052/0081; 92741 — CYR-DOC-0024/0031. Canonical ID остаются уникальными и не меняются. Для CYR-DOC-0072 Legacy ID 58326 не является уникальным идентификатором до проверки оригинальных источников. Исторические ID нельзя исправлять предположением. Статусы Source Verification не изменены.
+
+## ICP-1 and archive proposal boundary — 22 декабря 2026
+
+Сверены принятый ICP-1 Option A и содержимое §27/§30 мастер-архива. Оба раздела остаются Draft / Proposed; их правила не становятся нормативными автоматически после выбора ICP-1. §27 не является утверждённой грамматикой P1-01: reference/mutable reference/owned, generics, await/spawn, match/pattern, for, tuple и Result constructs не считаются допущенными в профиль без отдельного решения. §30 не утверждает IntN/UIntN или алиасы Int/UInt/Byte/Short/Long для ICP-1: принято только направление к одному canonical signed 64-bit source type, а точная identity/value/alias policy остаётся Open. Overflow, conversions, Float, dynamic, Tuple/Void/Never и SIMD остаются Proposed/Open либо вне initial profile, но сохраняются в общей языковой vision. AUTH-01 и GA-05 остаются блокирующими; реализация frontend не разрешена. Подробности — traceability audit §16.
