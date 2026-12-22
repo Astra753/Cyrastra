@@ -188,3 +188,6 @@ The [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05
 
 
 The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the narrow by-value Int64 profile, Int64 with real Place/ownership facts, and deferring Int64 with an explicit P1-01 scope change. Option A is an engineering recommendation only and requires owner approval plus a typed compiler-checkable proof. AUTH-01 and GA-05 remain open; progress remains 1/10 (10%).
+
+
+Owner decision recorded: Option A is selected for the first working compiler only, under temporary profile label ICP-1. Its by-value/no-address-observability/no-borrow/no-Drop restrictions are not permanent exclusions from the Cyrastra language vision. Later profiles must account for the previously documented richer type, generic, trait, aggregate, reference/pointer, ownership/borrow/lifetime, Drop/cleanup, control-flow/error-handling, async/concurrency and I/O/event-loop capabilities, with authority and contracts closed before implementation. AUTH-01 and detailed GA-05/Gate B closure remain blockers; no implementation is authorized. Progress remains 1/10 (10%).
