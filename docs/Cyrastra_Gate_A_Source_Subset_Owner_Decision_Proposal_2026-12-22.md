@@ -201,3 +201,10 @@ Owner review remains required for all seven production areas, lexical rules, GA-
 The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) consolidates options, non-binding engineering recommendations and downstream consequences for AUTH-01, GA-01…GA-16, the lexical contract and cross-cutting Gate B dependencies.
 
 This is a review aid only. The present document remains the sole canonical Gate A decision register. No option in the sheet is selected by default; owner decisions must be recorded here with rationale and status. Path A/Path B remains unselected, GA-05 remains Open / blocking, and Gate A/B remain Open.
+
+
+## 20. P1-01 semantic fact minimum-set audit — 2026-12-22
+
+The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) maps the bounded source profile to mandatory semantic facts and identifies which families could be omitted only by an approved profile-scoped proof. It explicitly rejects deriving Place/ownership/Drop non-applicability from grammar exclusions or inferring normal termination from one return statement.
+
+This is supporting analysis, not a second decision register. GA-05 remains Open / blocking; AUTH-01 and GA-01…GA-16 decisions are not changed by the audit.
