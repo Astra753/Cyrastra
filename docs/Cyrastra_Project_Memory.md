@@ -336,3 +336,8 @@ Created `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-
 ### Stage 0 implementation language / build stack — 2026-12-22
 
 Создан `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md`. Рекомендация для owner review: C++20 + CMake + LLVM C++ API behind a narrow backend adapter + CTest/GoogleTest. C++20 выбран как наименее сложный путь интеграции с LLVM C++ APIs и текущим Windows/MSVC x64 target/toolchain; Rust остаётся реальной альтернативой, но требует отдельной LLVM binding/FFI compatibility boundary; C API уже по охвату. Это recommendation only: SH-001/SH-004/SH-005 остаются Open, решение владельца не получено. Windows x86-64 COFF — emitted target; host platform отдельна. C++17/CMake/nlohmann_json эксперимент, упомянутый в другом project branch, не переносится автоматически в Cyrastra. Не создавать root CMake/source tree до явного approval.
+
+
+### Stage 0 stack — owner-approved — 2026-12-22
+
+Owner explicitly approved C++20, CMake, LLVM C++ API behind a narrow backend adapter, CTest + GoogleTest, and Windows x86-64 as the first verified host CI baseline. E1 build/test skeleton is authorized. SH-001 and SH-004 Accepted; SH-005 partially accepted only for initial CI baseline; SH-011 trust root remains Open. This does not close Gate A/B or approve source grammar, source types, IR schema, ABI/Smart Passing, runtime, or executable linking.
