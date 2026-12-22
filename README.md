@@ -78,6 +78,10 @@ Stage 0 CI #116 passed: https://github.com/Astra753/Cyrastra/actions/runs/510573
 - [Project Philosophy and Positioning](docs/Cyrastra_Philosophy_and_Positioning.md)
 - [Short Language Overview](docs/Cyrastra_Language_Overview.md)
 - [End-to-End Project Audit](docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md)
+- [Full Project Audit (2026-12-22)](docs/Cyrastra_Full_Project_Audit_2026-12-22.md) — current repository, architecture, decisions, code and CI status.
+- [Complete Project Document Index](docs/Cyrastra_Project_Document_Index_2026-12-22.md) — navigation for all Markdown files under `docs/`.
+- [P1-01 Owner Decision Packet](docs/Cyrastra_P1_01_Owner_Decision_Packet_2026-12-22.md) — canonical Gate A/B decision navigation.
+- [Gate B P1-01 Decision-ID Scope Audit](docs/Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md) — applicability of Gate B decisions to the first slice.
 - [Project Memory and Working Context](docs/Cyrastra_Project_Memory.md)
 - [Canonical Document Registry](docs/Cyrastra_Document_Registry.md)
 - [Project History](docs/CyrastraHistory.md)
