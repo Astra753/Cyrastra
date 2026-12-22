@@ -727,3 +727,8 @@ Created `docs/Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.m
 ### CYR-DOC-0008 source recovery review — 2026-12-22
 
 Created `docs/Cyrastra_Diagnostics_Spec_Source_Recovery_Review_2026-12-22.md`. The repository's inspected develop tree and available Library search expose only the master archive's registry entry (legacy ID 68421) and scattered diagnostic notes, not the full standalone v0.2 specification. The archive itself warns that summaries do not replace missing original WritingBlock texts. CYR-DOC-0084 remains the available authority for source spans/provenance and recovery invariants; diagnostic code namespace, severity taxonomy, localization/rendering and full error policy remain unverified. If the original cannot be recovered, create a new explicitly versioned authority rather than mislabeling a reconstruction as recovered v0.2. GA-16 remains Open.
+
+
+### P1-01 Frontend Readiness Matrix — 2026-12-22
+
+Created `docs/Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md`. It consolidates stage applicability, current evidence, missing decisions, implementation entry criteria and evidence required to claim readiness across source decoding, Lexer, Parser, declaration collection, name resolution, call graph, type checking, control flow, conditional Place/ownership, Smart Passing/ABI, Typed AST, diagnostics, Cyrastra IR lowering/verifier, LLVM lowering and COFF integration. Conclusion: conforming frontend implementation remains blocked by Gate A and Gate B; provisional scaffolding is possible only when explicitly non-normative. Windows COFF tests remain hand-authored LLVM IR → COFF evidence, not source compiler implementation.
