@@ -283,3 +283,80 @@ The archive's examples establish parenthesized parameter lists but do not establ
 ### 15.3 Status
 
 This evidence review narrows uncertainty but does not close any of the seven required productions. It does not change Gate A status, approve concrete syntax or authorize parser implementation.
+
+
+## 16. Direct-call grammar and resolution reconciliation — 2026-12-22
+
+### 16.1 Evidence result
+
+The reviewed surviving master archive contains no suitable ordinary source example that demonstrates a direct function call expression, and no complete call-expression production. The generic-call syntax question in §27.5 concerns explicit generic arguments (including turbofish) and nested `>`; it does not establish ordinary call syntax. Trait closure call-trait discussion concerns invocation semantics, not source grammar. The frontend and lowering contracts require resolved callee identity and preservation of argument order, but deliberately do not define surface syntax.
+
+Relevant constraints:
+- CYR-DOC-0084 §8 requires each resolved name occurrence to map to a declaration identity; downstream passes must not repeat textual lookup. Its §9.1 permits a resolved callee reference in Typed AST metadata.
+- CYR-DOC-0088 §§7.1–7.2 require lowering to preserve expression evaluation order, selected callee, argument/return types, ownership/borrow transfer, cleanup and ABI constraints.
+- These are semantic/lowering constraints, not evidence for a particular token sequence.
+
+### 16.2 Candidate surface forms — all unapproved
+
+| Choice | Candidate | Advantages | Costs / unresolved points |
+|---|---|---|---|
+| A — conventional direct call | `callee(arg1, arg2)` | Compact; visually consistent with the evidenced parenthesized parameter clause; easy to distinguish from declaration by context. | Still no recovered call example. Requires comma, empty-list and trailing-comma rules. |
+| B — explicit call keyword | `call callee(arg1, arg2)` | Makes call intent explicit and can simplify a deliberately small grammar. | No archive evidence for this keyword form; adds syntax and keyword reservation. |
+| C — alternate delimiter/operator | e.g. `callee arg1, arg2` | Potentially less punctuation. | Weakly grounded, ambiguous with adjacent expressions and future operators; not recommended without a historical source. |
+
+Option A is the recommended *candidate for owner review only*, based on consistency with the existing parameter-list shape. It is not recovered grammar and must not be used to claim syntax approval.
+
+### 16.3 Bounded call-expression shape to decide
+
+If Option A is selected, the owner still needs to decide the following independently:
+
+1. **Callee form:** bare function identifier only, or qualified name as well? For the first profile, a single unqualified identifier is the narrowest candidate; module qualification should remain excluded unless module/name rules are approved.
+2. **Arguments:** comma-separated expressions; whether empty argument lists and trailing commas are accepted.
+3. **Argument expression domain:** parameter references only, or parameter references plus nested direct-call results. Parameter-reference-only arguments give the simplest first call profile and avoid nested call evaluation sequencing. Nested calls are a larger semantic slice and require an explicit left-to-right or other evaluation-order decision.
+4. **Arity and types:** exact argument count and exact type identity against the resolved target's ordered parameter list; no implicit conversions or overload ranking in this profile.
+5. **Resolution:** each callee resolves to exactly one eligible ordinary function declaration identity. A same-spelled local, value, method, trait member or generic function must not be silently treated as a direct function.
+6. **Declaration order:** choose declaration-before-use only, or permit forward references. If forward references are allowed, declaration collection must precede body resolution. Recursion is a separate choice; forward references do not automatically imply recursive calls are accepted.
+7. **Evaluation/effects:** specify argument evaluation order even if the first profile restricts arguments to parameter references. Define whether callees may diverge, panic, throw, unwind or require cleanup. A one-block IR profile cannot erase these behaviors; they must either be excluded by an approved semantic contract or represented downstream.
+
+### 16.4 Narrow candidate grammar (not normative)
+
+The following abstract productions describe only Option A and intentionally leave lexical details and separators unresolved:
+
+```text
+DirectCallExpression ::= DirectCallee ArgumentClause
+DirectCallee         ::= FunctionIdentifier
+ArgumentClause       ::= "(" [ ArgumentSequence ] ")"
+ArgumentSequence     ::= Argument { "," Argument }
+Argument             ::= ParameterReference
+```
+
+This narrow form excludes nested calls as arguments. If the owner selects nested calls, replace the final production with an explicitly recursive expression subset and settle evaluation order before implementation. The grammar above does not decide whitespace, comments, trailing commas, identifier spelling, qualification, or source-span rules.
+
+### 16.5 Proposed default package for owner review
+
+To keep P1-01 bounded while retaining useful direct calls, the recommended package is:
+- Option A surface form, bare function identifier;
+- comma-separated arguments, with empty list permitted only for a zero-parameter target; no trailing comma in the first profile;
+- argument operands limited to parameter references;
+- exact arity and exact type identity;
+- declaration collection before body resolution, so forward references can be supported;
+- recursion explicitly excluded in the first profile unless its control-flow/effect implications are separately approved;
+- argument evaluation order specified as left-to-right (trivial for parameter-reference-only arguments, but still explicit);
+- calls restricted to functions whose effects are proven compatible with normal return and no hidden cleanup/unwind behavior, or else those behaviors must be represented by the IR contract.
+
+This package is a recommendation for review, not an accepted decision. In particular, the proposed recursion exclusion and effect restriction require confirmation against the language's intended semantics and must not be inferred from the one-block shape.
+
+### 16.6 Required owner decisions and conformance consequences
+
+Record the selected choices in the canonical GA register rather than creating a second decision register. Once approved, source conformance fixtures should include:
+- a direct call with one argument;
+- a zero-argument call if zero-parameter functions are admitted;
+- multiple arguments and separator handling;
+- unknown callee and callee resolving to a non-function declaration;
+- arity mismatch and per-position type mismatch;
+- forward call and recursive call according to the approved policy;
+- nested-call argument accepted or rejected according to the chosen expression domain;
+- unsupported qualified/member/generic/indirect call forms;
+- argument evaluation/effect behavior consistent with the approved semantic contract.
+
+No fixture source should be treated as valid Cyrastra syntax until the owner approves the concrete grammar. No parser implementation is authorized by this proposal.
