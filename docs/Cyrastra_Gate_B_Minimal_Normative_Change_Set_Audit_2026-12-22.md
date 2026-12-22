@@ -466,3 +466,111 @@ Steps 1–5 are prerequisites for freezing the typed direct-call contract. Physi
 - No frontend producer, function-type constructor, signature interner, IR call builder, verifier, ABI classifier or physical call emitter is authorized by this audit.
 
 This audit supplements §§17–17.2. It does not supersede the owning decision tables or the Gate B Dependency Register.
+
+
+## 19. End-to-end direct-call identity chain audit: CYR-DOC-0084 → 0089 → 0094 → 0095
+
+**Scope:** bounded primary-text review of CYR-DOC-0084 §§3–4, 8–9, 18; CYR-DOC-0089 §§3–6, 12–16; CYR-DOC-0094 §§3–8, 20; CYR-DOC-0095 §§3–6, 9–11, 23; and Gate B Dependency Register §§3–5. This audit traces direct calls only. Indirect calls, overload selection, cross-module linking, FFI and stable external ABI remain outside the positive P1-01 slice unless Gate A admits them.
+
+### 19.1 End-to-end chain and current ownership
+
+| Stage | Identity / fact | Current or proposed authority | Existing contract | Missing closure |
+|---|---|---|---|---|
+| Source declaration | Source declaration identity and resolved binding | CYR-DOC-0084 representation; source name/module rules elsewhere | Successful resolution yields Symbol ID; shadowed declarations differ; cross-module context is carried. | TAST-004 leaves allocation, module qualification and cross-session scope Open. Source binding authority and source declaration identity schema need explicit reference. |
+| Frontend callable | Typed resolved callee and source signature facts | Source semantic authorities + CYR-DOC-0084 representation | Typed node may carry resolved callee/trait/overload candidate and Type reference; errors remain explicit. | Exact callable-reference type, selected-candidate identity and source-to-logical-signature handoff are not specified. |
+| Lowering handoff | Accepted snapshot-bound declaration/type/effect facts | CYR-DOC-0088; VLU proposal remains conditional | Lowering must consume resolved semantic facts and reject missing/stale facts. | No approved lowering-unit API or stable mapping from frontend Symbol ID to IR Function ID. |
+| IR function declaration | Function entity in one IR module | CYR-DOC-0089 | Function is a typed callable IR entity; Function ID is an IR identity domain. | No normative link to source Symbol ID, module linkage identity or LogicalSignatureId; allocation/scope/persistence Open. |
+| Logical IR types | Parameter/result Type IDs | CYR-DOC-0094 | IR Type IDs are distinct from source Symbol and SSA Value IDs; function type category exists. | TYPE-001/003/005/006/007 and canonical source-to-IR mapping remain Open. |
+| Logical callable signature | Ordered parameter Type IDs, result/no-result and attributes | CYR-DOC-0095 | Signature record's conceptual fields are listed; exact schema Open. | ABI-001/002 leave signature identity scope, equality and canonicalization Open. |
+| IR call operation | Callee reference, operands, result | CYR-DOC-0089 with ABI-006 in 0095 | Call operation belongs to 0089; 0095 requires resolvable direct callee and compatible logical signature. | IR-013/ABI-006 do not yet define the exact pair of declaration identity and signature reference, nor all verifier consistency checks. |
+| Physical ABI lowering | ABI-lowered signature and physical argument/result plan | CYR-DOC-0095 | Target/profile identity, physical classification and caller/callee agreement are required. | ABI-003…008/024 remain Open; ABI lowering must not mutate logical signature or source identity. |
+
+### 19.2 Identity domains — required non-equivalence
+
+The following domains must remain distinct:
+
+1. **Source Symbol ID** — identifies a source declaration/binding in its source/module/session scope.
+2. **IR Function ID** — identifies a function entity in one IR module/compilation identity domain.
+3. **IR Type ID** — identifies a target-independent logical IR type.
+4. **LogicalSignatureId** — identifies the logical callable contract.
+5. **SSA Value ID** — identifies one value definition, including a call result where applicable.
+6. **ABI-lowered signature/plan identity** — identifies a physical call contract derived under an explicit target ABI/profile/version.
+7. **Backend symbol/linkage identity** — identifies the emitted/linkable entity under the linker/mangling contract; it is not the logical signature.
+
+No equality or one-to-one mapping between these domains is implied. A source declaration may lower to an IR Function, and an IR Function must reference a validated logical signature, but the handles are not interchangeable. Two declarations may share one signature; this does not merge declaration identity. Two IR functions may have the same logical signature but distinct Function IDs. A call result SSA Value ID is not a signature or function identity.
+
+### 19.3 Minimum direct-call invariant
+
+For an admitted direct call, the verifier/lowering boundary must establish all of the following before physical call emission:
+
+- The callee reference resolves to exactly one IR Function in the active IR module and compilation snapshot.
+- The IR Function has exactly one valid LogicalSignatureId (or the explicitly selected canonical function-type reference model).
+- The referenced signature exists in the same declared type/signature identity context and is valid for the active type-system/profile revisions.
+- Every parameter Type ID and result Type ID resolves to a valid CYR-DOC-0094 IR Type.
+- The call operand count and order match the signature's ordered parameters.
+- Every operand's IR Type ID is compatible under the approved TYPE equality/compatibility relation; representation coincidence is not sufficient.
+- The call result shape/type agrees with the signature's result/no-result contract.
+- The source Symbol ID → IR Function ID provenance/binding edge is explicit where required for diagnostics, debugging and semantic traceability; it cannot be reconstructed by symbol spelling.
+- The call's selected declaration and signature are not re-resolved by ABI lowering; overload/trait resolution is complete upstream.
+- The ABI-lowered signature is derived from the validated LogicalSignatureId plus explicit target ABI/profile/version and required layout dependencies.
+- Caller and callee use compatible ABI-lowered contracts. ABI classification may introduce physical components but cannot rewrite logical parameter/result identity.
+- All source, type, signature, call, ABI and snapshot dependencies are current. A stale or foreign-domain reference rejects the call before emission.
+
+### 19.4 Ownership split for owner review
+
+- **CYR-DOC-0084:** source declaration/Symbol reference representation, selected-callee semantic fact representation, provenance and frontend snapshot linkage. It does not own source name resolution rules, logical IR Type semantics, IR Function identity or ABI.
+- **CYR-DOC-0088:** explicit source-to-IR declaration binding/provenance handoff and validation of source semantic facts/revision dependencies. It must not infer the IR Function by symbol spelling.
+- **CYR-DOC-0089:** IR Module/Function/SSA/Call entity identity and structural call operand/result shape. It must reference, not redefine, Type and logical signature authorities.
+- **CYR-DOC-0094:** logical IR Type identity/equality and function-type constructor, subject to reconciliation with ABI-001/002.
+- **CYR-DOC-0095:** LogicalSignatureId/schema, call-site compatibility relation, ABI-lowered signature identity and physical classification.
+- **CYR-DOC-0096/backend/linkage authority:** emitted symbol/linkage identity and machine-code mapping; must consume validated IR/ABI contracts without becoming a source or logical-signature authority.
+
+This split is proposed for owner review. It does not override existing decision tables or assign Accepted status.
+
+### 19.5 Decision-ID closure map and exact gaps
+
+| Decision | Required direct-call closure contribution | Present gap |
+|---|---|---|
+| TAST-004 | Source Symbol identity scope and typed references | Allocation/module/session identity Open |
+| TAST-005 | Frontend reference to canonical logical IR Type IDs | Canonical Type ID authority and source mapping Open |
+| TAST-007 | Explicit unresolved/ErrorType/ErrorNode state | Error-state schema and rejection lifecycle Open |
+| TAST-018 | Typed cross-domain references and snapshot ownership | Exact cross-reference schema Open |
+| LOWER-001/002 and relevant provenance IDs | Validate and hand off declaration/type identity; preserve source provenance | Mapping consumer and declaration-binding edge need explicit contract |
+| TYPE-001/003/005/006/007 | Valid Type IDs, admitted inventory, value contract, equality/canonicalization | All remain Open; GA-05/AUTH-01 block positive fixtures |
+| TYPE-022 | Function-type constructor/reference relationship | Must select relation to LogicalSignatureId |
+| IR-001/002 | Module/function/value identity and SSA definitions | Function ID linkage to source declaration/signature not specified |
+| IR-005/006/009/012/013 | Call/return operations, effects, verifier, provenance and direct callee | Exact direct-call reference tuple and full mismatch verifier obligations Open |
+| ABI-001/002/006 | Logical signature, identity and direct call association | Schema, scope, canonicalization and declaration/signature compatibility Open |
+| ABI-003/004/005/007/008/024 | Target ABI identity, parameter/result classification and pipeline phase | Physical profile/classification/phase tests Open |
+| ABI-033 | Symbol-level ABI identity interaction with mangling/linker | Not needed to prove an in-memory direct call, but required before stable external/linkage contract |
+
+The Gate B register's current labels are relevance classification, not closure evidence. Each item remains Open until its owner specification provides normative wording and passing conformance evidence.
+
+### 19.6 Required negative conformance fixtures
+
+At minimum, the eventual direct-call verifier must reject:
+
+1. Source Symbol ID from another compilation/module identity domain.
+2. IR Function ID from another module or stale snapshot.
+3. A function with no signature or conflicting/multiple signature references.
+4. A signature with missing, foreign, stale or invalid parameter/result Type IDs.
+5. A call whose callee Function ID and declared signature reference disagree.
+6. Wrong argument count, order or Type compatibility.
+7. A result-producing call for a no-result signature, or a missing/wrong result for a value-returning signature.
+8. An ErrorType/unresolved source fact that reached ordinary IR call construction.
+9. A call whose declaration/signature binding was recomputed from symbol spelling or changed during ABI lowering.
+10. ABI-lowered signature generated for a different target/profile/version or stale layout dependency.
+11. A caller/callee ABI mismatch.
+12. Reuse of a stale cached call/signature/ABI plan after a dependency changed.
+
+Positive fixtures remain blocked until GA-05/AUTH-01, TYPE-001/003/005/006/007/022, ABI-001/002/006 and the required IR decisions are normatively closed.
+
+### 19.7 Disposition and next closure sequence
+
+- Direct-call identity chain is **mapped at architecture level but not contract-closed**.
+- TAST-004/005/007/018, LOWER handoff, TYPE-001/003/005/006/007/022, IR-001/002/005/006/009/012/013, ABI-001/002/006 and ABI-003/004/005/007/008/024 remain Open.
+- GA-05 detailed contract and AUTH-01 remain Open / blocking.
+- No normative specification was edited; no identity schema, function type, signature interner, IR call builder/verifier or ABI lowering API is authorized.
+- Next work should reconcile the precise declaration-to-function binding owner and TYPE-022 ↔ ABI-001/002 identity rule, then produce a clause-level redline for the direct-call tuple. Physical ABI profile work follows only after logical call identity is closed.
+
+This audit supplements §§17–18 and does not supersede any owning specification or the Gate B Dependency Register.
