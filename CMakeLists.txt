@@ -25,6 +25,7 @@ add_library(cyrastra_support STATIC
     src/source/source_manager.cpp
     src/diagnostics/diagnostic_engine.cpp
     src/compiler/compilation_session.cpp
+    src/compiler/frontend_invocation.cpp
     src/names/name_table.cpp
 )
 target_include_directories(cyrastra_support PUBLIC
@@ -67,6 +68,7 @@ if(CYRASTRA_BUILD_TESTS)
         tests/unit/source_manager_test.cpp
         tests/unit/diagnostic_engine_test.cpp
         tests/unit/compilation_session_test.cpp
+        tests/unit/frontend_invocation_test.cpp
         tests/unit/arena_test.cpp
         tests/unit/name_table_test.cpp
         tests/unit/strong_id_test.cpp
