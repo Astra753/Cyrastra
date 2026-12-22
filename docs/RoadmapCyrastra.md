@@ -878,3 +878,7 @@ Node registration now prepares registry and child-slot capacity before allocatin
 ### Arena lifetime and allocation contract
 
 Arena accepts only trivially destructible object types; it does not run individual destructors. All pointers become invalid after reset or Arena destruction. Raw allocation now rejects zero/non-power-of-two alignment. Tests cover invalid alignment and continued usability after an object constructor throws. A failed constructor may consume monotonic storage until reset, but the resource remains usable. This is a deliberate compilation-lifetime storage policy, not a general-purpose object container.
+
+### AST / Source ownership boundary audit
+
+Added `docs/Cyrastra_AST_Source_Ownership_Boundary_Audit_2026-12-22.md`. Current boundaries are documented: SourceManager owns immutable SourceFile objects; SourceSpan is a SourceId plus half-open byte offsets; AstNodeHeader stores only AstNodeId and SourceSpan; Arena is monotonic and accepts only trivially destructible objects. The audit flags that AstContext cannot independently validate source membership/range, borrowed SourceFile string_views must not escape into long-lived frontend records, and non-trivial grammar-dependent node types need a destructor-aware strategy or side storage. It recommends keeping AstContext decoupled from SourceManager and deferring session ownership/API integration until lifetime boundaries are chosen. No parser or language grammar is added.
