@@ -364,3 +364,105 @@ The fixture oracle must be derived from approved source and IR type contracts. U
 | Conformance oracle and executable evidence | Relevant spec owners and Gate B closure process | Draft test categories |
 
 **Disposition:** This is a clause-level proposal only. No normative specification was edited by this subsection. CYR-DOC-0094, 0088 and 0084 remain Draft / Proposed; TYPE/TAST/LOWER decisions remain Open; AUTH-01 and detailed GA-05 remain blocking; Gate A/B remain Open; no implementation is authorized.
+
+
+## 18. TYPE-001/003/005/006/007/022 × ABI-001/002 interaction audit
+
+**Scope:** primary-text review of CYR-DOC-0094 §§3–6, 14, 17–20; CYR-DOC-0095 §§3–6, 9–10, 18–23; and Gate B Dependency Register §§2, 4–5. This is a bounded contract-interaction audit, not a complete review of every type/ABI decision or target ABI rule.
+
+### 18.1 Executive result
+
+The current drafts establish useful domain boundaries but do not yet define a closed, non-ambiguous P1-01 contract for the interaction of primitive IR types, function types, logical function signatures and signature identity.
+
+Three distinctions must be explicit:
+
+1. **Source semantic Type identity** is owned upstream by the source-language type authority (GA-05/AUTH-01; historical CYR-DOC-0025 remains Unverified).
+2. **Logical IR Type identity** is owned by CYR-DOC-0094 and is distinct from source Type identity, source Symbol identity and SSA Value identity.
+3. **Logical callable signature identity** is owned by CYR-DOC-0095 and is distinct from a function declaration/symbol identity, a function-type Type ID, an ABI-lowered signature identity and a target machine/LLVM function type.
+
+A function Type and a logical callable signature are related, but the current drafts do not state whether one is the canonical identity-bearing entity and the other a view/reference, or whether they are separately identified objects. TYPE-022 and ABI-001/002 therefore require an explicit ownership and reference rule before direct-call IR can be frozen.
+
+### 18.2 Decision-by-decision coverage and required delta
+
+| Decision | Existing draft coverage | P1-01 minimum delta | Gate status / dependency |
+|---|---|---|---|
+| TYPE-001 | §3 distinguishes Type ID from source Symbol/SSA IDs; §5.1 leaves schema, interning and module/context ownership Open. | Define the minimal IR Type entity, identity domain, owning compilation/module/context, stable typed references and invalid/foreign ID rejection. Do not promise process-global interning. | Open; depends on GA-05 source Type identity and TYPE-003 inventory. |
+| TYPE-003 | §5.2 lists conceptual categories but explicitly says the list is not exhaustive/approved. | Admit exactly the source-authority-approved ICP-1 primitive mapping target(s), and reject every unapproved primitive. No LLVM type may be used as the source inventory oracle. | Open and Gate A-blocked; ICP-1 direction alone does not close it. |
+| TYPE-005 | §20 lists signedness, overflow and conversion semantics; §2.2 excludes a complete primitive/overflow system. | For the selected scalar profile, specify only the IR value domain and bit-width/signed interpretation needed to preserve the approved source Int64 value. If arithmetic/conversions are excluded, explicitly leave arithmetic overflow/conversion families outside the slice; do not invent IR semantics for unreachable operations. | Open; GA-05 and source authority required. No arithmetic semantics implied by Int64 selection. |
+| TYPE-006 | §6 separates identity/equality, but exact equality per category is Open. | Define equality for the admitted primitive IR type and the function-type/signature references used by direct calls. Preserve distinct source nominal identities where the source authority requires them; do not infer alias collapse from equal representation. | Open; depends on TYPE-001/003 and GA-05 alias policy. |
+| TYPE-007 | §6.3 permits canonicalization only where equality proves equivalence; guarantees remain Open. | Specify the minimal canonicalization scope and lifetime for admitted IR types. Canonicalizing a logical IR primitive must not erase source declaration/alias identity or diagnostics. Avoid global/context-wide interning guarantees unless explicitly chosen. | Open; depends on TYPE-001/006 and snapshot/cache contracts. |
+| TYPE-022 | §5.2 and §14 identify function types; ABI details are delegated to 0095. Exact function-type representation remains Open. | Define the function-type constructor and its relation to the logical callable signature: ordered parameter Type references, result/no-result reference, and any type-level qualifiers actually required. State whether function Type ID references a canonical LogicalSignatureId or structurally contains the signature; one authoritative identity rule is required. | Open; must reconcile with ABI-001/002 and IR-013. |
+| ABI-001 | §5 describes a logical signature's ordered parameter Type IDs, result, semantic attributes/effects and convention selection; exact schema remains Open. | Define the signature record and its references to valid 0094 Type IDs; separate source parameter names/provenance and function declaration identity from ABI-relevant logical signature fields. | Open; depends on TYPE-001/003/005/022 and Gate A function rules. |
+| ABI-002 | §5 separates signature identity from symbol name, function address, SSA Value ID and ABI-lowered signature ID; scope/canonicalization remain Open. | Define signature identity scope, equality and canonicalization consistently with TYPE-006/007. Distinguish declaration identity from signature equivalence; two declarations may share a signature without becoming the same function. | Open; depends on ABI-001, TYPE-006/007 and IR-013. |
+
+### 18.3 Proposed identity-domain model for owner review
+
+The following domains must not be collapsed:
+
+| Identity domain | Owner / source | What it identifies | Must not be substituted by |
+|---|---|---|---|
+| SourceTypeId (or equivalent source semantic identity) | GA-05 / authenticated source type authority | A source-language semantic type under a source/profile revision | IR Type ID, LLVM type, layout class |
+| IR Type ID | CYR-DOC-0094 | A logical target-independent IR type entity | SourceTypeId, SymbolId, SSA Value ID, ABI class |
+| Function declaration / Symbol ID | CYR-DOC-0084 and source binding authority | A declared callable entity in its source/module scope | LogicalSignatureId or function Type ID |
+| LogicalSignatureId | CYR-DOC-0095 | A canonical logical callable contract for ordered parameter/result Type references and signature-level attributes | Function declaration identity, function address, ABI-lowered signature |
+| ABI-lowered signature identity | CYR-DOC-0095 under target ABI profile | A physical call contract derived from a logical signature plus target/profile/version | LogicalSignatureId or IR function Type ID |
+| LLVM/backend function type | Backend/codegen boundary | A target/toolchain representation used for emission | Source or logical IR type authority |
+
+**Important unresolved choice:** whether a function IR Type ID is a canonical wrapper/reference to a LogicalSignatureId or a separately canonicalized structural type. Both designs may be coherent; the project must select one and specify the equality and cache implications. This audit does not choose between them.
+
+### 18.4 Proposed authority split between TYPE-022 and ABI-001/002
+
+For owner review:
+
+- **CYR-DOC-0094 / TYPE-022** should own the target-independent *function type constructor* and its validity as an IR Type. It defines which Type IDs may appear as parameter/result components and how a function type relates to the canonical logical signature.
+- **CYR-DOC-0095 / ABI-001** should own the *logical callable signature record*: ordered parameter Type references, result/no-result, call-relevant semantic attributes/effects, variadic status if admitted, and calling-convention identity only where that is part of the logical contract.
+- **CYR-DOC-0095 / ABI-002** should own LogicalSignatureId scope, equality/canonicalization and compatibility identity. It must not duplicate Type ID canonicalization.
+- **CYR-DOC-0095 / ABI-003…008** should own selected convention/profile and physical parameter/result classification. Physical ABI lowering must consume, not redefine, the logical signature.
+- **CYR-DOC-0089 / IR-013** should own the IR call operation's callee reference and operand/result structure, with a typed reference to the resolved declaration and validated logical signature. It must not create another signature identity system.
+- **CYR-DOC-0084** owns source declaration/Symbol identity and resolved frontend references. Source overload selection/binding remains upstream; backend ABI identity is not a substitute.
+
+This split is a proposal, not accepted authority. It requires a consistent cross-reference in 0094 §17, 0095 §§5/18, 0089 call representation, and 0084 identity rules.
+
+### 18.5 P1-01 interaction rules and conformance cases
+
+The minimum contract should require the following:
+
+1. Every parameter/result Type reference in a logical signature resolves to a valid IR Type ID in the same declared type identity domain and compatible snapshot.
+2. A direct call references one resolved function declaration and one logical signature; callee declaration identity and signature compatibility are independently checked.
+3. Argument count/order and each argument Type ID are checked against the logical signature before ABI lowering.
+4. The call result Type ID agrees with the signature result/no-result contract.
+5. Equal signatures do not imply equal function declaration identity; same symbol text does not prove signature compatibility.
+6. A function Type ID, if present, follows the one selected TYPE-022 ↔ ABI-001 identity rule; no duplicate canonicalization algorithms are permitted.
+7. ABI-lowered signature identity is derived from LogicalSignatureId plus an explicit target ABI/profile/version and relevant layout dependencies. It cannot replace or mutate LogicalSignatureId.
+8. Changing a parameter/result Type ID, signature attribute, source/profile revision, type-system revision, or target ABI profile invalidates every dependent signature/call/ABI cache according to the agreed dependency graph.
+9. Unsupported, foreign-domain, stale, ErrorType-derived or unresolved Type references fail before physical call emission.
+10. No source parameter names, source aliases, LLVM carrier types, register classes or stack locations may silently participate in logical signature equality unless an owning normative contract explicitly requires it.
+
+Required negative fixtures include foreign/stale Type IDs, unknown primitive IDs, argument arity/type mismatch, result mismatch, declaration/signature mismatch, duplicate declarations with equal signatures, and target-profile mismatch. Positive fixtures must wait for GA-05/AUTH-01 and the relevant TYPE/ABI decisions to close.
+
+### 18.6 Critical dependency order
+
+The minimum safe order is:
+
+1. **GA-05 / AUTH-01:** authenticate source type authority and approve exact source Type identity, admitted Int64 semantics, aliases and value domain.
+2. **TYPE-001 + TYPE-003:** define the IR Type identity/schema and exact admitted primitive target inventory.
+3. **TYPE-005:** define only the required signed-value preservation contract; explicitly exclude arithmetic/conversions not admitted by P1-01.
+4. **TYPE-006 + TYPE-007:** close equality/canonicalization for the admitted primitive set without erasing source identity.
+5. **TYPE-022 + ABI-001/002:** agree the function-type/logical-signature relationship and single signature identity rule.
+6. **IR-013 + ABI-006:** bind direct-call declaration, signature, ordered arguments and result.
+7. **ABI-003/004/005/007/008/024:** bind the logical signature to the selected Windows x86-64 ABI profile and physical parameter/result classification before physical call emission.
+8. **TYPE-028/029/030 and ABI conformance IDs:** prove metadata preservation, verifier separation and reproducible positive/negative outcomes.
+
+Steps 1–5 are prerequisites for freezing the typed direct-call contract. Physical call emission remains blocked until step 7. Smart Passing is a separate conditional boundary; ABI classification is mandatory regardless of PPP selection.
+
+### 18.7 Disposition
+
+- TYPE-001/003/005/006/007/022: **Open**.
+- ABI-001/002: **Open**.
+- ICP-1 Option A: **Accepted direction only**; no detailed type/signature semantics inferred.
+- AUTH-01 and detailed GA-05: **Open / blocking**.
+- Gate A and Gate B: **Open**.
+- No normative specification was edited by this audit.
+- No frontend producer, function-type constructor, signature interner, IR call builder, verifier, ABI classifier or physical call emitter is authorized by this audit.
+
+This audit supplements §§17–17.2. It does not supersede the owning decision tables or the Gate B Dependency Register.
