@@ -140,4 +140,4 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 
 ## Immediate next action
 
-Finish the remaining architecture/contract review for the first bounded source subset and close Gate A/Gate B with explicit owner decisions. Then start the lexer only when the grammar and source-coordinate contract are precise enough to test. No speculative lexer/parser implementation is to be counted as progress.
+Gate A authority audit is now recorded in [Source Grammar and Semantic Authority Audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). The repository has only a syntax overview; the historical grammar/type/semantic authorities remain Unverified and the bounded Int64/ABI/IR documents remain Proposed. The next valid step is to recover the original authorities or obtain an explicit owner decision to author a new bounded P1-01 contract. Then close Gate B's minimum IR/type/call/return/verifier decisions. Start the lexer only after exact productions and source-coordinate rules are accepted. No speculative lexer/parser implementation is to be counted as progress.
