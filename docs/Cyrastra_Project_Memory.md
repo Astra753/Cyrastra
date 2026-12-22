@@ -487,3 +487,8 @@ A recursive inventory of the currently visible Library returned 45 items. It inc
 ## 32. AUTH-01 semantic/control-flow traceability refinement — 2026-12-22
 
 Master archive §§36 and 38 were examined for CYR-DOC-0003 and CYR-DOC-0026. §36 contains a later Draft/Proposed frontend semantic-stage model, cross-pass invariants and open integration gaps; it also contains evaluation-order, divergence, suspension and CFG evidence relevant to control-flow semantics. §38 records additional architecture/lifecycle gaps. The archive explicitly limits §36 to an integration audit of available consolidated documentation, not line-by-line verification of original WritingBlock specifications. Matrix evidence notes were refined, but both historical records remain Unverified. See Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md. AUTH-01 remains Open and Path B unselected.
+
+
+## 33. AUTH-01 archive-wide heading sweep — 2026-12-22
+
+The full heading inventory and §14 registry of `Cyrastra_Final_Documents.md` were reviewed. No dedicated complete source section for CYR-DOC-0003 or CYR-DOC-0026 was found. Sections 32/34 provide adjacent ownership proposals; §39 lists frontend/IR records 84–88 from summaries only and explicitly says full texts were not reconstructed. Sections 36/38/41 provide later semantic integration and runtime lifecycle evidence, not the full historical source-level control-flow contract. Keep both records Unverified and AUTH-01 Open; do not infer permanent loss or select Path B. See the traceability audit §9.
