@@ -1017,3 +1017,12 @@ Added [Gate B Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_
 Added [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md). The review separates frontend artifacts, semantic facts, VLU acceptance verdict and read-only lowering capability. It identifies missing closure around module context, canonical snapshot identity, transitive dependency closure, lifetime, atomic acceptance, target independence and semantic-evidence preservation.
 
 **Next checkpoint:** reconcile VLU-OD-01…11 with CYR-DOC-0084/0085/0086/0088/0092 and obtain owner decisions or explicit deferrals. Close source/type/Place prerequisites (AUTH-01 and GA-05) and Gate A call/effect assumptions before specifying a VLU API. No implementation is authorized; progress remains 1/10 (10%).
+
+
+### P1-01 frontend semantic fact producer matrix — 2026-12-22
+
+Added [Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md). The audit covers snapshot, syntax/recovery, binding, types, selected operations, call graph, CFG/effects, Place, initialization/Move, borrow/reborrow, Drop, provenance, source-to-IR mapping and lowering preservation. It distinguishes semantic authority, producer, representation owner, lifecycle coordinator, validator and consumer.
+
+**Finding:** the authority map is present, but concrete producer contracts remain incomplete. Each fact still needs producer identity/version, subject/scope, snapshot/revision, prerequisites, query/representation interface, invalidation and explicit error/unknown states. CYR-DOC-0085 §9 states these requirements but does not prove producer implementations exist.
+
+**Next checkpoint:** close the P0 producer families by source authority and decision ID, starting with AUTH-01 and GA-05, then binding/type/call/CFG/effect and Place/ownership facts. Only after these are owner-approved should concrete C++ pass descriptors, fact types and VLU APIs be designed. No implementation is authorized; progress remains 1/10 (10%).
