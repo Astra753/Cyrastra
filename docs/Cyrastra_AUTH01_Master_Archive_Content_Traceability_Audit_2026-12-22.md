@@ -211,3 +211,16 @@ The evidence classes differ: 0001 has broad synopsis content; 0002 has an unreso
 A targeted search of prior Cyrastra conversations was performed for the exact “user-edited edition” pointer in archive §14 row 2. Earlier discussion on 2026-12-22 (P0-01B) had already established that grammar content survives in the consolidated archive but that standalone source provenance and completeness were not confirmed. The prior project conversations `Cyrastra main 3` and `Cyrastra main 4` were also reviewed in the context search; no filename, storage location, version, text excerpt or provenance record for the referenced user-edited CYR-DOC-0002 edition was found.
 
 A general prior statement that historical DOCX snapshots v0.1–v1.1 were unavailable is not treated as an owner declaration that this specific CYR-DOC-0002 source is permanently lost. The current record remains **Unverified**, not Lost. This search does not rule out an external file or an artifact not represented in prior conversation context. The exact user-edited edition remains a recovery lead, but no new artifact identity is available from the conversation history.
+
+
+## 13. Legacy-ID collision inventory — 2026-12-22
+
+A complete duplicate scan of the current 106-record `Cyrastra_Document_Registry.md` found exactly three repeated non-empty Legacy IDs:
+
+| Legacy ID | Canonical records | Interpretation / handling |
+|---|---|---|
+| 58326 | CYR-DOC-0012 Security & Safety Specification v0.1; CYR-DOC-0072 Language Grammar Completion Specification v0.1 | Distinct document identities; source collision must be resolved from original provenance, not by guessing. This directly affects the 0072 historical-source lead. |
+| 59382 | CYR-DOC-0052 Memory Testing & Sanitizer Integration Specification v0.1; CYR-DOC-0081 Trait Composition & Supertrait Semantics Specification v0.1 | Distinct document identities; no automatic canonical-ID merge or reassignment. |
+| 92741 | CYR-DOC-0024 Architecture Consistency Audit v0.1; CYR-DOC-0031 Architecture Consistency Audit v0.2 | Same title family across versions; still a duplicated Legacy ID in the source registry. Confirm intended version identity from original source records. |
+
+Canonical IDs remain unique and unchanged. Legacy IDs are preserved verbatim as source metadata; do not silently rewrite them. The 0072 row cannot use 58326 as a unique historical locator until the collision is resolved against source evidence. This inventory does not change any Source Verification status or imply loss/recovery.
