@@ -390,3 +390,8 @@ Added `AstContext::verify_structure()` and `AstVerificationResult` / `AstVerific
 ## 20. AST deterministic traversal substrate — 2026-12-22
 
 Added `AstContext::walk_preorder(root, visitor)`. Traversal is iterative, deterministic in child insertion order, and visits each reachable node once; shared children are visited at first encounter. Invalid roots, malformed node headers, invalid child references and cycles return typed traversal errors. Visitor exceptions propagate. Traversal is scoped to the reachable subgraph from the supplied root; it does not assert language-specific node arity, parent uniqueness, span nesting or declaration/expression semantics. Tests cover pre-order, shared-child deduplication, invalid roots and cycles. CI verification is pending.
+
+
+## 19. AST preorder traversal substrate — 2026-12-22
+
+Added an iterative depth-first preorder traversal to `AstContext`. It preserves child insertion order, visits shared DAG nodes once, detects a cycle in the reachable subgraph, rejects an invalid root or malformed child, and reports the number of visited nodes. The callback is invoked with a const node header; callback exceptions propagate. The implementation uses an explicit stack, avoiding recursion-depth dependence. This remains a generic graph traversal substrate, not a language-specific visitor or AST schema. New traversal tests cover order, shared-child deduplication, invalid roots and cycle reporting; CI verification is pending.
