@@ -148,3 +148,10 @@ The decision-ready candidate is recorded in `Cyrastra_GA05_Bounded_Int64_Source_
 ## 8. Conditional Int64 IR type profile proposal — 2026-12-22
 
 Created `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md`. Conditional on GA-05 approval, it proposes one logical signed 64-bit integer IR primitive, exact type equality for the bounded profile, explicit source-to-IR mapping, logical function signature/call/return validation, and source-provenance preservation. It deliberately does not choose Type ID schema/allocation, serialized fields, opcodes, data layout, LLVM attributes or ABI lowering. Relevant Gate B decisions remain Open; this proposal does not close TYPE-001/002/003/005/006/007/022/028 or ABI/SP dependencies.
+
+
+## 9. Windows x64 Int64 ABI profile proposal — 2026-12-22
+
+Created `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. It proposes a versioned project profile for the already accepted Windows x86-64 / Microsoft x64 target family, limited to fixed-prototype functions with the candidate signed Int64 type. It records positional integer argument registers, stack arguments, shadow space, alignment, RAX scalar return and relevant GPR preservation duties, with Microsoft Learn sources.
+
+The proposal also compares three Smart Passing integration modes: PPP for every call; ABI-classifier-only path for formally trivial scalar calls; or a uniform Smart Passing boundary returning a canonical identity plan. It recommends considering the uniform identity-plan path only if GA-05's plain-scalar/by-value semantics and non-applicability evidence are explicitly approved. No option is selected. ABI-001…008/010/014/015/016/025 and SP-008/009/010/011/013/014/020/021 remain Open.
