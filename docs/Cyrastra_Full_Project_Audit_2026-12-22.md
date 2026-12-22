@@ -492,3 +492,19 @@ The accepted profile direction does **not** close the detailed GA-05 source Type
 ### 13.3 Audit reconciliation required
 
 The original audit snapshot and its §12 status table are historical evidence. Read them together with this addendum and the later canonical owner decision. The older end-to-end/project-wide audits and older roadmap checkpoints are not current status authorities where they conflict with the latest explicit decision. The current roadmap ICP-1 section, progress dashboard, canonical Gate A register and this addendum form the updated navigation path.
+
+
+### 13.4 Stage 0 implementation and CI source review
+
+A focused line-by-line review was performed on the current Stage 0 source/header/test substrate and build workflows: driver, SourceFile/SourceManager/SourceId/SourceSpan, diagnostics, NameTable/NameId, AstContext/AstNodeId/AstNodeHeader, Arena, CompilationSession, FrontendInvocation, CMakeLists, Stage 0 workflow, documentation workflow and Windows COFF smoke workflow. The review found no confirmed correctness defect in the reviewed ownership, identity, span-validation, AST graph/traversal or diagnostic paths. Existing tests cover foreign-session IDs, range rejection, reset epochs, graph cycles/shared children, traversal mutation guards, allocation alignment and exception behavior, exact-byte name interning, and diagnostic clearing/provenance.
+
+The following are explicit limitations/gaps rather than proven defects:
+
+- SourceFile line-start indexing currently recognizes LF bytes. CRLF works by indexing the LF boundary; standalone CR line endings are not recognized. The source encoding/newline/coordinate policy is still open, so this must be resolved and tested before the implementation is treated as the normative source-coordinate model.
+- SourceSpan is a half-open byte range; user-facing columns, tabs, Unicode display width, BOM and malformed encoding behavior are not defined by the infrastructure layer.
+- AstContext is a generic acyclic graph substrate, not a language-specific AST schema. Its header only checks SourceSpan shape; SourceId membership/range is validated at FrontendInvocation, as intended.
+- Arena intentionally supports trivially destructible objects only. Non-trivial AST payloads need side storage or an explicitly designed destructor-aware allocator; the current static restriction must not be bypassed.
+- The Stage 0 driver only handles the first argument and is explicitly a skeleton. Multi-argument CLI behavior is not a current language-compiler contract and should be specified before expanding CLI functionality.
+- Windows COFF fixtures validate LLVM/object-level behavior, not Cyrastra source grammar, source-to-LLVM mapping, compiler-generated COFF or the project's complete linker policy.
+
+No source Lexer/Parser, typed frontend, VLU, Cyrastra IR builder/verifier, ABI classifier, Smart Passing integration or source-to-object implementation was found in the repository tree. The Stage 0 workflow remains the relevant compiler-code CI; the documentation workflow validates local Markdown links only. ICP-1 does not remove any of these implementation gates.
