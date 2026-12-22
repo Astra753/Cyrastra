@@ -421,3 +421,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Добавлен [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md). Документ разделяет source binding, semantic Place, logical SSA Value, physical address, Smart Passing carrier и ABI location. Определены требования к доказательству отсутствия Place/ownership/initialization/Move/Borrow/Drop obligations: утверждённый профиль типов и операций, точная область действия, compiler-owned evidence и fail-closed invalidation.
 
 Это не доказательство, что Place/ownership неприменимы. Варианты архитектуры оставлены на решение владельца. GA-05 остаётся blocking, Gate A/B открыты, SP-031 отдельно открыт, прогресс остаётся 1/10 (10%).
+
+
+## Compiler-owned evidence pipeline audit — 22 декабря 2026
+
+Добавлен [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md). Он описывает границы доверия и ответственности между approved source profile, frontend analyses, VLU, logical IR verifier, Smart Passing validator и ABI classifier. Зафиксированы требования к snapshot-bound evidence, producer identity, зависимостям, состояниям Unknown/Stale/Rejected/InternalFailure и invalidation после изменений.
+
+Это архитектурный аудит, не утверждённый API или реализация. Конкретный producer, evidence schema, VLU lifecycle и pass-manager protocol остаются открытыми. GA-05 блокирует дальнейшее закрытие; Gate A/B открыты; прогресс остаётся 1/10 (10%).
