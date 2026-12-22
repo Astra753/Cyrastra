@@ -466,3 +466,29 @@ Compiler milestone progress: **1/10 = 10%** — Stage 0 bootstrap infrastructure
 - `main`: **untouched**.
 
 The current working source of truth remains `develop`. The next work should reduce ambiguity and close the bounded contracts, not add another broad architecture document or start speculative parser code.
+
+
+---
+
+## 13. Post-audit owner decision and repository-head reconciliation — 2026-12-22
+
+This addendum supersedes the earlier §12 statement that the GA-05 source type inventory is wholly unselected. The project owner subsequently selected **ICP-1 / Option A** for the first working compiler. The canonical record is [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md), and the disposition is recorded in the canonical Gate A register §24.
+
+### 13.1 Accepted decision and its limits
+
+ICP-1 is a temporary initial compiler profile: narrow immutable by-value Int64, with no observable source storage/address identity, borrowing/references, ownership-bearing payload, Drop or hidden cleanup. This does not permanently restrict Cyrastra. The broader language feature vision remains in scope for later profiles and must be preserved in the roadmap.
+
+The accepted profile direction does **not** close the detailed GA-05 source Type identity/value/alias/transfer contract. AUTH-01 remains Open; the original source authorities remain Unverified; Gate A and Gate B remain Open. Concrete grammar/lexical rules, call/effect/termination semantics, compiler-checkable Place/ownership non-applicability proof, logical IR mapping/verifier, ABI/Smart Passing boundary and SP-031 result/return transfer remain prerequisites. No Lexer/Parser or source-to-IR implementation is authorized by ICP-1 selection.
+
+### 13.2 Live repository snapshot
+
+- develop HEAD: 0fe3c0048cae84d3be02803265a1efa98dfe0746 — docs: index ICP-1 owner decision.
+- main: ddad7ff7db119be788a178318b68848ce66c38fa, protected and untouched.
+- The latest ICP-1 decision sequence is recorded in commits 81db043, 1ac19d4, fa4a0d2, 2e76828, d7c3c2d, eb7fae0, 21c5577, 2baa4c2 and 0fe3c00.
+- The latest Documentation checks run for 0fe3c00 completed successfully (run 51086811171).
+- The repository tree contains 116 Markdown files under docs/. The latest commit only updates the document index and does not change compiler implementation.
+- Compiler milestone progress remains 1/10 (10%). Stage 0 is verified; source compilation, typed frontend, Cyrastra IR, LLVM lowering, COFF emission from Cyrastra source, runtime and executable linking remain unimplemented.
+
+### 13.3 Audit reconciliation required
+
+The original audit snapshot and its §12 status table are historical evidence. Read them together with this addendum and the later canonical owner decision. The older end-to-end/project-wide audits and older roadmap checkpoints are not current status authorities where they conflict with the latest explicit decision. The current roadmap ICP-1 section, progress dashboard, canonical Gate A register and this addendum form the updated navigation path.
