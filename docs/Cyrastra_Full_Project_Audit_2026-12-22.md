@@ -22,9 +22,9 @@ The main systemic issue is not missing files from GitHub: the current tree is co
 
 | ID | Priority | Finding | Status |
 |---|---|---|---|
-| AUD-01 | P0 | Project Document Registry does not index most supporting engineering documents; 60 Markdown documents are not individually named there. | Mitigated by a new complete document index, linked from Registry and README; index now lists all 98 docs Markdown files. |
-| AUD-02 | P0 | Project Memory top-level status and Smart Passing wording are stale/ambiguous; latest P1-01 Gate B scope audit is not yet reflected. | Correction required. |
-| AUD-03 | P0 | The 2026-12-21 End-to-End Audit and older Project-Wide Audit contain stale target/toolchain and repository snapshots. | Historical snapshots must be explicitly superseded. |
+| AUD-01 | P1 | Project Document Registry does not index most supporting engineering documents; 60 Markdown documents are not individually named there. | Mitigated by a new complete document index, linked from Registry and README; index now lists all 98 docs Markdown files. |
+| AUD-02 | P1 | Project Memory top-level status and Smart Passing wording are stale/ambiguous; latest P1-01 Gate B scope audit is not yet reflected. | Correction required. |
+| AUD-03 | P1 | The 2026-12-21 End-to-End Audit and older Project-Wide Audit contain stale target/toolchain and repository snapshots. | Historical snapshots must be explicitly superseded. |
 | AUD-04 | P1 | Registry and Source Verification Matrix had different provenance wording for 12 Lost-original records. | Aligned in commit `0347ba9bd31c51bfd24df75c6c0419ec47d15d7d`; normalized categories unchanged. |
 | AUD-05 | P1 | Stage 0 ADR understated current LLVM C++ link evidence. | Corrected in commit `537b97387e493c58d41b1b4f565c0ecbd690f232`. |
 | AUD-06 | P1 | Windows COFF fixture workflow exists, but no run for that workflow was found in the current `develop` Actions history. | Open evidence gap. |
@@ -100,7 +100,7 @@ At the comparison snapshot, `develop` was 730 commits ahead of `main` and not be
 - PR #5's useful repository/architecture audits were selectively ported; its stale branch must not be merged wholesale.
 - PR #5's source branch was substantially behind and diverged from current `develop`; this is consistent with the integration review's explicit supersession decision.
 
-Closed-unmerged PR status must not be interpreted as “content absent”. The current `develop` tree contains several selectively ported artifacts.
+Closed-unmerged PR status must not be interpreted as “content absent”. The current `develop` tree contains several selectively ported artifacts. No GitHub issues were returned by the repository issue-list query at the audit snapshot.
 
 ### 3.3 Repository protection and licensing
 
@@ -291,7 +291,7 @@ The current codebase is a Stage 0 support layer:
 - Session-owned SourceManager and DiagnosticEngine.
 - Session-level validation of diagnostic SourceId and byte-span containment.
 - NameTable exact-byte interning, table-qualified NameId and stable spelling storage.
-- Strong ID domains for NameId, SymbolId and AstNodeId.
+- Strong ID domains for NameId, SymbolId and AstNodeId. SymbolId is currently an identity type only; there is no symbol table or name-resolution implementation.
 - Monotonic Arena limited to trivially destructible object types.
 - Header-only AstContext with context-qualified node identity, reset epochs, child edges, graph verification and deterministic preorder traversal.
 - FrontendInvocation owns AstContext and NameTable and borrows the session SourceManager.
