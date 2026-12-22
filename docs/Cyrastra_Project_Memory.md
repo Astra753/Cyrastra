@@ -569,3 +569,8 @@ The minimal Gate B change-set audit was corrected to state that physical P1-01 c
 ## Frontend identity and lowering-boundary closure refinement — 2026-12-22
 
 The minimal Gate B change-set was extended after checking CYR-DOC-0084/0088 and the P1-01 Semantic Producer Closure Package. The original set omitted explicit ownership for frontend declaration/Symbol/Type identity, provenance/invalidation and the receiving lowering contract. §17 now maps applicable TAST-004/005/009/010/011/012/014/015/017/018 and LOWER-001/002/007/008/009/014/015/016, coordinated with CYR-DOC-0085/0086. This is a completeness correction only: no TAST/LOWER decision is closed, no VLU/producer API or implementation is authorized, and AUTH-01, detailed GA-05 and Gate A/B remain open.
+
+
+## Source-to-IR mapping authority overlap — 2026-12-22
+
+A cross-check identified an unresolved ownership overlap: CYR-DOC-0094 §17 assigns source-to-IR type mapping to 0094, while CYR-DOC-0088 LOWER-002 also requires the canonical mapping and ErrorType rejection behavior. The proposed but unapproved split is 0094 = logical IR Type semantics; 0088 = total source-boundary mapping/rejection/provenance; GA-05/AUTH-01 = source Type meaning. Both specifications must be reconciled explicitly, with one authoritative mapping table. No authority change or Gate B closure is inferred.
