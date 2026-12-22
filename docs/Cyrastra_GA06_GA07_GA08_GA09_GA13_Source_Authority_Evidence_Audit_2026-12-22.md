@@ -86,3 +86,8 @@ This audit records evidence classification and dependencies only. It does not ch
 ## 8. Next action
 
 The next owner-review package should present GA-06/07/08/09/13 as explicit independent choices with their cross-dependencies, required conformance cases and Gate B consequences. It must not infer the answers from §27/§36 or from the accepted ICP-1 Option A direction. Until the owner selects an authority path and approves the required rules, source fixtures and frontend implementation remain gated.
+
+
+## 9. Owner-review packet completion — 2026-12-22
+
+The existing Gate A Owner Decision Consolidation Packet was expanded in §§12–16 rather than creating a duplicate packet. It now contains explicit option sets for GA-06/07/08/09/13, minimum conformance cases, Gate B consequences, conditional cross-decision logic and an owner decision-record template. The canonical Gate A register remains the sole decision authority; no options were selected and no status changed. The P1-01 Gate A Owner Decision Sheet links to the expanded packet. This fulfils the next-action recommendation in §8 without changing AUTH-01, Gate A/B or implementation authorization.
