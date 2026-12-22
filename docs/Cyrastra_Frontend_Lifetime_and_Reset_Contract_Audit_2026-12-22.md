@@ -45,11 +45,11 @@ No concrete dangling-reference bug was established in the current ownership path
 
 `CompilationSession -> SourceManager / DiagnosticEngine / FrontendInvocation -> AstContext / NameTable`
 
-The main remaining risk is API misuse by retaining non-owning views (AST child spans, diagnostic vector references, raw AST header pointers) across their documented invalidation events. The code should make these invalidation rules visible at the API declarations before more frontend consumers are added.
+The main remaining risk is API misuse by retaining non-owning views (AST child spans, diagnostic vector references, raw AST header pointers) across their documented invalidation events. The AST and diagnostic API declarations now state the relevant invalidation rules explicitly.
 
 ## Follow-up
 
-1. Add concise invalidation comments to the AST and diagnostic view APIs.
+1. Keep the invalidation comments synchronized with future changes to AST and diagnostic storage.
 2. Keep session/invocation reset and removal unavailable unless a concrete incremental-compilation design defines how existing IDs, pointers, diagnostics and source spans are invalidated.
 3. Preserve the current distinction between clearing diagnostics and resetting frontend state.
 4. Do not infer language-level AST ownership or multi-threaded access guarantees from this infrastructure audit.
