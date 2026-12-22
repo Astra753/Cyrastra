@@ -1,0 +1,196 @@
+# Cyrastra Gate B — Minimal Normative Change-Set Audit
+
+**Date:** 2026-12-22  
+**Branch:** `develop`  
+**Status:** Engineering change proposal / Proposed — not normative approval  
+**Baseline:** Gate B v0.2 drafts and current P1-01 readiness audits  
+**Scope:** Identify the smallest bounded additions needed to turn existing draft topic coverage into reviewable P1-01 contracts for the ICP-1 Option A direction. No source-language owner option is inferred.
+
+## 1. Executive conclusion
+
+The previous readiness audit established that GA-06/07/08/09/13 have partial, option-dependent Gate B coverage. This audit goes one level deeper: it identifies where the existing v0.2 drafts already state useful invariants, where they only name an open question, and what the minimum normative delta would be.
+
+**Recommendation:** do not rewrite the six specifications and do not create a second specification for the same domains. Keep each decision in its existing owning document and add a compact P1-01 profile-resolution subsection, a precise decision disposition, and a small set of conformance fixtures. Use a single cross-document profile annex only for shared definitions and cross-links if the existing owner docs cannot avoid duplication.
+
+The minimum change set is not yet implementable because the owner has not selected GA-06/07/08/09/13 options, GA-05's detailed contract remains blocking, AUTH-01 remains unresolved, and the normative authority for source-level call/evaluation/termination semantics is not authenticated.
+
+## 2. Classification used
+
+- **Reuse:** the current draft already contains the required invariant or boundary. The work is to approve, reference and test it, not restate it.
+- **Narrow:** the draft contains a general rule, but P1-01 needs a bounded profile-specific statement.
+- **Add:** the decision table identifies an open question but no sufficient contract exists.
+- **Conditional:** required only if the owner admits the corresponding construct or selects the corresponding pipeline.
+- **Defer:** the full feature/algorithm is outside the approved profile, but its exclusion must be explicit and compiler-verifiable.
+- **Blocker:** cannot be closed by editing a downstream IR/ABI draft alone; requires an upstream owner decision, source authority or a new explicit normative authority.
+
+The word "minimum" refers to the minimum contract necessary for the selected P1-01 profile, not to the minimum amount of prose.
+
+## 3. Shared upstream blockers
+
+| Blocker | Current evidence | Minimum required resolution |
+|---|---|---|
+| GA-05 detailed source type | ICP-1 Option A direction is accepted; exact source/logical Type identity, equality, value domain, signed-value preservation, aliases and transfer remain Open. TYPE-001/003/005/006/022 and ABI-001/002 depend on it. | Close a source-authoritative Int64 contract and its exact mapping to the logical IR type. Specify literals/conversions only to the extent admitted by the profile. |
+| AUTH-01 | Six historical source authorities remain Unverified; Path A/Path B unselected. Draft v0.2 documents do not authenticate lost source originals. | Resolve provenance or explicitly approve a bounded replacement authority. Do not silently promote archive summaries or proposed drafts to recovered originals. |
+| Gate A source subset | GA-06/07/08/09/13 have alternatives but none selected. | Record explicit owner decisions and exact profile scope before freezing the Gate B subset. |
+| Source control-flow authority | CYR-DOC-0026 source semantics remain unverified; CFG-0091 explicitly assigns source evaluation order/divergence/suspension meaning upstream. | Define source evaluation sequencing, normal return, divergence and exceptional behavior for the selected profile. |
+
+These blockers mean that a Gate B draft can be prepared, but cannot be declared normative or closed solely by this change-set audit.
+
+## 4. IR core — CYR-DOC-0089 v0.2
+
+The existing draft already provides a strong starting boundary: §§11–15 cover conservative effects, call/ownership separation, provenance, structural verifier requirements and conformance categories. §17 lists IR-004/005/006/009/013 as Open.
+
+| ID | Existing draft coverage | Minimum delta for P1-01 | Classification |
+|---|---|---|---|
+| IR-004 | §14 requires one final terminator and rejects instructions after it; §17 asks for complete terminator inventory. | Add a profile table defining the exact allowed terminator(s), normal return shape and explicit exclusion or representation of diverging/exceptional exits. Tie it to GA-09/13. | Narrow + blocker |
+| IR-005 | §§10, 12 and 14 describe operation families, call boundaries and shape checks; exact inventory is intentionally not approved. | Define only the operations instantiated by the selected profile: function parameters, any admitted direct call, and normal return. Specify operand/result arity, typing, ordering and side-effect contract. Do not add a speculative general opcode catalogue. | Narrow + blocker |
+| IR-006 | §11 already states that absent effects do not imply purity and unknown effects are conservative. | Reuse that invariant. Add the P1-01 effect summary schema and the rule for missing/unknown callee effects. If calls are admitted, define whether unknown effect or termination facts reject the call/profile or force conservative behavior. | Reuse + narrow |
+| IR-009 | §14 lists verifier rejection conditions and says failed IR cannot be marked verified. | Add explicit producer/consumer ownership: structural verifier, type verifier, call/signature verifier, effect/termination validator, ABI validator and conditional Place/ownership validator. Define state transitions and fail-closed behavior. | Narrow |
+| IR-013 | §12.2 requires preserving callee and semantic argument/return relationships; §17 lists call representation as Open. | Define a direct-call reference to stable resolved function identity, ordered logical arguments, logical result, signature identity and same-unit scope. Explicitly defer indirect calls. | Add + blocker |
+
+**Do not duplicate:** IR-006's unknown-effect invariant and IR-009's existing structural failure rule should be referenced and refined, not copied into a parallel document.
+
+## 5. Type system — CYR-DOC-0094 v0.2
+
+The current draft correctly separates target-independent type identity from ABI classification, but it does not yet close ICP-1's concrete Int64 identity or function-signature relation.
+
+| ID | Existing draft coverage | Minimum delta for P1-01 | Classification |
+|---|---|---|---|
+| TYPE-001 | §20 lists exact type entity schema and Type ID scope as Open. | Define canonical Int64 IR type entity, identity domain, ownership scope and stable reference rules. | Add + GA-05 blocker |
+| TYPE-003 | §20 lists primitive inventory/width model as Open. | State the exact admitted primitive set for ICP-1 (only the owner-approved subset); define signed width and reject all unsupported primitive types. | Add + GA-05 blocker |
+| TYPE-005 | §20 lists signedness, overflow and conversion semantics as Open. | Define only the signed Int64 value preservation and admitted conversion/literal behavior. Explicitly exclude unapproved arithmetic/conversion families rather than inventing semantics. | Add + source authority blocker |
+| TYPE-006/007 | §20 lists equality and canonicalization as Open. | Define equality and canonicalization for the admitted Int64 type and function signature identities. Avoid specifying aggregate/recursive/generic equality outside scope. | Add |
+| TYPE-022 | §20 lists function type relation to ABI signatures as Open. | Define logical function type shape, ordered parameter types, result type, calling-convention-independent identity and compatibility relation for direct calls. | Add |
+| TYPE-028 | §20 lists metadata preservation as Open; §19 describes dependencies. | Define which type identity/provenance metadata must survive the initial lowering path and which transformations invalidate it. | Narrow |
+| TYPE-029/030 | §20 leaves verifier split and conformance format Open. | Define target-independent type checks versus target-aware layout/ABI checks; add positive/negative fixtures for Int64 and function signatures. | Narrow |
+
+**Profile caution:** accepting Int64 as the first source type does not imply that all pointer, aggregate, layout, overflow, or future generic type rules can be collapsed into a single scalar shortcut.
+
+## 6. ABI — CYR-DOC-0095 v0.2
+
+The existing ABI draft already establishes logical/physical separation and identifies target profile, parameter classification, return classification and pipeline placement as Open. It explicitly says it has not selected a concrete platform ABI.
+
+| ID | Existing draft coverage | Minimum delta for P1-01 | Classification |
+|---|---|---|---|
+| ABI-001 | §23 identifies logical signature schema as Open. | Define the logical signature record and its reference to TYPE-022; keep it independent of physical registers/stack. | Add |
+| ABI-002 | §23 identifies identity scope/canonicalization as Open. | Define stable function/signature identity scope and duplicate/conflict handling needed by direct calls. | Add |
+| ABI-003/004/005 | §23 leaves native convention and target profile/versioning open. | Select and version the exact Windows x64 target ABI profile, or explicitly defer physical call emission. Do not infer platform ABI from the host toolchain. | Blocker |
+| ABI-006 | §23 identifies direct/indirect representation details as Open. | Define direct-call target reference and logical argument/result association; indirect calls excluded if not selected. | Add |
+| ABI-007/008 | §23 identifies parameter and return classification as Open. | Define classification for the exact admitted signature set, including Int64 parameters/results, caller/callee agreement and unsupported-type rejection. | Add + target blocker |
+| ABI-010 | §23 leaves integer extension/truncation open. | Define whether the selected Int64 profile requires any extension/truncation at the ABI boundary and how signedness is preserved. | Conditional |
+| ABI-024 | §23 identifies lowering phase placement as Open. | State exact phase order: logical IR and signature validation before physical ABI classification/lowering and target emission. | Narrow |
+| ABI-025 | §23 identifies Smart Passing validation interface as Open. | Resolve only after the owner chooses PPP or ABI-only. If PPP, define plan/ABI validation handshake; if ABI-only, define the direct classifier-owned path and explicitly disallow unvalidated plan influence. | Conditional blocker |
+
+**Target warning:** ABI-007/008 cannot be closed with a generic statement that "Int64 is passed in a register." The selected platform ABI, data model, caller/callee rules and emitted object compatibility need a versioned target contract and fixtures.
+
+## 7. CFG and termination — CYR-DOC-0091 v0.2
+
+The draft already distinguishes source control-flow semantics (CYR-DOC-0026) from IR graph representation. Its decision table makes CFG-017 and CFG-021 hard semantic boundaries for P1-01, while many graph algorithms can be deferred for a one-block profile.
+
+| ID | Existing draft coverage | Minimum delta for P1-01 | Classification |
+|---|---|---|---|
+| CFG-003 | §17 edge-kind taxonomy Open. | If one-block/no exceptional exits selected, define the only admitted edge/exit class and explicitly state that no inter-block edge exists. If branches admitted, define edge kinds before implementation. | Defer or add |
+| CFG-004 | §17 exceptional/cleanup/suspension reachability Open. | Explicitly exclude these edge classes only if GA-13 and the call-effect contract prove they cannot arise; otherwise define reachability. | Conditional blocker |
+| CFG-007 | §17 post-dominance exit modeling Open. | Defer full post-dominance algorithm only if the selected profile has one normal exit and no exceptional/diverging paths. Preserve the source-level proof obligation. | Defer |
+| CFG-011 | §17 cleanup/unwind/Drop edges Open. | Defer only with a valid profile-scoped Place/Drop non-applicability proof and call-effect guarantee; otherwise define cleanup edges. | Conditional blocker |
+| CFG-017 | §17 verifier ownership Open. | Define CFG structural validation owner, malformed-vs-unreachable distinction, and how the one-block profile is validated without claiming a general dominance implementation. | Narrow |
+| CFG-019 | §17 says interprocedural/call-graph boundary Open. | State dominance is intraprocedural; place recursion/cycle policy in a dedicated source/typed-frontend call-graph contract, not in CFG dominance. | Add |
+| CFG-021 | §17 exceptional termination/non-returning calls Open. | Define normal-return guarantee and handling of unknown, diverging, panic/unwind or aborting callees. If excluded, prove the exclusion across the admitted call graph. | Add + blocker |
+
+**Key distinction:** CFG-021 is not a recursion decision. It concerns function exit analysis and non-returning/exceptional calls. GA-08 requires a separate interprocedural call-graph policy.
+
+## 8. Place/ownership — CYR-DOC-0083 v0.2
+
+The Place draft already contains source ownership authority boundaries, diagnostics, conformance categories and open Drop/cleanup decisions. It does not prove that the ICP-1 subset makes Place/ownership facts irrelevant.
+
+| ID | Existing draft coverage | Minimum delta for P1-01 | Classification |
+|---|---|---|---|
+| PLACE-013 | §14 lists Drop obligation and cleanup-edge contract as Open. | Either define Drop obligation representation and cleanup edge semantics for admitted values, or attach a typed proof that no admitted value can create a Drop obligation. | Conditional blocker |
+| PLACE-014 | §14 lists panic/unwind/abort/cancellation cleanup as Open. | If all such exits are excluded, bind that claim to the exact source profile and call-effect/termination evidence. Otherwise specify each admitted exit's cleanup behavior. | Conditional blocker |
+| PLACE-017 | §14 lists ownership metadata in IR as Open. | Define minimum ownership-fact metadata and provenance even if the selected scalar profile proves no Move/Copy/Borrow/Drop obligations. | Narrow |
+| PLACE-018 | §14 lists verifier placement/invalidation as Open. | Identify which verifier owns the profile proof, what invalidates it, and how stale/missing evidence fails closed. | Narrow |
+| PLACE-025 | §14 lists transformation preservation as Open. | Define evidence preservation/invalidation across every transformation that can affect type, call, provenance, CFG or ownership facts. | Add |
+
+A grammar restriction or a single scalar source type is not, by itself, a proof of non-applicability. The proof must be typed, exact-profile, exact-snapshot and compiler-owned. If it cannot be produced, the relevant ownership facts must be preserved and validated.
+
+## 9. Smart Passing — CYR-DOC-0074 v0.2
+
+The package architecture is accepted at project level; a concrete PPP path, API and validator are not established. The draft already states conservative principles and keeps result/return transfer open.
+
+| ID | Existing draft coverage | Minimum delta for P1-01 | Classification |
+|---|---|---|---|
+| SP-010 | §18 leaves pipeline placement and selection granularity Open. | Owner selects PPP placement and whether decisions are per call/value/unit, or explicitly selects ABI-only. | Owner choice |
+| SP-013 | §18 leaves unknown evidence/fallback Open; earlier principles require conservative behavior. | Reuse fail-closed principle; specify exact reject/no-plan behavior and forbid treating unknown evidence as trivial. | Narrow |
+| SP-014 | §18 leaves validator interface Open. | If PPP selected, define compiler-owned validation inputs, outputs, failure states and evidence binding. | Conditional |
+| SP-020 | §18 leaves target ABI profile/classification ownership Open. | Make ABI classifier the sole owner of physical classification; define PPP's permitted consumption of classification facts. Required even when PPP is omitted. | Narrow + target blocker |
+| SP-031 | §18 explicitly leaves return/aggregate/capture optimization open; §20 says initial candidate is argument-only. | Owner must select argument-only PPP, PPP including return/result, or ABI-only. Define result/return ownership in ABI/IR regardless of PPP choice. | Owner choice + blocker |
+
+Do not treat the accepted Smart Passing package architecture as approval to implement PPP or an ABI-only fallback.
+
+## 10. GA-07 and GA-08 require a separate call-graph contract
+
+No dedicated Gate B recursion decision ID was found. The minimum contract belongs at the source/typed-frontend semantic boundary and must be referenced by IR-013/CFG-019.
+
+If recursion is prohibited:
+1. Resolve all declarations and direct-call targets under the selected GA-07 visibility policy.
+2. Build the complete call graph for the exact compilation unit/profile snapshot.
+3. Reject self-cycles and indirect cycles.
+4. Bind the result to stable declaration IDs and invalidate it if declarations/calls change.
+5. Provide positive acyclic and negative direct/indirect cycle fixtures.
+
+If recursion is permitted:
+1. Do not infer termination from call-graph structure.
+2. Define recursive call semantics and the treatment of divergence, stack/resource exhaustion and exceptional termination.
+3. Ensure call effects and return guarantees remain conservative.
+4. Add tests for direct and mutual recursion, normal return and non-returning behavior.
+
+This is a new bounded contract requirement, not a new opcode and not a CFG dominance algorithm. Its final authority document location must be chosen by the project owner after AUTH-01/source semantics are resolved.
+
+## 11. Minimal conformance suite
+
+The following fixture families are sufficient as a first bounded suite; they are not yet executable tests.
+
+| Family | Positive cases | Negative cases |
+|---|---|---|
+| Type/signature | One canonical Int64; exact function signature identity; matching direct call | Unknown type, incompatible result/parameter, duplicate/conflicting signature |
+| Declaration identity | Declaration-before-use or whole-unit forward reference, according to selected GA-07 | Use before declaration under restrictive mode; unresolved/ambiguous/duplicate target |
+| Call shape | Direct call with ordered compatible logical arguments and result | Wrong arity/type, unstable target identity, indirect call if excluded |
+| Evaluation | One permitted argument form with explicitly defined order | Nested call result if excluded; reordered or duplicated effectful evaluation |
+| Recursion | Acyclic graph | Self-recursion and indirect cycle if recursion prohibited |
+| Return | Valid normal return matching signature | Missing return, fallthrough, incompatible result, multiple return if excluded |
+| Effects/termination | Admitted callee with validated effect/termination contract | Unknown effect, divergence, panic/unwind/cleanup if excluded |
+| ABI | Caller/callee agree for each admitted Int64 signature | Unsupported signature, mismatched ABI profile/version, invalid result classification |
+| Place/Drop | Exact profile proof accepted and current | Missing/stale proof; Drop obligation not represented if such values admitted |
+| Smart Passing | Valid plan under selected pipeline | Unknown/stale/invalid plan; result transfer not silently accepted under argument-only PPP |
+| Verifier | All valid entities reach verified state | Malformed identity, type, terminator, call, effect or metadata state rejected |
+
+Each fixture must identify its owning phase, input snapshot, expected diagnostic/result and whether it is source-level, typed-frontend, IR, ABI or Smart Passing conformance.
+
+## 12. Proposed document-edit order
+
+1. **Owner decisions first:** record GA-06/07/08/09/13 choices and confirm the exact ICP-1 scope; do not infer them from this audit.
+2. **Close GA-05:** source/logical Int64 contract and mapping.
+3. **Add source-level call/declaration/recursion/return/effect contract:** resolve AUTH-01 or approve an explicitly bounded replacement authority.
+4. **CYR-DOC-0094:** close the admitted type and function-signature subset.
+5. **CYR-DOC-0089:** close the instantiated operation/terminator/call/effect/verifier subset.
+6. **CYR-DOC-0095:** close logical signature identity, selected Windows x64 profile, parameter/result classification and pipeline placement.
+7. **CYR-DOC-0091:** close the one-block/exit/termination contract and verifier boundary; defer unused graph algorithms explicitly.
+8. **CYR-DOC-0083:** attach Place/ownership/Drop proof or define required facts and cleanup semantics.
+9. **CYR-DOC-0074:** close PPP/ABI-only and argument/result scope; only then define package API and validation contract if PPP is selected.
+10. **Conformance:** add executable fixtures after normative clauses and phase ownership are stable.
+
+## 13. Status and non-claims
+
+- ICP-1 Option A direction: **Accepted**; detailed GA-05: **Open / blocking**.
+- GA-06/07/08/09/13: **no option selected**.
+- AUTH-01: **Open; Path A / Path B unselected**.
+- Gate A and Gate B: **Open**.
+- All reviewed Gate B decision IDs remain Open unless their owning register is explicitly updated by an authorized owner decision; this audit closes none.
+- No v0.2 specification is promoted to normative by this document.
+- No source authority is claimed recovered.
+- No compiler implementation, verifier implementation or executable conformance coverage is claimed.
+- No implementation is authorized; compiler progress remains **1/10 (10%)**.
+
+## 14. Changelog
+
+- **2026-12-22:** Initial minimum normative change-set audit. Reconciles existing v0.2 clauses with P1-01 decision IDs and specifies narrow additions, dependencies and conformance families. No owner decision or normative status changed.
