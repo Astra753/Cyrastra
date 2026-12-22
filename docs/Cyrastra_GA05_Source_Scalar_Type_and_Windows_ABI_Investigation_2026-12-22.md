@@ -172,3 +172,67 @@ GA-05 must not be marked Approved until all applicable items are complete:
 **No type is approved by this investigation.** `Int64` is identified as the strongest minimal candidate for owner review because the archive explicitly names it and describes `Int` as its alias, but the evidence is Proposed/Unverified.
 
 GA-05 remains Open. Gate A and Gate B remain Open. No source syntax, type identity, IR type schema, ABI classifier or compiler implementation status is changed by this document.
+
+
+## 12. Receiver-specification reconciliation — 2026-12-22
+
+A direct review of the current repository copies of CYR-DOC-0094 v0.2, CYR-DOC-0095 v0.2 and CYR-DOC-0074 v0.2 confirms that these documents do not close GA-05.
+
+### 12.1 CYR-DOC-0094 — IR type/layout boundary
+
+- §3 distinguishes Source Type, IR Type, Type ID, Layout and ABI Classification.
+- §4 requires these identity/representation domains to remain distinct and forbids assuming unspecified properties.
+- §17 assigns source type meaning/compatibility to CYR-DOC-0025 and source-to-IR mapping to CYR-DOC-0088; IR type entities belong to CYR-DOC-0089/0094; ABI classification belongs to CYR-DOC-0095.
+- §19 records GAP-0094-01 for source-to-IR mapping and GAP-0094-07 for ABI classification.
+- §20 leaves TYPE-001, TYPE-003, TYPE-005, TYPE-006 and other relevant decisions Open.
+- The v0.2 changelog states that original v0.1 is Lost — Owner Declared and v0.2 is a new edition, not a reconstruction.
+
+Consequence: CYR-DOC-0094 cannot be used to approve the source spelling `Int64`, choose `i64` as a source type, or silently settle source signedness/compatibility.
+
+### 12.2 CYR-DOC-0095 — ABI boundary
+
+- §§4–6 require logical signatures and ABI-lowered signatures to remain distinguishable; calls are checked against logical signatures before ABI lowering.
+- §§7 and 12 describe possible classification and extension/coercion categories but do not select a target-specific algorithm.
+- §18 assigns logical type identity to CYR-DOC-0094 plus source type specifications, layout to CYR-DOC-0094/0076, and Place/ownership facts to CYR-DOC-0083/source ownership authorities.
+- §22 records GAP-0095-03: exact target-specific parameter/result classification algorithms are not selected.
+- §23 leaves ABI-001/002/003/004/005/007/008/010/015/016 Open, among others.
+- The v0.2 changelog states that original v0.1 is Lost — Owner Declared and v0.2 is a new edition, not a reconstruction.
+
+Consequence: accepting the Windows ABI family is not the same as approving the Cyrastra logical signature schema, integer extension policy, register assignment, stack layout or ABI classifier.
+
+### 12.3 CYR-DOC-0074 — Smart Passing boundary
+
+- §11 defines PPP only as a conceptual artifact; no serialized schema or API is approved.
+- §12 proposes ordering: resolve logical types/signatures, complete required semantic analyses, obtain layout/ABI constraints, propose PPP, then compiler-validate it.
+- §13 leaves target profiles, classification algorithms, register/stack preferences and LLVM mapping Open.
+- §18 leaves SP-008/009/010/013/014/020/021 and other decisions Open.
+
+Consequence: do not claim that a scalar forwarding-only profile bypasses Smart Passing. Gate A may prove Place/ownership/Drop inapplicable for a specifically approved plain scalar inventory, but physical ABI classification remains required. Whether a separate PPP is required for every scalar call remains open.
+
+## 13. Corrected GA-05 dependency statement
+
+The dependency chain is:
+
+`CYR-DOC-0025 source type meaning`
+→ `CYR-DOC-0084 typed source identity`
+→ `CYR-DOC-0088 source-to-IR mapping`
+→ `CYR-DOC-0094 IR Type identity and layout`
+→ `CYR-DOC-0095 target ABI classification`
+→ `CYR-DOC-0074 Smart Passing validation where applicable`
+→ `LLVM lowering and COFF integration`.
+
+This is a conceptual authority chain, not necessarily a single linear pass order. Each boundary must preserve logical type identity and semantic facts.
+
+## 14. Revised owner recommendation
+
+Retain `Int64` as the best *candidate for review*, but do not recommend treating it as implementation-ready yet. The evidence supports only that the archive lists the spelling and proposes a fixed-width signed integer family. It does not settle:
+- whether `Int64` is a primitive or alias in source identity;
+- whether the source representation is two's complement as a normative language guarantee;
+- exact source-to-IR type identity;
+- exact Microsoft x64 classification and extension behavior;
+- whether the scalar's semantic passing mode makes Place/ownership analysis inapplicable;
+- whether Smart Passing requires an explicit validated PPP for this call.
+
+The first useful owner decision may therefore be a **type-contract direction**, not immediate GA-05 closure: choose recovery of CYR-DOC-0025 or approve a new bounded source-type specification, then settle the exact type and ABI mapping in linked documents.
+
+No GA-05 status changes by this addendum.
