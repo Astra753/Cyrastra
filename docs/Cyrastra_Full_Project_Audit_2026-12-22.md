@@ -508,3 +508,8 @@ The following are explicit limitations/gaps rather than proven defects:
 - Windows COFF fixtures validate LLVM/object-level behavior, not Cyrastra source grammar, source-to-LLVM mapping, compiler-generated COFF or the project's complete linker policy.
 
 No source Lexer/Parser, typed frontend, VLU, Cyrastra IR builder/verifier, ABI classifier, Smart Passing integration or source-to-object implementation was found in the repository tree. The Stage 0 workflow remains the relevant compiler-code CI; the documentation workflow validates local Markdown links only. ICP-1 does not remove any of these implementation gates.
+
+
+### 13.5 Documentation reconciliation head — 2026-12-22
+
+After the ICP-1 reconciliation, the following current-state sources were corrected on develop: RoadmapCyrastra, Project Memory, Full Project Audit, canonical Gate A register, Gate B dependency register, Compiler Progress, CONTRIBUTING and Project History. The document index snapshot metadata was refreshed. The current head before this index-only update was 80835edac494b56ee223d860e82e95ba5fd5b3f1; all changes were confined to documentation and did not modify compiler code or main. The documentation checks for the preceding reconciliation passed; the index refresh triggers another link-validation run.
