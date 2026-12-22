@@ -648,3 +648,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Direct-call identity clause redline proposal — 23 декабря 2026
 
 В §20 Gate B Minimal Normative Change-Set Audit добавлен bounded owner-review redline для цепочки SourceSymbolId → IR FunctionId → LogicalSignatureId → ABI-lowered signature. Предлагается: 0088 связывает source declaration с IR Function и сохраняет provenance; 0089 определяет Function/call structure и verifier; 0094 определяет Function Type как TypeId-ссылку на LogicalSignatureId; 0095 владеет logical signature identity и ABI derivation. У каждой IR Function ровно одна LogicalSignatureId; разные функции могут разделять сигнатуру; direct call ссылается на FunctionId и ordered SSA operands/result. Это только предложение для owner review: нормативные спецификации не менялись, решения остаются Open.
+
+
+## Correction to direct-call LOWER decision mapping — 23 декабря 2026
+
+Повторная проверка CYR-DOC-0088 §14 показала, что LOWER-001 отвечает только за granularity lowering unit (function/module/region), а не за binding source declaration к IR Function. Исправлен §20.3 аудита: binding/provenance относится к §§5, 6.2, 7.2, 9–11 и LOWER-014/015/016; LOWER-009 применяется к call/return handoff. LOWER-002 остаётся только source-to-IR Type mapping. Исправление отражено в §20.9 основного аудита; решений не закрывали.
