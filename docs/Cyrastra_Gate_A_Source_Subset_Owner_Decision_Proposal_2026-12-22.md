@@ -126,3 +126,8 @@ Added `Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.m
 ## 10. Bounded source contract alternative — 2026-12-22
 
 Added `Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md` as a syntax-neutral alternative if historical source authorities cannot be recovered. It separates the proposed semantic subset from unresolved concrete spelling/punctuation and the GA-05 type/ABI decision. It is not normative, does not approve GA-01…GA-16, and does not authorize parser implementation. The canonical register remains authoritative.
+
+
+## 10. Declaration collection and resolution follow-up — 2026-12-22
+
+GA-07 and GA-08 require joint review. The archive's §36.2 and CYR-DOC-0084 §8 support the general requirement that names resolve to declaration identities, but do not establish forward-reference or recursion policy. GA-07's whole-file declaration collection/forward-call rule remains an owner proposal. If forward calls are permitted while recursion is excluded, the implementation must detect and reject direct, mutual and longer call-graph cycles; declaration collection alone does not enforce acyclicity. The bounded source contract §17 records the alternatives, recommended phase order, duplicate-name/parameter policy and required conformance cases. No status is changed by this clarification.
