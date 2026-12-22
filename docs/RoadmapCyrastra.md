@@ -1040,3 +1040,10 @@ Added [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Seman
 Added [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md). The candidate B0–B7 chain runs from snapshot binding through syntax/declaration, binding, typed facts, flow/call context, ownership applicability, lowering evidence and atomic VLU acceptance. It identifies potential cycles in type/trait resolution, CFG/ownership, call/effect summaries and incremental invalidation.
 
 **Next checkpoint:** close the source and semantic decisions that determine whether those cycles exist and what proofs are required: AUTH-01, GA-05, GA-06/07/08/09/13 and Place/ownership scope. Do not invent a total pass order or concrete pass APIs while those authorities remain open. Progress remains 1/10 (10%).
+
+
+### P1-01 semantic producer closure package — 2026-12-22
+
+Added [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md). It sequences owner closure from AUTH-01 and GA-05 through declaration/binding, CFG/call/effect/cleanup, Place/ownership applicability, artifact/snapshot/provenance, producer/VLU contracts, IR/ABI/PPP reconciliation and conformance. It defines a minimum producer contract template and requires explicit typed evidence for any non-applicability claim.
+
+**Next checkpoint:** close AUTH-01 and GA-05 in the canonical Gate A register. GA-05 must settle source Type identity and value/address semantics before typing, Place applicability or source-to-IR mapping can be specified. Then close the call/CFG/effect and ownership bundles. No generic producer API or implementation is authorized ahead of those decisions. Progress remains 1/10 (10%).
