@@ -544,3 +544,8 @@ Option B отложен для последующих профилей, если
 ## AUTH-01: semantic and control-flow evidence refinement — 22 декабря 2026
 
 Повторно изучены §§36 и 38 мастер-архива. Для CYR-DOC-0003 найдена более подробная поздняя модель этапов semantic frontend, инвариантов и интеграционных gaps; для CYR-DOC-0026 — материалы об evaluation order, divergence, suspension, CFG и lifecycle gaps. Сам §36 предупреждает, что это интеграционный аудит доступной сводной документации, а не построчная проверка оригинальных WritingBlock-спецификаций. Поэтому доказательства уточнены в Source Verification Matrix, но оба документа остаются Unverified. Подробности добавлены в AUTH-01 Master Archive Content Traceability Audit. Path B не выбран.
+
+
+## AUTH-01: archive-wide heading and registry sweep — 22 декабря 2026
+
+Проведена инвентаризация всех заголовков и полная проверка §14 реестра `Cyrastra_Final_Documents.md`. Отдельных полных разделов, являющихся CYR-DOC-0003 Semantic Analysis Specification v0.1 или CYR-DOC-0026 Control Flow & Execution Semantics Specification v0.1, в этом снимке архива не найдено. Для 0003 §§32/34 дают смежные ownership proposals, а §39 перечисляет frontend/IR документы 84–88 только по кратким описаниям и прямо предупреждает, что полные тексты не реконструировались. Для 0026 §§36/38/41 дают поздние integration/runtime lifecycle материалы, но не полный source-level control-flow contract. Это ограниченный вывод по видимому Markdown-архиву, а не доказательство утраты оригиналов. Оба статуса остаются Unverified; AUTH-01 открыт; Path B не выбран. Подробности — в AUTH-01 traceability audit §9.
