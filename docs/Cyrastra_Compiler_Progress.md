@@ -158,3 +158,6 @@ The [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Ret
 
 
 The [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md) defines the proof obligation for omitting Place/initialization/Move/Borrow/Drop facts and the compiler evidence required to validate it. The audit does not prove non-applicability. GA-05 remains blocking; Gate A/B remain open; no ownership or Smart Passing implementation is claimed. Progress remains 1/10 (10%).
+
+
+The [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md) defines proposed evidence authorities, lifecycle, phase ownership and invalidation across frontend, VLU, logical IR, PPP and ABI. No producer, evidence schema, validator or pass-manager protocol is implemented or approved. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
