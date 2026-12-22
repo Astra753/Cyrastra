@@ -69,6 +69,7 @@ if(CYRASTRA_BUILD_TESTS)
         tests/unit/compilation_session_test.cpp
         tests/unit/arena_test.cpp
         tests/unit/name_table_test.cpp
+        tests/unit/strong_id_test.cpp
     )
     target_link_libraries(cyrastra_unit_tests PRIVATE cyrastra_support GTest::gtest_main)
     target_compile_features(cyrastra_unit_tests PRIVATE cxx_std_20)
