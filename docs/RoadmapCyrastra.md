@@ -794,3 +794,10 @@ This narrows TAST-010/TAST-017 and LOWER-001 for owner review only; they remain 
 - заблокированная conforming implementation: production decoder/SourceSpan, lexer/parser, resolver/type checker, effects/ownership, trusted VLU, IR builder/verifier, ABI classifier/Smart Passing и source-to-COFF.
 
 Добавлены этапы E0–E4 и DoD для E1. Следующий инженерный prerequisite — выбрать host language и build generator; это не Gate A/B решение. Gate A/B остаются Open, implementation status не повышен.
+
+
+### E0 — Stage 0 implementation language and build stack proposal — 2026-12-22
+
+Создан `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md`. Рекомендация для owner review: **C++20 + CMake + LLVM C++ API (через изолированный backend adapter) + CTest/GoogleTest**. В документе сопоставлены C++20, Rust и C; разделены host language, host platform и уже принятый emitted target Windows x86-64 COFF; предложены граница LLVM integration, layout `build/` / `.cyrastra/`, dependency policy и E0 approval checklist.
+
+Это только рекомендация, не принятое решение. CYR-DOC-0105 SH-001 (Stage 0 language), SH-004 (LLVM integration) и соответствующий SH-005 host matrix остаются Open. До owner approval root CMake/source tree не создаются. C++17/CMake/nlohmann_json эксперимент из отдельной ветки другого проекта не считается решением Cyrastra.
