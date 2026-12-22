@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `6b9b9979ae76c48bba0e249088ff4e9c7bc759db`  
+**Source tree commit:** `1dbe5d81c4aface22a0f264b3b5e14e61c632a22`  
 **Scope:** all 99 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -55,6 +55,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md)
 - [`Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md`](Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md)
 - [`Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md`](Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md)
+- [`Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md`](Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md)
 - [`Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md`](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md)
 - [`Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md`](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md)
 - [`Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md`](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md)
@@ -126,7 +127,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 
 ## Inventory totals
 
-- Markdown files under `docs/`: **99**.
+- Markdown files under `docs/`: **100**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
