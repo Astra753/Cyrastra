@@ -372,3 +372,8 @@ The preceding note misstated CYR-DOC-0094 §17. Its authority map assigns source
 ### Clause-level mapping authority reconciliation proposal — 2026-12-22
 
 The Gate B minimal change-set audit §17.2 now provides a bounded clause-level proposal for CYR-DOC-0094/0088/0084: 0094 defines the canonical source-semantic-Type to logical-IR-Type mapping; 0088 consumes and validates it; 0084 carries typed frontend references and ErrorType lifecycle without owning the mapping table. It includes proposed replacement text for the relevant authority-map, LOWER-CF-02, LOWER-002 and TAST-005/007/018 clauses, plus shared conformance obligations. This is owner-review material only; the normative specifications remain Draft / Proposed and were not edited. No TYPE/TAST/LOWER decision is closed.
+
+
+### Type and logical-signature identity interaction audit — 2026-12-22
+
+The Gate B minimal normative change-set audit §18 now cross-checks TYPE-001/003/005/006/007/022 against ABI-001/002. It separates SourceTypeId, logical IR Type ID, function declaration/Symbol ID, LogicalSignatureId, ABI-lowered signature identity and backend/LLVM function type. It identifies the unresolved TYPE-022 ↔ ABI-001/002 relationship: 0094 should own the function-type constructor; 0095 should own the logical callable signature record and its identity, subject to owner approval. P1-01 minimum closure cases and dependency order are recorded. All decisions remain Open; this audit does not infer detailed GA-05 semantics or authorize implementation.
