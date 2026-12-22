@@ -250,3 +250,8 @@ Added `docs/Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12
 ### P1-01 bounded source contract proposal — 2026-12-22
 
 Added `docs/Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. The proposal specifies the intended semantic subset independently from unresolved concrete syntax, lists archive-derived candidate vocabulary without freezing it, and identifies the source type/ABI evidence required by GA-05. It remains Draft / Proposed and non-normative; no source syntax, scalar type or owner decision is accepted, and no implementation status changes. Gate A and Gate B remain Open.
+
+
+### Concrete syntax evidence refinement — 2026-12-22
+
+The surviving archive's §24.2 contains `function identity<T>(value: T) returns T { return value }` and related generic declaration examples. This partially supports the proposed spelling of function introducer, parameter annotations, result clause and body/return form, but remains Draft / Proposed evidence and does not prove a complete non-generic production. No direct-call grammar/example was found in the reviewed material; call syntax such as `callee(argument)` remains an owner decision. Seven required grammar productions remain unclosed, and no parser implementation is authorized. Gate A remains Open.
