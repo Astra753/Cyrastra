@@ -1068,3 +1068,46 @@ Added [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.m
 The owner selected the narrow immutable by-value Int64 Option A for the **first working compiler only**, under the temporary profile label **ICP-1**. This is a staged implementation profile, not a permanent language ceiling. The broader Cyrastra feature vision remains in the roadmap: richer type families/aliases/conversions, generics, traits/interfaces, aggregates and user-defined types, references/pointers/addressable storage, ownership/borrowing/lifetimes, initialization/move/copy/Drop/cleanup, richer control flow/error handling, async/concurrency and I/O/event-loop capabilities. These capabilities are not all claimed as normatively closed; each requires source authority, contract reconciliation, semantic facts and conformance coverage before implementation.
 
 **Immediate sequence:** (1) resolve AUTH-01; (2) close ICP-1 grammar/lexical and exact GA-05 type/value/transfer contract; (3) define the compiler-checkable profile-scoped Place/ownership non-applicability proof; (4) close calls/effects/termination, logical IR mapping, ABI and SP-031; (5) only then authorize conforming implementation. Preserve extensibility for later Place/ownership/borrow/Drop/effect facts. Option B is deferred, not discarded; Option C is not selected. Gate A/B remain open and implementation progress remains 1/10 (10%). See [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md).
+
+
+---
+
+## 7.3.4 Owner-selected initial compiler profile — ICP-1 (2026-12-22)
+
+**This section supersedes earlier §7.3.1 wording that described GA-05 / Int64 as wholly unselected.** The owner has since selected Option A as the temporary initial compiler profile. The canonical owner decision is [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md); the canonical Gate A register records the disposition in §24.
+
+### Accepted direction
+
+- **ICP-1 / Option A is Accepted** for the first working compiler only.
+- The intended initial profile is one canonical signed 64-bit source type, immutable logical by-value parameters/results, with no observable source storage/address identity, borrowing/references, ownership-bearing payload, Drop or hidden cleanup.
+- These are profile-level scope boundaries, not a complete normative source type or grammar contract.
+- The full Cyrastra language vision is preserved. Richer types, aliases/conversions, generics, traits, aggregates, references/pointers, ownership/borrowing/lifetimes, initialization/move/copy/Drop, richer control flow/error handling, async/concurrency and I/O/event-loop capabilities remain later-profile requirements.
+- Option B is deferred for later profiles if their semantics require Place/ownership facts. Option C is not selected for the current P1-01 objective.
+
+### What remains Open
+
+ICP-1 selection does **not** close AUTH-01, the detailed GA-05 contract, Gate A or Gate B. In particular:
+1. AUTH-01: recover and verify historical source authorities, or obtain explicit owner approval for a new versioned bounded authority. The historical records remain Unverified; Path B is not inferred automatically.
+2. Concrete ICP-1 grammar and lexical contract: exact function, parameter, type annotation, block, call and return productions; token rules; encoding and coordinate policy; diagnostics and recovery.
+3. Detailed source type contract: Type identity, exact value domain, signedness/width, alias policy, legal positions, and parameter/result transfer semantics.
+4. A complete ICP-1 exclusion inventory and a compiler-checkable, typed, profile- and snapshot-scoped Place/ownership/borrow/Drop/cleanup non-applicability proof. If proof fails or is Unknown/Stale, the compiler must preserve and analyze the applicable facts rather than assume non-applicability.
+5. Call graph, forward-call/recursion policy, argument domain, evaluation order, call effects, divergence, normal-return and exceptional/cleanup behavior.
+6. Logical IR identity/signature/type mapping, source provenance, verifier obligations, target ABI classification and Smart Passing boundary, including SP-031 result/return transfer.
+7. Conformance fixtures and independent verifier oracles for the approved subset.
+
+### Updated execution order
+
+1. Close AUTH-01 authority path and establish the normative ICP-1 grammar/lexical source.
+2. Close detailed GA-05 source Type/value/transfer semantics under the accepted ICP-1 direction.
+3. Close declaration/binding/call graph and CFG/effect/termination semantics, including forward calls and recursion.
+4. Close the compiler-owned profile-scoped Place/ownership non-applicability evidence contract (or explicitly add the required semantic analyses).
+5. Close logical IR, source-to-IR mapping, type/signature, provenance and verifier contracts.
+6. Close Windows x64 ABI classification and Smart Passing integration; explicitly resolve SP-031 result/return responsibility.
+7. Approve positive/negative conformance fixtures and independent verifier oracles.
+8. Only after these gates close, authorize conforming Lexer → Parser → resolver/type checker → typed frontend/VLU → IR builder/verifier → ABI classifier → LLVM lowering.
+
+**No source frontend or source-to-IR implementation is authorized yet.** The current implementation progress remains **1/10 (10%)**. Stage 0 infrastructure remains the only verified compiler milestone. The owner decision is a scope selection, not implementation progress.
+
+### Current repository snapshot
+
+At develop HEAD 0fe3c0048cae84d3be02803265a1efa98dfe0746, the ICP-1 owner decision is present in the canonical Gate A register, Gate B dependency register, project history, progress dashboard, document registry and document index. The latest commit only updates the document index; it does not alter compiler code. main remains protected at ddad7ff7db119be788a178318b68848ce66c38fa and untouched.
