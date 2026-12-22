@@ -312,6 +312,18 @@ The existing Windows COFF fixtures are hand-authored LLVM IR, not output from th
 
 The current support layer is intentionally small. Do not create placeholder Lexer/Parser/IR directories simply to make the tree look complete; implement only after the relevant contracts close.
 
+### 7.4 Code-review observations and explicit lifetime constraints
+
+- SourceManager and NameTable IDs are qualified by owner identity; their global identity allocators use checked compare/exchange loops and reject exhaustion rather than wrapping/reusing identities.
+- AstNodeId is context-qualified; AstContext reset starts a new identity epoch. AST traversal and whole-context graph verification are iterative and covered by a 4,096-node test. Shared children are currently allowed; language-specific tree/edge/arity policy is not defined.
+- CompilationSession owns SourceManager, DiagnosticEngine and stable FrontendInvocation objects. Each FrontendInvocation owns AstContext and NameTable and borrows the session SourceManager. The session boundary validates SourceId membership and byte-span containment before registering AST headers.
+- DiagnosticEngine remains source-manager-agnostic by design. Only the CompilationSession span-bearing report path establishes session provenance; the public session diagnostic view is const.
+- Arena intentionally supports only trivially destructible objects. Non-trivial AST payloads need side storage or a separately approved destruction strategy; do not remove the restriction as a convenience fix.
+- SourceSpan is a half-open byte range. SourceFile preserves source bytes and currently indexes line starts only at LF. CRLF works as a single line transition through LF; standalone CR is not recognized. BOM bytes and UTF-8 multibyte bytes remain part of offsets. User-facing display columns, encoding validation, BOM and newline policy remain open.
+- AstContext is single-thread-confined, not thread-safe. Traversal blocks mutation through its own API while callbacks are active; this is a reentrancy guard, not synchronization.
+
+No new functional defect was confirmed in the inspected Stage 0 support paths during this audit. This is a focused code review, not a sanitizer/static-analysis proof or a claim that the future compiler pipeline is correct.
+
 ---
 
 ## 8. CI and test evidence
