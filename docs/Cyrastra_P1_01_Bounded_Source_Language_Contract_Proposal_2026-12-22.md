@@ -221,7 +221,7 @@ The owner must explicitly approve, edit or reject:
 
 Approval should be recorded against the canonical GA-01…GA-16 register. This document must not be treated as an implicit approval mechanism.
 
-## 18. Call-argument domain and normal-return proof reconciliation — 2026-12-22
+## 11.1 Call-argument domain and normal-return proof reconciliation — 2026-12-22
 
 The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) identified a material ambiguity in §§3, 4 and 8: the return operand may be a direct call, but the grammar/semantic contract does not unambiguously state whether arguments of that call may themselves be nested call results.
 
