@@ -224,3 +224,22 @@ A complete duplicate scan of the current 106-record `Cyrastra_Document_Registry.
 | 92741 | CYR-DOC-0024 Architecture Consistency Audit v0.1; CYR-DOC-0031 Architecture Consistency Audit v0.2 | Same title family across versions; still a duplicated Legacy ID in the source registry. Confirm intended version identity from original source records. |
 
 Canonical IDs remain unique and unchanged. Legacy IDs are preserved verbatim as source metadata; do not silently rewrite them. The 0072 row cannot use 58326 as a unique historical locator until the collision is resolved against source evidence. This inventory does not change any Source Verification status or imply loss/recovery.
+
+## 14. Git-history provenance boundary for the master archive — 2026-12-22
+
+The repository history for docs/Cyrastra_Final_Documents.md was inspected through the GitHub commits-by-path endpoint, including the former root path Cyrastra_Final_Documents.md.
+
+- The archive first entered the repository in commit ddad7ff7db119be788a178318b68848ce66c38fa on 2026-12-18 (Add files via upload). The initial commit added the archive as a whole; the API exposes no prior parent history for the archive content.
+- Commit 92dc09ee69c29297013c308415b6b68061b9d2c5 on 2026-12-18 renamed it into docs/. The pre-rename path history contains only the initial upload and this rename.
+- Subsequent archive-path commits inspected (including c64298e, 414adfa, and the 2026-12-22 P1-01 / Stage 0 index updates) changed registry counts, limited audit wording, or appended cross-document index entries near the end of the archive. They do not provide earlier revision snapshots or source diffs for §§27 and 30.
+- Both §27 Core Grammar Resolution and §30 Type Semantics Resolution are already present in the archive at the initial upload snapshot. Their internal changelog labels v0.7 and v0.8 are therefore preserved as archive-authored historical statements, but cannot be independently corroborated by this repository's Git history.
+- The archive's own header says it was transformed from Cyrastra_Full_Technical_Documentation_v1.2.docx and gives a 2026-12-16 build date. The Git upload on 2026-12-18 proves only when the Markdown snapshot entered this repository; it does not prove the DOCX's actual creation date, authorship, version lineage, completeness or that all sections were present in that DOCX.
+- A recursive develop tree scan at the audited HEAD found no .doc, .docx or .pdf files. This is repository-tree evidence only; it does not cover external backups or attachments.
+
+**Conclusion:** Git can authenticate the repository's initial Markdown snapshot and later append-only archive edits, but cannot reconstruct the pre-upload editorial history or establish clause-level provenance for §27/§30. Keep CYR-DOC-0002/0072 and CYR-DOC-0025 Unverified; do not promote GRR/TSR proposals to normative authority. Recovery requires the actual historical DOCX, user-edited lexer/parser edition, exports, or other independently dated source artifacts.
+
+## 15. Reconciliation of the master-DOCX availability claim — 2026-12-22
+
+An older Source Verification Matrix statement said DOCX v1.2 remained available as a Project attachment and that a duplicate matched its extracted text. The 2026-12-22 recursive visible-Library inventory returned 45 items but did not include either named DOCX. The repository tree likewise contains no DOC/DOCX/PDF file. This is a discrepancy between an earlier inventory report and the latest bounded inventory, not proof that the file never existed or that no external copy remains.
+
+The Matrix and History have been corrected to label the v1.2 availability/duplicate claim as historical and not currently reverified. Until the source bytes are reattached or located, treat archive header metadata (63 pages, 922 paragraphs, 20 tables) and the duplicate SHA-256 claim as unverified source metadata, not independently checked facts. This does not change the Source Verification statuses of the six AUTH-01 records.
