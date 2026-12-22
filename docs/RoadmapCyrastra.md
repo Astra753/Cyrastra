@@ -839,3 +839,7 @@ Added to `develop`:
 - Tests cover aligned allocations, reset/reuse, exact spelling, UTF-8 byte preservation, stable views after container growth, and ID-domain separation.
 
 This is still infrastructure only. No AST node model, parser token model, symbol resolution policy, or language-level identifier semantics have been approved or implemented. New E2 tests are pending Windows CI.
+
+### AST context registry follow-up
+
+Following successful CI #46 (27/27 tests), `AstContext` now maintains a context-local registry of allocated node headers. It provides checked lookup by `AstNodeId`, ownership checks, node count and registry reset. Tests cover invalid/unknown IDs, cross-context isolation and reset. This does not yet constitute an AST tree model: node kinds, child relationships, typed node hierarchy, visitors and grammar-dependent structure remain deliberately undefined pending language-contract approval. New tests await CI.
