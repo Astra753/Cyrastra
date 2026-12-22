@@ -230,3 +230,10 @@ The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semanti
 The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) maps the P1-01 fact families into a candidate prerequisite graph and B0–B7 barrier checklist. It identifies module call graph, CFG/effects, Place/ownership and VLU acceptance dependencies, as well as possible semantic cycles requiring explicit iteration/convergence contracts.
 
 This proposal does not close any Gate B decision or authorize pass implementation. GA-05 remains blocking; FRONT/SESSION/PLACE/LOWER dependencies remain open.
+
+
+## 21. P1-01 semantic producer closure package — 2026-12-22
+
+The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) sequences the Gate B dependencies after source authority, GA-05, call/CFG/effect and Place/ownership decisions. It requires typed producer contracts, explicit non-applicability evidence, source-to-logical-IR mapping, per-fact lowering preservation and conformance oracles before implementation authorization.
+
+No Gate B decision is closed by this package. GA-05 remains blocking; SP-031 and PPP-vs-ABI-only remain open.
