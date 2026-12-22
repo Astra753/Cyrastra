@@ -211,3 +211,10 @@ This remains Draft / Proposed and non-normative. It does not choose the PlaceNon
 The [Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) reconciles the candidate lifecycle model with CYR-DOC-0083/0085/0086/0088/0092. It assigns session/snapshot identity to 0086, frontend fact lifecycle to 0085, semantic fact authority to the owning semantic specifications, frontend-to-IR handoff to 0088 and post-IR analysis invalidation/preservation to 0092. It explicitly rejects treating the evidence ledger or either pass manager as an alternative source of language semantics.
 
 CYR-DOC-0085/0086/0092 v0.2 are new Draft / Proposed editions after owner-declared loss of v0.1 originals; their cross-spec reviews remain provisional and decision IDs remain Open. The audit recommends domain-owned evidence lifecycles joined by session identity. No owner decision or implementation status changes.
+
+
+## 18. P1-01 VLU contract closure review — 2026-12-22
+
+The [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) identifies the unresolved VLU boundary decisions: lowering-unit granularity/module context, Typed AST versus Frontend IR, acceptance-state model, canonical snapshot binding, dependency closure, lifetime, atomic publication, target independence and evidence-to-IR preservation. It reconciles the proposal with CYR-DOC-0084/0085/0086/0088/0092.
+
+The recommendations are non-binding. No Gate B decision is closed; GA-05 remains blocking; SP-031 and PPP-vs-ABI-only remain open. VLU implementation is not authorized.
