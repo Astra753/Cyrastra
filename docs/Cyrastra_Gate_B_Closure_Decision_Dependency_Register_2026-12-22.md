@@ -237,3 +237,10 @@ This proposal does not close any Gate B decision or authorize pass implementatio
 The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) sequences the Gate B dependencies after source authority, GA-05, call/CFG/effect and Place/ownership decisions. It requires typed producer contracts, explicit non-applicability evidence, source-to-logical-IR mapping, per-fact lowering preservation and conformance oracles before implementation authorization.
 
 No Gate B decision is closed by this package. GA-05 remains blocking; SP-031 and PPP-vs-ABI-only remain open.
+
+
+## 22. GA-05 decision simulation — 2026-12-22
+
+The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the downstream dependency cost of a typed non-applicability proof (Option A), actual Place/ownership facts (Option B), or deferring the Int64 source path and re-scoping P1-01 (Option C). It explicitly preserves TYPE, PLACE, ABI, SP, SP-031, CFG/effect and VLU dependencies.
+
+No Gate B decision is closed by the simulation. GA-05 remains blocking; SP-031 and the PPP/ABI boundary remain open.
