@@ -1,6 +1,6 @@
 # Cyrastra Gate A — Owner Decision Consolidation Packet — 2026-12-22
 
-**Status:** Review packet — Draft / Proposed; no owner decisions recorded  
+**Status:** Review packet — Draft / Proposed; superseded in part by the accepted ICP-1 owner decision (§11)  
 **Canonical register:** `Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md` (GA-01…GA-16)  
 **Evidence authority:** `Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md`  
 **Readiness analysis:** `Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`  
@@ -24,7 +24,7 @@ An owner may approve a scope restriction without claiming it was always part of 
 |---|---|---|
 | Suitable for explicit project-policy approval | GA-01, GA-02, GA-03, GA-04, GA-08, GA-10, GA-11, GA-12, GA-13, GA-15 | These can be selected as bounded P1-01 restrictions. Approval does not supply missing grammar or semantic details. |
 | Approve only together with a precise contract | GA-06, GA-07, GA-09, GA-14, GA-16 | The policy direction can be chosen, but implementation needs the linked syntax, lookup, return, identity or diagnostics rules. |
-| Hold as hard blocker | GA-05 | No source scalar type can responsibly be selected from current evidence. Requires verified source authority or a new approved source-type contract plus target ABI mapping. |
+| Hold as hard blocker | GA-05 detailed contract | ICP-1 Option A direction is accepted, but exact source Type identity/value/alias/transfer contract and target ABI mapping remain open. Requires verified source authority or a new approved versioned contract plus Gate B closure. |
 
 The dispositions are recommendations for review, not recorded approvals.
 
@@ -36,7 +36,7 @@ The dispositions are recommendations for review, not recorded approvals.
 | GA-02 | Approve as project restriction | One source file per compilation unit; no imports, modules, packages or cross-file lookup. | Source snapshot identity, file encoding and build invocation details. |
 | GA-03 | Approve as project restriction | Ordinary non-generic functions only; exclude methods, closures, async, variadics, traits and generic parameters. | Concrete function declaration grammar and tokenization. |
 | GA-04 | Approve as project restriction | Explicit parameter and result annotations; no inference or implicit conversion in this slice. | Annotation grammar, exact types and type equality rules. |
-| GA-05 | Hold — do not select a type yet | Keep the admitted source scalar inventory empty/unselected until the type contract is closed. | Canonical type identity, spelling, aliases, width, signedness, parameter/return behavior, source-to-IR mapping and Windows x64 ABI classification. |
+| GA-05 | Hold detailed contract closure | ICP-1 selects the narrow Option A direction: one canonical signed 64-bit type with immutable logical by-value parameter/result semantics. | Exact source Type identity, spelling, value domain, alias policy, signed-value preservation, source-to-IR mapping and Windows x64 ABI classification remain open. |
 | GA-06 | Approve policy direction with contract dependency | Direct calls only; statically resolved target; exact arity/type match; no overloads, indirect calls, function values or dynamic dispatch. | Call syntax, argument evaluation order, resolution, call effects and precise type compatibility. |
 | GA-07 | Owner choice required | Choose whole-file declaration collection/forward calls or declaration-before-use. | Scope, duplicate handling, visibility and interaction with recursion. Current evidence does not establish either policy. |
 | GA-08 | Approve as project restriction, conditional on GA-07 | Exclude direct and mutual recursion from first source conformance profile. | Cycle detection and diagnostic policy if forward calls remain allowed; recursion semantics if exclusion is rejected. |
@@ -166,3 +166,8 @@ This packet consolidates existing decisions and readiness findings only. It does
 ## 10. GA-05 evidence update — 2026-12-22
 
 The GA-05 investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. Int64 is a plausible single-type candidate, not an approved source type. Microsoft Learn confirms the Windows x64 platform-side integer argument/result convention, but source identity, aliases, IR mapping and exact ABI lowering remain unresolved. Keep GA-05 in the Hold / hard-blocker group until the source-type authority is recovered or a new bounded contract is approved and its Gate B mapping is closed.
+
+
+## 11. Current-state reconciliation — 2026-12-22
+
+The packet's original recommendations and status statements describe the state before ICP-1 was accepted. Current owner disposition: ICP-1 Option A direction Accepted for the first compiler only. AUTH-01 Path A/Path B remains unselected. GA-05 is split: profile direction Accepted; detailed source Type identity/value/alias/transfer contract remains Open / blocking. Gate A and Gate B remain Open. This decision does not approve every GA recommendation in this packet and does not authorize conforming frontend implementation. Historical recommendations above remain useful as dependency analysis but are not current status statements where they conflict with this section.
