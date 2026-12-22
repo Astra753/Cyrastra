@@ -128,3 +128,8 @@ Section 36 is itself an integration audit, not a normative replacement for the i
 
 The archive materially improves traceability but does not close Gate A. The next safe action is to obtain explicit owner decisions on the bounded subset and either (a) verify the original grammar/type sources, or (b) author new, explicitly versioned bounded specifications for the missing function/call productions and selected scalar type. Do not infer missing productions from examples or LLVM fixtures.
 
+
+
+## 6. Consolidated owner review packet — 2026-12-22
+
+For a compact decision sequence and per-item recommended disposition, see `Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md`. This remains a review aid, not a second canonical register. Record all final dispositions, owner/date, evidence and linked normative clauses in the canonical Owner Decision Proposal only. No GA status changes are implied.
