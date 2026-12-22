@@ -658,3 +658,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Direct-call snapshot/pass authority cross-check — 23 декабря 2026
 
 §20.10 основного Gate B аудита дополнен проверкой CYR-DOC-0085/0086. 0086 владеет canonical session/snapshot identity и artifact publication; 0085 — frontend pass/fact lifecycle и invalidation coordination; name/scope resolution остаётся producer Symbol facts; 0084 представляет Symbol references; 0088 потребляет проверенные ссылки и snapshot context, создавая IR binding/provenance; 0089 владеет IR Function/call structure. Не вводится параллельный Snapshot ID или per-function transaction API. SESSION/FRONT decisions остаются Open.
+
+
+## Direct-call audit scope clarification — 23 декабря 2026
+
+Уточнены заголовок и scope §19 Gate B аудита: явно включены CYR-DOC-0088 §§4–7, 9–11 и 14 между 0084 и 0089. Это исправляет неполное перечисление документов в заголовке/scope; роль 0088 уже анализировалась в содержании §19–20. Решения не менялись.
