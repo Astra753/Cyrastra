@@ -272,3 +272,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [P1-01 Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) | P1-01 frontend dependency/barrier proposal | Draft / Proposed; no owner decision | Candidate fact dependency graph, B0–B7 barriers, semantic cycles and module-context requirements; no pass implementation claimed. |
+
+
+| [P1-01 Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) | P1-01 semantic producer closure sequence and implementation authorization checklist | Draft / Proposed; no owner decision | Defines decision order, minimum producer contract fields, typed non-applicability proof requirements and conformance/implementation gates; no API or implementation claimed. |
