@@ -119,3 +119,8 @@ A new reconciliation in the bounded source contract (§16) compares three unappr
 The archive's Core Semantics Integration Audit §36.2 gives the generic frontend contract Name Resolution: AST + Module Graph → Resolved AST, where each name is bound or diagnosed. CYR-DOC-0084 §8 proposes explicit declaration/Symbol ID references and distinct identities, while leaving visibility/import/namespace/module rules to other specifications. The archive's Module System summary §44 describes namespaces, imports and visibility but is Draft / Proposed and outside the one-file/no-import P1-01 slice.
 
 No reviewed source authority establishes forward function references, recursion policy, duplicate function-name behavior or exact parameter scope rules. GA-07 already proposes whole-file declaration collection and forward calls; it remains Open. GA-08 separately proposes excluding direct and mutual recursion; it remains Proposed. If both are selected, call-graph cycle detection is required, since whole-file collection does not prevent direct, mutual or longer cycles. The bounded source contract §17 records the candidate model and tests. These are owner decisions, not historical grammar evidence.
+
+
+## 13. GA-05 scalar candidate follow-up — 2026-12-22
+
+The detailed investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The master archive §3 lists Int64 and describes Int = Int64; §30.2 proposes fixed-width integer ranges and aliases, but remains Draft / Proposed. CYR-DOC-0025 is still Unverified. Int64 is a plausible single-type candidate for owner review only. No type is approved. Bool must not be equated with LLVM i1, and LLVM i64 must not be treated as the source type definition. GA-05 remains Open.
