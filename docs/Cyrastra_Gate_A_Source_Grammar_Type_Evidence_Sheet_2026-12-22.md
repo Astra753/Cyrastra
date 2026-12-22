@@ -105,3 +105,10 @@ Added `Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. 
 A targeted review of the surviving master archive §24.2 found the example `function identity<T>(value: T) returns T { return value }` and related generic examples. This provides partial Draft / Proposed evidence for the function introducer, parenthesized parameter list, `name: Type` parameter annotation, `returns Type` result clause, braced body and `return value` form. It does not establish a complete non-generic function production: removing `<T>` is a bounded adaptation requiring owner approval. Archive §27.3 only proposes `ReturnStatement = "return" [ Expression ]`; it does not settle whether the P1-01 return operand is mandatory.
 
 No suitable explicit ordinary direct-call example or complete call-expression production was found in the reviewed archive. Therefore `callee(argument)` remains a candidate, not recovered grammar. Visibility/defaults and declaration ordering/forward-reference rules also remain unresolved. The seven production gaps remain open; the evidence is partial and Draft / Proposed, not normative.
+
+
+## 11. Direct-call syntax reconciliation — 2026-12-22
+
+No suitable ordinary source call example or complete direct-call grammar was found in the reviewed master archive. The generic-call issue in §27.5 concerns explicit generic arguments, not ordinary call syntax. CYR-DOC-0084 §8–9 supplies resolved-symbol/callee identity constraints; CYR-DOC-0088 §§7.1–7.2 requires preserving selected callee, argument types, evaluation order, effects/cleanup and ABI. Neither defines the source token sequence.
+
+A new reconciliation in the bounded source contract (§16) compares three unapproved forms and recommends `callee(arg1, arg2)` only as the best-supported candidate by analogy with the evidenced parenthesized parameter clause. It proposes a narrow argument domain of parameter references, exact arity/type matching, explicit resolution/order/effect decisions and separate recursion policy. These are owner-review proposals, not accepted grammar. The direct-call production remains evidence-unverified; Gate A remains Open.
