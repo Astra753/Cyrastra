@@ -534,3 +534,8 @@ A focused sweep of the Gate A canonical proposal, Gate A consolidation packet, P
 ## P1-01 semantic dependency audit — 2026-12-22
 
 A bounded cross-contract audit of the semantic fact producer matrix, minimum semantic fact/exclusion-proof audit, frontend dependency graph, Gate B dependency register and proposed CYR-DOC-0074/0083/0088/0091/0095 contracts found no direct authority-boundary contradiction. It confirmed missing producer schemas/implementations, no closed call-effect/termination model, Unknown Place/ownership/borrow/Drop applicability pending source authority and typed proof or required analyses, and Open SP-031 result/return transfer. B0–B7 remain proposed barriers, not implemented stages. No normative rule or implementation was added. AUTH-01 and detailed GA-05 remain open; Gate A/B remain open; progress remains 1/10 (10%). See `Cyrastra_P1_01_Semantic_Dependency_Authority_Audit_2026-12-22.md`.
+
+
+## GA-06/07/08/09/13 source-authority audit — 2026-12-22
+
+A bounded audit of the canonical Gate A register, P1-01 grammar/source proposals, Source Verification Matrix and master archive §§27/36 found no complete authenticated source authority closing direct-call argument semantics, declaration ordering/forward references, recursion, return/fallthrough or call/control-flow effects. §36.2–36.4 remain Draft / Proposed integration material. GA-07/08, GA-06/13 and GA-09/13 dependencies are recorded; no owner choices were inferred. The earlier Call Graph audit was reconciled with the later accepted ICP-1 Option A direction; detailed GA-05 remains Open / blocking. AUTH-01 and Gate A/B remain Open; no implementation was authorized. See `Cyrastra_GA06_GA07_GA08_GA09_GA13_Source_Authority_Evidence_Audit_2026-12-22.md`.
