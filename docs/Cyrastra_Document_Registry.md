@@ -240,7 +240,7 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
-| [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) | Owner decision review aid | Draft / Proposed; non-binding; no decisions recorded | Consolidates AUTH-01, GA-01…GA-16, lexical decisions and Gate B cross-contract questions with options, recommendations and consequences. The canonical Gate A register remains authoritative. |
+| [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) | Owner decision review aid | Draft / Proposed; ICP-1 status reconciled; other choices retain individual statuses | Consolidates AUTH-01, GA-01…GA-16, lexical decisions and Gate B cross-contract questions with options, recommendations and consequences. The canonical Gate A register remains authoritative. |
 
 
 ## Дополнительно зарегистрированный Gate B closure audit
@@ -277,10 +277,16 @@ These records were added after identifying complete Draft / Proposed sections 16
 | [P1-01 Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) | P1-01 semantic producer closure sequence and implementation authorization checklist | Draft / Proposed; no owner decision | Defines decision order, minimum producer contract fields, typed non-applicability proof requirements and conformance/implementation gates; no API or implementation claimed. |
 
 
-| [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) | Gate A source type identity/value/ownership evidence audit | Audit / Proposed; no owner decision | Separates source Type identity, representation, alias policy, parameter/result transfer, address observability and ownership/Drop; no type approved. |
+| [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) | Gate A source type identity/value/ownership evidence audit | Audit / Proposed; ICP-1 Option A direction accepted; detailed contract open | Separates source Type identity, representation, alias policy, parameter/result transfer, address observability and ownership/Drop; no type approved. |
 
 
 | [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) | Gate A/Gate B option comparison for the bounded P1-01 source type profile | Engineering comparison / Proposed; no owner decision | Compares narrow by-value Int64, Int64 with Place/ownership facts, and deferral with P1-01 re-scope; recommendation is not a decision. |
 
 
 | [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) | Owner decision record for the first working compiler profile | Accepted by owner 2026-12-22; ICP-1 only | Selects narrow immutable by-value Int64 for the first compiler, explicitly preserves broader language capabilities for later profiles, and records closure/implementation prerequisites. |
+
+
+
+### Current decision-state note — 2026-12-22
+
+The Registry records both historical review artifacts and later owner decisions. The accepted ICP-1 decision supersedes pre-decision status summaries only for the initial compiler profile direction. AUTH-01 Path A/Path B remains unselected; the detailed GA-05 contract and Gate A/Gate B remain open. Draft/proposal documents remain non-normative unless explicitly approved in the canonical decision record.
