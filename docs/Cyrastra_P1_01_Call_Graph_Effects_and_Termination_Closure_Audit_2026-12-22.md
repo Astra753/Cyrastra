@@ -184,3 +184,12 @@ This document predates the owner's acceptance of the ICP-1 Option A initial-prof
 - No implementation authorization follows from the accepted direction.
 
 This reconciliation changes no historical analysis in §§1–6; it updates only the current status interpretation.
+
+
+## 10. Call-effect closure and SP-031 scope clarification — 2026-12-23
+
+The call/effect/termination boundary is independent of Smart Passing. CYR-DOC-0089 §11 requires unknown effects to remain conservative; CYR-DOC-0095 §16 requires normal and exceptional continuation to be explicit in IR or a separately validated call-effect model; CYR-DOC-0091 §§6 and 11 distinguish normal return, divergence, unwind, abort, suspension and cleanup. A one-block body and one syntactic return do not prove any callee is normal-returning.
+
+A bounded normal-return-only profile could be proven only after owner approval of its premises and compiler-owned evidence: complete direct-call graph; acyclicity when recursion is excluded; restricted local bodies/operations; current per-callee effect/exit summaries; and fail-closed rejection of unknown, stale or unsupported summaries. If any call may diverge, panic, throw, unwind, cancel or require cleanup, the profile must represent that behavior or reject the affected call.
+
+**SP-031 scope correction:** CYR-DOC-0074 §18 defines SP-031 as the question whether Smart Passing optimizes non-call transfer boundaries (returns, aggregates, closure/task captures). It is not the owner of call-effect inference or the entire physical call-result path. Logical call-result creation belongs to IR; physical caller extraction/callee placement belongs to ABI-008/CYR-DOC-0095; source return semantics belong to Gate A. SP-031 remains a separate optional decision for non-call return/result transfer. No effect, termination or SP decision was selected.
