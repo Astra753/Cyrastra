@@ -150,3 +150,8 @@ This is a conditional IR profile proposal only. GA-05 remains Open; Gate A and G
 ## 12. Conditional Windows x64 ABI profile dependency
 
 See `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. The candidate profile is target-specific and must not be encoded into the logical signed-64-bit IR type. It derives a separate physical signature under an explicit versioned profile. The profile proposal covers register/stack argument classification, shadow space, stack alignment, RAX return, and register preservation. It remains conditional on GA-05 and does not close ABI or Smart Passing decisions.
+
+
+## 13. Smart Passing boundary follow-up
+
+See `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. The logical IR signature and direct-call operands are Smart Passing inputs; they do not contain physical register/stack assignments. The candidate identity plan preserves ordered logical argument values and types, while the ABI classifier independently derives physical parameter/result classification. The proposal is conditional and does not close Gate B or SP decisions.
