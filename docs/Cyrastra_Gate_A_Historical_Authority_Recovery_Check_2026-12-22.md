@@ -158,3 +158,8 @@ The Library was enumerated recursively and returned 45 items. It includes the co
 ## 14. Additional historical-authority recovery evidence — 2026-12-22
 
 The archive content audit now covers foundational/grammar/type records 0001, 0002, 0025 and 0072 in addition to the prior 0003/0026 pass. §§1–13 are only a broad language/architecture synopsis for 0001. §14's 0002 row explicitly points to a “user-edited edition” as source, but that artifact is not identified in the archive; this becomes the next targeted recovery lead. §§27 and 30 are later Draft/Proposed grammar/type resolution passes (archive v0.7/v0.8 additions), not authenticated originals. Legacy ID 58326 is duplicated between CYR-DOC-0012 and CYR-DOC-0072; canonical IDs remain distinct. All six AUTH-01 records remain Unverified; see traceability audit §11.
+
+
+## 15. CYR-DOC-0002 prior-conversation recovery check — 2026-12-22
+
+A targeted search of prior project conversations for the §14 “user-edited edition” pointer found no filename, location, version, excerpt or provenance record. Earlier P0-01B evidence already distinguished surviving consolidated grammar material from an authenticated standalone original. General historical DOCX unavailability does not establish a specific owner-declared loss for CYR-DOC-0002. Keep the record Unverified; no status promotion or implementation authorization follows. See traceability audit §12.
