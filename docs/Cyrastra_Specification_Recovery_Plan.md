@@ -471,4 +471,10 @@ The connected-source recheck is recorded in [Gate A Historical Authority Recover
 
 This is not a permanent-loss declaration. All six source records remain Unverified. Path A can be reopened if the owner supplies an exact historical export or verified external source locator. If no such source is available, Path B requires explicit approval of a new versioned bounded P1-01 authority; do not silently reconstruct or relabel the archive as the original.
 
-No source authority has been recovered or replaced by this check. Gate A/B remain Open, GA-05 remains blocking, and conforming Lexer/Parser implementation remains unauthorized.
+No historical source authority has been recovered or replaced by this check. ICP-1 Option A profile direction is now Accepted by the owner; AUTH-01 Path A/Path B remains unselected, the detailed GA-05 contract remains blocking, Gate A/B remain Open, and conforming Lexer/Parser implementation remains unauthorized.
+
+
+
+## ICP-1 and authority-recovery status — 2026-12-22
+
+The owner has accepted ICP-1 Option A as the initial compiler profile direction. This is separate from AUTH-01: no historical source authority has been recovered, all six Gate A source records remain Unverified, and Path A/Path B remains unselected. The accepted profile direction does not make the recovery decision, does not turn the bounded grammar draft into a normative specification, and does not close detailed GA-05 or Gate B. Any new bounded authority must still be explicitly approved and versioned; no historical source is to be reconstructed or relabeled as original.
