@@ -68,3 +68,18 @@ TEST(FrontendInvocationTest, InvocationsAreOwnedBySessionAndIndexed) {
     EXPECT_EQ(session.frontend_invocation(1), &second);
     EXPECT_EQ(session.frontend_invocation(2), nullptr);
 }
+
+TEST(FrontendInvocationTest, AddsChildEdgesThroughInvocationBoundary) {
+    CompilationSession session;
+    const auto source = session.sources().add_source("tree.cy", "root child");
+    auto& invocation = session.create_frontend_invocation();
+
+    const auto* root = invocation.create_node_header({source, 0, 4});
+    const auto* child = invocation.create_node_header({source, 5, 10});
+    ASSERT_NE(root, nullptr);
+    ASSERT_NE(child, nullptr);
+
+    EXPECT_TRUE(invocation.append_child(root->id, child->id));
+    EXPECT_EQ(invocation.ast().children(root->id).size(), 1U);
+    EXPECT_FALSE(invocation.append_child(root->id, cyrastra::ast::AstNodeId{}));
+}
