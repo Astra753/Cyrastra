@@ -652,6 +652,12 @@ Corrections to the 2026-12-21 checkpoint:
 - Stage 0 bootstrap support code exists. CI #116 and later revalidation #118 passed 56/56 CTest cases, LLVM C++ link smoke and driver smoke checks. This is not a Cyrastra source compiler.
 - The separate Windows COFF fixture workflow exists but has no run found in the current `develop` Actions history; hand-authored LLVM IR fixtures are not source compiler conformance.
 - The Registry and Source Verification Matrix contain 106 unique IDs with the same normalized source-disposition totals: 78 Unverified, 8 Partial / Missing, 17 Lost original versions, 3 Partial — archive text available. Twelve Lost-original provenance descriptions were aligned in the matrix on 2026-12-22.
-- The current implementation progress remains 1/10 (10%); Gate A and Gate B remain Open; GA-05 source type inventory is unselected.
+- The current implementation progress remains 1/10 (10%); Gate A and Gate B remain Open; ICP-1 Option A profile direction is Accepted, while the detailed GA-05 source Type contract remains Open / blocking.
 
 Historical rows in this document that describe “no source tree/build/CI”, “no initial target selected”, or old repository counts must be read as dated snapshots, not current facts. No historical owner decision or source-provenance classification is changed by this correction.
+
+
+
+## Current-state reconciliation — 2026-12-22
+
+This audit is a historical project-wide snapshot. Its former statement that the GA-05 source type/profile direction was wholly unselected is superseded by the later owner decision recorded in `Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md`: ICP-1 Option A direction Accepted for the first compiler only. AUTH-01 Path A/Path B remains unselected; historical source authorities remain Unverified; detailed GA-05, Gate A and Gate B remain Open. Compiler implementation progress remains 1/10 (10%). No frontend or source-to-IR implementation is authorized.
