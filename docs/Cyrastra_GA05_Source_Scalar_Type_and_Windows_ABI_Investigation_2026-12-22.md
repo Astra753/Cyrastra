@@ -236,3 +236,23 @@ Retain `Int64` as the best *candidate for review*, but do not recommend treating
 The first useful owner decision may therefore be a **type-contract direction**, not immediate GA-05 closure: choose recovery of CYR-DOC-0025 or approve a new bounded source-type specification, then settle the exact type and ABI mapping in linked documents.
 
 No GA-05 status changes by this addendum.
+
+
+## 11. Microsoft x64 ABI source verification — 2026-12-22
+
+A targeted check of Microsoft's current official documentation confirms the platform-side rules relevant to the candidate:
+- integer arguments in the first four parameter positions use RCX, RDX, R8 and R9 respectively;
+- fifth and later arguments are passed on the stack;
+- a scalar result that fits in 64 bits is returned in RAX;
+- the caller reserves the shadow store for the four register parameter positions;
+- argument positions, not just the count of integer-only arguments, determine the register slot in mixed signatures.
+
+Official references:
+- Microsoft Learn, *x64 Calling Convention*: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention
+- Microsoft Learn, *x64 Software Conventions*: https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions
+
+This confirms that a signed 64-bit scalar is compatible with the broad integer argument/result class of the selected Microsoft x64 ABI. It does not settle Cyrastra's source type identity, IR type mapping, LLVM lowering attributes, or source-level signedness. The ABI contract must still specify any extension/upper-bit guarantees relevant to the exact source width and generated LLVM operations.
+
+The current hand-authored LLVM fixtures provide useful corroboration for selected 5/6-argument stack layout and RAX return mechanics. They remain backend smoke tests only; no Cyrastra-generated source-to-object evidence exists.
+
+**No status change:** GA-05, TYPE-003/005/006 and ABI-001/002/003/004/005/007/008/010/015 remain Open or otherwise unapproved under their owning registers.
