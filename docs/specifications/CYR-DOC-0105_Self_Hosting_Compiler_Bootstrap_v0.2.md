@@ -331,3 +331,10 @@ Self-hosting may be declared achieved only after an implemented S0→S1→S2 cha
 - Added SH-001…SH-024 as Open decisions.
 - Added provisional cross-specification review and source-verification gaps.
 - No compiler implementation, bootstrap chain, or passing tests are claimed.
+
+
+## 21. Stage 0 host-language and build-stack proposal — 2026-12-22
+
+See `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md`. It recommends C++20 as the Stage 0 host language, CMake as the single primary build system, LLVM C++ libraries behind a narrow backend adapter, and CTest/GoogleTest for test orchestration/unit testing. Windows x86-64 is recommended as the first verified host CI baseline, while host-platform support remains distinct from the already accepted Windows x86-64 emitted target.
+
+This proposal is not an approval. **SH-001 (Stage 0 implementation language), SH-004 (direct LLVM integration strategy), and the relevant SH-005 host-support decision remain Open.** The exact LLVM release/library-link compatibility, MSVC minimum, CMake minimum, test framework pin, dependency acquisition and bootstrap trust policy also require verification and owner decisions. No C++ source tree, CMake build, LLVM C++ library link or compiler executable is claimed to exist.
