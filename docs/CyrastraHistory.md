@@ -643,3 +643,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## End-to-end direct-call identity chain audit — 23 декабря 2026
 
 В §19 Gate B Minimal Normative Change-Set Audit проверена цепочка CYR-DOC-0084 → 0088 → 0089 → 0094 → 0095 и backend/linkage boundary. Разделены Source Symbol ID, IR Function ID, IR Type ID, LogicalSignatureId, SSA Value ID, ABI-lowered signature identity и backend symbol/linkage identity. Выявлены незакрытые связи Source Symbol → IR Function и IR Function → LogicalSignatureId, а также неполный direct-call verifier contract. TAST/LOWER/TYPE/IR/ABI решения остаются Open; GA-05/AUTH-01 блокируют положительные fixtures. Нормативные спецификации и реализация не менялись.
+
+
+## Direct-call identity clause redline proposal — 23 декабря 2026
+
+В §20 Gate B Minimal Normative Change-Set Audit добавлен bounded owner-review redline для цепочки SourceSymbolId → IR FunctionId → LogicalSignatureId → ABI-lowered signature. Предлагается: 0088 связывает source declaration с IR Function и сохраняет provenance; 0089 определяет Function/call structure и verifier; 0094 определяет Function Type как TypeId-ссылку на LogicalSignatureId; 0095 владеет logical signature identity и ABI derivation. У каждой IR Function ровно одна LogicalSignatureId; разные функции могут разделять сигнатуру; direct call ссылается на FunctionId и ordered SSA operands/result. Это только предложение для owner review: нормативные спецификации не менялись, решения остаются Open.
