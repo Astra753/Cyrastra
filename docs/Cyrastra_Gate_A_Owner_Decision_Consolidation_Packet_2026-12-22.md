@@ -367,3 +367,8 @@ The CYR-DOC-0094 §17 authority map assigns source-to-IR type mapping to the typ
 ### Correction: source-to-IR mapping authority — 2026-12-22
 
 The preceding note misstated CYR-DOC-0094 §17. Its authority map assigns source-to-IR mapping to CYR-DOC-0088. The actual contradiction is that CYR-DOC-0088 §6.1 and §13.2 LOWER-CF-02 defer exact/concrete mapping to CYR-DOC-0094, while LOWER-002 requires the canonical mapping and ErrorType rejection. The corrected audit §17.1 proposes (for owner review only) one canonical mapping definition/table in CYR-DOC-0094, with CYR-DOC-0088 specifying total consumption, rejection, provenance and version validation; CYR-DOC-0084 owns frontend references/lifecycle, while GA-05/AUTH-01 own source meaning and admitted inventory. This is not approved authority reassignment. Both 0094 §17 and 0088 §§4/6.1/13.2/LOWER-002 require consistent reconciliation. No decision is closed.
+
+
+### Clause-level mapping authority reconciliation proposal — 2026-12-22
+
+The Gate B minimal change-set audit §17.2 now provides a bounded clause-level proposal for CYR-DOC-0094/0088/0084: 0094 defines the canonical source-semantic-Type to logical-IR-Type mapping; 0088 consumes and validates it; 0084 carries typed frontend references and ErrorType lifecycle without owning the mapping table. It includes proposed replacement text for the relevant authority-map, LOWER-CF-02, LOWER-002 and TAST-005/007/018 clauses, plus shared conformance obligations. This is owner-review material only; the normative specifications remain Draft / Proposed and were not edited. No TYPE/TAST/LOWER decision is closed.
