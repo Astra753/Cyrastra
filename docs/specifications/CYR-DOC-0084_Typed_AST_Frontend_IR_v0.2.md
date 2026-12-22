@@ -374,3 +374,10 @@ The VLU requires resolved declaration identities, total type results, source pro
 The [P1-01 VLU Contract Closure Review](../Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) clarifies that a Typed AST-backed VLU is a conditional first-slice strategy, not a resolution of TAST-010/TAST-017 or a hidden materialized Frontend IR. It separates artifact identity from semantic-fact handles and the VLU acceptance verdict, and identifies the need for module-context dependencies, snapshot-bound lifetime and explicit evidence dispositions at lowering.
 
 TAST-002/003/004/010/017/018 remain open. CYR-DOC-0084 v0.2 remains Draft / Proposed; no representation or identity API is approved.
+
+
+## 23. P1-01 semantic fact producer matrix — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) separates semantic fact producers from their Typed AST/Frontend IR representation. A node annotation or handle is not proof that its underlying binding, type, Place, CFG, ownership or effect fact was correctly produced. Representation identity domains remain distinct; CYR-DOC-0084 does not become the semantic authority for those facts.
+
+TAST-002/003/004/009/011/012/014/015/017/018 remain open. This addition does not select a Frontend IR shape, identity schema or fact handle API.
