@@ -2,7 +2,7 @@
 
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
-**Project stage:** Stage 0 host stack approved and E1 C++20 build/test skeleton committed to `develop` on 2026-12-22. The first LLVM C++ API integration CI run is still being stabilized; no successful compiler build/LLVM link/CTest result is claimed yet. Source-to-object compiler functionality and runtime remain unimplemented.  
+**Project stage:** Stage 0 host stack approved; E1 C++20 bootstrap skeleton has passed Windows CI #10 (compiler build, LLVM C++ API link, 3/3 tests, driver smoke check). E2 source/diagnostic/session infrastructure is now implemented in initial form on `develop`; its expanded test suite is awaiting CI verification. Source-to-object compiler functionality and runtime remain unimplemented.  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -346,3 +346,16 @@ Owner explicitly approved C++20, CMake, LLVM C++ API behind a narrow backend ada
 ## 14. Stage 0 implementation status — 2026-12-22
 
 Owner-approved Stage 0 stack: C++20, CMake, LLVM C++ API behind a narrow adapter, CTest + GoogleTest, first verified host CI baseline Windows x86-64. E1 skeleton now exists on `develop`: root `CMakeLists.txt`, `src/driver/main.cpp`, `src/support/version.cpp`, public version header, initial GoogleTest cases, and LLVM C++ API link/IR-verifier smoke source. The driver supports only `--help` and `--version` and explicitly says source compilation is not implemented. Build output is intended in `build/`; CMake intermediates in `.cyrastra/dev-build/`. CI has verified LLVM 23.1.7 archive SHA-256 and provenance and installed zlib/zstd, but the latest configure attempt failed because LLVM's exported LLVMSupport target expected `zstd::libzstd_static`; a compatibility imported-target bridge was added and requires another CI run. Until a run passes, do not claim that the C++ build, LLVM link, unit tests, or driver smoke test have passed.
+
+## 15. E2 initial implementation snapshot — 2026-12-22
+
+Implemented code on `develop`:
+- `SourceId`: nonzero 32-bit identity with zero reserved as invalid.
+- `SourceSpan`: half-open byte range `[begin, end)` tied to one SourceId. This is an internal storage coordinate, not a decision about user-facing diagnostic columns or Unicode display width.
+- `SourceFile`: owns immutable name/text, validates spans, slices text and indexes zero-based lines by byte offset.
+- `SourceManager`: assigns stable IDs and stores heap-owned immutable SourceFile objects so vector growth does not invalidate file addresses.
+- `Diagnostic` / `DiagnosticEngine`: structured severity, code, message and optional primary span; preserves report order and counts error/fatal entries. Exact language diagnostic codes/text, formatting, recovery and precedence remain unspecified.
+- `CompilationSession`: owns independent SourceManager and DiagnosticEngine state; no process-global compilation state.
+- Unit tests cover identity, slicing, line indexing, source pointer stability, diagnostic ordering/count/clear, and session isolation.
+
+This is implementation infrastructure only. It does not settle canonical source grammar, display-coordinate conventions, diagnostic wording/codes, parser recovery, error precedence, AST arena design or type/semantic rules. The expanded E2 code and tests require a successful Stage 0 CI run before being marked Tested.
