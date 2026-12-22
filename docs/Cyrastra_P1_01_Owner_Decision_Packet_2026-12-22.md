@@ -1,173 +1,134 @@
-# Cyrastra P1-01 — Owner Decision Packet for Gate A and Gate B
+# Cyrastra P1-01 — Owner Decision Packet and Cross-Register Index
 
 **Date:** 2026-12-22  
 **Branch:** `develop`  
-**Status:** Decision packet — Draft / Proposed; no owner decisions are recorded by this packet  
-**Purpose:** Consolidate the existing P1-01 proposals into a single, reviewable set of decisions required before conforming frontend and source-to-IR implementation.
+**Status:** Draft / Proposed — navigation and consistency aid only  
+**Authority:** This file is not a decision register and records no owner approval.
 
-## 1. Decision boundary
+## 1. Canonical sources of truth
 
-This packet is not an approval record. It does not close Gate A or Gate B, recover missing historical specifications, or authorize lexer/parser implementation.
+The repository already has canonical Gate A and Gate B registers. This packet must not duplicate them or silently override their decision IDs.
 
-Two paths remain available:
+| Scope | Canonical document | Authority |
+|---|---|---|
+| Gate A decisions GA-01…GA-16 | [Gate A Source Subset Owner Decision Proposal](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md) | Sole Gate A decision register |
+| Gate A evidence | [Source Grammar and Type Evidence Sheet](Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md) | Evidence inventory; does not approve rules |
+| Gate A owner review | [Gate A Owner Decision Consolidation Packet](Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md) | Review order and dispositions; not a register |
+| Gate A closure readiness | [Gate A Closure Dependency Evidence Readiness Review](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md) | Evidence blockers and closure dependencies |
+| Gate A compact checklist | [Gate A Source Subset Owner Decision Worksheet](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md) | Review aid only |
+| Gate B dependencies | [Gate B Closure Decision Dependency Register](Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md) | Canonical Gate B dependency register |
+| Gate B reconciliation | [CFG, Place and Smart Passing Reconciliation](Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md) | Cross-contract constraints |
+| Source/IR/ABI/PPP consistency | [P1-01 Int64 Cross-Contract Audit](Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md) | Consistency findings; no decisions closed |
+| Source subset | [P1-01 Bounded Source Language Contract Proposal](Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md) | Proposed source contract |
+| Diagnostics | [P1-01 Frontend Diagnostics Contract Proposal](Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md) | Proposed diagnostics contract |
+| ABI profile | [Gate B Windows x64 Int64 ABI Profile Proposal](Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md) | Proposed physical ABI profile |
+| IR contract | [Gate B Minimal IR Contract Proposal](Cyrastra_Gate_B_Minimal_IR_Contract_Proposal_2026-12-22.md) | Proposed logical IR contract |
 
-- **Path A — historical recovery:** recover the original CYR-DOC-0001/0002/0003/0025/0026/0072 and CYR-DOC-0008 sources, preserve provenance, verify them, then derive P1-01.
-- **Path B — new bounded authority:** explicitly approve new versioned P1-01 source and diagnostic contracts. Surviving archive fragments and current proposals may be reused, but every adopted rule must be labelled as a new decision rather than a recovered historical rule.
+If this index conflicts with a canonical register, the canonical register controls. If a proposal conflicts with verified historical source text, the verified source controls unless the owner explicitly approves a new scoped P1-01 rule.
 
-The owner must explicitly select the authority path. Silence, implementation convenience, or a passing infrastructure CI run is not approval.
+## 2. Important correction: the source scalar is not selected
 
-## 2. Existing baseline that can be reused as proposal material
+The earlier version of this packet described signed `Int64` as the candidate baseline in a way that could be read as a selected P1-01 type. That was too strong.
 
-The following is already present in repository proposals and does not need to be recreated:
+**Canonical Gate A status:** GA-05 is Open / blocking. The Gate A consolidation packet explicitly recommends holding the source scalar inventory empty/unselected until a source-type contract and ABI mapping are closed. The separate Int64 proposal and cross-contract audit are candidate design material only.
 
-- P1-01 is a one-file, ordinary non-generic function slice.
-- The candidate includes explicitly typed parameters and result, parameter references, direct calls, and returning an existing parameter or direct-call result.
-- Arithmetic, literals as return operands, locals, branching, loops, generics, traits, pointers/references, ownership-bearing values, FFI and process entry are excluded from this first slice.
-- P1-01 ends at Windows x86-64 COFF object emission; process entry, runtime startup and executable linking are later milestones.
-- Windows x86-64, `x86_64-pc-windows-msvc`, COFF and the Microsoft x64 ABI family are the accepted target direction. Exact project ABI profile and full toolchain tuple remain open.
-- `Int64` is the strongest candidate for the one admitted source scalar, but is not accepted. LLVM `i64` is only a representation candidate.
-- The Frontend → IR boundary must consume validated, provenance-bearing semantic facts and must not invent missing facts.
-- Existing LLVM-to-COFF fixtures are backend/toolchain evidence only, not Cyrastra source compilation.
+Therefore:
+- do not implement an Int64 source type yet;
+- do not infer source type identity from LLVM `i64`;
+- do not treat the archive's `Int = Int64` summary as an approved alias rule;
+- do not claim a Place/ownership/Drop non-applicability proof from the word “scalar”;
+- keep the exact source value semantics and by-value/address-identity rule open.
 
-Primary proposal sources:
-- `Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md`
-- `Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md`
-- `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`
-- `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`
-- `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`
-- `Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md`
+## 3. Gate A crosswalk
 
-## 3. Gate A — decisions required
+The earlier A-03…A-16 numbering in this file was a local summary, not the canonical GA numbering. Use this crosswalk only to locate the owning decision:
 
-### A1. Source authority path
+| Topic | Canonical decision(s) | Required closure evidence |
+|---|---|---|
+| P1-01 object-only boundary | GA-01 | Owner-approved COFF object milestone boundary; entry/runtime/linking remain later |
+| One source unit | GA-02 | Explicit one-file/no-imports restriction |
+| Function category and modifiers | GA-03 | Exact accepted function category and exclusions |
+| Parameter/result annotations | GA-04 | Exact annotation grammar plus semantic policy |
+| Source type inventory | GA-05 | Verified historical source or new approved source type contract, plus ABI mapping |
+| Direct calls and exact arity/type | GA-06 | Call grammar, lookup, evaluation order, effects and type compatibility |
+| Declaration order / forward calls | GA-07 | Explicit owner choice; current evidence does not establish it |
+| Recursion | GA-08 | Explicit include/exclude choice; if excluded with forward calls, cycle detection contract |
+| Body and return | GA-09 | Exact body/return grammar, result compatibility, fallthrough and call-exit behavior |
+| Unit/Void/Never | GA-10 | Explicit subset restriction |
+| Locals | GA-11 | Explicit exclusion and rejection phase |
+| Operators and literal expressions | GA-12 | Explicit exclusion; no inherited arithmetic semantics |
+| Branches, loops and exceptional control flow | GA-13 | Explicit source-level restriction and proof that calls cannot introduce unmodelled exits |
+| Stable resolved symbol identity | GA-14 | Name lookup and stable declaration identity contract |
+| Internal linkage | GA-15 | Source linkage restriction and later object-symbol policy |
+| Diagnostics | GA-16 | Recovered CYR-DOC-0008 or new approved diagnostic contract, including structured tests |
 
-| ID | Decision | Current status | Proposed resolution / evidence |
-|---|---|---|---|
-| A-01 | Recover historical authorities or create new bounded P1-01 authorities | Open | Owner must select Path A or Path B. Do not mix recovered text with newly authored rules. |
-| A-02 | Versioning and provenance for new P1-01 documents | Open | If Path B, publish new versioned documents and explicitly state they do not replace or reconstruct the Unverified originals. |
+### Grammar production checklist
 
-### A2. Seven required grammar productions
+The seven missing/incomplete production areas identified by the evidence sheet are:
+1. ordinary function declaration header;
+2. parameter list and parameter declarations;
+3. result type annotation placement;
+4. function body and statement grammar;
+5. return statement/expression;
+6. direct-call expression and argument list;
+7. visibility and declaration ordering.
 
-No exact source examples are normative yet. The table records the grammar work that a new contract must settle.
+The master archive's §27 grammar fragments and generic example remain Draft / Proposed. They do not constitute a complete accepted grammar. No concrete source fixture should be presented as valid Cyrastra until the grammar authority is resolved.
 
-| ID | Production area | Minimum content to approve | Current status |
-|---|---|---|---|
-| A-03 | Ordinary function declaration header | Keyword, identifier, visibility placement, parameter/result boundary, body delimiter and permitted modifiers | Blocked |
-| A-04 | Parameter list and parameter declarations | Empty/non-empty list, separators, parameter identifier and type annotation syntax, duplicate parameter handling | Blocked |
-| A-05 | Result type annotation | Exact placement and syntax; whether every function must state a result; representation of no-result functions | Blocked |
-| A-06 | Function body and statement grammar | Braces, empty body, admitted statements, statement terminators and block-tail behavior | Blocked |
-| A-07 | Return statement/expression | Exact return keyword/operand syntax, required/forbidden operand conditions, return completeness | Blocked |
-| A-08 | Direct-call expression and argument list | Callee form, argument syntax, empty/non-empty list, separators, nesting and expression boundaries | Blocked |
-| A-09 | Visibility and declaration ordering | Top-level visibility, declaration collection, forward references, duplicate function names and ordering constraints | Blocked |
+### Diagnostics constraint
 
-The master archive's partial fragments and generic example may inform this work but do not complete these productions. GRR-001…GRR-010 remain Draft / Proposed / Open.
+The source-recovery review for CYR-DOC-0008 found no recoverable normative diagnostic code namespace, severity taxonomy, localization/rendering contract, or complete error-handling policy. The P1-01 diagnostics proposal is not normative. Parser recovery, coordinates, diagnostic codes and severity must not be frozen by copying archive summaries.
 
-### A3. Type and semantic decisions
+## 4. Gate B crosswalk
 
-| ID | Decision | Candidate baseline in existing proposal | Unresolved owner decision |
-|---|---|---|---|
-| A-10 | P1-01 source type inventory | Exactly one signed fixed-width 64-bit `Int64`; no aliases in the slice | Approve or reject source spelling, canonical identity, width, signedness and value category |
-| A-11 | Type compatibility | Exact canonical type identity; no conversions or promotions | Confirm equality and argument/result compatibility |
-| A-12 | Admitted expression semantics | Parameter reference and direct-call result only | Confirm expression categories and evaluation order |
-| A-13 | Function and parameter scope | One source file; ordinary function declarations; parameter references | Confirm namespaces, case/Unicode identifier policy, parameter scope and visibility |
-| A-14 | Calls, ordering and recursion | Whole-file declaration collection is a proposal | Confirm forward calls, recursion, mutual recursion, duplicate names and cycle policy |
-| A-15 | Return/control-flow guarantees | Straight-line body and explicit return only | Confirm fallthrough, divergence, panic/exception, cleanup and whether calls may fail to return |
-| A-16 | Unsupported construct behavior | Reject features outside the bounded subset | Confirm diagnostic/rejection behavior and whether declarations with unsupported modifiers are rejected |
+Gate B is owned by the Gate B Closure Decision Dependency Register. The following are the dependency layers that must be resolved; this is not a second decision register.
 
-Important: the proposed single-type slice excludes integer literals and arithmetic. It therefore does not settle overflow, division, shifts, literal inference, conversion, or constant-folding semantics for the full language.
+| Layer | Required outcome | Important guardrail |
+|---|---|---|
+| A — source contract | Gate A source grammar, types and call/return semantics | Gate B cannot decide source types or syntax |
+| B1 — IR identity/structure | Module/function/block containment, SSA identity, parameters, terminators | One-block profile still requires valid SSA ordering and one final terminator |
+| B2 — logical types/signatures | Type identity/equality and logical function signatures | Exact primitive set is Gate A-owned; do not choose Int64 by convenience |
+| B3 — calls/effects | Resolved direct callee, ordered arguments, result and conservative effects | Unknown call effects remain conservative |
+| B4 — CFG/control flow | One-block validity plus divergence/exception/cleanup boundary | One-block CFG does not prove normal return or absence of cleanup |
+| B5 — Place/ownership | Preserve required facts or prove non-applicability | Parameter SSA value is not a semantic Place; “scalar” is not proof of no Drop |
+| B6 — physical ABI | Versioned target profile and classification before physical call emission | Logical signature and physical signature remain separate |
+| B7 — Smart Passing | Explicit PPP-vs-ABI-only owner choice and validation if PPP is selected | ABI classification is always required; PPP is not yet established as mandatory |
+| B8 — verifier/conformance | Structural, type, semantic and target-aware validation with negative fixtures | No Gate B closure without verifier obligations and evidence |
 
-### A4. Source decoding and coordinates
+The Int64 cross-contract audit adds two unresolved points that must remain visible:
+- Source by-value parameter/result semantics and observable address/object identity require explicit approval.
+- PPP argument-only scope versus call-result/return participation remains open under SP-031. ABI result classification does not prove PPP covers result/return transfer.
 
-The implementation currently preserves source bytes and uses byte offsets, while line indexing recognizes LF. That is an implementation observation, not an accepted source policy.
+## 5. Authority path for historical gaps
 
-The owner-approved source contract must settle:
-- accepted encoding and malformed-input handling;
-- UTF-8 BOM treatment;
-- LF, CRLF and standalone CR behavior;
-- whether canonical spans remain byte-based;
-- how displayed columns are calculated for UTF-8 and tabs;
-- whether offsets are zero-based and spans half-open.
+For source grammar/type/semantic authorities and diagnostics, preserve the two-path rule:
 
-No public coordinate semantics should be frozen from current implementation behavior alone.
+- **Path A — recover originals:** preserve exact source, provenance, version and checksum; verify clauses before using them.
+- **Path B — approve new bounded authority:** create a new versioned P1-01 contract, label each adopted rule as a new owner decision, and explicitly state that it does not reconstruct or replace the Unverified historical source.
 
-### A5. Diagnostics
+Do not mix archive summaries, Draft proposals and recovered text without provenance labels. In particular, CYR-DOC-0001/0002/0003/0025/0026/0072 and CYR-DOC-0008 retain their recorded verification status until evidence changes it.
 
-CYR-DOC-0008 remains Unverified and its complete original text has not been recovered in the currently accessible repository/Library material.
+## 6. Implementation authorization
 
-If Path A is selected, recover and verify the original. If Path B is selected, create a new bounded diagnostic contract defining at least diagnostic identity/code ownership, severity, source span, phase, deterministic ordering, recovery/cascade policy and stable test expectations. Do not invent historical diagnostic codes.
+Until Gate A and the applicable Gate B contracts close:
+- no conforming Lexer/Parser or typed frontend implementation;
+- no Cyrastra source-to-IR lowering;
+- no source-to-COFF conformance claim;
+- no selection of Int64 source identity or Smart Passing path by implementation convenience.
 
-## 4. Gate B — minimum decisions after Gate A
+Independent infrastructure and clearly labelled disposable prototypes may proceed, but cannot be merged or reported as language-conforming implementation.
 
-Gate B must not freeze source-to-IR mappings before the source subset and source types are accepted.
+After Gate A closes, implement lexer/parser and semantic checks against the approved grammar and source contract. After Gate B closes, implement logical IR, verifier, ABI classification and the approved physical passing path. Keep process entry, runtime startup and executable linking in their later milestones.
 
-| ID | Decision area | Minimum P1-01 resolution | Current status |
-|---|---|---|---|
-| B-01 | IR type identity | One signed 64-bit primitive type entity, only if GA-05 is accepted | Proposed |
-| B-02 | Function/signature model | Ordered parameter Type IDs and one result Type ID, distinct from physical ABI form | Proposed |
-| B-03 | Function body/control flow | Minimal block/terminator model sufficient for straight-line functions and returns | Proposed |
-| B-04 | Parameter references | Stable value identity and valid definition/use relation | Proposed |
-| B-05 | Direct calls | Callee identity, ordered arguments, result typing and call effects | Proposed |
-| B-06 | Return operation | Result compatibility and function-exit semantics | Proposed |
-| B-07 | Effects/divergence | Define whether the bounded call can diverge, panic, unwind or require cleanup | Open |
-| B-08 | Ownership/Place applicability | Prove admitted values/operations cannot require Place, borrow, move or Drop; otherwise specify required analysis | Open |
-| B-09 | ABI profile | Versioned Windows x64 bounded profile and logical-to-physical classification | Proposed |
-| B-10 | Smart Passing boundary | Choose validated identity PPP or a mechanically justified ABI-only path for trivial scalar calls | Open |
-| B-11 | Verifier obligations | Structural, type, signature, call, return and target-profile validation; reject malformed IR | Proposed |
-| B-12 | LLVM mapping | Approved IR type/op mapping and semantic-preservation evidence | Blocked on B-01…B-11 |
-
-The Microsoft x64 platform ABI family is accepted, but this does not approve a project ABI profile, a concrete LLVM calling-convention setting, symbol mangling, linker selection or Smart Passing behavior.
-
-## 5. Recommended bounded implementation profile — review only
-
-The following is the narrowest coherent candidate already reflected across the proposals. It is not accepted until the owner explicitly approves it.
-
-1. One source file.
-2. Ordinary, non-generic top-level functions only.
-3. Explicitly typed parameters and one explicit result type.
-4. One source scalar candidate: signed `Int64`, no aliases.
-5. Function bodies contain only the admitted return form.
-6. Return operand is an existing parameter reference or a direct call result.
-7. Calls target declared ordinary functions and pass arguments positionally.
-8. No local bindings, literals, arithmetic, implicit conversions, branching, loops, indirect calls, exceptions, async, ownership-bearing values, FFI or process entry.
-9. P1-01 emits COFF object files; linking an executable is later work.
-10. Unsupported syntax/features are rejected deterministically.
-
-This profile is intentionally restrictive. Its value is that each accepted source construct can be specified, checked, lowered and verified without importing unresolved semantics from the full language.
-
-## 6. Closure evidence checklist
-
-Gate A can close only when:
-- [ ] Owner selects Path A or Path B.
-- [ ] Seven grammar productions have exact, reviewable definitions.
-- [ ] Identifier/token and source-coordinate policies are defined.
-- [ ] Type inventory and compatibility rules are approved.
-- [ ] Function declaration, visibility, ordering, recursion and duplicate rules are approved.
-- [ ] Call, return, evaluation, divergence and control-flow behavior are approved.
-- [ ] Diagnostics authority is recovered or replaced by an approved new version.
-- [ ] Positive and negative fixtures are derived from the approved rules.
-
-Gate B can close only when:
-- [ ] Minimal IR type/signature/function/block/value/call/return model is approved.
-- [ ] Effects, divergence and cleanup obligations are resolved.
-- [ ] Place/ownership/Drop applicability is proven or required analysis is specified.
-- [ ] ABI and Smart Passing boundary are approved.
-- [ ] Verifier obligations and negative IR fixtures are approved.
-- [ ] Frontend-to-IR preservation/provenance requirements are approved.
-
-## 7. Implementation authorization boundary
-
-Until both gates close, only independent infrastructure and clearly labelled disposable prototypes may proceed. A prototype parser must not be merged as the conforming frontend, and provisional grammar fixtures must not be used as evidence of Cyrastra language conformance.
-
-After Gate A closes, lexer/parser work may begin against the exact approved grammar and coordinate policy. After Gate B closes, validated frontend-to-IR lowering and verifier implementation may begin against the approved IR profile.
-
-## 8. Status
+## 7. Current status
 
 - Gate A: **Open**.
 - Gate B: **Open**.
-- Lexer/parser: **not implemented**.
-- Typed source frontend: **not implemented**.
-- Cyrastra IR builder/verifier: **not implemented**.
-- Source-to-COFF pipeline: **not implemented**.
-- Compiler milestone progress: remains **1/10 (10%)**; bootstrap infrastructure only.
+- GA-05 source scalar inventory: **unselected / blocking**.
+- GA-07 declaration-order policy: **Open**.
+- GA-16 diagnostics authority: **Open**.
+- PPP-vs-ABI-only and PPP result/return scope: **Open**.
+- Lexer/parser, typed frontend, Cyrastra IR builder/verifier and source-to-COFF pipeline: **not implemented**.
+- Compiler milestone progress: **1/10 (10%)**, bootstrap infrastructure only.
 
-This packet consolidates decisions. It does not make them.
+This packet is a navigation and consistency aid. It does not replace the canonical registers or make owner decisions.
