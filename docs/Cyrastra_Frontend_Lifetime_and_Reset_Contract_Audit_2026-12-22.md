@@ -32,7 +32,12 @@ Existing tests verify that reset invalidates old IDs and that traversal blocks m
 
 Current `FrontendInvocation` exposes its AST only as const, so callers cannot reset its context through the invocation API. There is no session-level reset that would invalidate AST pointers while the session remains alive.
 
-### 4. Child spans and diagnostic views
+### 4. Name-table views, child spans and diagnostic views
+
+- `NameTable` stores interned spellings in a `std::deque<std::string>`. Appending more names preserves references to existing elements, so existing spelling views remain stable while the table lives. The unit test `ExistingSpellingViewsRemainStableWhenInterningMoreNames` covers this contract.
+- The table identity allocator now uses a saturating compare/exchange loop. Once the 32-bit identity space is exhausted, it continues rejecting new tables instead of allowing the 64-bit counter to wrap and potentially reuse an old identity.
+
+
 
 - `AstContext::children()` returns a non-owning `std::span` over a node's child vector. The span is invalidated when that vector is modified (e.g. by a later `append_child` to the same parent), or when the context is reset/destroyed. Callers must not retain it across such operations.
 - `DiagnosticEngine::diagnostics()` returns a const reference to its vector. References/iterators into it may be invalidated by later reports that reallocate the vector and are invalidated by `clear()` or engine destruction.
