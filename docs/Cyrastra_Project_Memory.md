@@ -270,3 +270,8 @@ Reviewed archive §36.2, Module System summary §44, and CYR-DOC-0084 §8. The g
 ### P1-01 frontend diagnostics update — 2026-12-22
 
 Created `docs/Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md` as Draft / Proposed. It proposes diagnostic fields/categories, source-span conventions, pass gating, cascade control, deterministic ordering, parser recovery constraints and conformance tests. CYR-DOC-0084 leaves coordinate units open and delegates severity/code taxonomy/localization/rendering to CYR-DOC-0008. The standalone CYR-DOC-0008 source was not found in `docs/specifications`; reconcile the full authority before adopting this proposal. GA-16 remains unclosed; no parser implementation or diagnostic code taxonomy has been approved.
+
+
+### CYR-DOC-0008 source recovery — 2026-12-22
+
+The full standalone Diagnostics & Error Handling Specification v0.2 was not recovered from the inspected develop tree or available Library search. The master archive lists the title and legacy numeric ID 68421 but contains only registry metadata and scattered cross-cutting notes; it explicitly warns that summaries do not replace missing original WritingBlock texts. The archive's §27.4 and CSI-GAP-005 / CSI-006 do not establish the full diagnostic contract. Do not invent diagnostic codes, severity taxonomy, localization/rendering or error policy. Recover the original source or create a new versioned authority with explicit owner approval. CYR-DOC-0008 remains Needs Source Verification; GA-16 remains Open.
