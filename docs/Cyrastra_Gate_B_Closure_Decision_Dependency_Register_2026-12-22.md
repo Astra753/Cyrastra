@@ -162,3 +162,10 @@ The proposal also compares three Smart Passing integration modes: PPP for every 
 Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. It applies only if GA-05 and the conditional IR/ABI profiles are approved. It proposes a minimal `DirectValueIdentity` plan for the bounded direct-call argument boundary, with no Smart Passing-created address, temporary, copy, move, borrow, split, coercion or storage reuse. Physical register/stack placement remains exclusively with the ABI classifier.
 
 The proposal makes plain by-value/no-Drop/no-reference semantics explicit preconditions, requires authoritative evidence and exact snapshot identity, separates package proposal from compiler-owned validation, and fails closed on missing/unknown/stale evidence. It does not authorize an ABI-only fallback. Result/return scope remains open under SP-031. SP-001/008/009/010/011/013/014/015/020/031 and ABI-025 are not closed.
+
+
+## 11. Cross-contract audit findings — 2026-12-22
+
+The integrated review is recorded in `Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md`. It found no direct contradiction among the candidate source type, logical IR type, Windows x64 ABI and Smart Passing proposals, but identified seven unresolved closure areas: explicit source by-value/address-identity semantics; source-to-LLVM signed-value preservation; compiler-owned Place/ownership/Drop non-applicability evidence; call-result/return ownership under SP-031; PPP mandatory versus ABI-only path; call effects/divergence/exception/cleanup for the one-block profile; and deterministic ABI profile versus toolchain/layout/cache identity.
+
+The audit proposes a dependency-ordered minimum owner decision set and implementation order. It does not close any Gate A/Gate B/TYPE/ABI/SP decision. All proposals remain Draft / Proposed.
