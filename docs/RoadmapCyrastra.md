@@ -870,3 +870,7 @@ Stage 0 CI #60 failed during compilation; it did not verify the preorder travers
 ### AST traversal mutation boundary
 
 Preorder traversal now establishes an RAII active-traversal guard. Public context mutation is rejected while a callback is active: child insertion returns false; node creation and reset throw `std::logic_error`. Header access through context creation/lookup is const, so ordinary clients cannot mutate node identity/provenance fields. Nested read-only traversals are supported; callback exceptions unwind the guard. This is a reentrancy boundary, not thread synchronization: `AstContext` is explicitly single-thread-confined and concurrent access requires external synchronization. A dedicated regression test covers mutation attempts inside callbacks. CI must run against the exact final commit before this change is considered verified.
+
+### AST allocation safety and deep-graph validation
+
+Node registration now prepares registry and child-slot capacity before allocating the Arena header. If either allocation phase throws, registry vectors roll back and the node is not published; the ID counter advances only after successful registration. A 4,096-node linear graph test covers iterative traversal and whole-context verification. A duplicate visitor-exception test was removed while retaining guard cleanup coverage. These changes are not verified by the earlier successful CI #65 and require a new Stage 0 run.
