@@ -1026,3 +1026,10 @@ Added [Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_
 **Finding:** the authority map is present, but concrete producer contracts remain incomplete. Each fact still needs producer identity/version, subject/scope, snapshot/revision, prerequisites, query/representation interface, invalidation and explicit error/unknown states. CYR-DOC-0085 §9 states these requirements but does not prove producer implementations exist.
 
 **Next checkpoint:** close the P0 producer families by source authority and decision ID, starting with AUTH-01 and GA-05, then binding/type/call/CFG/effect and Place/ownership facts. Only after these are owner-approved should concrete C++ pass descriptors, fact types and VLU APIs be designed. No implementation is authorized; progress remains 1/10 (10%).
+
+
+### P1-01 semantic fact minimum set and exclusion proofs — 2026-12-22
+
+Added [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md). The audit confirms that snapshot, binding, source types, callee identity, call graph, CFG/effects, provenance, source-to-IR mapping and lowering preservation remain mandatory. Place/ownership/borrow/Drop may be omitted only with an owner-approved, typed, profile-scoped proof; syntax exclusions alone are insufficient. One return statement does not prove that a callee returns normally.
+
+**Next checkpoint:** close the source type/value/address-identity rule (GA-05), then define exact producer/proof contracts for call effects, CFG and Place/ownership. Do not design a PlaceNonApplicability shortcut, VLU API or pass implementation until those owner decisions and proof scopes are explicit. Progress remains 1/10 (10%).
