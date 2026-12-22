@@ -1967,3 +1967,8 @@ The original CYR-DOC-0025 and original v0.1 editions of the newer IR/ABI receive
 ## P1-01 Frontend-to-IR implementation boundary — 2026-12-22
 
 - `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md` — conditional implementation handoff from Typed AST through a snapshot-bound Validated Lowering Unit to bounded logical Cyrastra IR. Includes phase contract, required evidence, source-to-IR type mapping boundary, candidate lowering, rejection/verification and conformance obligations. Draft / Proposed; does not approve syntax/types or claim implementation.
+
+
+## P1-01 Pre-Gate engineering scaffolding readiness audit — 2026-12-22
+
+- `Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md` — repository-state evidence, safe/provisional/blocked work classification, E0–E4 milestones and E1 Definition of Done. Draft / Proposed; does not approve host language/build system or close Gate A/B.
