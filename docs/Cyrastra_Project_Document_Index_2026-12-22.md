@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `dbf5a09ff8cf14875352d305ad47d8df4d4d8171`  
-**Scope:** all 109 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `d95e7849c7798665cd331756a704d49f1b591791`  
+**Scope:** all 110 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -140,10 +140,11 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md`](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) — cross-spec authority map for evidence lifecycle and invalidation.
 
 - [`Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md`](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) — VLU boundary closure review and owner-decision list.
+- [`Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md`](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) — semantic fact authority/producer matrix for the P1-01 VLU.
 
 ## Inventory totals
 
-- Markdown files under `docs/`: **109**.
+- Markdown files under `docs/`: **110**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
