@@ -374,3 +374,11 @@ These components are implementation scaffolding, not approved language semantics
 ## 17. AST context registry update — 2026-12-22
 
 After CI #46 passed (27/27 tests), `AstContext` was extended with a context-local registry indexed by `AstNodeId`, checked mutable/const lookup, ownership queries, registered-node count and registry reset. New tests verify successful lookup, rejection of unknown/invalid IDs, cross-context isolation, count and reset behavior. This remains AST identity/provenance infrastructure only: no node-kind taxonomy, child-edge model, expression/declaration hierarchy, visitor API, parser, or concrete grammar-dependent AST shape has been introduced. The new tests await CI verification.
+
+## 18. AST context-qualified identity and child-edge substrate — 2026-12-22
+
+CI #48 passed for the preceding AST registry implementation. A subsequent review identified that the earlier local-only `AstNodeId` could collide across two live contexts (both could issue local ID 1), so its previous cross-context isolation claim was too broad. The ID has now been corrected to a pair of process-unique context identity and context-local 32-bit sequence. Context identity allocation uses an atomic counter; exhaustion is checked. Lookup/ownership now checks both components.
+
+`AstContext` also now stores ordered child-ID edges and exposes checked append plus read-only span access. Edges require both endpoints to belong to the same context. The substrate intentionally does not yet enforce a single parent, acyclicity, uniqueness, node-kind-specific arity, or semantic edge labels; those are AST structural policy decisions that must be settled before a concrete tree contract. Reset clears node and edge registries but keeps the context identity, so IDs from an earlier reset epoch do not become valid again.
+
+New tests cover context-collision prevention, stale IDs after reset, ordered child edges, foreign/unknown edge rejection and edge reset. These changes are implemented but await CI verification.
