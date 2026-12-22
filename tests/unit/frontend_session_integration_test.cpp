@@ -20,10 +20,10 @@ TEST(FrontendSessionIntegrationTest, SharesSessionSourcesAndDiagnosticsAcrossInv
     EXPECT_EQ(session.sources().get(node_a->span.source_id)->slice(node_a->span), "alpha");
     EXPECT_EQ(session.sources().get(node_b->span.source_id)->slice(node_b->span), "beta");
 
-    session.diagnostics().report(
-        cyrastra::diagnostics::Severity::error, "E1001", "first source error", node_a->span);
-    session.diagnostics().report(
-        cyrastra::diagnostics::Severity::warning, "W1001", "second source warning", node_b->span);
+    ASSERT_TRUE(session.report_diagnostic(
+        cyrastra::diagnostics::Severity::error, "E1001", "first source error", node_a->span));
+    ASSERT_TRUE(session.report_diagnostic(
+        cyrastra::diagnostics::Severity::warning, "W1001", "second source warning", node_b->span));
 
     const auto& diagnostics = session.diagnostics().diagnostics();
     ASSERT_EQ(diagnostics.size(), 2U);
@@ -52,7 +52,7 @@ TEST(FrontendSessionIntegrationTest, KeepsSessionStateIsolated) {
         (void)second_invocation.create_node_header({first_source, 0, 4}),
         std::invalid_argument);
 
-    first.diagnostics().report(cyrastra::diagnostics::Severity::error, "E1", "first");
+    first.report_diagnostic(cyrastra::diagnostics::Severity::error, "E1", "first");
     EXPECT_TRUE(first.diagnostics().has_errors());
     EXPECT_FALSE(second.diagnostics().has_errors());
 }
@@ -64,12 +64,26 @@ TEST(FrontendSessionIntegrationTest, ClearingDiagnosticsDoesNotInvalidateSources
     const auto* node = invocation.create_node_header({source, 0, 4});
     ASSERT_NE(node, nullptr);
 
-    session.diagnostics().report(
-        cyrastra::diagnostics::Severity::error, "E1", "temporary", node->span);
-    session.diagnostics().clear();
+    ASSERT_TRUE(session.report_diagnostic(
+        cyrastra::diagnostics::Severity::error, "E1", "temporary", node->span));
+    session.clear_diagnostics();
 
     EXPECT_FALSE(session.diagnostics().has_errors());
     EXPECT_EQ(session.diagnostics().diagnostics().size(), 0U);
     EXPECT_TRUE(invocation.ast().owns(node->id));
     EXPECT_EQ(session.sources().get(source)->slice(node->span), "node");
+}
+
+TEST(FrontendSessionIntegrationTest, RejectsForeignAndOutOfRangeDiagnosticSpans) {
+    cyrastra::compiler::CompilationSession first;
+    cyrastra::compiler::CompilationSession second;
+    const auto foreign = first.sources().add_source("foreign.cy", "abc");
+    const auto local = second.sources().add_source("local.cy", "abc");
+
+    EXPECT_FALSE(second.report_diagnostic(
+        cyrastra::diagnostics::Severity::error, "E-FOREIGN", "foreign", {foreign, 0, 1}));
+    EXPECT_FALSE(second.report_diagnostic(
+        cyrastra::diagnostics::Severity::error, "E-RANGE", "range", {local, 0, 4}));
+    EXPECT_TRUE(second.diagnostics().diagnostics().empty());
+    EXPECT_FALSE(second.diagnostics().has_errors());
 }
