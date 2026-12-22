@@ -50,6 +50,7 @@ struct AstVerificationResult final {
 
 // Owns AST-lifetime storage, context-qualified IDs and ordered child edges.
 // This is a generic acyclic graph substrate, not a language-specific AST schema.
+// A context is single-thread-confined; concurrent access requires external synchronization.
 class AstContext final {
 public:
     explicit AstContext(std::size_t initial_arena_size = 4096)
@@ -61,7 +62,8 @@ public:
     AstContext(AstContext&&) = delete;
     AstContext& operator=(AstContext&&) = delete;
 
-    [[nodiscard]] AstNodeHeader* create_header(source::SourceSpan span) {
+    [[nodiscard]] const AstNodeHeader* create_header(source::SourceSpan span) {
+        ensure_not_traversing();
         if (!span.is_well_formed()) {
             throw std::invalid_argument("AST node source span is not well-formed");
         }
@@ -93,7 +95,7 @@ public:
         return header;
     }
 
-    [[nodiscard]] AstNodeHeader* get(AstNodeId id) noexcept {
+    [[nodiscard]] const AstNodeHeader* get(AstNodeId id) noexcept {
         return owns(id) ? headers_[id.local_value()] : nullptr;
     }
 
@@ -113,7 +115,7 @@ public:
     }
 
     [[nodiscard]] bool append_child(AstNodeId parent, AstNodeId child) {
-        if (!owns(parent) || !owns(child)) {
+        if (active_traversals_ != 0 || !owns(parent) || !owns(child)) {
             return false;
         }
         children_[parent.local_value()].push_back(child);
@@ -131,6 +133,7 @@ public:
     // Iterative depth-first preorder. Child order is stable and shared nodes are visited once.
     template <typename Visitor>
     [[nodiscard]] AstTraversalResult walk_preorder(AstNodeId root, Visitor&& visitor) const {
+        TraversalGuard guard(*this);
         if (!owns(root)) {
             return {AstTraversalError::InvalidRoot, root, 0};
         }
@@ -254,6 +257,7 @@ public:
 
     // Reset starts a fresh identity epoch. Old IDs cannot resolve to new nodes.
     void reset() {
+        ensure_not_traversing();
         const auto new_context_identity = allocate_ast_context_identity();
         std::vector<AstNodeHeader*> new_headers(1, nullptr);
         std::vector<std::vector<AstNodeId>> new_children(1);
@@ -266,11 +270,33 @@ public:
     }
 
 private:
+    class TraversalGuard final {
+    public:
+        explicit TraversalGuard(const AstContext& context) : context_(context) {
+            if (context_.active_traversals_ == std::numeric_limits<std::size_t>::max()) {
+                throw std::overflow_error("AST traversal nesting limit exceeded");
+            }
+            ++context_.active_traversals_;
+        }
+        ~TraversalGuard() { --context_.active_traversals_; }
+        TraversalGuard(const TraversalGuard&) = delete;
+        TraversalGuard& operator=(const TraversalGuard&) = delete;
+    private:
+        const AstContext& context_;
+    };
+
+    void ensure_not_traversing() const {
+        if (active_traversals_ != 0) {
+            throw std::logic_error("AST context cannot be mutated during traversal");
+        }
+    }
+
     support::Arena arena_;
     std::uint64_t context_identity_;
     std::vector<AstNodeHeader*> headers_{1, nullptr};
     std::vector<std::vector<AstNodeId>> children_{1};
     AstNodeId::value_type next_id_{1};
+    mutable std::size_t active_traversals_{0};
 };
 
 } // namespace cyrastra::ast
