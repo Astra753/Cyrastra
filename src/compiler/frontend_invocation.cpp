@@ -7,12 +7,12 @@ namespace cyrastra::compiler {
 FrontendInvocation::FrontendInvocation(const source::SourceManager& sources) noexcept
     : sources_(sources) {}
 
-ast::AstContext& FrontendInvocation::ast() noexcept {
+const ast::AstContext& FrontendInvocation::ast() const noexcept {
     return ast_;
 }
 
-const ast::AstContext& FrontendInvocation::ast() const noexcept {
-    return ast_;
+bool FrontendInvocation::append_child(ast::AstNodeId parent, ast::AstNodeId child) {
+    return ast_.append_child(parent, child);
 }
 
 names::NameTable& FrontendInvocation::names() noexcept {
