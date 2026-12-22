@@ -604,3 +604,8 @@ Gate B minimal change-set audit §20 contains an owner-review redline for Source
 ## Correction to direct-call LOWER decision mapping — 2026-12-23
 
 CYR-DOC-0088 §14 primary-text review corrected the direct-call redline: LOWER-001 is only lowering-unit granularity, not declaration binding. SourceSymbolId → IR FunctionId binding/provenance is proposed under 0088 §§5, 6.2, 7.2, 9–11 and LOWER-014/015/016, with LOWER-009 for call/return handoff as applicable. LOWER-002 remains source-to-IR Type mapping. See audit §20.9. No decision was closed.
+
+
+## Direct-call snapshot/pass authority cross-check — 2026-12-23
+
+Gate B audit §20.10 cross-checks CYR-DOC-0085/0086: 0086 owns canonical session/snapshot identity and artifact publication; 0085 owns frontend pass/fact lifecycle/invalidation coordination; name/scope resolution produces Symbol facts; 0084 represents Symbol references; 0088 consumes validated references/snapshot and creates IR binding/provenance; 0089 owns IR Function/call structure. Do not invent a parallel Snapshot ID or per-function transaction API. SESSION/FRONT decisions remain Open.
