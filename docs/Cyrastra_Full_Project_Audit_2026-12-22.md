@@ -365,9 +365,7 @@ A comparison from that code commit to the audited `develop` head showed only doc
 
 ### 8.2 Documentation CI
 
-[Documentation checks #352](https://github.com/Astra753/Cyrastra/actions/runs/51065465679) passed on commit `fc295d152fe9e3eb25d53e714963b9dddefdade3`, after the full audit, index, Registry/README links and Project Memory/History updates. It validates local Markdown links. It does not validate external URLs, specification semantics, code, source provenance or compiler behavior.
-
-A new docs run is required after the current audit/index corrections.
+[Documentation checks #363](https://github.com/Astra753/Cyrastra/actions/runs/51066232392) passed on the audit commit `eb39430962dbbc1ce30162ad5d253eb00f8b950f`, after the complete document index, Registry/README links, Project Memory/History updates and authority map were present. It validates local Markdown links. It does not validate external URLs, specification semantics, code, source provenance or compiler behavior.
 
 ### 8.3 Windows COFF workflow gap
 
