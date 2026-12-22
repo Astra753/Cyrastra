@@ -416,7 +416,7 @@ The Registry's existing local Markdown links resolved at the audit snapshot. Doc
 
 ## 12. Current project status
 
-<text>Compiler milestone progress: **1/10 = 10%** — Stage 0 bootstrap infrastructure only.</text>
+Compiler milestone progress: **1/10 = 10%** — Stage 0 bootstrap infrastructure only.
 
 - Stage 0 host stack: **Accepted**.
 - Stage 0 bootstrap code and tests: **Implemented and CI-verified**.
