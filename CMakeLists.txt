@@ -24,6 +24,7 @@ add_library(cyrastra_support STATIC
     src/source/source_file.cpp
     src/source/source_manager.cpp
     src/diagnostics/diagnostic_engine.cpp
+    src/compiler/compilation_session.cpp
 )
 target_include_directories(cyrastra_support PUBLIC
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
@@ -64,6 +65,7 @@ if(CYRASTRA_BUILD_TESTS)
         tests/unit/version_test.cpp
         tests/unit/source_manager_test.cpp
         tests/unit/diagnostic_engine_test.cpp
+        tests/unit/compilation_session_test.cpp
     )
     target_link_libraries(cyrastra_unit_tests PRIVATE cyrastra_support GTest::gtest_main)
     target_compile_features(cyrastra_unit_tests PRIVATE cxx_std_20)
