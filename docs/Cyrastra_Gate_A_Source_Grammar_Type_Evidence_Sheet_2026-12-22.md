@@ -93,3 +93,8 @@ Do not attempt to reconstruct missing EBNF from the short archive overview. Do n
 ## 8. Changelog
 
 - **2026-12-22:** Initial Gate A evidence inventory from archive overview §§3–4, proposed grammar §27, proposed type resolution §30, integration audit §36, registry/source matrix and CYR-DOC-0084 v0.2. No source rule was promoted to Accepted.
+
+
+## 9. Bounded source contract alternative — 2026-12-22
+
+Added `Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. It provides a syntax-neutral semantic contract for the proposed P1-01 subset and records the archive-derived candidate vocabulary without freezing concrete grammar. It does not close any of the seven missing productions: concrete function, parameter, result, body, return, call and visibility syntax remains open pending historical source recovery or explicit owner approval of new syntax. GA-05 remains blocked; no source scalar type or ABI mapping is selected. The new proposal is Draft / Proposed and must not be used as a parser implementation grammar.
