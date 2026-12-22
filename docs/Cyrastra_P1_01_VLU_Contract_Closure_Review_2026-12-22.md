@@ -279,3 +279,10 @@ The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semanti
 The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) derives a candidate B0–B7 chain and clarifies that a function VLU requires a validated module context for declaration inventory, call graph and transitive effect premises. It also identifies potential cycles in type/trait resolution, CFG/ownership, call/effect summaries and incremental invalidation.
 
 No total pass order is selected. Cycles require explicit iteration, convergence and failure contracts under CYR-DOC-0085; all stage barriers remain proposed and unimplemented.
+
+
+## 14. Semantic producer closure package — 2026-12-22
+
+The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) provides the required decision sequence and producer contract template before VLU APIs are designed. It makes GA-05, call/effect/termination and Place/ownership applicability hard semantic prerequisites, and requires complete typed evidence, dependency freshness and per-fact lowering dispositions.
+
+The package does not select VLU-OD-01…11 or authorize implementation. VLU remains Proposed / unimplemented; GA-05 remains blocking.
