@@ -7,7 +7,7 @@ TEST(CompilationSessionTest, OwnsIndependentSourceAndDiagnosticState) {
     cyrastra::compiler::CompilationSession second;
 
     const auto source_id = first.sources().add_source("first.cy", "fn");
-    first.diagnostics().report(cyrastra::diagnostics::Severity::error, "E0001", "test");
+    first.report_diagnostic(cyrastra::diagnostics::Severity::error, "E0001", "test");
 
     EXPECT_EQ(first.sources().size(), 1U);
     EXPECT_EQ(second.sources().size(), 0U);
