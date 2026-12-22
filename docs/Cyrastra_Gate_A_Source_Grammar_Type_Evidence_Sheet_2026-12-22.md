@@ -182,3 +182,10 @@ This classification does not promote any archive example to normative status. Th
 The [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md) consolidates a candidate EBNF for function declarations, parameters, result annotations and braced return bodies, while keeping direct-call syntax and statement termination explicitly open. It also provides the lexical-contract inventory covering encoding, BOM, newlines, byte coordinates, identifiers, keywords, trivia, punctuation, tokenization and invalid input.
 
 The draft does not upgrade evidence strength: the five archive-backed production areas remain partial; direct-call and visibility/declaration ordering remain unresolved; none of the seven is approved as a complete production. GA-05 remains unselected/blocking. The document is an approval aid, not normative grammar or parser authorization.
+
+
+## 18. GA-05 source type identity and value semantics closure — 2026-12-22
+
+The [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) consolidates archive evidence and identifies independent owner choices for source Type identity, representation, aliases, parameter/result transfer, address observability and ownership/Drop. It confirms that platform ABI evidence cannot approve a source type and that LLVM `i64` cannot define source semantics.
+
+The candidate signed Int64 profile remains unapproved. CYR-DOC-0025 remains Unverified; GA-05 remains Open / blocking.
