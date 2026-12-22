@@ -299,3 +299,8 @@ Reviewed current repository editions CYR-DOC-0094/0095/0074 v0.2. They separate 
 ### GA-05 bounded Int64 source contract proposal — 2026-12-22
 
 Created `docs/Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`. It is a decision-ready owner proposal, not an approval: one canonical signed fixed-width `Int64` for P1-01; no aliases; explicit parameter/result use only; exact type identity; forwarding-only expressions; no literals/operators/conversions/locals/pointers/aggregates. The plain-scalar/no-Drop/no-reference category is an explicit owner decision and must not be inferred. The proposal separates source identity, Cyrastra IR Type ID, LLVM `i64`, and Windows ABI classification, and maps the Gate B dependencies. GA-05, Gate A and Gate B remain Open.
+
+
+### Conditional Gate B Int64 IR type profile — 2026-12-22
+
+Created `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md`. It is conditional on Gate A approval and proposes one logical signed 64-bit IR primitive, exact bounded-profile equality, explicit source-to-IR mapping, function signature/call/return verifier obligations and tests. Source identity, IR Type ID, LLVM `i64`, and ABI classification remain distinct. It does not settle Type ID schema, opcodes, layout, LLVM attributes or ABI lowering. Gate B remains Open.
