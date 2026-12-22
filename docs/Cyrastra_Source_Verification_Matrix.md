@@ -205,3 +205,8 @@ A new standalone Draft / Proposed edition was created at `docs/specifications/CY
 - 3 — Partial — archive text available (0102–0104).
 
 Итого: 106. Эти категории описывают provenance/source completeness, а не design approval, implementation или тестовую готовность. Для 0105–0106 статус Lost относится к оригиналам v0.1, а не к существованию новых Draft / Proposed редакций v0.2.
+
+
+## AUTH-01 evidence refinement — archive-wide heading sweep — 2026-12-22
+
+A full heading inventory and §14 registry sweep found no dedicated complete archive section for CYR-DOC-0003 or CYR-DOC-0026. For 0003, §§32/34 are adjacent ownership proposals and §39 lists frontend/IR records 84–88 from summaries only, explicitly without full source text. For 0026, §§36/38/41 are later integration/runtime lifecycle evidence, not a complete source-level contract. This is an archive-snapshot finding only. Both Matrix records remain **Unverified**; no status promotion or normative inference is made.
