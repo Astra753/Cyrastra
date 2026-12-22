@@ -1,0 +1,143 @@
+# Cyrastra — compiler implementation progress
+
+**Snapshot:** 2026-12-22  
+**Branch:** `develop`  
+**North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
+
+## Progress line
+
+The line tracks the ten implementation milestones below. A milestone turns green only when its exit criteria are implemented and verified. The milestones are not equal estimates of engineering effort; the percentage is a milestone count, not a time estimate.
+
+**Overall compiler milestone progress: 10%**
+
+`🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜` **1 / 10 milestones verified**
+
+| # | Milestone | Status | Evidence / exit criteria |
+|---:|---|---|---|
+| 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #116 passed for commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`. This is infrastructure, not Cyrastra source compilation. |
+| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Gate A and Gate B remain open. Exact grammar, scalar type rules, function/call/return semantics, evaluation order, source encoding/coordinates, target data layout, linker/SDK and ABI lowering evidence must be resolved. |
+| 3 | Lexer and parser | **Not started** | Lexer/parser implementation, source spans, deterministic diagnostics, positive/negative grammar fixtures, recovery tests. |
+| 4 | Name resolution and typed frontend | **Not started** | Function and parameter scopes, declaration/reference resolution, type checking, call/argument/return validation, semantic diagnostics. |
+| 5 | Cyrastra IR and verifier | **Not started** | Accepted IR core contract, deterministic lowering, structural/type/effect verification, invalid-IR rejection, verifier tests. |
+| 6 | LLVM backend and COFF object emission | **Not started** | Lower accepted IR to LLVM, emit Windows x86-64 COFF objects, inspect symbols/relocations/data layout, test ABI conformance. |
+| 7 | Minimal runtime, entry point and executable linking | **Not started** | Accepted entry/runtime contract, startup/shutdown and failure path, linker integration, produce and run a real executable. |
+| 8 | User-facing CLI, manifest and artifact layout | **Not started** | `cyrastra`, `cyrastra.toml`, lockfile policy, one primary executable in `build/`, internal files in `.cyrastra/`, useful diagnostics and exit codes. |
+| 9 | Incremental builds, cache correctness and reproducibility | **Not started** | Complete build fingerprints, dependency tracking, sound invalidation, clean/incremental equivalence, deterministic/reproducible build checks. |
+| 10 | Conformance, hardening and first stable compiler release | **Not started** | Broad positive/negative corpus, regression/property/fuzz/sanitizer coverage where applicable, Windows CI, release packaging, documented supported subset and known limitations. |
+
+## Current verified baseline
+
+### Completed
+- C++20 and CMake bootstrap build.
+- LLVM 23.1.7 integration/link smoke test in Stage 0 CI.
+- Source manager and source identity isolation.
+- Name interning, table identity isolation, exact-byte behavior and stable spelling storage.
+- AST context, identity epochs, ordered child edges, graph traversal and structural verification.
+- Session/frontend invocation ownership boundaries.
+- Session-level diagnostic provenance validation.
+- Unit and integration test coverage for the infrastructure above.
+- Stage 0 CI #116 passed: https://github.com/Astra753/Cyrastra/actions/runs/51057312894
+
+### Explicitly not completed
+- The compiler does not yet lex or parse Cyrastra source.
+- There is no source-to-typed-AST pipeline.
+- There is no implemented Cyrastra IR pipeline or verifier.
+- There is no LLVM lowering of Cyrastra programs or COFF object generation.
+- The driver smoke test verifies bootstrap executable behavior only; it is not proof of compiling Cyrastra source.
+- There is no Cyrastra runtime, linked Cyrastra executable, package/build CLI workflow, or self-hosting compiler.
+
+## Work remaining after the current progress line
+
+The following is the active ordered backlog. Work may proceed in parallel only where dependencies permit it. Do not start a downstream implementation that would encode an unresolved upstream language or ABI decision.
+
+### A. Close the first-slice contracts (Gate A / Gate B)
+
+1. Reconcile authoritative grammar evidence for ordinary function declarations, parameters, blocks, calls and return statements. Do not invent source syntax.
+2. Select the initial scalar type set and define literal typing, widths, signedness, conversions and overflow behavior.
+3. Define function signature, parameter passing, return, direct-call and symbol/linkage semantics.
+4. Define expression and argument evaluation order.
+5. Define scope/name-resolution rules and whether local bindings are in the first subset.
+6. Decide source encoding and malformed-input handling; define BOM and LF/CRLF/CR behavior, byte offsets and displayed columns, including tab policy.
+7. Complete the selected Windows x86-64 toolchain tuple: LLVM version policy, linker, Windows SDK, deployment baseline, data layout and CI image.
+8. Reconcile the selected subset with the typed AST, frontend-to-IR, IR core, verifier, target and ABI specifications.
+9. Record owner decisions with explicit Accepted status and decision IDs. Keep all unapproved proposals marked Proposed/Open.
+
+**Exit gate:** a small source program can be described exactly, including grammar, types, call/return behavior and target ABI, without relying on guessed semantics.
+
+### B. Implement the frontend
+
+10. Add source-coordinate utilities and tests after the source-coordinate policy is accepted.
+11. Implement lexer tokens, trivia policy, source spans, malformed-token diagnostics and lexer tests.
+12. Implement parser and AST construction for only the accepted subset.
+13. Add parser recovery and deterministic syntax diagnostics.
+14. Implement symbol scopes and declaration/reference resolution.
+15. Implement type checking for signatures, calls, parameters and returns.
+16. Add positive and negative source fixtures for every supported construct and boundary condition.
+
+**Exit gate:** accepted Cyrastra source is parsed and semantically validated; invalid source is rejected with stable, source-anchored diagnostics.
+
+### C. Implement IR and code generation
+
+17. Finalize the minimal IR value, type, block, instruction and terminator contracts.
+18. Implement frontend-to-IR lowering with source provenance.
+19. Implement an IR verifier and malformed-IR negative tests.
+20. Implement LLVM module/function/type lowering for the accepted subset.
+21. Implement target machine setup for `x86_64-pc-windows-msvc`.
+22. Emit COFF object files and inspect object format, symbols, relocations and target metadata.
+23. Add backend tests and Windows CI evidence.
+
+**Exit gate:** valid source becomes a verified target object; invalid source/IR cannot silently produce a successful artifact.
+
+### D. Produce a real executable
+
+24. Define the minimal runtime boundary and process entry contract.
+25. Implement entry-point lowering, startup, shutdown and failure/exit-status behavior.
+26. Select and pin the linker and Windows SDK integration.
+27. Link generated objects and required runtime pieces into a Windows x86-64 executable.
+28. Run end-to-end programs and verify observable results, exit codes and failure paths.
+
+**Exit gate:** a Cyrastra source program compiles, links and runs as a native executable on the declared target.
+
+### E. Make it usable as a compiler toolchain
+
+29. Implement `cyrastra build`, `check`, `run` and help/version behavior as contracts are ready.
+30. Parse and validate `cyrastra.toml`; define lockfile behavior.
+31. Implement the required output layout: one primary executable in `build/`, internal artifacts under `.cyrastra/`.
+32. Add multi-file/module support only after module and dependency semantics are accepted.
+33. Implement incremental dependency tracking and complete toolchain/source fingerprints.
+34. Prove clean-build and incremental-build equivalence; test cache invalidation and corruption handling.
+35. Define reproducible build and release provenance policy.
+
+### F. Conformance and stabilization
+
+36. Maintain a versioned positive/negative conformance corpus.
+37. Add regression tests for every fixed compiler defect.
+38. Add fuzz/property testing for lexer, parser, verifier and relevant input boundaries.
+39. Add sanitizer and static-analysis configurations where supported by the toolchain.
+40. Test diagnostics, malformed inputs, large inputs, deterministic output and failure cleanup.
+41. Publish the exact supported language subset, target requirements, limitations and release process.
+42. Do not label the compiler stable until all release criteria are met.
+
+### G. Later milestones — not blockers for the first native executable
+
+43. Expand the type system, generics, traits, coherence, ownership/borrow checking, Drop and advanced control flow.
+44. Add runtime allocation, richer standard library, FFI and C ABI.
+45. Add concurrency, tasks, scheduler, async I/O and cancellation after their contracts are accepted.
+46. Add package/workspace ecosystem and additional target platforms.
+47. Begin Stage 1 self-hosting only after the external compiler, language core, runtime and ABI are stable enough.
+48. Verify Stage 2 self-rebuild and bootstrap reproducibility.
+49. Much later: build a Cyrastra-first standalone IDE with downloadable language extensions.
+
+## Progress accounting rules
+
+- **Proposed** is not **Accepted**.
+- **Implemented** is not **Tested**.
+- A green milestone requires code, relevant tests and CI or equivalent recorded verification.
+- A passing Stage 0 CI proves only the bootstrap infrastructure and tests that it actually runs.
+- Documentation completion, source verification and compiler implementation progress are tracked separately.
+- If a milestone regresses, its indicator is moved back to incomplete and the reason is recorded.
+- `main` remains untouched; implementation and integration continue on `develop` (with `ai/arena` remaining experimental).
+
+## Immediate next action
+
+Finish the remaining architecture/contract review for the first bounded source subset and close Gate A/Gate B with explicit owner decisions. Then start the lexer only when the grammar and source-coordinate contract are precise enough to test. No speculative lexer/parser implementation is to be counted as progress.
