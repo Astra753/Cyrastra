@@ -510,3 +510,8 @@ Archive §§1–13 are broad synopsis evidence for CYR-DOC-0001, not an authenti
 ## 36. AUTH-01 prior-conversation recovery check — 2026-12-22
 
 A targeted prior-conversation search for the user-edited CYR-DOC-0002 edition referenced in archive §14 found no filename, location, version, excerpt or provenance record. Earlier P0-01B work distinguished the surviving consolidated grammar content from an authenticated standalone original. General historical DOCX unavailability is not a specific owner declaration of loss for CYR-DOC-0002. Keep Unverified; the referenced edition remains an unresolved recovery lead. See traceability audit §12.
+
+
+## 37. AUTH-01 registry integrity — legacy-ID collisions — 2026-12-22
+
+A full scan of all 106 Document Registry rows confirms three duplicated Legacy ID groups: 58326 (CYR-DOC-0012/0072), 59382 (CYR-DOC-0052/0081), and 92741 (CYR-DOC-0024/0031). Canonical IDs remain unique and unchanged. Legacy IDs must not be silently reassigned. The 58326 collision means the ID cannot uniquely locate CYR-DOC-0072 until original-source evidence resolves it. Source Verification statuses remain unchanged. See traceability audit §13.
