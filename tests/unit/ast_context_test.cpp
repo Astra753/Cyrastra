@@ -280,6 +280,31 @@ TEST(AstContextTest, NestedReadOnlyTraversalIsSupported) {
     EXPECT_EQ(outer_visits, 2U);
 }
 
+TEST(AstContextTest, TraversalAndVerifierHandleDeepAcyclicGraph) {
+    constexpr std::uint32_t node_count = 4096;
+    AstContext context;
+    AstNodeId previous{};
+
+    for (std::uint32_t index = 0; index < node_count; ++index) {
+        const auto* node = context.create_header(span(index, index + 1));
+        ASSERT_NE(node, nullptr);
+        if (previous.is_valid()) {
+            ASSERT_TRUE(context.append_child(previous, node->id));
+        }
+        previous = node->id;
+    }
+
+    std::size_t callbacks = 0;
+    const auto traversal = context.walk_preorder(
+        AstNodeId::from_parts(previous.context_value(), 1),
+        [&](const auto&) { ++callbacks; });
+
+    EXPECT_TRUE(traversal.is_valid());
+    EXPECT_EQ(traversal.visited_count, node_count);
+    EXPECT_EQ(callbacks, node_count);
+    EXPECT_TRUE(context.verify_structure().is_valid());
+}
+
 TEST(AstContextTest, TraversalGuardIsReleasedAfterVisitorException) {
     AstContext context;
     const auto* root = context.create_header(span(0, 1));
@@ -294,13 +319,3 @@ TEST(AstContextTest, TraversalGuardIsReleasedAfterVisitorException) {
     EXPECT_NO_THROW((void)context.create_header(span(1, 2)));
 }
 
-TEST(AstContextTest, TraversalPropagatesVisitorExceptions) {
-    AstContext context;
-    const auto* root = context.create_header(span(0, 1));
-    ASSERT_NE(root, nullptr);
-    EXPECT_THROW(
-        (void)context.walk_preorder(root->id, [](const auto&) {
-            throw std::runtime_error("visitor failure");
-        }),
-        std::runtime_error);
-}
