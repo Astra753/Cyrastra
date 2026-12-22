@@ -225,3 +225,6 @@ undefined
 
 
 - Gate B Minimal Normative Change-Set Audit §17.2 provides clause-level proposed redlines for CYR-DOC-0094/0088/0084 and shared mapping conformance obligations. It distinguishes source semantic Type identity from logical IR Type ID. Owner review only; normative specifications remain unedited and TYPE/TAST/LOWER decisions remain Open.
+
+
+- Gate B Minimal Normative Change-Set Audit §18 reviews TYPE-001/003/005/006/007/022 against ABI-001/002. It separates source type, IR type, declaration, logical signature, ABI-lowered signature and backend function-type identity domains; TYPE-022 ↔ ABI-001/002 ownership remains unresolved and all decisions remain Open. No normative specification or implementation was changed.
