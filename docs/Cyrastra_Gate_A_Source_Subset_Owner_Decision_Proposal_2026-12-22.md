@@ -208,3 +208,10 @@ This is a review aid only. The present document remains the sole canonical Gate 
 The [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) maps the bounded source profile to mandatory semantic facts and identifies which families could be omitted only by an approved profile-scoped proof. It explicitly rejects deriving Place/ownership/Drop non-applicability from grammar exclusions or inferring normal termination from one return statement.
 
 This is supporting analysis, not a second decision register. GA-05 remains Open / blocking; AUTH-01 and GA-01…GA-16 decisions are not changed by the audit.
+
+
+## 21. P1-01 semantic producer closure package — 2026-12-22
+
+The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) consolidates the required closure sequence before producer APIs can be specified. It identifies AUTH-01 and GA-05 as first blockers, then groups declaration/binding, control flow/calls, effects/cleanup and Place/ownership applicability decisions. It also defines a minimum producer contract template and a fail-closed typed proof requirement for any non-applicability claim.
+
+This is a work-order and acceptance checklist, not a second decision register. No Gate A option is selected; GA-05 remains Open / blocking.
