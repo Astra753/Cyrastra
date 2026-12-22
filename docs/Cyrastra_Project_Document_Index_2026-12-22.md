@@ -173,3 +173,6 @@ At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef37
 
 
 **AUTH-01 evidence limitation:** the current visible Library inventory contains the consolidated Markdown archive but not its referenced source DOCX or standalone source-specification DOCX files. See the AUTH-01 traceability audit for the bounded Library inventory finding and provenance caveat.
+
+
+- AUTH-01 traceability audit now includes a second pass over master archive §§36 and 38 for CYR-DOC-0003 (Semantic Analysis) and CYR-DOC-0026 (Control Flow & Execution). These are later integration-audit evidence only, not recovered originals; both records remain Unverified.
