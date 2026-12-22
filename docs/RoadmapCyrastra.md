@@ -1122,3 +1122,9 @@ A second consistency pass corrected pre-ICP-1 wording in the canonical Gate A an
 ### Full owner-decision artifact reconciliation — 2026-12-22
 
 The continuation audit found that several pre-ICP-1 owner review artifacts still described the profile direction as wholly unselected. These were reconciled without rewriting their historical recommendations: the P1-01 Owner Decision Packet, Gate A Consolidation Packet, Gate A Owner Decision Sheet, GA-05 Source Type Identity/Value Semantics Audit, Gate A Evidence Readiness Review, Bounded Source Grammar Approval Draft, Historical Authority Recovery Check, Gate A Worksheet and Document Registry now distinguish the accepted ICP-1 direction from still-open detailed closure. The recovery result remains bounded: six original authorities are Unverified and not presently retrievable from connected sources; this is not a permanent-loss declaration. AUTH-01 Path A/Path B remains unselected. Gate A/B remain Open; compiler progress remains 1/10 (10%). No frontend or source-to-IR implementation is authorized.
+
+
+
+### Repository/CI checkpoint — 2026-12-22
+
+Fresh GitHub verification: `develop` HEAD `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e`; protected `main` remains `ddad7ff7db119be788a178318b68848ce66c38fa`; Documentation checks run `51091330621` succeeded on the current develop HEAD. The repository branch inventory includes `ai/arena`, `arena/05ddf818-cyrastra`, `develop`, documentation branches and `main`. `develop` is 995 commits ahead of `main`; this is not a request or authorization to merge. Historical-source recovery has not been exhaustively proven impossible by branch-name enumeration. Keep AUTH-01 open and do not select Path B without explicit owner approval. Continue non-normative evidence and consistency audits; do not begin gated frontend implementation. Compiler progress remains 1/10 (10%).
