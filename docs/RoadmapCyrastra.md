@@ -1229,3 +1229,8 @@ The minimum Gate B change-set review was extended after checking CYR-DOC-0084/00
 ### Source-to-IR mapping authority reconciliation — 2026-12-22
 
 A cross-document authority overlap was identified: CYR-DOC-0094 §17 assigns source-to-IR mapping to 0094, while CYR-DOC-0088 LOWER-002 also requires the canonical mapping and ErrorType rejection behavior. The proposed responsibility split is 0094 for logical IR Type semantics, 0088 for total source-boundary mapping/rejection/provenance, and GA-05/AUTH-01 for source Type meaning. This split is not approved; the two specifications must be reconciled explicitly and the mapping table must have one authoritative home. No decision closure or implementation follows. See §17.1 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`.
+
+
+### Correction to source-to-IR mapping authority finding — 2026-12-22
+
+Primary-text verification corrected the earlier audit wording. CYR-DOC-0094 §17 assigns mapping to 0088, but CYR-DOC-0088 §6.1 and §13.2 LOWER-CF-02 defer exact/concrete mapping to 0094; LOWER-002 separately requires canonical mapping and ErrorType rejection. Candidate reconciliation for owner review: 0094 owns the single canonical mapping table; 0088 owns total consumption/rejection/provenance/version validation; 0084 owns frontend references and ErrorType lifecycle; GA-05/AUTH-01 own source meaning and admitted inventory. This is not an accepted authority change. Amend 0094 §17 and 0088 §§4/6.1/13.2/LOWER-002 consistently before closure. The correction is recorded in §17.1 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`.
