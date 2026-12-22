@@ -482,3 +482,8 @@ A content-level audit of `Cyrastra_Final_Documents.md` now supplements the earli
 ## 31. Current Library inventory evidence — 2026-12-22
 
 A recursive inventory of the currently visible Library returned 45 items. It includes the consolidated Markdown archive but not the referenced `Cyrastra_Full_Technical_Documentation_v1.2.docx` or its `(1)` duplicate, nor standalone source-specification DOCX files for the six AUTH-01 target records. The DOCX metadata stated by the Markdown archive was not independently revalidated from source bytes in this pass. This is bounded to the visible Library inventory and does not rule out external cloud copies/backups/exports. Keep all six records Unverified, AUTH-01 Open and Path B unselected.
+
+
+## 32. AUTH-01 semantic/control-flow traceability refinement — 2026-12-22
+
+Master archive §§36 and 38 were examined for CYR-DOC-0003 and CYR-DOC-0026. §36 contains a later Draft/Proposed frontend semantic-stage model, cross-pass invariants and open integration gaps; it also contains evaluation-order, divergence, suspension and CFG evidence relevant to control-flow semantics. §38 records additional architecture/lifecycle gaps. The archive explicitly limits §36 to an integration audit of available consolidated documentation, not line-by-line verification of original WritingBlock specifications. Matrix evidence notes were refined, but both historical records remain Unverified. See Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md. AUTH-01 remains Open and Path B unselected.
