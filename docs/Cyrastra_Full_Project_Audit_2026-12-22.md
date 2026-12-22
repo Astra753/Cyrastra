@@ -330,7 +330,7 @@ Verified steps include:
 - CTest: **56/56 passed**;
 - driver `--version` and `--help` smoke checks.
 
-A comparison from that code commit to the audited `develop` head showed only documentation changes; no source/header/test/CMake/workflow code paths changed after the verified code commit. Thus the current source tree is the same code tested by #116, although #116 is not a run on the latest documentation-only commit. A later Stage 0 run #118 was triggered by an ADR-only documentation change and was still in progress at the time of this audit update; do not treat it as passed until GitHub reports success.
+A comparison from that code commit to the audited `develop` head showed only documentation changes; no source/header/test/CMake/workflow code paths changed after the verified code commit. Thus the current source tree is the same code tested by #116, although #116 is not a run on the latest documentation-only commit. A later Stage 0 run #118 also passed on commit `40d654486d7f7b33975f68c9cb006150e90939ad` after an ADR-only documentation change. It revalidated the same unchanged code paths: LLVM 23.1.7 setup, C++ build/link smoke, CTest 56/56 and driver smoke.
 
 ### 8.2 Documentation CI
 
