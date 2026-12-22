@@ -145,3 +145,16 @@ These are fixture families, not existing tests. No source fixtures should be aut
 ## 10. Changelog
 
 - **2026-12-22:** Added focused result/return transfer closure audit. Separated logical result semantics, physical ABI result transfer and Smart Passing scope; enumerated SP-031 options and downstream invariants. No owner decision or implementation status changed.
+
+
+## 11. SP-031 scope clarification after primary-text review — 2026-12-23
+
+A primary-text reread of CYR-DOC-0074 §18 confirms that SP-031 asks whether Smart Passing may optimize **non-call transfer boundaries** (returns, aggregates, closure/task captures). The earlier options in §5 remain useful architecture alternatives, but must be read with this narrower owner boundary:
+
+- Logical call-result SSA creation belongs to the logical IR call/result contract (IR-005 and CYR-DOC-0089/0094).
+- Physical caller-side result extraction and callee-side result placement belong to ABI classification/lowering (ABI-008 and CYR-DOC-0095 §§8, 11).
+- Logical source return/result semantics and ownership remain source-language/type responsibilities (GA-05/GA-09 and their owning authorities).
+- SP-031 decides whether Smart Passing additionally optimizes non-call return/result transfers; it does not, by itself, transfer all physical result work to PPP.
+- If argument-only PPP is selected, ABI lowering still owns physical call-result extraction and callee result placement. If PPP is proposed for a non-call return transfer, SP-031 plus the applicable PPP schema/evidence/validator decisions must explicitly cover it.
+
+This clarification supersedes any reading of §§1, 3, 5 or 8 that treats SP-031 alone as the owner of all call-result extraction. SP-031 remains Open; no option is selected.
