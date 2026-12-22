@@ -862,3 +862,7 @@ Added a generic iterative pre-order traversal API to `AstContext`. It follows ch
 ### AST preorder traversal
 
 Added iterative depth-first preorder traversal to `AstContext`. Child insertion order is preserved; shared DAG nodes are visited once; cycles, invalid roots and invalid child references produce explicit traversal errors. The traversal uses an explicit stack rather than recursive calls and exposes a visited-node count. Callback exceptions propagate. This is generic infrastructure only; no node-kind visitor dispatch or grammar-specific AST hierarchy has been introduced. Tests cover order, shared children, invalid root and cycles; CI is pending.
+
+### AST infrastructure consolidation — CI correction
+
+Stage 0 CI #60 failed during compilation; it did not verify the preorder traversal changes. Source review found duplicated traversal declarations/definitions and malformed duplicated test includes. The AST context header and tests have since been consolidated. There is now one traversal result/error contract and one iterative preorder implementation, with const visitor input, stable child order, shared-node de-duplication, cycle/reference errors and exception propagation. The verifier checks all registered components, including disconnected nodes. Reset prepares fresh registries and a new context identity before releasing old arena storage. Tests have been rewritten cleanly and expanded for visitor exceptions. The corrected code awaits a new Stage 0 CI run on the exact head; do not mark it verified until that run passes.
