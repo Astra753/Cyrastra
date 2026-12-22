@@ -922,3 +922,10 @@ Remaining engineering design work before grammar-dependent AST nodes:
 - define frontend result/reset and diagnostic provenance behavior for later pipeline phases.
 
 Gate A and Gate B remain open. No Lexer or Parser implementation is authorized by this infrastructure verification.
+
+
+### Diagnostic provenance hardening — 2026-12-22
+
+A follow-up integration audit found that the generic DiagnosticEngine accepted SourceSpan values without session provenance validation, and CompilationSession exposed its mutable engine. Closed this gap on `develop`: CompilationSession now exposes a const diagnostic view, validates source membership and byte-range containment in its span-bearing `report_diagnostic` overload, provides a location-free overload and `clear_diagnostics`, and rejects foreign/out-of-range spans without recording them. Added integration regression tests for both rejection cases. The standalone DiagnosticEngine remains source-manager-agnostic by design; it is not the validated session reporting interface.
+
+This change is pending Stage 0 CI on the latest code head. Gate A/B remain open; no grammar or source-to-IR implementation is introduced.
