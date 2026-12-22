@@ -464,3 +464,8 @@ GA-07 and GA-08 should be reviewed together, but remain separate decisions:
 After approval, conformance fixtures should cover: later-declared target; unknown target; duplicate function; duplicate parameter; parameter reference in its own function; inaccessible parameter from another function; call to a non-function name; direct self-cycle; two-function cycle; longer cycle; and an acyclic forward-call chain. Fixtures must be authored only after concrete syntax is approved.
 
 No source rule is accepted by this section. Gate A remains Open and parser implementation remains unauthorized.
+
+
+## 18. Semantic fact minimum-set and exclusion-proof audit — 2026-12-22
+
+The [P1-01 Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) clarifies that the narrow source grammar does not by itself discharge Place/ownership/borrow/Drop or call-effect facts. Any profile-scoped non-applicability claim requires an owner-approved source rule and a typed compiler-owned proof tied to exact Type identity, operation, profile and snapshot. One syntactic return does not prove normal return of a direct callee. This audit is non-normative; GA-05 and call/effect decisions remain open.
