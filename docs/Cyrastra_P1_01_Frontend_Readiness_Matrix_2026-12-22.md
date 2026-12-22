@@ -166,3 +166,10 @@ Only after both gates close should the team start the first conforming parser �
 ## 10. Status
 
 This matrix is an engineering readiness assessment, not an approval. Gate A and Gate B remain Open. No source grammar, scalar type, diagnostic code system, parser behavior or frontend implementation contract is promoted to Accepted by this document.
+
+
+## 11. GA-05 focused type/ABI readiness update — 2026-12-22
+
+The detailed investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. A repository-level review of CYR-DOC-0094/0095/0074 v0.2 confirms that these receiver specifications deliberately separate source type meaning, IR type identity, layout, target ABI classification and Smart Passing validation. Their original v0.1 documents are marked Lost — Owner Declared; v0.2 are new editions, not reconstructions.
+
+**GA-05 remains blocked.** `Int64` is the strongest candidate for owner review, not an accepted type. TYPE-003/005/006, ABI-001/002/003/004/005/007/008/010/015/016 and SP-008/010/013/014/020/021 remain relevant open dependencies. The accepted Windows x64 ABI family and existing hand-authored LLVM i64 COFF fixtures do not establish a Cyrastra source-type mapping or compiler-owned ABI classifier.
