@@ -149,3 +149,19 @@ Microsoft Learn confirms the platform-side rules: positional integer arguments 1
 The proposal compares three Smart Passing modes: PPP for every call; direct ABI classification for formally trivial scalar calls; and a uniform Smart Passing boundary producing a canonical identity plan. It recommends considering the uniform identity-plan option only after the owner approves plain-scalar/by-value semantics and authoritative evidence that ownership/Place/Drop transformations are not applicable. No option is selected.
 
 GA-05, Gate A and Gate B remain Open. The platform family is accepted, but this project-specific ABI profile and the related ABI/SP decisions remain Proposed/Open. Existing LLVM fixtures remain hand-authored backend smoke tests, not compiler-generated source conformance.
+
+## 11. Call-argument and termination evidence update — 2026-12-22
+
+The P1-01 Call Graph, Effects and Termination Closure Audit adds the following evidence classification:
+
+| Concern | Current evidence | Remaining closure |
+|---|---|---|
+| Call argument domain | Bounded source proposal requires exact arity/type, but does not close parameter-reference-only vs nested call-result arguments. | GA-06 owner choice and matching concrete argument grammar |
+| Call evaluation order | CSI-INV-003 requires preservation of established order, but no verified source order is available. | Explicit rule for every admitted argument category |
+| Forward calls + recursion exclusion | GA-07/GA-08 are new bounded proposals, not recovered source rules. | If both selected, reject all cycles in resolved call graph |
+| Normal return | Single-return body proposed; no evidence proves all callees return normally. | Exclude or represent divergence, exception, cleanup and Drop |
+| Argument/result transfer | Argument-only PPP candidate does not establish call-result or function-return transfer; SP-031 remains open. | Keep logical result and ABI return responsibilities explicit unless PPP scope is formally extended |
+
+The narrow candidate of parameter-reference-only call arguments is a recommendation, not source evidence and not an accepted rule. Acyclicity is only one part of a bounded termination proof; it does not replace proof of effect-free, normal-returning callees and approved plain-value semantics.
+
+No historical source record is promoted. GA-05 remains Open / blocking; Gate A remains Open. This section does not authorize concrete source fixtures or parser implementation.
