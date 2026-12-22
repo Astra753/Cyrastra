@@ -208,3 +208,12 @@ These records were added after identifying complete Draft / Proposed sections 16
 | [P1-01 Pre-Gate Engineering Scaffolding Readiness Audit](Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md) | Repository/readiness audit | Draft / Proposed | Not implemented |
 
 Эти supporting artifacts не являются новыми canonical CYR-DOC specifications и не меняют статусы исходных authority documents, Gate A или Gate B.
+
+
+## Дополнительно зарегистрированная E0 ADR proposal
+
+| Документ | Тип | Статус дизайна | Статус реализации |
+|---|---|---|---|
+| [Stage 0 Implementation Language and Build System Proposal](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md) | Architecture Decision Record proposal | Draft / Proposed — owner decision required | Not implemented |
+
+Предлагает C++20/CMake/LLVM C++ API/CTest/GoogleTest; не закрывает SH-001/SH-004/SH-005 и не разрешает создание compiler source tree до явного решения владельца.
