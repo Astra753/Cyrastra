@@ -500,3 +500,8 @@ Exact identifier/title search found the two historical IDs and titles only in th
 
 
 - **AUTH-01 foundational/grammar/type pass:** §§1–13 are only synopsis evidence for CYR-DOC-0001; CYR-DOC-0002's registry row points to an unidentified user-edited edition; §§27/30 are later Draft/Proposed grammar/type resolution passes, not authenticated originals for CYR-DOC-0002/0072 or 0025. Legacy ID 58326 collides between CYR-DOC-0012 and 0072; canonical IDs remain distinct. All four records remain Unverified. See traceability audit §11.
+
+
+## 35. AUTH-01 foundational/grammar/type evidence — 2026-12-22
+
+Archive §§1–13 are broad synopsis evidence for CYR-DOC-0001, not an authenticated full v1.0. CYR-DOC-0002's §14 row points to an unidentified user-edited edition; §27 is a later Draft/Proposed grammar resolution pass (v0.7), not recovered original text. CYR-DOC-0025's §30 is a later Draft/Proposed Type Semantics resolution pass (v0.8), not authenticated v0.1; its IntN/UIntN proposals do not supersede ICP-1. CYR-DOC-0072's §27 is later Draft/Proposed, not complete EBNF. Legacy ID 58326 is duplicated between CYR-DOC-0012 and CYR-DOC-0072; canonical IDs remain distinct. All four remain Unverified. Next recovery lead: locate the user-edited CYR-DOC-0002 edition. See traceability audit §11.
