@@ -154,3 +154,9 @@ This is a navigation inventory, not a normative authority list. A document's exi
 
 - [`Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md`](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) — canonical owner decision selecting ICP-1 Option A for the first working compiler only.
 - [`Cyrastra_Full_Project_Audit_2026-12-22.md`](Cyrastra_Full_Project_Audit_2026-12-22.md) — current consolidated project audit and implementation/CI status reconciliation.
+
+
+
+## Current-state note
+
+Several pre-ICP-1 review documents were reconciled after the accepted owner decision. Read their dated reconciliation addenda before relying on earlier status summaries. Current state: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B unselected; detailed GA-05 and Gate A/Gate B Open. Historical source authorities remain Unverified and have not been declared lost.
