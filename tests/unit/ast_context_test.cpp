@@ -1,9 +1,11 @@
 #include "cyrastra/ast/ast_context.hpp"
+#include "cyrastra/source/source_manager.hpp"
 
 #include <gtest/gtest.h>
 
 #include <cstdint>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace {
@@ -15,8 +17,12 @@ using cyrastra::ast::AstVerificationError;
 using cyrastra::source::SourceId;
 using cyrastra::source::SourceSpan;
 
+cyrastra::source::SourceManager test_sources;
+const SourceId test_source_id =
+    test_sources.add_source("ast-test.cy", std::string(8192, 'x'));
+
 SourceSpan span(std::uint32_t begin, std::uint32_t end) {
-    return {SourceId::from_raw(1), begin, end};
+    return {test_source_id, begin, end};
 }
 
 } // namespace
@@ -37,10 +43,10 @@ TEST(AstContextTest, AssignsUniqueNonzeroNodeIds) {
 TEST(AstContextTest, PreservesSourceProvenance) {
     AstContext context;
     const auto* header = context.create_header(
-        {SourceId::from_raw(7), 12, 19});
+        {test_source_id, 12, 19});
 
     ASSERT_NE(header, nullptr);
-    EXPECT_EQ(header->span.source_id.value(), 7U);
+    EXPECT_EQ(header->span.source_id, test_source_id);
     EXPECT_EQ(header->span.begin, 12U);
     EXPECT_EQ(header->span.end, 19U);
 }
@@ -49,7 +55,7 @@ TEST(AstContextTest, RejectsMalformedSourceSpans) {
     AstContext context;
     EXPECT_THROW((void)context.create_header({SourceId{}, 0, 1}), std::invalid_argument);
     EXPECT_THROW(
-        (void)context.create_header({SourceId::from_raw(1), 9, 2}),
+        (void)context.create_header({test_source_id, 9, 2}),
         std::invalid_argument);
 }
 
