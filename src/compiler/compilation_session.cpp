@@ -12,12 +12,28 @@ const source::SourceManager& CompilationSession::sources() const noexcept {
     return sources_;
 }
 
-diagnostics::DiagnosticEngine& CompilationSession::diagnostics() noexcept {
+const diagnostics::DiagnosticEngine& CompilationSession::diagnostics() const noexcept {
     return diagnostics_;
 }
 
-const diagnostics::DiagnosticEngine& CompilationSession::diagnostics() const noexcept {
-    return diagnostics_;
+void CompilationSession::report_diagnostic(
+    diagnostics::Severity severity, std::string code, std::string message) {
+    diagnostics_.report(severity, std::move(code), std::move(message));
+}
+
+bool CompilationSession::report_diagnostic(
+    diagnostics::Severity severity, std::string code, std::string message,
+    source::SourceSpan primary_span) {
+    const auto* file = sources_.get(primary_span.source_id);
+    if (file == nullptr || !file->contains(primary_span)) {
+        return false;
+    }
+    diagnostics_.report(severity, std::move(code), std::move(message), primary_span);
+    return true;
+}
+
+void CompilationSession::clear_diagnostics() noexcept {
+    diagnostics_.clear();
 }
 
 FrontendInvocation& CompilationSession::create_frontend_invocation() {
