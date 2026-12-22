@@ -13,11 +13,17 @@ std::atomic<std::uint64_t> next_table_identity{1};
 } // namespace
 
 NameId::value_type NameTable::allocate_table_identity() {
-    const auto identity = next_table_identity.fetch_add(1, std::memory_order_relaxed);
-    if (identity == 0 || identity > std::numeric_limits<NameId::value_type>::max()) {
-        throw std::overflow_error("name table identity space exhausted");
+    auto current = next_table_identity.load(std::memory_order_relaxed);
+    for (;;) {
+        if (current == 0 || current > std::numeric_limits<NameId::value_type>::max()) {
+            throw std::overflow_error("name table identity space exhausted");
+        }
+        if (next_table_identity.compare_exchange_weak(
+                current, current + 1,
+                std::memory_order_relaxed, std::memory_order_relaxed)) {
+            return static_cast<NameId::value_type>(current);
+        }
     }
-    return static_cast<NameId::value_type>(identity);
 }
 
 NameTable::NameTable()
