@@ -613,3 +613,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Уточнение минимального ABI target closure — 22 декабря 2026
 
 При сверке минимального change-set audit с полными TYPE/ABI decision tables выявлено, что выбора Windows x64 profile и классификации Int64 параметров/результатов недостаточно для физического call emission. Зафиксированы обязательные TYPE-016/017/018/019 (layout environment, target-specific facts, Int64 size/alignment, query semantics) и ABI-014/015/016 (caller/callee frame responsibilities, register assignment и preserved/clobbered sets, stack alignment, outgoing argument area), наряду с ABI-003/004/005/007/008/024. ABI-012/013 допустимо отложить только при явном исключении hidden parameters/indirect results и отрицательных conformance fixtures; ABI-034 нужен для executable target conformance. Добавлен §15 в `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md` и уточнены roadmap/owner packet. Это уточнение покрытия, не выбор ABI и не закрытие Gate B; реализация не разрешена.
+
+
+## Frontend identity и lowering-boundary completeness — 22 декабря 2026
+
+Минимальный Gate B change-set дополнен после сверки с CYR-DOC-0084/0088 и Semantic Producer Closure Package. Выявлено, что исходный набор явно не перечислял frontend declaration/Symbol/Type identity, provenance/invalidation и принимающий lowering contract. Добавлен §17: TAST-004/005/009/010/011/012/014/015/017/018 по применимости; LOWER-001/002/007/008/009/014/015/016; координация с CYR-DOC-0085/0086. Это устраняет пробел в карте зависимостей, но не закрывает решения и не создаёт producer/VLU/IR implementation. AUTH-01, детальный GA-05, Gate A/B остаются открытыми; реализация не разрешена.
