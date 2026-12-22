@@ -4,7 +4,7 @@ Thank you for your interest in contributing to Cyrastra.
 
 Cyrastra is a public programming-language project focused on performance, safety, and a clean, readable language design.
 
-The project is currently in the specification and planning stage. Contributions should follow the documented architecture and development roadmap.
+The project has a verified Stage 0 C++20/CMake/LLVM bootstrap and foundational compiler infrastructure, but it does not yet compile Cyrastra source. Contributions must follow the documented architecture, current implementation status and development roadmap.
 
 1. Branching Strategy
 
