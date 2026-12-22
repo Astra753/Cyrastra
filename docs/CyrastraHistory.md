@@ -593,3 +593,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## 12. Gate A owner-review package expanded — 22 декабря 2026
 
 В существующий Gate A Owner Decision Consolidation Packet добавлены §§12–16: отдельные варианты GA-06/07/08/09/13, минимальные conformance cases, последствия для Gate B, условные межрешенческие зависимости и шаблон фиксации решения владельца. P1-01 Gate A Owner Decision Sheet ссылается на расширенный пакет. Новый дублирующий документ не создавался. Ни один вариант не выбран; канонический Gate A register остаётся единственным источником решений. AUTH-01, Gate A и Gate B открыты; детальный GA-05 остаётся блокирующим; реализация не разрешена.
+
+
+## 13. Gate A / Gate B dependency crosswalk — 22 декабря 2026
+
+В Gate A Owner Decision Consolidation Packet добавлен §17 с привязкой GA-06/07/08/09/13 к Gate B decision IDs и обязательствам IR, TYPE, ABI, CFG, PLACE и SP. Отдельного Gate B ID для recursion в проверенном dependency register не найдено; recursion остаётся Gate A call-graph policy с downstream IR/effect/termination последствиями. SP-031, ABI и Smart Passing решения не закрыты. Это crosswalk, а не закрытие Gate B.
