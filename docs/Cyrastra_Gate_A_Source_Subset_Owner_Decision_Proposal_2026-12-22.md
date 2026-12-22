@@ -116,3 +116,8 @@ The detailed evidence inventory is now recorded in [Gate A Source Grammar & Type
 Key finding: archive §27 is explicitly Draft / Proposed and its grammar fragments are not a complete EBNF. The available material does not supply complete productions for ordinary function declarations, parameter lists or direct-call expressions. Section 30 is also Draft / Proposed. It offers useful type candidates and proposed integer rules, but does not close source type identity, alias policy, or target ABI mapping. Therefore GA-05 remains Open and no source fixtures can yet be authored without guessing syntax.
 
 The evidence sheet also identifies GA-07 (whole-file declaration collection / forward calls) as a newly proposed semantic rule with no supporting source evidence. It must remain an owner decision, not an implementation assumption.
+
+
+## 10. Gate A closure readiness review — 2026-12-22
+
+Added `Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`. This is a decision-by-decision readiness analysis, not a second decision register. It separates owner-decidable project restrictions from missing grammar/semantic evidence and the GA-05 type/ABI blocker, groups coupled decisions, and defines two valid paths for missing historical authority: recover/verify originals or explicitly approve a new bounded language contract. No GA decision is approved and Gate A remains Open.
