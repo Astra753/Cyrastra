@@ -244,3 +244,8 @@ If the owner does not want these restrictions, do not force the one-type profile
 ## 12. Changelog
 
 - **2026-12-22:** Audited GA-05 source evidence, the bounded Int64 proposal and dependent IR/ABI/Smart Passing/Place contracts. Separated source type identity, representation, passing/result semantics and ownership applicability. No owner decision or implementation status changed.
+
+
+## 13. Decision simulation follow-up
+
+The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the narrow by-value Int64 profile, Int64 with actual Place/ownership facts, and deferral with a P1-01 scope change. The recommended Option A is conditional and is not an owner decision. This audit's conclusions remain unchanged: AUTH-01 unselected, GA-05 Open / blocking, and no source type approved.
