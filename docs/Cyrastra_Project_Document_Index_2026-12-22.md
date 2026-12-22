@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `61308d5f1f6bce7b1b66e204a3118514df5c935d`  
+**Source tree commit:** `aa1f1cc3a48363e68d4ab000c2c895657d45c9f8`  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -240,3 +240,6 @@ undefined
 
 
 - Gate B audit §20.10 cross-checks CYR-DOC-0085/0086 snapshot/pass ownership for direct-call identity: 0086 owns session/snapshot identity and artifact publication; 0085 owns frontend fact lifecycle; 0088 consumes validated Symbol/snapshot facts and creates IR binding/provenance. No parallel snapshot identity or per-function transaction API is proposed.
+
+
+- Gate B audit §19 heading and scope now explicitly list CYR-DOC-0088 as part of the reviewed direct-call chain 0084 → 0088 → 0089 → 0094 → 0095.
