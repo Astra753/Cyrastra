@@ -164,3 +164,6 @@ The [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Own
 
 
 The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) proposes typed evidence handles, explicit outcomes, immutable snapshots, dependency tracking, VLU/IR handoffs and fail-closed invalidation. It is non-normative: no producer, schema, API, pass-manager protocol or preservation verifier is approved or implemented. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
+
+
+The [Gate B Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) separates semantic fact authority, frontend fact lifecycle (CYR-DOC-0085), session/snapshot identity (CYR-DOC-0086), lowering handoff (CYR-DOC-0088) and IR analysis lifecycle (CYR-DOC-0092). It prevents the proposed evidence ledger from becoming a competing semantic authority or pass manager. No source or Gate B decision is closed; progress remains 1/10 (10%).
