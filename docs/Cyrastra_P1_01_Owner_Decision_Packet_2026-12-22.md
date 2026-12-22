@@ -35,11 +35,11 @@ The repository already has canonical Gate A and Gate B registers. This packet mu
 
 If this index conflicts with a canonical register, the canonical register controls. If a proposal conflicts with verified historical source text, the verified source controls unless the owner explicitly approves a new scoped P1-01 rule.
 
-## 2. Important correction: the source scalar is not selected
+## 2. Historical status note: source scalar detail remains open after ICP-1 direction selection
 
 The earlier version of this packet described signed `Int64` as the candidate baseline in a way that could be read as a selected P1-01 type. That was too strong.
 
-**Canonical Gate A status:** GA-05 is Open / blocking. The Gate A consolidation packet explicitly recommends holding the source scalar inventory empty/unselected until a source-type contract and ABI mapping are closed. The separate Int64 proposal and cross-contract audit are candidate design material only.
+**Current canonical status:** the owner has accepted ICP-1 Option A as the initial profile direction, including one canonical signed 64-bit type and immutable logical by-value parameter/result semantics. This does not close GA-05's detailed contract: exact source Type identity, spelling, value domain, alias policy, signed-value preservation, source-to-IR mapping and ABI mapping remain open. The older consolidation packet's recommendation to keep the inventory empty describes its pre-ICP-1 state and is superseded in part by the owner decision.
 
 Therefore:
 - do not implement an Int64 source type yet;
@@ -141,3 +141,8 @@ After Gate A closes, implement lexer/parser and semantic checks against the appr
 - Compiler milestone progress: **1/10 (10%)**, bootstrap infrastructure only.
 
 This packet is a navigation and consistency aid. It does not replace the canonical registers or make owner decisions.
+
+
+## 11. Current-state reconciliation — 2026-12-22
+
+This packet predates the accepted ICP-1 owner decision and must be read historically wherever it says the source scalar/profile is wholly unselected or no owner decision exists. Current disposition: ICP-1 Option A direction Accepted for the first compiler only; AUTH-01 Path A/Path B remains unselected; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. The exact source Type identity/value/alias/transfer contract, grammar, lexical policy, call effects/termination, Place/ownership proof, IR verifier, ABI and Smart Passing decisions remain to be closed. This reconciliation does not authorize Lexer/Parser, typed frontend, VLU, IR, ABI or source-to-object implementation.
