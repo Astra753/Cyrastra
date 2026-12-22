@@ -360,3 +360,90 @@ Record the selected choices in the canonical GA register rather than creating a 
 - argument evaluation/effect behavior consistent with the approved semantic contract.
 
 No fixture source should be treated as valid Cyrastra syntax until the owner approves the concrete grammar. No parser implementation is authorized by this proposal.
+
+
+## 17. Declaration collection and name-resolution reconciliation — 2026-12-22
+
+### 17.1 Evidence and authority boundary
+
+The surviving archive's Core Semantics Integration Audit §36.2 describes Name Resolution as AST + Module Graph → Resolved AST, with every name bound to a declaration or diagnosed. CYR-DOC-0084 §8 further proposes explicit declaration/Symbol ID references, distinct declaration identity, and preservation of distinct identities for shadowed declarations. It explicitly leaves visibility, imports, namespaces and module identity to their owning specifications.
+
+The archive's Module System summary (§44.2–44.4) distinguishes module identity, namespaces, imports and public/internal/private visibility, but these are Draft / Proposed and outside GA-02's one-file/no-import slice. Neither source establishes whether ordinary functions are visible before textual declaration, whether recursion is legal, or the exact duplicate-name policy for this subset.
+
+Gate A GA-07 already proposes whole-file declaration collection and calls independent of textual order, but marks the decision Open. GA-08 separately proposes deferring direct and mutual recursion. These are owner proposals, not recovered source rules.
+
+### 17.2 Candidate declaration model
+
+For the bounded one-file profile, the following model is recommended for owner review:
+
+1. Treat the compilation unit as the only function-declaration scope. Imports, modules, namespaces, nested function declarations and cross-file lookup are excluded.
+2. Perform a declaration-collection pass over the complete source unit before resolving function bodies.
+3. Register each eligible ordinary function under its source name and assign a unique internal declaration identity.
+4. Reject a second function declaration with the same name in this profile. Overloading and duplicate declarations are not candidate fallback behavior.
+5. Give each function's parameters a function-local scope. Each parameter receives a distinct declaration identity; duplicate parameter names in one signature are rejected.
+6. Resolve each parameter reference only against the enclosing function's parameter scope.
+7. Resolve each direct-call callee only against the compilation-unit function registry. A parameter name or other non-function declaration must not be reinterpreted as a function.
+8. Resolve all references to declaration identities before type checking and lowering. Later phases consume identities, not repeated textual lookup.
+9. Keep all functions internal to the compilation unit, consistent with the proposed GA-15 restriction; public export/linkage is outside this profile.
+
+This model intentionally avoids deciding the language's general namespace, shadowing, import or module rules.
+
+### 17.3 Declaration-order alternatives
+
+| Option | Rule | Benefits | Costs / implications |
+|---|---|---|---|
+| A — declaration before use | A function may call only a function declared earlier in the file. | Simple one-pass availability model; no forward-reference support. | Requires source-order-sensitive lookup and rejects otherwise straightforward later declarations. |
+| B — whole-file collection | All eligible function declarations are registered before any body is resolved; calls may target later declarations. | Matches the existing GA-07 proposal; deterministic and straightforward with a declaration pass. | Requires duplicate checking before body resolution; call graph must be considered if recursion is excluded. |
+
+**Recommendation:** Option B, consistent with GA-07, but only after explicit owner approval. This is a new bounded-profile policy, not established by historical source evidence.
+
+### 17.4 Recursion is independent from forward references
+
+Allowing forward references does not require allowing recursion. However, if GA-08 excludes recursion while GA-07 permits arbitrary forward calls, the compiler must reject call-graph cycles:
+- direct self-call;
+- mutual recursion across two functions;
+- longer cycles across three or more functions.
+
+A deterministic cycle check (for example, strongly connected components or DFS cycle detection) would therefore be required after direct-call resolution. The policy must define whether every cyclic component is rejected; for the proposed profile, reject every cycle. This is an additional analysis obligation, not a consequence supplied by the existing one-block IR proposal.
+
+Alternative: declaration-before-use may reduce forward references but does **not** by itself eliminate recursion (a later-declared function can still call an earlier one, forming a cycle). Acyclicity must be checked if recursion is excluded under either ordering policy.
+
+### 17.5 Duplicate declarations and parameter scopes
+
+Recommended bounded rules, pending approval:
+- duplicate top-level function name: reject; no overload set is formed;
+- duplicate parameter name within one function: reject;
+- parameter references: resolve only within the current function's parameter scope;
+- no local declarations or nested scopes exist in this profile;
+- no shadowing rule is needed beyond the explicit rejection above;
+- source spelling is used for lookup, but the resolved representation stores declaration identity separately.
+
+Case sensitivity, Unicode identifier normalization, reserved-name rules and whether function/type names occupy separate namespaces remain open and must not be invented here.
+
+### 17.6 Candidate phase order
+
+The following ordering is recommended for the bounded profile:
+
+1. Parse the complete compilation unit into function declarations and bodies.
+2. Collect function declarations and validate duplicate function names/signature shape.
+3. Assign internal declaration identities to functions and parameters.
+4. Resolve parameter references and direct-call callee references.
+5. Validate call-graph acyclicity if recursion is excluded.
+6. Type-check resolved calls and return operands against exact declared types.
+7. Produce a validated frontend representation for later IR lowering.
+
+This order is not a mandate to implement separate passes if an equivalent implementation preserves the same invariants. It also does not settle diagnostic precedence when multiple independent errors occur.
+
+### 17.7 Owner decisions and conformance tests
+
+GA-07 and GA-08 should be reviewed together, but remain separate decisions:
+- declaration-before-use versus whole-file collection;
+- direct and mutual recursion policy;
+- duplicate function and parameter declaration policy;
+- parameter-reference scope and callee lookup domain;
+- identifier case/normalization and namespace policy;
+- deterministic diagnostic precedence for duplicate, unresolved and cyclic references.
+
+After approval, conformance fixtures should cover: later-declared target; unknown target; duplicate function; duplicate parameter; parameter reference in its own function; inaccessible parameter from another function; call to a non-function name; direct self-cycle; two-function cycle; longer cycle; and an acyclic forward-call chain. Fixtures must be authored only after concrete syntax is approved.
+
+No source rule is accepted by this section. Gate A remains Open and parser implementation remains unauthorized.
