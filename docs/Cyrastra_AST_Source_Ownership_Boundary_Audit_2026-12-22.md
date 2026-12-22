@@ -1,7 +1,7 @@
 # Cyrastra AST / Source Ownership Boundary Audit
 
 **Date:** 2026-12-22  
-**Status:** Engineering audit / proposed integration boundary  
+**Status:** Engineering audit — original gaps resolved by the FrontendInvocation integration on `develop`; implementation verification passed in Stage 0 CI #102  
 **Authority:** Non-normative implementation note. This document does not approve language grammar, AST node kinds, or source semantics.
 
 ## 1. Scope
@@ -10,10 +10,12 @@ This audit reviews the current E2 substrate in `support::Arena`, `ast::AstContex
 
 ## 2. Current ownership model
 
-- `CompilationSession` owns one `SourceManager` and one `DiagnosticEngine`.
+- `CompilationSession` owns one `SourceManager`, one `DiagnosticEngine`, and zero or more heap-stable `FrontendInvocation` objects.
+- Each `FrontendInvocation` owns one `AstContext` and one `NameTable`, and borrows the session's `SourceManager`.
 - `SourceManager` owns immutable `SourceFile` instances through `unique_ptr`. Growth of its pointer vector does not move the pointed-to `SourceFile` objects.
 - `SourceFile` owns its name, source text, and line-start index. Its `string_view` accessors and slices borrow storage from that file and are valid only while the file remains alive and unmodified. The current API has no source-text mutation operation.
-- `SourceSpan` stores a `SourceId` and a half-open byte range `[begin, end)`; it does not store a raw pointer or `string_view`.
+- `SourceSpan` stores a manager-qualified `SourceId` and a half-open byte range `[begin, end)`; it does not store a raw pointer or `string_view`.
+- `SourceId` contains a process-unique `SourceManager` identity plus a manager-local index. `SourceManager::get` rejects foreign-manager IDs, and `SourceManager` is non-copyable/non-movable.
 - `AstContext` owns AST header storage through `Arena` and separately owns node registry and child-edge vectors.
 - `AstNodeHeader` stores only an `AstNodeId` and a `SourceSpan`. It does not own or borrow a `SourceFile`.
 - `Arena` is monotonic compilation-lifetime storage. It accepts trivially destructible object types; individual destructors are not run. Pointers are invalidated by reset or Arena destruction.
@@ -32,13 +34,13 @@ The following is the recommended integration contract, not yet a language-level 
 
 ## 4. Findings and gaps
 
-### 4.1 Source-span validation is currently split
+### 4.1 Source-span validation boundary — implemented
 
-`AstContext::create_header` validates that a span has a nonzero source ID and `begin <= end`. It cannot currently prove that the source ID belongs to a particular `SourceManager`, or that `end` is within that file's byte length. This is acceptable for a low-level generic AST substrate, but the future frontend/session boundary must perform full source membership and range validation before creating trusted AST nodes.
+`AstContext::create_header` remains a generic low-level API and checks span shape only. `FrontendInvocation::create_node_header` performs full validation first: it resolves the manager-qualified source ID through the borrowed session `SourceManager`, checks the half-open byte range against the immutable source file, and only then creates the AST header. A foreign-session source ID is rejected even when its manager-local index matches a local source.
 
-### 4.2 AST ownership is not yet attached to CompilationSession
+### 4.2 AST ownership boundary — implemented
 
-`CompilationSession` currently owns source and diagnostic state but has no AST context member or frontend result. Do not silently add an AST context to the session until the intended lifetime and API boundary are approved. A future integration must choose between session-owned AST storage and an explicitly owned frontend result, with clear invalidation rules.
+`CompilationSession` owns multiple `FrontendInvocation` instances through `unique_ptr`, keeping invocation addresses stable as the owner vector grows. Each invocation owns its AST context and NameTable. The AST accessor is const-only; child-edge mutation is routed through `FrontendInvocation::append_child`, preventing callers from bypassing the source-validation gateway for node creation. The session outlives all its invocations by ownership construction.
 
 ### 4.3 Borrowed source views must not escape
 
@@ -48,19 +50,26 @@ The source API returns `string_view` for names, full text and slices. These are 
 
 The current Arena only supports trivially destructible types. Grammar-dependent AST nodes containing `std::string`, `std::vector`, owning smart pointers, or other non-trivial members cannot be placed directly into this Arena under the current contract. Future node design must either use trivially destructible handles/side tables, use a separate allocator with destructor tracking, or explicitly revise Arena's lifetime policy. Do not weaken the static assertion implicitly.
 
-## 5. Recommended integration sequence
+## 5. Integration result and remaining work
 
-1. Keep the current generic `AstContext` as infrastructure; do not add source-manager coupling to it.
-2. Define a frontend/session boundary that can validate source membership and span bounds before constructing AST records.
-3. Decide whether grammar-dependent AST nodes are trivial arena records plus side tables, or require a destructor-aware storage strategy.
-4. Define AST reset/result lifetime and diagnostics provenance together.
-5. Add cross-component tests: valid same-session spans, unknown source IDs, out-of-range spans, and rejection of borrowed-view retention by API design.
-6. Only then attach AST storage to `CompilationSession` or introduce a frontend result type.
+Completed:
+1. Kept `AstContext` generic and independent of `SourceManager`.
+2. Added `FrontendInvocation` as the validated AST/source boundary.
+3. Attached invocation ownership to `CompilationSession` with stable object addresses.
+4. Added integration coverage for same-session multi-file use, cross-session rejection, shared diagnostics, and diagnostics clearing without invalidating AST/source state.
+5. Kept borrowed source views out of AST headers and diagnostic records; AST headers retain only IDs and spans.
+
+Remaining before grammar-dependent AST nodes are designed:
+- Decide whether future non-trivial node payloads use trivial arena records plus side tables or a destructor-aware storage strategy. The current `Arena` contract remains unchanged.
+- Specify the frontend result/reset policy at the language pipeline level. `AstContext::reset` invalidates all header pointers and IDs; `FrontendInvocation` currently does not expose mutable AST/reset access.
+- Define any future source revision, encoding and coordinate contract separately; current spans are byte offsets over immutable source snapshots.
 
 ## 6. Verification status
 
-This is a source-level architecture audit. It does not add a parser, AST node kinds, source grammar, or end-to-end compilation behavior. The most recent Stage 0 CI #70 passed 40/40 tests on its own earlier commit. The Arena alignment/constructor-exception tests and the explicit test include cleanup were added after that run and require a new Stage 0 run on the exact final commit.
+Stage 0 CI #102 passed on the commit containing manager-qualified `SourceId`, cross-session span rejection, multi-invocation integration tests, and the AST/source ownership implementation. The workflow completed CMake configuration, compiler and unit-test build, CTest, and compiler-driver smoke test successfully. See [Stage 0 CI #102](https://github.com/Astra753/Cyrastra/actions/runs/51031510832).
+
+This verifies the infrastructure contracts and tests only. It does not add a lexer, parser, grammar, language-specific AST node kinds, or source-to-IR compilation behavior.
 
 ## 7. Conclusion
 
-The current separation between source IDs/spans and AST headers is a sound low-level boundary. The unresolved risk is not a dangling pointer in the current AST header; it is future frontend code accidentally retaining borrowed source views or placing non-trivial node objects into the current Arena. Keep those constraints explicit and settle the frontend ownership boundary before adding grammar-dependent AST types.
+The session/frontend ownership boundary is now implemented and CI-verified: source provenance is manager-qualified, spans are validated at the invocation boundary, AST/NameTable ownership is per invocation, and source/diagnostic state is session-owned. The generic AST and Arena contracts remain intentionally narrow. The next design work is the representation and destruction policy for future non-trivial AST payloads, plus source encoding/coordinate semantics. These are separate from Gate A grammar/type decisions and Gate B IR decisions, which remain open.
