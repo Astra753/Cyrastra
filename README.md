@@ -1,8 +1,19 @@
 # Cyrastra
 
-**Cyrastra** is a public programming-language project focused on performance, safety, and modern language design.
+**Cyrastra** is a programming-language project focused on performance, safety, and modern language design.
 
-> The project is currently in the specification and planning stage. The compiler and runtime are not yet implemented.
+> **Implementation status (2026-12-22):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. Cyrastra source compilation is not implemented yet: there is no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
+
+## Compiler progress
+
+**Verified compiler milestones: 1 / 10 (10%)**
+
+`🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜`
+
+The completed milestone is bootstrap infrastructure only. It must not be interpreted as a working Cyrastra compiler.
+
+- [Compiler progress dashboard](docs/Cyrastra_Compiler_Progress.md) — verified progress line, current baseline, full remaining task list and milestone exit criteria.
+- [Project roadmap](docs/RoadmapCyrastra.md) — architecture, dependencies and long-term project phases.
 
 ## Project goals
 
@@ -23,42 +34,61 @@ Cyrastra/
 ├── .github/                 # workflows and contribution templates
 ├── docs/
 │   ├── specifications/      # standalone specification drafts
-│   ├── Cyrastra_Language_Overview.md
+│   ├── Cyrastra_Compiler_Progress.md
+│   ├── RoadmapCyrastra.md
 │   ├── Cyrastra_End_to_End_Project_Audit_2026-12-21.md
 │   ├── Cyrastra_Document_Registry.md
-│   ├── Cyrastra_Project_Memory.md
-│   └── RoadmapCyrastra.md
+│   └── Cyrastra_Project_Memory.md
+├── include/cyrastra/        # compiler infrastructure interfaces
+├── src/                     # bootstrap/compiler infrastructure
+├── tests/                   # unit and integration tests
+├── CMakeLists.txt
 ├── CONTRIBUTING.md
 ├── README.md
 └── SECURITY.md
 ```
 
-## Development status
+## Current verified baseline
 
-Cyrastra is under active design. Architecture, language specifications, and the development roadmap are being organized before implementation begins.
+- C++20 and CMake bootstrap project.
+- LLVM 23.1.7 integration and C++ link smoke test.
+- Source manager, source identities and source-span validation.
+- Name interning and identity isolation.
+- AST context, node identity epochs, child edges and graph verification.
+- Frontend invocation/session ownership foundations.
+- Structured diagnostics and source provenance validation.
+- Unit and integration tests for these infrastructure components.
 
-See the [project roadmap](docs/RoadmapCyrastra.md) for planned work and priorities.
+Stage 0 CI #116 passed: https://github.com/Astra753/Cyrastra/actions/runs/51057312894
+
+## Not implemented yet
+
+- Cyrastra Lexer and Parser.
+- Source-to-AST and typed semantic pipeline.
+- Cyrastra IR and verifier.
+- Cyrastra-to-LLVM lowering and COFF object emission.
+- Runtime, entry point and executable linking.
+- Complete `cyrastra` build workflow and incremental cache.
+- Self-hosting compiler.
 
 ## Documentation
 
-- [Project Philosophy and Positioning](docs/Cyrastra_Philosophy_and_Positioning.md) — why Cyrastra exists, its design pillars, and intended differentiators.
-- [Short Language Overview](docs/Cyrastra_Language_Overview.md) — concise description of the intended language and current implementation status.
-- [End-to-End Project Audit](docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md) — repository-wide findings, dependencies, and remaining blockers.
-- [Project Memory and Working Context](docs/Cyrastra_Project_Memory.md) — concise project context, design direction, status distinctions, and required workflow.
-- [Canonical Document Registry](docs/Cyrastra_Document_Registry.md) — document IDs and separate source/design/implementation status.
+- [Compiler Progress Dashboard](docs/Cyrastra_Compiler_Progress.md)
+- [Project Philosophy and Positioning](docs/Cyrastra_Philosophy_and_Positioning.md)
+- [Short Language Overview](docs/Cyrastra_Language_Overview.md)
+- [End-to-End Project Audit](docs/Cyrastra_End_to_End_Project_Audit_2026-12-21.md)
+- [Project Memory and Working Context](docs/Cyrastra_Project_Memory.md)
+- [Canonical Document Registry](docs/Cyrastra_Document_Registry.md)
 - [Project History](docs/CyrastraHistory.md)
 - [Documentation Continuity Policy](docs/Cyrastra_Documentation_Continuity_Policy.md)
 - [Project-Wide Audit](docs/Cyrastra_Project_Wide_Audit.md)
-- [Independent Repository Audit Checkpoint](docs/Cyrastra_Independent_Repository_Audit_2026-12-19.md) — historical repository-state audit with a current-state reconciliation.
-- [Technical Architecture Review](docs/Cyrastra_Technical_Architecture_Review_2026-12-19.md) — cross-layer compiler architecture findings and implementation task map.
+- [Technical Architecture Review](docs/Cyrastra_Technical_Architecture_Review_2026-12-19.md)
 - [Specification Recovery Plan](docs/Cyrastra_Specification_Recovery_Plan.md)
 - [Source Verification Matrix](docs/Cyrastra_Source_Verification_Matrix.md)
 - [Specifications](docs/specifications/)
 - [Final Documents](docs/Cyrastra_Final_Documents.md)
-- [Development Roadmap](docs/RoadmapCyrastra.md)
 - [Smart Passing Architecture Audit](docs/Smart_Passing_Architecture_Audit.md)
 - [Smart Passing Technical Register](docs/Smart_Passing_Technical_Register.md)
-- [Pull Request Integration Review](docs/Cyrastra_PR_Integration_Review_2026-12-21.md)
 
 ## Contributing and project policies
 
