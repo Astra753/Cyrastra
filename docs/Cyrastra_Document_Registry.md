@@ -260,3 +260,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 
 | [Gate B Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) | Gate B cross-specification authority audit | Audit / Proposed; no owner decision | Reconciles evidence lifecycle with CYR-DOC-0083/0085/0086/0088/0092; separates semantic, frontend, session, lowering and IR pass-manager authority. |
+
+
+| [P1-01 VLU Contract Closure Review](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) | P1-01 VLU closure and cross-specification review | Audit / Proposed; no owner decision | Separates artifacts, semantic facts, acceptance verdict and VLU capability; identifies 11 closure decisions and conformance requirements. |
