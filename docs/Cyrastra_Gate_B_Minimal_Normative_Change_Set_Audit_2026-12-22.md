@@ -264,3 +264,103 @@ The evidence therefore supports an unresolved cross-document ownership contradic
 4. **GA-05 / AUTH-01 own source meaning and the admitted source inventory**. Neither IR specification may infer or expand that inventory.
 
 This is a recommended reconciliation for owner review, not an accepted authority change. Before closure, amend CYR-DOC-0094 §17 and CYR-DOC-0088 §§4, 6.1, 13.2 and LOWER-002 consistently. Preserve one authoritative mapping table and explicit consumer conformance tests. No decision is closed by this audit.
+
+
+## 17.2 Clause-level reconciliation proposal for CYR-DOC-0094 / 0088 / 0084
+
+This subsection converts the owner-review split above into a bounded edit proposal. It is intentionally written as proposed replacement/addition text and must not be copied into normative documents as Accepted language until the relevant authority owners approve it.
+
+### A. CYR-DOC-0094 — canonical mapping definition owner
+
+**Target:** §17 authority map; add a focused subsection under §5 or §6; TYPE-001/003/005/006 and TYPE-028/029/030 as applicable.
+
+**Proposed authority-map row:**
+
+> Source semantic Type to logical IR Type mapping definition and canonical mapping table — CYR-DOC-0094 (this specification); source Type meaning and admitted source inventory remain owned by the source-language type authority; CYR-DOC-0088 owns application and validation of the mapping during lowering.
+
+**Proposed contract scope:**
+
+- Define a total mapping relation for the exact source Type inventory admitted by the selected profile. Its domain is the source-authority-approved Type identities, not arbitrary source syntax strings or inferred LLVM types.
+- Each mapping result is a canonical logical IR Type ID governed by this specification's identity/equality/canonicalization rules.
+- The mapping must be deterministic for a fixed source-profile revision, source Type identity, and IR type-system revision.
+- The mapping must not define source type meaning, literal typing, conversions, overflow or source compatibility; those remain upstream source-language authorities.
+- The mapping must not choose target physical carriers, registers, stack locations, hidden parameters or indirect-result conventions; those remain layout/ABI/backend concerns.
+- A source type outside the admitted inventory, an unresolved/error source type, or a missing mapping has no implicit fallback. It must produce a typed failure disposition and cannot be lowered as an ordinary value.
+- Mapping table identity/revision must be explicit enough for lowering inputs, cached facts and conformance fixtures to reject stale or mismatched mappings.
+
+**Decision-table disposition:** TYPE-001/003/005/006 remain open until the source Type identity/inventory and ICP-1 detailed GA-05 contract are approved. TYPE-028/029/030 remain open for metadata preservation, verifier split and conformance evidence. This proposal does not claim that a canonical Int64 mapping can already be written: the accepted ICP-1 direction is not the detailed GA-05 contract.
+
+### B. CYR-DOC-0088 — mapping consumer and lowering validation owner
+
+**Target:** §4 authority boundaries; §6.1; §13.2 LOWER-CF-02; §14 LOWER-002.
+
+**Proposed §4 row:**
+
+> Source Type to logical IR Type mapping definition — CYR-DOC-0094; lowering consumes the mapping and validates totality, profile/revision compatibility and rejection conditions. CYR-DOC-0088 does not define a competing mapping table.
+
+**Proposed §6.1 replacement for the final ownership sentence:**
+
+> The canonical mapping from an admitted source semantic Type identity to a logical IR Type ID is defined by CYR-DOC-0094. Lowering must apply that mapping exactly, validate that the mapping/profile/type-system revisions match the lowering input snapshot, and reject unresolved, ErrorType, unsupported or unmapped source types. Lowering must not infer a replacement mapping or derive the logical IR type from a target LLVM carrier or ABI class.
+
+**Proposed LOWER-CF-02 disposition:**
+
+> Concrete mapping definition is owned by CYR-DOC-0094. CYR-DOC-0088 owns the consumer-side totality, revision compatibility, failure propagation and no-fallback obligations. Both sides require cross-document conformance fixtures; this finding is not closed until the referenced mapping contract exists and the consumer behavior is tested.
+
+**Proposed LOWER-002 replacement:**
+
+> Define the consumer contract for the canonical source-to-logical-IR Type mapping owned by CYR-DOC-0094: input identity and revision validation, totality over the admitted source profile, ErrorType/unresolved/unsupported/unmapped rejection, failure propagation, provenance retention, stale-mapping rejection and conformance evidence. Do not define a second mapping table.
+
+This preserves the current decision ID while narrowing its scope to the lowering consumer. It does not close LOWER-002.
+
+### C. CYR-DOC-0084 — frontend identity and lifecycle owner
+
+**Target:** §3 identity-domain terminology if needed; §4 authority rule; §18 TAST-005/007/018; §19 cross-specification review.
+
+**Required distinction:**
+
+- A source semantic Type identity/reference is produced by the source type system and is not an IR Type ID.
+- A logical IR Type ID is defined and canonicalized by CYR-DOC-0094.
+- A frontend node may carry a source Type reference and, only where the boundary contract requires it, a validated reference to the mapping result. It must not mint a competing IR Type ID or own the mapping table.
+- ErrorType/ErrorNode and diagnostic state remain frontend semantic/recovery facts. They must never be treated as valid mapping inputs or ordinary IR values.
+- Cross-reference rules must identify the owning snapshot/revision and reject stale, foreign-domain or unresolved handles.
+
+**Proposed TAST-005 clarification:**
+
+> Define the frontend representation and reference rules for source semantic Type identities, and the handoff of a validated logical IR Type ID produced under CYR-DOC-0094. Source Type identity and logical IR Type identity are distinct domains; CYR-DOC-0084 does not define the canonical source-to-IR mapping table.
+
+**Proposed TAST-007 clarification:**
+
+> Define ErrorType/ErrorNode and recovery-state representation sufficiently for downstream consumers to distinguish unresolved or invalid source typing from a valid source Type. Such states are not mappable values and must be rejected before ordinary IR production.
+
+**Proposed TAST-018 clarification:**
+
+> Define stable, typed cross-reference rules among Node, Symbol, source semantic Type, logical IR Type, Place and CFG identity domains, including snapshot/revision ownership and stale/foreign-handle rejection.
+
+These clauses still depend on the upstream source Type authority, CYR-DOC-0094, CYR-DOC-0085/0086 snapshot and invalidation contracts, and the diagnostic/source-coordinate authority. They do not select a materialized Frontend IR or VLU API.
+
+### D. Shared conformance obligations
+
+The three documents should reference one shared fixture family rather than duplicate the mapping table:
+
+1. Every admitted source Type maps deterministically to exactly one valid canonical logical IR Type ID for the same profile and revisions.
+2. Two distinct source Type identities are not merged merely because their current physical representation would match.
+3. No source Type outside the admitted profile is silently accepted.
+4. ErrorType, unresolved type, unsupported type and absent mapping each produce a defined failure disposition before ordinary IR value creation.
+5. A stale mapping revision, stale source snapshot or foreign identity-domain handle is rejected.
+6. A valid mapped value retains source provenance through lowering without conflating source Type ID, IR Type ID, LLVM carrier or ABI classification.
+7. Mapping does not decide source conversions, call ABI, register/stack placement or target legalization.
+
+The fixture oracle must be derived from approved source and IR type contracts. Until GA-05/AUTH-01 and the relevant TYPE decisions close, only negative structural fixtures and schema-level tests can be designed; no positive ICP-1 mapping fixture should be treated as normative.
+
+### E. Owner decisions and closure prerequisites
+
+| Item | Owner approval required | Cannot be inferred from |
+|---|---|---|
+| Source Type identity/inventory and exact Int64 semantics | GA-05 / source-language authority | ICP-1 direction alone |
+| Canonical mapping table and logical IR Type identity | CYR-DOC-0094 owner, coordinated with GA-05 | LOWER-002 wording alone |
+| Mapping consumption, stale-version rejection and failure propagation | CYR-DOC-0088 owner | Existence of a mapping table |
+| Frontend source-Type reference and ErrorType lifecycle | CYR-DOC-0084 owner | A Type ID field in an AST node |
+| Snapshot/revision and invalidation semantics | CYR-DOC-0085/0086 owners | Node/Type ID stability alone |
+| Conformance oracle and executable evidence | Relevant spec owners and Gate B closure process | Draft test categories |
+
+**Disposition:** This is a clause-level proposal only. No normative specification was edited by this subsection. CYR-DOC-0094, 0088 and 0084 remain Draft / Proposed; TYPE/TAST/LOWER decisions remain Open; AUTH-01 and detailed GA-05 remain blocking; Gate A/B remain Open; no implementation is authorized.
