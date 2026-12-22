@@ -989,3 +989,10 @@ Added [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_R
 Added [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md). The audit formalizes the missing evidence between an SSA parameter value and the source-level Place/ownership model. It requires exact type/operation/profile scoping, approved binding and by-value semantics, an explicit excluded-feature inventory, compiler-owned evidence and fail-closed invalidation. It also distinguishes a profile-level proof from actual Place/ownership analysis facts.
 
 **Next checkpoint:** close GA-05 and the source authority path before deciding whether P1-01 can use a narrow profile-level non-applicability proof or needs a minimum Place/ownership model. Then reconcile the approved profile with CYR-DOC-0083/CYR-DOC-0088 and decide PPP-required vs explicitly validated ABI-only vs deferred calls. SP-031 remains a separate result/return decision. No implementation is authorized; progress remains 1/10 (10%).
+
+
+### Compiler-owned evidence pipeline — 2026-12-22
+
+Added [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md). It maps the producer/consumer trust boundaries from approved source profile through frontend analyses, VLU, logical IR verification, PPP validation and ABI lowering. It also defines a snapshot-bound evidence lifecycle, explicit Unknown/Stale/Rejected/InternalFailure states, dependency invalidation requirements and negative conformance families.
+
+**Next checkpoint:** after AUTH-01 and GA-05 close, choose the authoritative Place/ownership proof producer(s), define evidence identities/statuses/dependencies and the VLU/pass-manager invalidation protocol. Then reconcile the IR evidence-preservation contract and verifier handoffs. Do not implement an evidence API against unapproved source semantics. SP-031 and PPP-vs-ABI-only remain separate owner decisions. Progress remains 1/10 (10%).
