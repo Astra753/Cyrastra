@@ -155,3 +155,10 @@ Created `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md`. Conditio
 Created `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. It proposes a versioned project profile for the already accepted Windows x86-64 / Microsoft x64 target family, limited to fixed-prototype functions with the candidate signed Int64 type. It records positional integer argument registers, stack arguments, shadow space, alignment, RAX scalar return and relevant GPR preservation duties, with Microsoft Learn sources.
 
 The proposal also compares three Smart Passing integration modes: PPP for every call; ABI-classifier-only path for formally trivial scalar calls; or a uniform Smart Passing boundary returning a canonical identity plan. It recommends considering the uniform identity-plan path only if GA-05's plain-scalar/by-value semantics and non-applicability evidence are explicitly approved. No option is selected. ABI-001…008/010/014/015/016/025 and SP-008/009/010/011/013/014/020/021 remain Open.
+
+
+## 10. Minimal Smart Passing Int64 contract proposal — 2026-12-22
+
+Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. It applies only if GA-05 and the conditional IR/ABI profiles are approved. It proposes a minimal `DirectValueIdentity` plan for the bounded direct-call argument boundary, with no Smart Passing-created address, temporary, copy, move, borrow, split, coercion or storage reuse. Physical register/stack placement remains exclusively with the ABI classifier.
+
+The proposal makes plain by-value/no-Drop/no-reference semantics explicit preconditions, requires authoritative evidence and exact snapshot identity, separates package proposal from compiler-owned validation, and fails closed on missing/unknown/stale evidence. It does not authorize an ABI-only fallback. Result/return scope remains open under SP-031. SP-001/008/009/010/011/013/014/015/020/031 and ABI-025 are not closed.
