@@ -364,3 +364,9 @@ Roadmap §7.3.1 уточнён до конкретного порядка P1-01:
 В Gate B dependency register исправлен диапазон решений CYR-DOC-0091: CFG-001…CFG-022 (включая CFG-022, который deferred для one-block positive profile). В Document Registry исправлено описание Project Document Index: в audited snapshot он содержит 98 Markdown-файлов под `docs/`. Изменения прошли Documentation checks run #51068499463: Validate local Markdown links — success.
 
 Текущая веточная граница подтверждена: `develop` содержит документационные изменения; protected `main` и экспериментальная `ai/arena` остаются на прежнем commit `ddad7ff7db119be788a178318b68848ce66c38fa`.
+
+## P1-01 call graph, effects and termination closure — 22 декабря 2026
+
+Создан [Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) и включён в Document Registry / Project Document Index. Аудит выявил, что домен аргументов прямого вызова сформулирован недостаточно однозначно: parameter references only либо вложенные результаты вызовов. Узкий вариант рекомендован для owner review, но не принят. Также зафиксировано, что один return statement сам по себе не доказывает нормальное завершение callee; сочетание forward calls и recursion exclusion требует проверки ацикличности всего разрешённого call graph. Отдельно сохранена граница: argument-only PPP не закрывает call-result/return transfer при открытом SP-031.
+
+Roadmap §7.3.1 ссылается на аудит в составе source semantic proof bundle. GA-06…GA-09 и GA-13 не повышены до Accepted; GA-05 остаётся Open / blocking; Gate A/B остаются Open; compiler progress остаётся 1/10 (10%). Изменения только документационные, на develop.
