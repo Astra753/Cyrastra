@@ -243,3 +243,34 @@ The repository history for docs/Cyrastra_Final_Documents.md was inspected throug
 An older Source Verification Matrix statement said DOCX v1.2 remained available as a Project attachment and that a duplicate matched its extracted text. The 2026-12-22 recursive visible-Library inventory returned 45 items but did not include either named DOCX. The repository tree likewise contains no DOC/DOCX/PDF file. This is a discrepancy between an earlier inventory report and the latest bounded inventory, not proof that the file never existed or that no external copy remains.
 
 The Matrix and History have been corrected to label the v1.2 availability/duplicate claim as historical and not currently reverified. Until the source bytes are reattached or located, treat archive header metadata (63 pages, 922 paragraphs, 20 tables) and the duplicate SHA-256 claim as unverified source metadata, not independently checked facts. This does not change the Source Verification statuses of the six AUTH-01 records.
+## 16. ICP-1 boundary cross-check against archive §§27 and 30 — 2026-12-22
+
+The accepted ICP-1 decision was cross-checked against the actual text of §27 Core Grammar Resolution and §30 Type Semantics Resolution. Both sections were already present in the initial Git archive upload and explicitly identify themselves as Draft / Proposed. Their detailed proposals do not become normative merely because ICP-1 Option A was later accepted.
+
+### 16.1 Grammar boundary — §27
+
+- §27 proposes multiword type constructs `mutable reference` and `owned`, generic-aware parsing, `await`, `spawn`, `match`/Pattern, `for`, tuple/function types, `break`/`continue`, and `Result`/`Ok`/`Err` forms. GRR-009 remains Open; the section itself says its fragments are not complete EBNF and lists unresolved grammar questions.
+- ICP-1 explicitly excludes borrowing/references and ownership-bearing payload, and admits only the exact function/call/return constructs that must be specified in a separately approved P1-01 grammar.
+- Therefore no GRR rule or syntax fragment in §27 can be assumed to be part of ICP-1 without explicit owner approval and a conformance-ready grammar. In particular, §27's `reference`, `mutable reference`, `owned`, `for`, `match`, `await`, `spawn`, tuple and Result syntax are not admitted by this audit.
+
+### 16.2 Type boundary — §30
+
+- §30.2 proposes the broad IntN/UIntN families and aliases `Int=Int64`, `UInt=UInt64`, `Byte=UInt8`, `Short=Int16`, `Long=Int64`. ICP-1 selects only a direction toward one canonical signed 64-bit source type; the exact source identity, alias policy and value domain remain Open. None of those aliases or wider families is accepted by implication.
+- §30.3–30.5 leave arithmetic overflow, division edge cases, conversions and Float/IEEE behavior Proposed/Open. ICP-1 does not close these semantics.
+- §30.6–30.8 discuss dynamic, Tuple/Void/Never, SIMD and mathematical vector types. They are outside the one-source-type initial profile unless separately admitted; they remain part of the wider language design, not permanently discarded.
+- TSR-001…TSR-014 remain Draft/Open as recorded in §30. They do not constitute a normative contract and cannot be used to fill GA-05 gaps by inference.
+
+### 16.3 Current decision reconciliation
+
+| Item | Current status |
+|---|---|
+| ICP-1 Option A direction | Accepted by owner |
+| One canonical signed 64-bit source type | Direction accepted; detailed identity/value contract Open |
+| Alias policy (`Int`, `UInt`, etc.) | Open; §30 proposals not accepted |
+| Exact ICP-1 grammar and lexical contract | Open; §27 is not approved grammar |
+| Overflow, conversion and Float rules | Open / outside initial profile unless separately admitted |
+| References, borrowing, ownership payload, Drop/cleanup | Excluded from ICP-1; retained for later profiles |
+| AUTH-01 | Open; historical authorities remain Unverified |
+| Gate A / Gate B and implementation authorization | Open / not authorized |
+
+**Conclusion:** ICP-1 is a narrow profile direction, not blanket ratification of the archive's later grammar/type proposals. Keep §27/§30 Draft / Proposed, keep GA-05 detailed contract Open, and do not start Lexer/Parser or typed frontend implementation on the strength of those sections.
