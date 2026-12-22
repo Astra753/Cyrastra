@@ -465,3 +465,9 @@ Canonical decision: docs/Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22
 ## 28. Repository and CI continuation checkpoint — 2026-12-22
 
 A fresh GitHub check confirmed `develop` at `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e` and protected `main` unchanged at `ddad7ff7db119be788a178318b68848ce66c38fa`. The latest Documentation checks run `51091330621` completed successfully for the current develop HEAD. Branch inventory currently includes `ai/arena`, `arena/05ddf818-cyrastra`, `develop`, five documentation/workflow branches and `main`; this branch list alone does not establish historical authority provenance or prove source documents are absent from every historical commit. `develop` is 995 commits ahead of `main`; do not merge or alter `main` as part of this continuation. No Path B authorization was given. Continue AUTH-01 evidence work without creating normative replacement authority. Compiler progress remains 1/10 (10%).
+
+
+
+## 29. AUTH-01 expanded Git reference evidence — 2026-12-22
+
+The repository currently exposes nine branches. Tip trees for `develop` and all other listed branch tips were checked for standalone paths corresponding to CYR-DOC-0001/0002/0003/0025/0026/0072; none were found. Tag reference enumeration returned no tags. This is bounded evidence only: it does not inspect every historical commit object or prove that text is absent inside other archive files or external backups. Keep all six records Unverified, AUTH-01 Open, and Path B unselected absent explicit owner approval. Do not infer normative language rules from source-file absence.
