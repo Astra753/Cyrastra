@@ -39,18 +39,21 @@ TEST(AstContextTest, RejectsMalformedSourceSpans) {
     );
 }
 
-TEST(AstContextTest, ResolvesOnlyIdsRegisteredInThisContext) {
+TEST(AstContextTest, ContextQualifiedIdsPreventCrossContextCollisions) {
     cyrastra::ast::AstContext first;
     cyrastra::ast::AstContext second;
-    const auto* header = first.create_header({cyrastra::source::SourceId::from_raw(1), 0, 3});
+    const auto* first_header =
+        first.create_header({cyrastra::source::SourceId::from_raw(1), 0, 3});
+    const auto* second_header =
+        second.create_header({cyrastra::source::SourceId::from_raw(1), 4, 8});
 
-    ASSERT_NE(header, nullptr);
-    EXPECT_EQ(first.get(header->id), header);
-    EXPECT_TRUE(first.owns(header->id));
-    EXPECT_EQ(second.get(header->id), nullptr);
-    EXPECT_FALSE(second.owns(header->id));
-    EXPECT_EQ(first.get(cyrastra::ast::AstNodeId{}), nullptr);
-    EXPECT_EQ(first.get(cyrastra::ast::AstNodeId::from_raw(999)), nullptr);
+    ASSERT_NE(first_header, nullptr);
+    ASSERT_NE(second_header, nullptr);
+    EXPECT_EQ(first_header->id.local_value(), second_header->id.local_value());
+    EXPECT_NE(first_header->id, second_header->id);
+    EXPECT_EQ(first.get(first_header->id), first_header);
+    EXPECT_EQ(second.get(first_header->id), nullptr);
+    EXPECT_FALSE(second.owns(first_header->id));
 }
 
 TEST(AstContextTest, ReportsRegisteredNodeCountAndClearsRegistryOnReset) {
@@ -69,15 +72,64 @@ TEST(AstContextTest, ReportsRegisteredNodeCountAndClearsRegistryOnReset) {
     EXPECT_FALSE(context.owns(old_id));
 }
 
-TEST(AstContextTest, ResetStartsANewIdentityEpoch) {
+TEST(AstContextTest, ResetStartsANewLocalIdentitySequenceWithoutReusingContextIdentity) {
     cyrastra::ast::AstContext context;
     const auto first = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
     ASSERT_NE(first, nullptr);
-    EXPECT_EQ(first->id.value(), 1U);
+    EXPECT_EQ(first->id.local_value(), 1U);
 
     context.reset();
 
     const auto second = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
     ASSERT_NE(second, nullptr);
-    EXPECT_EQ(second->id.value(), 1U);
+    EXPECT_EQ(second->id.local_value(), 1U);
+    EXPECT_NE(first->id, second->id);
+}
+
+TEST(AstContextTest, StoresOrderedChildEdges) {
+    cyrastra::ast::AstContext context;
+    const auto* parent = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 8});
+    const auto* first = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    const auto* second = context.create_header({cyrastra::source::SourceId::from_raw(1), 3, 5});
+
+    ASSERT_NE(parent, nullptr);
+    ASSERT_NE(first, nullptr);
+    ASSERT_NE(second, nullptr);
+    ASSERT_TRUE(context.append_child(parent->id, first->id));
+    ASSERT_TRUE(context.append_child(parent->id, second->id));
+
+    const auto children = context.children(parent->id);
+    ASSERT_EQ(children.size(), 2U);
+    EXPECT_EQ(children[0], first->id);
+    EXPECT_EQ(children[1], second->id);
+}
+
+TEST(AstContextTest, RejectsChildEdgesWithForeignOrUnknownIds) {
+    cyrastra::ast::AstContext first;
+    cyrastra::ast::AstContext second;
+    const auto* parent = first.create_header({cyrastra::source::SourceId::from_raw(1), 0, 4});
+    const auto* local_child = first.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    const auto* foreign_child = second.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+
+    ASSERT_NE(parent, nullptr);
+    ASSERT_NE(local_child, nullptr);
+    ASSERT_NE(foreign_child, nullptr);
+    EXPECT_FALSE(first.append_child(parent->id, foreign_child->id));
+    EXPECT_FALSE(first.append_child(cyrastra::ast::AstNodeId{}, local_child->id));
+    EXPECT_TRUE(first.children(parent->id).empty());
+}
+
+TEST(AstContextTest, ResetClearsChildEdges) {
+    cyrastra::ast::AstContext context;
+    const auto* parent = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 3});
+    const auto* child = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+
+    ASSERT_NE(parent, nullptr);
+    ASSERT_NE(child, nullptr);
+    ASSERT_TRUE(context.append_child(parent->id, child->id));
+    EXPECT_EQ(context.children(parent->id).size(), 1U);
+
+    context.reset();
+
+    EXPECT_TRUE(context.children(parent->id).empty());
 }
