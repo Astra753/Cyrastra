@@ -241,3 +241,10 @@ These records were added after identifying complete Draft / Proposed sections 16
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
 | [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) | Owner decision review aid | Draft / Proposed; non-binding; no decisions recorded | Consolidates AUTH-01, GA-01…GA-16, lexical decisions and Gate B cross-contract questions with options, recommendations and consequences. The canonical Gate A register remains authoritative. |
+
+
+## Дополнительно зарегистрированный Gate B closure audit
+
+| Документ | Тип | Статус | Содержание / границы |
+|---|---|---|---|
+| [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) | Gate B cross-contract closure audit | Audit / Proposed; no owner decision | Separates logical result/return semantics, physical ABI result transfer and Smart Passing scope; enumerates SP-031 alternatives and required verifier/conformance evidence. |
