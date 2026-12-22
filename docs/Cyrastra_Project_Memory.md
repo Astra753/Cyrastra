@@ -544,3 +544,8 @@ A bounded audit of the canonical Gate A register, P1-01 grammar/source proposals
 ## Gate A owner-review package — 2026-12-22
 
 The existing Gate A Owner Decision Consolidation Packet was expanded with explicit decision alternatives and acceptance criteria for GA-06/07/08/09/13. It now includes conformance cases, Gate B consequences, conditional dependency logic and a decision-record template. The P1-01 Gate A Owner Decision Sheet links to the expanded packet. No option or owner disposition was inferred; the canonical Gate A register remains authoritative. AUTH-01 Path A/Path B remains unselected; ICP-1 Option A direction is Accepted while detailed GA-05 remains Open / blocking; Gate A/B remain Open; no frontend implementation is authorized.
+
+
+## Gate A / Gate B crosswalk — 2026-12-22
+
+The Gate A owner packet §17 maps GA-06/07/08/09/13 to Gate B IR, TYPE, ABI, CFG, PLACE and SP dependencies. No dedicated recursion decision ID was found in the checked Gate B dependency register; recursion remains a Gate A call-graph policy with downstream IR/effect/termination consequences. SP-031, ABI and Smart Passing decisions remain open. No Gate B closure or implementation authorization follows.
