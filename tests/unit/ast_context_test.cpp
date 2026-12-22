@@ -283,11 +283,15 @@ TEST(AstContextTest, NestedReadOnlyTraversalIsSupported) {
 TEST(AstContextTest, TraversalAndVerifierHandleDeepAcyclicGraph) {
     constexpr std::uint32_t node_count = 4096;
     AstContext context;
+    AstNodeId root{};
     AstNodeId previous{};
 
     for (std::uint32_t index = 0; index < node_count; ++index) {
         const auto* node = context.create_header(span(index, index + 1));
         ASSERT_NE(node, nullptr);
+        if (index == 0) {
+            root = node->id;
+        }
         if (previous.is_valid()) {
             ASSERT_TRUE(context.append_child(previous, node->id));
         }
@@ -296,8 +300,7 @@ TEST(AstContextTest, TraversalAndVerifierHandleDeepAcyclicGraph) {
 
     std::size_t callbacks = 0;
     const auto traversal = context.walk_preorder(
-        AstNodeId::from_parts(previous.context_value(), 1),
-        [&](const auto&) { ++callbacks; });
+        root, [&](const auto&) { ++callbacks; });
 
     EXPECT_TRUE(traversal.is_valid());
     EXPECT_EQ(traversal.visited_count, node_count);
