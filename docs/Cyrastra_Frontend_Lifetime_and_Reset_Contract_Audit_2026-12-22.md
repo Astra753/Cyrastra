@@ -1,0 +1,57 @@
+# Frontend lifetime and reset contract audit
+
+**Date:** 2026-12-22  
+**Branch:** `develop`  
+**Scope:** `CompilationSession`, `FrontendInvocation`, `SourceManager`, `AstContext`, and `DiagnosticEngine`.
+
+## Findings from current implementation
+
+### 1. Session and invocation ownership
+
+- `CompilationSession` owns its `SourceManager`, `DiagnosticEngine`, and frontend invocations.
+- Each `FrontendInvocation` borrows the session's `SourceManager` by reference and owns its own `AstContext` and `NameTable`.
+- Invocations are stored as `unique_ptr`, so growing the owning vector does not move the invocation objects; this is covered by `InvocationAddressesRemainStableAsSessionGrows`.
+- `SourceManager` is non-copyable and non-movable. Consequently, `CompilationSession` is also non-copyable and non-movable through its member constraints. This prevents a move from silently invalidating the source-manager reference held by invocations.
+- There is no public session reset or invocation removal API. The current lifetime model is therefore one session lifetime containing all created invocation lifetimes.
+
+**Contract:** references and pointers to an invocation, its AST headers, and its name table must not be used after the owning session is destroyed. This is ordinary owner-bounded lifetime, not a separately enforced borrow type.
+
+### 2. Source storage
+
+`SourceManager` owns each `SourceFile` through a `unique_ptr`. Adding more files may reallocate the vector of owning pointers, but does not relocate already-created `SourceFile` objects. Source files are immutable after insertion.
+
+**Result:** a `SourceFile*` obtained from the manager remains stable while the manager lives, including across later `add_source` calls. A pointer must not outlive the manager.
+
+### 3. AST storage and reset
+
+`AstContext` stores headers in a monotonic arena and stores IDs/edges in ordinary vectors. Header addresses remain stable while the context is unchanged, including when later headers are created. The context's `reset()` explicitly releases the arena and starts a new identity epoch.
+
+Existing tests verify that reset invalidates old IDs and that traversal blocks mutation/reset while a visitor is running.
+
+**Important distinction:** the old raw header pointers become invalid on reset or context destruction. The ID epoch protects lookups from accidentally resolving an old ID to a new node; it cannot make a previously returned raw pointer safe to dereference.
+
+Current `FrontendInvocation` exposes its AST only as const, so callers cannot reset its context through the invocation API. There is no session-level reset that would invalidate AST pointers while the session remains alive.
+
+### 4. Child spans and diagnostic views
+
+- `AstContext::children()` returns a non-owning `std::span` over a node's child vector. The span is invalidated when that vector is modified (e.g. by a later `append_child` to the same parent), or when the context is reset/destroyed. Callers must not retain it across such operations.
+- `DiagnosticEngine::diagnostics()` returns a const reference to its vector. References/iterators into it may be invalidated by later reports that reallocate the vector and are invalidated by `clear()` or engine destruction.
+- `clear_diagnostics()` clears only diagnostic records and the error count. It does not modify source files, AST contexts, or name tables. The existing integration test verifies that source slicing and AST ownership still work after clearing diagnostics.
+- Diagnostic primary spans are values, not pointers into source text. They remain meaningful while the owning session's source manager remains alive; the session-level reporting boundary rejects foreign and out-of-range spans.
+
+## Audit conclusion
+
+No concrete dangling-reference bug was established in the current ownership path under its intended single-thread-confined usage. The ownership graph is coherent:
+
+`CompilationSession -> SourceManager / DiagnosticEngine / FrontendInvocation -> AstContext / NameTable`
+
+The main remaining risk is API misuse by retaining non-owning views (AST child spans, diagnostic vector references, raw AST header pointers) across their documented invalidation events. The code should make these invalidation rules visible at the API declarations before more frontend consumers are added.
+
+## Follow-up
+
+1. Add concise invalidation comments to the AST and diagnostic view APIs.
+2. Keep session/invocation reset and removal unavailable unless a concrete incremental-compilation design defines how existing IDs, pointers, diagnostics and source spans are invalidated.
+3. Preserve the current distinction between clearing diagnostics and resetting frontend state.
+4. Do not infer language-level AST ownership or multi-threaded access guarantees from this infrastructure audit.
+
+This audit does not close Gate A or Gate B and does not authorize Lexer/Parser implementation.
