@@ -185,3 +185,6 @@ The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure
 
 
 The [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) separates source-type identity, representation, aliases, parameter/result transfer, address observability and ownership/Drop from downstream IR/ABI decisions. CYR-DOC-0025 remains Unverified; AUTH-01 is unselected; GA-05 remains blocking. No source type or type-checker implementation is approved. Progress remains 1/10 (10%).
+
+
+The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares the narrow by-value Int64 profile, Int64 with real Place/ownership facts, and deferring Int64 with an explicit P1-01 scope change. Option A is an engineering recommendation only and requires owner approval plus a typed compiler-checkable proof. AUTH-01 and GA-05 remain open; progress remains 1/10 (10%).
