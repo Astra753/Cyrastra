@@ -65,16 +65,21 @@ if(CYRASTRA_BUILD_TESTS)
 endif()
 
 if(CYRASTRA_ENABLE_LLVM_LINK_SMOKE)
-    # LLVM 23.1.7 exports LLVMSupport with a ZLIB::ZLIB link dependency.\n    find_package(ZLIB REQUIRED)\n    find_package(LLVM 23.1.7 EXACT REQUIRED CONFIG)
-    message(STATUS "Cyrastra LLVM integration smoke: LLVM ${LLVM_PACKAGE_VERSION}")
+    # LLVM 23.1.7 exports LLVMSupport with a ZLIB::ZLIB link dependency.
+    find_package(ZLIB REQUIRED)
+    find_package(LLVM 23.1.7 EXACT REQUIRED CONFIG)
+    message(STATUS "Cyrastra LLVM C++ API integration smoke enabled")
     message(STATUS "LLVM CMake package: ${LLVM_DIR}")
 
-    llvm_map_components_to_libnames(CYRASTRA_LLVM_LIBS Core Support)
+    if(NOT TARGET LLVMCore OR NOT TARGET LLVMSupport)
+        message(FATAL_ERROR "LLVM CMake package did not export LLVMCore and LLVMSupport targets")
+    endif()
+
     add_executable(cyrastra_llvm_link_smoke tests/toolchain/llvm-cpp/link-smoke.cpp)
     target_include_directories(cyrastra_llvm_link_smoke SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
     separate_arguments(CYRASTRA_LLVM_DEFINITIONS NATIVE_COMMAND "${LLVM_DEFINITIONS}")
     target_compile_options(cyrastra_llvm_link_smoke PRIVATE ${CYRASTRA_LLVM_DEFINITIONS})
-    target_link_libraries(cyrastra_llvm_link_smoke PRIVATE ${CYRASTRA_LLVM_LIBS})
+    target_link_libraries(cyrastra_llvm_link_smoke PRIVATE LLVMCore LLVMSupport)
     target_compile_features(cyrastra_llvm_link_smoke PRIVATE cxx_std_20)
     cyrastra_enable_warnings(cyrastra_llvm_link_smoke)
 
