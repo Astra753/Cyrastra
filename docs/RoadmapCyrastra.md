@@ -511,6 +511,12 @@ Gate design and fixtures should be prepared before the implementation they valid
 
 **Результат следующей сверки:** [First Vertical Slice Reconciliation Audit](Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md). Первоначальный proposal уточнён: P1-01 заканчивается object emission; process entry/runtime отнесены к P1-02/P1-03; арифметика, branching и full borrow checking не включаются без необходимых source-semantic решений. Языковые решения остаются Draft / Proposed до отдельного решения владельца; выбор Windows x86-64 как первой платформы принят в ADR.
 
+#### 7.3.2 Seven-production grammar closure checkpoint — 2026-12-22
+
+The [Gate A Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md) confirms that none of the seven required grammar areas has a complete concrete production. Five have partial example/summary evidence; direct-call syntax and visibility/declaration ordering remain unresolved. The syntax-neutral grammar in the bounded proposal is not parseable and cannot authorize a parser. A minimum lexical contract (identifiers, keywords, punctuation, trivia, encoding and malformed-input handling) is also required.
+
+Next dependency is unchanged: select Path A (recover historical source authorities) or Path B (explicitly approve a new versioned bounded authority). If Path B is selected, author a separate normative P1-01 grammar/lexical contract and trace every production to GA decisions. Do not write conformance source fixtures or begin a conforming Lexer/Parser before this authority is approved. No path is selected here; Gate A/B remain Open, GA-05 remains blocking, and compiler progress remains 1/10 (10%).
+
 ### 7.4 Required build UX
 
 Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
