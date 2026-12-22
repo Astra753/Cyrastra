@@ -26,7 +26,8 @@ TEST(FrontendInvocationTest, OwnsIndependentAstAndNameTables) {
 
     const auto first_name = first.names().intern("alpha");
     const auto second_name = second.names().intern("beta");
-    EXPECT_NE(first_name, second_name);
+    EXPECT_EQ(first.names().spelling(first_name), "alpha");
+    EXPECT_EQ(second.names().spelling(second_name), "beta");
     EXPECT_EQ(first.names().size(), 1U);
     EXPECT_EQ(second.names().size(), 1U);
 }
