@@ -2,6 +2,8 @@
 
 #include <gtest/gtest.h>
 
+#include <stdexcept>
+
 TEST(FrontendSessionIntegrationTest, SharesSessionSourcesAndDiagnosticsAcrossInvocations) {
     cyrastra::compiler::CompilationSession session;
     const auto source_a = session.sources().add_source("a.cy", "alpha");
