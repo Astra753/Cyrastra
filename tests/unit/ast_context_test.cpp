@@ -2,7 +2,7 @@
 
 #include <gtest/gtest.h>
 
-#include <stdexcept>
+#include <stdexcept>\n#include <vector>
 #include <vector>
 
 TEST(AstContextTest, AssignsUniqueNonzeroNodeIds) {
@@ -178,6 +178,80 @@ TEST(AstContextTest, VerifierAllowsSharedChildrenWithoutCycles) {
     ASSERT_TRUE(context.append_child(first_parent->id, child->id));
     ASSERT_TRUE(context.append_child(second_parent->id, child->id));
     EXPECT_TRUE(context.verify_structure().is_valid());
+}
+
+TEST(AstContextTest, PreorderTraversalPreservesChildOrder) {
+    cyrastra::ast::AstContext context;
+    const auto* root = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 8});
+    const auto* first = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    const auto* second = context.create_header({cyrastra::source::SourceId::from_raw(1), 3, 4});
+    const auto* grandchild = context.create_header({cyrastra::source::SourceId::from_raw(1), 5, 6});
+
+    ASSERT_NE(root, nullptr);
+    ASSERT_NE(first, nullptr);
+    ASSERT_NE(second, nullptr);
+    ASSERT_NE(grandchild, nullptr);
+    ASSERT_TRUE(context.append_child(root->id, first->id));
+    ASSERT_TRUE(context.append_child(root->id, second->id));
+    ASSERT_TRUE(context.append_child(first->id, grandchild->id));
+
+    std::vector<cyrastra::ast::AstNodeId> visited;
+    const auto result = context.walk_preorder(root->id, [&](const auto& header) {
+        visited.push_back(header.id);
+    });
+
+    ASSERT_TRUE(result.is_valid());
+    EXPECT_EQ(result.visited_count, 4U);
+    ASSERT_EQ(visited.size(), 4U);
+    EXPECT_EQ(visited[0], root->id);
+    EXPECT_EQ(visited[1], first->id);
+    EXPECT_EQ(visited[2], grandchild->id);
+    EXPECT_EQ(visited[3], second->id);
+}
+
+TEST(AstContextTest, PreorderTraversalVisitsSharedChildOnlyOnce) {
+    cyrastra::ast::AstContext context;
+    const auto* root = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 8});
+    const auto* left = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 3});
+    const auto* right = context.create_header({cyrastra::source::SourceId::from_raw(1), 4, 6});
+    const auto* shared = context.create_header({cyrastra::source::SourceId::from_raw(1), 2, 5});
+
+    ASSERT_NE(root, nullptr);
+    ASSERT_NE(left, nullptr);
+    ASSERT_NE(right, nullptr);
+    ASSERT_NE(shared, nullptr);
+    ASSERT_TRUE(context.append_child(root->id, left->id));
+    ASSERT_TRUE(context.append_child(root->id, right->id));
+    ASSERT_TRUE(context.append_child(left->id, shared->id));
+    ASSERT_TRUE(context.append_child(right->id, shared->id));
+
+    std::vector<cyrastra::ast::AstNodeId> visited;
+    const auto result = context.walk_preorder(root->id, [&](const auto& header) {
+        visited.push_back(header.id);
+    });
+
+    ASSERT_TRUE(result.is_valid());
+    EXPECT_EQ(result.visited_count, 4U);
+    EXPECT_EQ(visited.size(), 4U);
+}
+
+TEST(AstContextTest, PreorderTraversalReportsInvalidRootAndCycles) {
+    cyrastra::ast::AstContext context;
+    EXPECT_EQ(
+        context.walk_preorder(cyrastra::ast::AstNodeId{}, [](const auto&) {}).error,
+        cyrastra::ast::AstTraversalError::InvalidRoot
+    );
+
+    const auto* first = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 2});
+    const auto* second = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    ASSERT_NE(first, nullptr);
+    ASSERT_NE(second, nullptr);
+    ASSERT_TRUE(context.append_child(first->id, second->id));
+    ASSERT_TRUE(context.append_child(second->id, first->id));
+
+    const auto result = context.walk_preorder(first->id, [](const auto&) {});
+    EXPECT_EQ(result.error, cyrastra::ast::AstTraversalError::ChildCycle);
+    EXPECT_EQ(result.visited_count, 2U);
 }
 
 TEST(AstContextTest, ResetClearsChildEdges) {
