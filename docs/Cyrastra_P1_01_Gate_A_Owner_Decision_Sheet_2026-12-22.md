@@ -11,7 +11,7 @@
 This sheet converts the unresolved Gate A topics into explicit owner choices. It is intended to make each choice reviewable against source syntax, AST/frontend consequences, diagnostics, and Gate B dependencies.
 
 For every row:
-- **Options** are mutually distinguishable policy directions, not accepted rules.
+- **Options** are mutually distinguishable policy directions, not accepted rules, except where a later owner decision explicitly records an accepted disposition.
 - **Engineering recommendation** is advice only; it is not an owner decision.
 - **Consequences** identify downstream work that must be reconciled if an option is selected.
 - Record the final choice, rationale, date, and any conditions in the canonical Gate A register. Do not treat this sheet, a checked box, or an engineering recommendation as approval.
@@ -99,3 +99,8 @@ These are not new Gate A decisions, but Gate A approval cannot be considered imp
 ## 8. Changelog
 
 - **2026-12-22:** Initial decision aid assembled. Options and recommendations are non-binding; no owner decisions recorded.
+
+
+## 10. Current-state reconciliation — 2026-12-22
+
+This sheet was assembled before the ICP-1 owner decision. Its statement that all choices are unselected is historical and is superseded only for the initial compiler profile direction: ICP-1 Option A is Accepted. AUTH-01 Path A/Path B remains unselected. GA-05 detailed source Type identity/value/alias/transfer contract remains Open / blocking. All other GA decisions retain their individually recorded statuses; this addendum does not blanket-approve the sheet's recommendations. Gate A and Gate B remain Open, and implementation remains gated.
