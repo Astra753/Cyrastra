@@ -171,3 +171,124 @@ The GA-05 investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Win
 ## 11. Current-state reconciliation — 2026-12-22
 
 The packet's original recommendations and status statements describe the state before ICP-1 was accepted. Current owner disposition: ICP-1 Option A direction Accepted for the first compiler only. AUTH-01 Path A/Path B remains unselected. GA-05 is split: profile direction Accepted; detailed source Type identity/value/alias/transfer contract remains Open / blocking. Gate A and Gate B remain Open. This decision does not approve every GA recommendation in this packet and does not authorize conforming frontend implementation. Historical recommendations above remain useful as dependency analysis but are not current status statements where they conflict with this section.
+
+
+## 12. Focused owner decision cards — GA-06 / GA-07 / GA-08 / GA-09 / GA-13
+
+This section makes the five outstanding decisions reviewable as a single call/control-flow package. The alternatives are not preselected. Any final choice must be recorded in the canonical Gate A register and, where needed, a new versioned normative contract.
+
+### 12.1 GA-06 — direct-call argument domain and evaluation
+
+**Already proposed boundary:** direct, statically resolved calls; exact arity and exact type match; no overload selection, indirect calls, function values or dynamic dispatch. This boundary itself remains Proposed.
+
+| Option | Rule shape | Consequences |
+|---|---|---|
+| A — no calls | Exclude call expressions from P1-01. | Simplest first compiler slice; removes call graph, call result, callee effects and call ABI obligations, but changes the intended function-call scope. |
+| B — parameter-reference arguments | Admit direct calls whose arguments are references to parameters of the current function only. | Restricts evaluation to reading already-typed parameters; nested call sequencing is excluded. Still requires exact call grammar, target resolution, arity/type checking, call/result IR and effect/termination guarantees. |
+| C — nested call results | Permit direct-call results as arguments to other direct calls. | Requires an explicit left-to-right or otherwise defined argument evaluation order, intermediate SSA values, nested call diagnostics, and transitive effect/termination handling. |
+
+**Open subchoices:** concrete call syntax; zero-argument form; argument evaluation order; whether argument expressions can be anything beyond the options above; exact result compatibility. Do not infer these from examples in §27.
+
+**Minimum conformance cases:** valid direct call; unknown target; target declared in another unit; wrong arity; wrong argument type; zero arguments; argument referring to a non-parameter; nested call as argument (accepted/rejected according to the selected option); deterministic diagnostic location when multiple arguments are invalid.
+
+**Gate B impact:** resolved callee identity, ordered logical arguments, logical result type, call operation and verifier checks. If calls are admitted, ABI classification and SP-031 result/return transfer remain separate Gate B obligations.
+
+### 12.2 GA-07 — declaration visibility and forward references
+
+| Option | Rule shape | Consequences |
+|---|---|---|
+| A — declaration-before-use | A function may be called only after its declaration has appeared in the same source unit. | One-pass or staged source-order visibility can be defined; forward-call fixtures must be rejected. Duplicate and scope rules still need definition. |
+| B — whole-unit collection | Collect eligible top-level declarations for the entire source unit before checking bodies; forward calls are permitted. | Requires a declaration collection pass, stable declaration identities before body checking, duplicate detection and unresolved-call diagnostics. Must be paired with an explicit recursion policy. |
+
+**Open subchoices:** whether only top-level functions are visible; duplicate function handling; namespace/case normalization; parameter visibility; whether declarations in different compilation units are ever visible (the proposed P1-01 one-unit boundary suggests no, but that is not independently approved).
+
+**Minimum conformance cases:** call to earlier declaration; call to later declaration; unknown function; duplicate function declaration; parameter name used as a callee; parameter reference in its own function; inaccessible parameter from another function; same spelling in distinct permitted scopes.
+
+**Gate B impact:** stable function identity must be carried into typed frontend and IR. Gate B must not repeat textual name lookup. Cross-unit calls would additionally require module/linkage and symbol-resolution contracts.
+
+### 12.3 GA-08 — recursion policy
+
+| Option | Rule shape | Consequences |
+|---|---|---|
+| A — prohibit recursion | Reject every direct, mutual and longer cycle in the resolved call graph. | If GA-07 permits forward calls, requires complete graph construction and cycle validation after target resolution. Deterministic cycle diagnostics and cycle witness policy must be specified. |
+| B — permit recursion | Admit recursive strongly connected components. | Requires explicit recursive call semantics, CFG/IR call representation, stack/runtime assumptions and termination/effect policy. No finite-termination claim may rely on acyclicity. |
+
+**Minimum conformance cases:** direct self-cycle; two-function mutual cycle; longer cycle; acyclic forward-call chain; disconnected acyclic components; cycle with an unrelated valid function; duplicate/unresolved declarations must be diagnosed before or according to an explicitly chosen deterministic precedence rule.
+
+**Gate B impact:** for Option A, the verifier/lowering boundary needs evidence that the validated call graph is acyclic and that call targets cannot escape the checked unit. For Option B, recursive calls remain ordinary call edges but termination cannot be inferred structurally; any additional runtime or effect guarantees need separate contracts.
+
+### 12.4 GA-09 — function body and return contract
+
+| Option | Rule shape | Consequences |
+|---|---|---|
+| A — one return | Exactly one straight-line return per function body; no other statements. Return operand follows the selected GA-06 expression domain. | Smallest grammar/CFG; still requires a precise result type, operand rule, fallthrough rejection and callee normal-return guarantee. |
+| B — bounded statements | Admit an explicitly enumerated statement subset (to be listed in the normative contract). | Every statement needs grammar, typing, evaluation order, diagnostics and CFG semantics. No vague “simple statements” category. |
+| C — control flow | Permit branch/loop/early-return constructs. | Requires CFG construction, reachability, merge, dominance, divergence and cleanup semantics; incompatible with treating the first slice as inherently one-block. |
+
+**Open subchoices:** whether result annotations are mandatory; exact return operand category; whether Unit/Void/Never exist in ICP-1; whether a result-less return is valid; missing return and fallthrough behavior; whether a call result can be returned directly; exact result transfer contract.
+
+**Minimum conformance cases:** correct return type; mismatched return type; missing return; duplicate return; unreachable return (if statements permit it); bare return; direct-call result return; callee with unresolved or invalid result; return at the end of the function; explicit rejection of any unlisted statement.
+
+**Gate B impact:** logical function result type, return operand SSA value, terminator shape, normal-return invariant and source-to-IR mapping. Physical result extraction and ABI classification are not settled by GA-09; SP-031 remains open.
+
+### 12.5 GA-13 — control-flow and effect boundary
+
+| Option | Rule shape | Consequences |
+|---|---|---|
+| A — straight-line, effect-restricted | Exclude branches, loops, break/continue, defer, panic, throw/unwind, cancellation and other non-returning/cleanup constructs; require admitted calls to satisfy the same approved normal-return/effect boundary. | Can support a minimal CFG only after the source contract and typed proof establish that no hidden divergence, exceptional exit or cleanup obligation remains. |
+| B — represent effects | Permit selected constructs/effects only when the source semantics and Gate B CFG/effect model explicitly represent them. | Requires effect facts, exceptional/non-returning edges, cleanup obligations and verifier coverage for every admitted construct. |
+| C — defer calls/control flow | Exclude calls and all nontrivial control flow from P1-01. | Reduces the proof surface but changes the intended first source subset and must be reconciled with the roadmap/milestone objective. |
+
+**Minimum conformance cases:** straight-line return; direct call to a function in the same unit; recursive and unresolved call rejection/handling per GA-07/08; explicit rejection of each excluded control-flow/effect construct; a proof/test that every admitted call has no unrepresented exceptional exit, divergence or cleanup obligation. A syntax-only test is not sufficient for the last item.
+
+**Gate B impact:** CFG terminators and reachability; call-effect summaries; exceptional/non-returning behavior; cleanup/Drop obligations; verifier acceptance. The Gate B Place/ownership non-applicability proof must remain typed, profile- and snapshot-bound. ICP-1's accepted profile direction alone does not prove that these obligations are absent.
+
+## 13. Cross-decision acceptance logic
+
+The following implications are conditional, not automatic approvals:
+
+1. If GA-07 Option B (forward calls) and GA-08 Option A (recursion prohibited) are selected, the compiler must resolve all call edges to stable declaration IDs and reject every cycle.
+2. If GA-06 Option C (nested call results) is selected, the normative contract must define argument evaluation order and Gate B must preserve it.
+3. If GA-09 Option A (one return) and GA-13 Option A (straight-line/effect-restricted) are selected, the project still needs a proof that every admitted callee returns normally and has no unrepresented exceptional/cleanup behavior. One syntactic return is not that proof.
+4. Any admitted call must have a defined logical result type and source-to-IR result transfer. The physical ABI result and SP-031 boundary remain separately open.
+5. The accepted ICP-1 Option A direction does not select any of the options above.
+
+## 14. Recommended decision sequence (non-binding)
+
+For an efficient review, decide in this order while recording each disposition in the canonical register:
+
+1. GA-07 declaration visibility and unit boundary.
+2. GA-08 recursion policy, jointly with GA-07.
+3. GA-06 call admission and argument domain.
+4. GA-09 body and return contract.
+5. GA-13 effect/control-flow boundary, jointly with the selected call and return rules.
+
+This sequence is a review aid, not a normative pass order. AUTH-01 must also be resolved independently: recovery of historical authority or explicit approval to create a new bounded authority. No option is accepted by this sequence.
+
+## 15. Owner decision record template
+
+For each item, record the following in the canonical Gate A register:
+
+- **Disposition:** Approved / Approved with edits / Rejected / Deferred.
+- **Selected option and exact clause:** quote the option label and identify the normative clause/version.
+- **Scope:** ICP-1 only; state any later-profile preservation requirement.
+- **Rationale:** source evidence, project policy or implementation constraint; distinguish these categories.
+- **Dependencies:** affected GA IDs, Gate B IDs, ABI and Smart Passing obligations.
+- **Conformance evidence:** positive and negative fixtures, diagnostic expectations and verifier/proof evidence.
+- **Owner and date:** explicit project-owner decision metadata.
+
+A short “Продолжай” or continuation request is not a selection among these options. Until the owner records a disposition, all listed alternatives remain unselected.
+
+## 16. Status after this packet update — 2026-12-22
+
+This packet now provides decision-ready alternatives and acceptance criteria, but remains a review aid. The canonical Gate A register remains authoritative.
+
+- GA-06: Proposed; no option selected.
+- GA-07: Open; no option selected.
+- GA-08: Proposed; no option selected.
+- GA-09: Proposed; no option selected.
+- GA-13: Proposed; no option selected.
+- ICP-1 Option A direction: Accepted; detailed GA-05 remains Open / blocking.
+- AUTH-01 Path A/Path B: unselected.
+- Gate A and Gate B: Open.
+- No normative source rule, conformance fixture or implementation permission is created by this packet.
