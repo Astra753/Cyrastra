@@ -448,3 +448,8 @@ All decisions below remain Open.
 - Added SESSION-001…SESSION-028 as Open decisions.
 - Added provisional cross-specification review and explicit unresolved dependencies.
 - No implementation or passing conformance-test completion is claimed.
+
+
+## 23. P1-01 evidence pipeline reconciliation — 2026-12-22
+
+The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) clarifies that evidence records and VLU/IR artifacts must reference this specification's session/snapshot identity rather than invent a competing CompilationSnapshotId scheme. Session coordination validates snapshot compatibility but does not replace frontend or IR-domain fact invalidation. SESSION-001…028 remain Open; this v0.2 edition remains Draft / Proposed.
