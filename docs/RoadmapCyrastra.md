@@ -1003,3 +1003,10 @@ Added [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_O
 Added [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md). It proposes a concrete review model for typed evidence handles, explicit positive/negative/unknown/stale outcomes, named producer authority, immutable compilation snapshots, dependency closure, VLU acceptance, IR evidence preservation and pass invalidation. It also distinguishes default invalidation from independently verified preservation certificates.
 
 **Next checkpoint:** reconcile this candidate model with the applicable authority in CYR-DOC-0083/0084/0088/0092, then obtain owner choices for producer authority, evidence identity/status schema, VLU lifetime, mutation declarations and preservation verifier. No API or pass-manager behavior should be implemented before those decisions and GA-05 close. PPP-vs-ABI-only and SP-031 remain separate decisions. Progress remains 1/10 (10%).
+
+
+### Evidence pipeline authority reconciliation — 2026-12-22
+
+Added [Gate B Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md). The audit reconciles the candidate evidence lifecycle with CYR-DOC-0083/0085/0086/0088/0092 and separates semantic authority, frontend fact lifecycle, session/snapshot identity, frontend-to-IR handoff and post-IR analysis invalidation. It also confirms that CYR-DOC-0085/0086/0092 v0.2 are new Draft / Proposed editions after owner-declared loss of their v0.1 originals, not recovered originals.
+
+**Next checkpoint:** revise the evidence lifecycle proposal so its handles reference CYR-DOC-0086 snapshot identity, frontend facts remain under CYR-DOC-0085 and semantic owners, VLU handoff follows CYR-DOC-0088, and post-IR analysis preservation/invalidation follows CYR-DOC-0092 OPT-010/013. Keep the PlaceNonApplicability producer open pending GA-05 and CYR-DOC-0083 authority. No implementation is authorized; progress remains 1/10 (10%).
