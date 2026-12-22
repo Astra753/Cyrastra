@@ -131,3 +131,10 @@ The detailed investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_
 The current repository editions CYR-DOC-0094 v0.2, CYR-DOC-0095 v0.2 and CYR-DOC-0074 v0.2 were reviewed directly. CYR-DOC-0094 §17 assigns source type meaning/compatibility to CYR-DOC-0025 and source-to-IR mapping to CYR-DOC-0088; its TYPE-003/005/006 and GAP-0094-01/07 remain Open. CYR-DOC-0095 §§4–7/18 separates logical signatures from ABI-lowered signatures and leaves target-specific classification open (GAP-0095-03; ABI-001/002/003/004/005/007/008/010/015/016). CYR-DOC-0074 §§11–13 keeps PPP conceptual and target classification/LLVM mapping open (SP-008/010/013/014/020/021).
 
 The v0.2 changelogs state that original v0.1 editions are Lost — Owner Declared and these are new editions, not reconstructions. They cannot be treated as recovered source-type or ABI authority. `Int64` remains a candidate only. See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. GA-05 remains Open.
+
+
+## 14. GA-05 Windows x64 ABI evidence refinement — 2026-12-22
+
+Microsoft's official x64 calling-convention documentation confirms the target-side integer convention relevant to the proposed Int64-only candidate: integer arguments in the first four parameter positions use RCX/RDX/R8/R9; later arguments use the stack; scalar results fitting in 64 bits use RAX; caller shadow space is reserved for the register parameter positions. References: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention and https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions.
+
+This is platform ABI evidence only. It does not approve Cyrastra Int64, source signedness, alias identity, Cyrastra IR Type ID, LLVM mapping or compiler-generated lowering. The master archive's Int64/Int alias evidence remains overview/Draft; CYR-DOC-0025 remains Unverified. See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. GA-05 remains Open.
