@@ -32,13 +32,16 @@ TEST(FrontendInvocationTest, OwnsIndependentAstAndNameTables) {
     EXPECT_EQ(second.names().size(), 1U);
 }
 
-TEST(FrontendInvocationTest, RejectsUnknownSourceIds) {
-    CompilationSession session;
-    auto& invocation = session.create_frontend_invocation();
+TEST(FrontendInvocationTest, RejectsSourceIdsFromAnotherSession) {
+    CompilationSession first_session;
+    CompilationSession second_session;
+    const auto foreign_source = first_session.sources().add_source("foreign.cy", "abc");
+    (void)second_session.sources().add_source("local.cy", "xyz");
+    auto& invocation = second_session.create_frontend_invocation();
 
+    EXPECT_EQ(foreign_source.local_value(), 1U);
     EXPECT_THROW(
-        (void)invocation.create_node_header(
-            {cyrastra::source::SourceId::from_raw(99), 0, 1}),
+        (void)invocation.create_node_header({foreign_source, 0, 1}),
         std::invalid_argument);
 }
 
@@ -54,6 +57,19 @@ TEST(FrontendInvocationTest, RejectsOutOfRangeSpans) {
         (void)invocation.create_node_header({source, 2, 1}),
         std::invalid_argument);
     EXPECT_EQ(invocation.ast().size(), 0U);
+}
+
+TEST(FrontendInvocationTest, InvocationAddressesRemainStableAsSessionGrows) {
+    CompilationSession session;
+    auto& first = session.create_frontend_invocation();
+    auto* first_address = &first;
+
+    for (int index = 0; index < 128; ++index) {
+        (void)session.create_frontend_invocation();
+    }
+
+    EXPECT_EQ(session.frontend_invocation(0), first_address);
+    EXPECT_EQ(session.frontend_invocation_count(), 129U);
 }
 
 TEST(FrontendInvocationTest, InvocationsAreOwnedBySessionAndIndexed) {
