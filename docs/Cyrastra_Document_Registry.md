@@ -197,3 +197,14 @@ These records were added after identifying complete Draft / Proposed sections 16
 **Важно:** Canonical ID в этом файле — предложенная нормализация реестра. Она не изменяет Legacy ID внутри исходных спецификаций и не утверждает архитектурные решения.
 
 
+
+
+## Дополнительно зарегистрированные P1-01 engineering audit artifacts
+
+| Документ | Тип | Статус дизайна | Статус реализации |
+|---|---|---|---|
+| [P1-01 Frontend Readiness Matrix](Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md) | Engineering readiness assessment | Draft / Proposed | Not implemented |
+| [P1-01 Frontend-to-IR Implementation Contract Proposal](Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md) | Implementation-boundary proposal | Draft / Proposed | Not implemented |
+| [P1-01 Pre-Gate Engineering Scaffolding Readiness Audit](Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md) | Repository/readiness audit | Draft / Proposed | Not implemented |
+
+Эти supporting artifacts не являются новыми canonical CYR-DOC specifications и не меняют статусы исходных authority documents, Gate A или Gate B.
