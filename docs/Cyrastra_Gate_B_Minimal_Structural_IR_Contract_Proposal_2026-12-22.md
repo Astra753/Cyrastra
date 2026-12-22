@@ -274,3 +274,8 @@ The hand-authored LLVM IR → Windows AMD64 COFF tests remain separate backend c
 ## 12. Frontend handoff follow-up — 2026-12-22
 
 The bounded frontend-to-IR handoff is proposed in `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. Its candidate VLU feeds this structural profile with one function's resolved logical signature, ordered parameter values, direct-call callee identities/operands, result values, return operand and provenance. The VLU does not itself define IR schemas or Type IDs. The source-to-logical-IR Type mapping, call effect/termination contract, and Gate A approvals remain hard prerequisites. No lowering implementation is claimed.
+
+
+## 13. Evidence lifecycle follow-up — 2026-12-22
+
+The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) proposes typed evidence references, snapshot/dependency identity, explicit verifier phase outcomes and invalidation/preservation rules for semantic facts crossing the VLU-to-IR boundary. This is a review proposal only. The IR contract does not adopt its record schema or API, and semantic evidence preservation remains subject to CYR-DOC-0083/0088 authority and owner approval.
