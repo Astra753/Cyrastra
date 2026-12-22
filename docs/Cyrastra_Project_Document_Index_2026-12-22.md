@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `ef8e11459a665a8edf66d465ef40d93341840c1e`  
-**Scope:** all 118 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `ce32d80f6db6b2219fe9543c769c6f7b7c97ed5f`  
+**Scope:** all 119 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -143,7 +143,8 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md`](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) — cross-spec authority map for evidence lifecycle and invalidation.
 
 - [`Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md`](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) — VLU boundary closure review and owner-decision list.
-- [`Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md`](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) — semantic fact authority/producer matrix for the P1-01 VLU.\n- [`Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md`](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) — mandatory facts and exclusion-proof requirements for P1-01.\n- [`Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md`](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) — proposed fact dependency graph and B0–B7 stage barriers.\n- [`Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md`](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) — owner-decision order, producer contract checklist and implementation gates.
+- [`Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md`](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) — semantic fact authority/producer matrix for the P1-01 VLU.\n- [`Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md`](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) — mandatory facts and exclusion-proof requirements for P1-01.
+- [`Cyrastra_P1_01_Semantic_Dependency_Authority_Audit_2026-12-22.md`](Cyrastra_P1_01_Semantic_Dependency_Authority_Audit_2026-12-22.md) — cross-contract audit of semantic authority boundaries, producer gaps, effects/termination, Place applicability and SP-031.\n- [`Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md`](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) — proposed fact dependency graph and B0–B7 stage barriers.\n- [`Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md`](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) — owner-decision order, producer contract checklist and implementation gates.
 
 ## Inventory totals
 
