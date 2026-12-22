@@ -1,0 +1,262 @@
+# Cyrastra P1-01 — VLU Contract Closure Review — 2026-12-22
+
+**Status:** Cross-specification closure review / Proposed — no owner decisions recorded  
+**Branch:** develop  
+**Purpose:** Determine whether the current Validated Lowering Unit (VLU) proposal is precise enough to become an implementation contract, identify its unresolved choices, and reconcile it with CYR-DOC-0084/0085/0086/0088/0092. This review does not authorize implementation.
+
+## 1. Executive conclusion
+
+The VLU concept is useful and internally coherent as a **read-only, snapshot-bound lowering capability** over a selected source lowering unit and its authoritative semantic dependencies. The current proposal is not yet a closed contract.
+
+The most important correction is to separate four things that the current prose sometimes groups together:
+
+1. **Frontend artifacts** — AST / Resolved AST / Typed AST and, if later selected, Frontend IR. Their representation and identity rules belong to CYR-DOC-0084 and frontend orchestration to CYR-DOC-0085.
+2. **Authoritative semantic facts** — binding, types, CFG/effects, Place/ownership and provenance, produced by their owning semantic analyses.
+3. **VLU acceptance verdict** — a compiler-owned validation result that certifies a particular lowering unit and dependency closure for one snapshot/profile/contract version. It is not itself a semantic fact.
+4. **VLU handle/view** — a read-only capability referencing the accepted artifacts and verdict. It is not a second AST, global evidence database, or new semantic authority.
+
+**Recommendation:** retain the Typed AST-backed VLU as the first P1-01 candidate, but define it as an accepted, versioned capability over immutable artifact identities and typed evidence references. Do not materialize a separate Frontend IR solely to implement VLU. This recommendation does not close TAST-010/TAST-017 or LOWER-001.
+
+## 2. Authority and source status
+
+| Concern | Authority |
+|---|---|
+| AST / Resolved AST / Typed AST / optional Frontend IR and node identity | CYR-DOC-0084 |
+| Frontend stage order, semantic fact lifecycle and frontend invalidation | CYR-DOC-0085 |
+| Session/snapshot identity and source/configuration binding | CYR-DOC-0086 |
+| Lowering-unit boundary, preconditions, semantic preservation and rejection | CYR-DOC-0088 |
+| Post-IR analysis lifecycle and preservation/invalidation | CYR-DOC-0092 |
+| Source type/operation semantics | Approved source/type specifications; GA-05 remains blocking |
+| Place/ownership/borrow/Drop facts | CYR-DOC-0083 and applicable approved language semantics |
+| Logical IR types and structure | CYR-DOC-0089/0091/0094 |
+| ABI and Smart Passing | CYR-DOC-0095 and CYR-DOC-0074, subject to their open decisions |
+
+CYR-DOC-0084/0085/0086/0088/0092 v0.2 are Draft / Proposed new editions. The v0.1 originals for 0085/0086/0088/0092 are recorded as owner-declared lost; 0084 is likewise a new edition from surviving summaries. These documents are not recovered originals, and their decision IDs remain open. This review does not upgrade their authority status.
+
+## 3. What is already coherent
+
+The current proposal establishes several useful constraints:
+
+- VLU is read-only and bound to one exact compilation snapshot.
+- It represents one candidate lowering unit plus all semantic dependencies required by that unit.
+- It must not be a serialized Frontend IR or a separately allocated graph by default.
+- Source Type, logical IR Type, LLVM carrier and physical ABI classification remain distinct identity/authority domains.
+- Lowering may translate approved facts but may not invent types, bindings, effects, ownership, cleanup or ABI facts.
+- Error/recovery nodes, stale facts, unsupported constructs, unresolved calls and missing mappings reject normal lowering.
+- A normal-return terminator may be emitted only when the approved effect/termination profile justifies it.
+- VLU consumption is read-only; a dependency mutation makes the old handle non-current.
+- Structural IR verification does not substitute for frontend semantic or ABI validation.
+
+These constraints should be retained, subject to the closure decisions below.
+
+## 4. Closure findings
+
+### VLU-01 — Lowering-unit granularity is not fully settled
+
+CYR-DOC-0088 leaves lowering-unit granularity open. The P1-01 proposal recommends one function per VLU, grouped into one module output. This is a plausible bounded choice, but the source profile may contain cross-function dependencies: forward declarations, resolved callees, recursion/cycle checks, visibility and module-wide uniqueness.
+
+**Required distinction:** per-function VLU acceptance must depend on a separately validated compilation-unit/module context where a decision is module-scoped. A function VLU cannot certify module-wide facts merely by carrying a function Symbol ID.
+
+**Owner choice:** one-function VLU plus module validation context; one module-wide VLU; or another explicit unit. Recommendation: one-function VLU plus a shared immutable module-validation context.
+
+### VLU-02 — Snapshot identity must be borrowed from CYR-DOC-0086
+
+The proposal currently lists session identity and source revision, exact source/AST snapshot, configuration and dependency fingerprints. These must not become a competing identity scheme.
+
+**Required contract:** every VLU references the canonical snapshot identity owned by CYR-DOC-0086 and separately records the identities/revisions of the frontend artifacts and analyses it consumes. Artifact revisions are not substitutes for the snapshot ID.
+
+Open: exact identity encoding, allocation, persistence, revision semantics and cache key.
+
+### VLU-03 — The accepted object must be distinct from its validation verdict
+
+The proposal uses “VLU” for both a view and the fact that validation succeeded. This can blur an untrusted candidate with an accepted lowering capability.
+
+**Recommended state model:**
+- Candidate: assembled but not accepted; not consumable by normal lowering.
+- Accepted: all required checks passed for the exact snapshot/profile/dependency closure.
+- Rejected: at least one required check failed; carries diagnostics/reasons.
+- Stale: previously accepted, but a dependency or compatibility identity no longer matches the current compilation state.
+
+Unknown/missing evidence is a rejection reason, not a permissive state. The exact enum/API remains open. A stale historical VLU may remain inspectable but cannot be consumed as current.
+
+### VLU-04 — Dependency closure needs explicit ownership and completeness
+
+A VLU must name every semantic result it consumes and each result's producer, scope, revision, schema/version and dependencies. A list of fingerprints without producer authority is insufficient.
+
+The dependency closure must include transitive premises needed for the lowering decision, not just immediate Typed AST nodes. The VLU validator must detect:
+- missing dependencies;
+- conflicting results from different producers/versions;
+- cross-snapshot references;
+- dependency cycles where prohibited;
+- stale source/profile/type-map/analysis versions;
+- a dependency whose own prerequisites are invalid.
+
+CYR-DOC-0085 owns frontend fact lifecycle; CYR-DOC-0086 owns snapshot compatibility. The VLU validator consumes those contracts rather than reimplementing their managers.
+
+### VLU-05 — “Read-only” requires an enforceable lifetime model
+
+A const pointer or view alone does not guarantee freshness or lifetime safety. The contract must define:
+- which owner retains AST/Typed AST/artifact storage;
+- whether a VLU handle may outlive the session or invocation;
+- how a handle prevents use-after-free;
+- whether accepted VLU objects are immutable values or handles into immutable session-owned storage;
+- how concurrent mutation/revision publication is excluded during acceptance and lowering.
+
+**Recommendation:** session-owned immutable snapshot storage; VLU holds owning/retained snapshot and artifact handles, or a lifetime token that prevents access after owner destruction. Acceptance and lowering must observe one stable snapshot. Raw borrowed spans/pointers must not escape without a lifetime guarantee.
+
+Exact mechanism is implementation-open and must align with CYR-DOC-0086.
+
+### VLU-06 — Frontend representation choice remains open
+
+CYR-DOC-0084 leaves the Frontend IR shape and lifecycle open (TAST-010/TAST-017). The P1-01 proposal chooses a Typed AST-backed view as the bounded first approach.
+
+This is compatible only if the VLU does not silently become a normalized Frontend IR in disguise. If normalization requires stable operation-level identities or a graph independent of syntax nodes, the project must explicitly revisit the Frontend IR decision.
+
+**Recommendation:** use Typed AST references for P1-01 only if the admitted source subset can express all required call/effect/control-flow/provenance facts without inventing a second representation. Keep the alternative available.
+
+### VLU-07 — Semantic completeness needs an explicit proof matrix
+
+A generic “all frontend results successful” condition is not precise enough. For each admitted source construct, the contract must identify required evidence and its authoritative producer.
+
+| Required evidence | Producer authority | VLU acceptance condition |
+|---|---|---|
+| Source/profile conformance | Approved source-profile validator | Exact approved profile and complete validation for the unit/context |
+| Declaration and binding | Name resolver under CYR-DOC-0085 | Every consumed reference resolves to a stable declaration identity |
+| Source types/signatures | Approved type system | Total, non-error source Type identities; exact compatibility |
+| Source-to-IR type mapping | Approved mapping contract / IR type authority | Every consumed type has an approved semantics-preserving mapping |
+| Call graph/recursion | Approved resolver/semantic graph analysis | Required module-wide constraints proved for the exact snapshot |
+| CFG/reachability/effects | Control-flow/effect authority | All behavior needed by the selected IR profile is explicit |
+| Place/ownership/borrow/init/Drop | CYR-DOC-0083 and semantic owners | Required facts present, or an explicitly approved non-applicability proof |
+| Source provenance | Frontend provenance producer | Every diagnostic-relevant entity has valid source or synthetic provenance |
+| Dependency freshness | Session/frontend owners and VLU validator | Complete transitive dependency closure is current |
+
+The PlaceNonApplicability row remains unresolved. A profile-conformance validator must not be assumed to have authority to prove it until CYR-DOC-0083 and owner decisions explicitly allow that route.
+
+### VLU-08 — The VLU must be target-independent
+
+The proposal lists target-independent lowering configuration, while ABI and target validation happen later. This boundary must be explicit.
+
+**Recommended split:**
+- VLU contains source profile, semantic facts, target-independent logical IR contract version and source-to-logical-IR type mapping.
+- Target/ABI stage consumes verified logical IR plus target profile and approved ABI/PPP decisions.
+- A VLU must not contain physical register/stack assignments, LLVM carrier assumptions or target-specific ABI classification.
+
+If any source-level construct requires target-dependent semantic facts before logical IR, that dependency must be explicitly specified rather than smuggled into VLU.
+
+### VLU-09 — Validation must be atomic and fail closed
+
+A VLU must not become consumable while validation is incomplete or while its dependencies can change underneath it.
+
+**Recommended acceptance sequence:**
+1. Pin one immutable compilation snapshot and approved profile/version.
+2. Resolve the lowering unit and module-context dependencies.
+3. Collect authoritative fact handles and transitive dependency closure.
+4. Validate producer identity, scope, schema/version, snapshot and dependency freshness.
+5. Validate semantic completeness and all profile-specific proof obligations.
+6. Validate source-to-logical-IR mappings and target independence.
+7. Publish one immutable Accepted VLU verdict atomically.
+8. Lower only from that accepted snapshot-bound capability.
+9. Revalidate at the lowering boundary if the architecture permits any intervening publication or mutation.
+
+If any step fails, publish Rejected/Stale rather than a partially accepted capability. Diagnostic-only partial IR policy remains a separate compilation-unit decision.
+
+### VLU-10 — Evidence preservation across lowering is a separate contract
+
+VLU acceptance does not prove that the resulting IR preserved every semantic fact. CYR-DOC-0088 owns the translation obligations; CYR-DOC-0092 owns later IR analysis preservation/invalidation.
+
+The lowering adapter must produce provenance and semantic-evidence mappings sufficient for the IR verifier to check what must survive. For each consumed fact, choose:
+- represented directly in IR;
+- represented by an explicit IR metadata/evidence reference;
+- discharged by a formally approved proof at the lowering boundary.
+
+The adapter must not silently drop a fact because the first P1-01 IR has no operation for it. Exact evidence mapping and preservation certificate remain open.
+
+### VLU-11 — Error isolation and partial output are independent
+
+A rejected VLU must never produce a function marked as verified. Whether other independent functions can lower for diagnostics when one VLU fails is not determined by the VLU contract. Module-wide constraints (duplicate declarations, forward calls, recursion) may make otherwise separate function units dependent.
+
+Do not infer “one VLU per function” implies “independent compilation.” The module validation context must determine which failures invalidate only one unit and which invalidate all dependent units.
+
+## 5. Proposed VLU boundary
+
+The following is a conceptual contract, not a concrete C++ struct or API:
+
+```text
+ValidatedLoweringCapability
+  snapshot_ref                 // CYR-DOC-0086-owned identity
+  profile_ref                  // owner-approved source profile/version
+  lowering_unit_ref            // function or other approved unit
+  module_context_ref           // module-wide facts required by the unit
+  frontend_artifact_refs[]     // CYR-DOC-0084 artifact identities
+  semantic_fact_refs[]         // typed, producer-owned fact handles
+  dependency_closure_ref       // transitive dependency identity/revision
+  logical_ir_contract_ref      // approved target-independent IR contract
+  source_to_ir_type_map_ref    // approved mapping/version
+  provenance_ref               // source/synthetic origin relationships
+  acceptance_verdict           // candidate / accepted / rejected / stale
+```
+
+The handle is consumable only when the verdict is Accepted and all referenced owners guarantee lifetime and freshness. The shape above is deliberately not a public API, serialized schema or allocation decision.
+
+## 6. Owner decision register for VLU closure
+
+| ID | Owner decision required | Options / consequences | Engineering recommendation (non-binding) |
+|---|---|---|---|
+| VLU-OD-01 | Lowering-unit granularity | Function unit; module unit; other. Affects isolation and dependency scope. | Function unit + module validation context. |
+| VLU-OD-02 | VLU representation | Typed AST-backed view; materialized Frontend IR; hybrid. Affects TAST-010/017 and stable identity. | Typed AST-backed view for P1-01, conditional on adequacy. |
+| VLU-OD-03 | Accepted-state model | Separate candidate/verdict; immutable accepted object; explicit state machine. Affects API and invalidation. | Separate candidate and immutable accepted capability with explicit verdict. |
+| VLU-OD-04 | Snapshot binding | Reuse CYR-DOC-0086 ID; derive new VLU-local identity; embed revision tuple. | Reuse canonical snapshot ID; add only VLU-specific dependency identity. |
+| VLU-OD-05 | Dependency closure | Immediate-only; transitive closure; producer-managed closure. | Transitive closure with producer-owned dependencies and validator completeness check. |
+| VLU-OD-06 | Lifetime | Borrowed session view; retained immutable snapshot handle; copied snapshot artifact. | Retained immutable snapshot handle/lifetime token. |
+| VLU-OD-07 | Validation publication | Incremental visible state; atomic accepted publication; transactional retry. | Atomic acceptance against one pinned snapshot. |
+| VLU-OD-08 | Module-scoped semantic checks | Per-function only; module context; whole-module validation. | Explicit module context for forward refs, uniqueness and call graph. |
+| VLU-OD-09 | Target dependency | Target-independent VLU; target-bound VLU; split capability. | Target-independent VLU; ABI/PPP later. |
+| VLU-OD-10 | Evidence-to-IR preservation | Direct IR representation; metadata references; discharged proof; mixed per-fact policy. | Explicit per-fact disposition under CYR-DOC-0088. |
+| VLU-OD-11 | Partial output | Fail whole module; isolate independent units; diagnostic-only partial IR. | Keep unspecified until module dependency policy is approved; never call partial IR a successful build. |
+
+Recommendations are not accepted decisions. GA-05, AUTH-01, SP-031, PPP-vs-ABI-only and relevant CYR-DOC-0083/0084/0085/0086/0088/0092 decisions remain open.
+
+## 7. Required conformance tests after approval
+
+No normative fixtures should be authored until the source grammar/profile is approved. Once approved, the VLU contract should have tests for:
+
+1. Accepted VLU references exactly one canonical snapshot and approved profile.
+2. Cross-snapshot fact handle is rejected.
+3. Missing transitive dependency is rejected.
+4. Dependency producer/schema version mismatch is rejected.
+5. Stale source, Typed AST, type-map, CFG/effect or ownership dependency is rejected.
+6. Recovery/error node in the consumed closure is rejected.
+7. Missing source-to-IR type mapping is rejected.
+8. Module-wide call-graph failure invalidates all dependent VLU capabilities.
+9. Mutation cannot race acceptance/lowering against the pinned snapshot.
+10. VLU cannot outlive or dereference destroyed snapshot storage.
+11. Target-specific ABI data cannot enter the target-independent VLU.
+12. Rejected/stale VLU cannot emit a verified IR function.
+13. Every consumed semantic fact has an explicit IR representation, evidence reference or approved proof disposition.
+14. Lowering failure cannot publish partially accepted output as successful.
+15. A valid independent unit may proceed only if the approved module dependency policy permits it.
+
+## 8. Required edits before implementation authorization
+
+1. Reconcile this review with CYR-DOC-0088 LOWER-001/002/014/015/016/017 and CYR-DOC-0084 TAST-002/003/004/010/017/018.
+2. Obtain owner decisions VLU-OD-01…11 or explicitly defer items not required for the first implementation slice.
+3. Close AUTH-01 and GA-05; settle the source type and Place/ownership proof obligations.
+4. Close the module/call/effect/termination assumptions in Gate A.
+5. Approve the minimal logical IR and source-to-IR type mapping in Gate B.
+6. Define the VLU evidence handoff with CYR-DOC-0085/0086/0088 and align post-IR preservation with CYR-DOC-0092.
+7. Only then specify C++ types/APIs and conformance fixtures.
+
+## 9. Status and non-claims
+
+- This is a closure review, not an owner approval.
+- The VLU remains Proposed and unimplemented.
+- No concrete C++ API, struct, serialization, lifetime mechanism or state machine is approved.
+- No Typed AST, Frontend IR, parser, type checker, VLU validator or logical IR producer is claimed implemented.
+- No source type inventory is selected; GA-05 remains blocking.
+- Gate A and Gate B remain open.
+- No grammar fixture or source-to-object conformance result is added.
+- Compiler implementation progress remains 1/10 (10%).
+
+## 10. Changelog
+
+- **2026-12-22:** Reviewed the P1-01 VLU proposal against CYR-DOC-0084/0085/0086/0088/0092. Separated frontend artifacts, semantic facts, VLU acceptance verdict and read-only capability; identified module-context, dependency closure, lifetime, atomicity, target-independence and evidence-preservation decisions. No owner decisions or implementation status changed.
