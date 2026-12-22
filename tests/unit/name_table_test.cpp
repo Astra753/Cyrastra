@@ -65,3 +65,25 @@ TEST(NameTableTest, RejectsIdentifiersIssuedByAnotherTable) {
     EXPECT_EQ(first.spelling(second_id), "");
     EXPECT_EQ(second.spelling(first_id), "");
 }
+
+TEST(NameTableTest, PreservesEmbeddedNullBytes) {
+    cyrastra::names::NameTable names;
+    const std::string spelling{"alpha\\0beta", 10};
+    const auto id = names.intern(spelling);
+
+    ASSERT_TRUE(id.is_valid());
+    EXPECT_EQ(names.spelling(id), std::string_view{spelling.data(), spelling.size()});
+    EXPECT_EQ(names.intern(std::string_view{spelling.data(), spelling.size()}), id);
+}
+
+TEST(NameTableTest, ReinterningAnExistingSpellingViewIsStable) {
+    cyrastra::names::NameTable names;
+    const auto id = names.intern("stable-name");
+    const auto view = names.spelling(id);
+
+    const auto same_id = names.intern(view);
+
+    EXPECT_EQ(same_id, id);
+    EXPECT_EQ(names.spelling(id), "stable-name");
+    EXPECT_EQ(names.size(), 1U);
+}
