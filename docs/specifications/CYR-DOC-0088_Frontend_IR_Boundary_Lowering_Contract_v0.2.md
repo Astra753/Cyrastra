@@ -448,3 +448,10 @@ The proposal separates frontend validation, VLU freshness/evidence checks, logic
 The [P1-01 VLU Contract Closure Review](../Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) reconciles the Typed AST-backed VLU proposal with this specification and CYR-DOC-0084/0085/0086/0092. It distinguishes frontend artifacts, authoritative semantic facts, the VLU acceptance verdict and the read-only VLU capability. It identifies open decisions for lowering-unit granularity, module context, snapshot identity, dependency closure, lifetime, atomic acceptance, target independence and evidence-to-IR preservation.
 
 This review is not an owner decision and does not close LOWER-001/002/014/015/016/017. CYR-DOC-0088 v0.2 remains Draft / Proposed; no VLU API or implementation is approved.
+
+
+## 19. P1-01 semantic fact producer matrix — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) enumerates the upstream facts required by lowering and distinguishes their producer authority from the lowering consumer. Lowering may validate presence, scope, snapshot and compatibility, but must not resolve a name again, select an overload, infer a type or Place, grant a borrow, invent a Drop obligation, or treat Unknown as proof.
+
+LOWER-001/002/003/004/005/006/007/014/017 remain open. The matrix does not define a concrete VLU schema or producer API and does not authorize implementation.
