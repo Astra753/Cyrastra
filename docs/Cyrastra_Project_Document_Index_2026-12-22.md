@@ -2,8 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `40123df87293bff8d022e40d9e210975332224eb  
-**Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `61308d5f1f6bce7b1b66e204a3118514df5c935d`docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -237,3 +236,6 @@ undefined
 
 
 - Correction after CYR-DOC-0088 §14 primary-text review: LOWER-001 is only lowering-unit granularity, not declaration binding. Direct-call declaration binding/provenance is proposed under 0088 §§5, 6.2, 7.2, 9–11 and LOWER-014/015/016, with LOWER-009 where applicable; LOWER-002 remains source-to-IR Type mapping. All decisions remain Open.
+
+
+- Gate B audit §20.10 cross-checks CYR-DOC-0085/0086 snapshot/pass ownership for direct-call identity: 0086 owns session/snapshot identity and artifact publication; 0085 owns frontend fact lifecycle; 0088 consumes validated Symbol/snapshot facts and creates IR binding/provenance. No parallel snapshot identity or per-function transaction API is proposed.
