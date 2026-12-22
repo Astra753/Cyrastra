@@ -147,3 +147,8 @@ No status should be changed solely because this packet recommends a disposition.
 ## 9. Status
 
 This packet consolidates existing decisions and readiness findings only. It does not create new language rules, approve any GA item, select a source type, close Gate A or authorize parser implementation. Gate A and Gate B remain Open.
+
+
+## 10. GA-05 evidence update — 2026-12-22
+
+The GA-05 investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. Int64 is a plausible single-type candidate, not an approved source type. Microsoft Learn confirms the Windows x64 platform-side integer argument/result convention, but source identity, aliases, IR mapping and exact ABI lowering remain unresolved. Keep GA-05 in the Hold / hard-blocker group until the source-type authority is recovered or a new bounded contract is approved and its Gate B mapping is closed.
