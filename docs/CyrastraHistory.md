@@ -554,3 +554,8 @@ Option B отложен для последующих профилей, если
 ## AUTH-01: clause provenance assessment — 22 декабря 2026
 
 Проведён поиск точных ID и названий CYR-DOC-0003 и CYR-DOC-0026 по полному `Cyrastra_Final_Documents.md`. ID 59317/81537 и полные названия найдены только в строках реестра §14; строки `CYR-DOC-0003` и `CYR-DOC-0026` в основном тексте архива отсутствуют. Для §§32/34/36/38/41 не обнаружены постатейные ссылки на исходники, исходные метаданные, checksum или история редакций, связывающие эти разделы с двумя историческими документами. Есть тематическое пересечение, но оно не доказывает происхождение правил. Все эти поздние материалы сохраняют Draft/Proposed статус; 0003 и 0026 остаются Unverified. Подробная таблица — в traceability audit §10. Нельзя называть эти разделы восстановленными историческими положениями.
+
+
+## 35. AUTH-01 foundational/grammar/type evidence — 2026-12-22
+
+Archive §§1–13 are broad synopsis material for CYR-DOC-0001, not an authenticated full v1.0. CYR-DOC-0002's §14 row points to a “user-edited edition” as source, but the referenced artifact is not identified in the archive; §27 is a later Draft/Proposed grammar resolution pass (v0.7 addition), not recovered original text. CYR-DOC-0025's §30 is a later Draft/Proposed Type Semantics resolution pass (v0.8 addition), not authenticated v0.1; its IntN/UIntN proposals do not supersede ICP-1. CYR-DOC-0072's §27 is later Draft/Proposed, not complete EBNF. Legacy ID 58326 is duplicated between CYR-DOC-0012 and CYR-DOC-0072; canonical IDs remain distinct. All four remain Unverified. Next recovery lead: the user-edited CYR-DOC-0002 edition. See traceability audit §11.
