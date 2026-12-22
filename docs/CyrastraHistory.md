@@ -618,3 +618,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Frontend identity и lowering-boundary completeness — 22 декабря 2026
 
 Минимальный Gate B change-set дополнен после сверки с CYR-DOC-0084/0088 и Semantic Producer Closure Package. Выявлено, что исходный набор явно не перечислял frontend declaration/Symbol/Type identity, provenance/invalidation и принимающий lowering contract. Добавлен §17: TAST-004/005/009/010/011/012/014/015/017/018 по применимости; LOWER-001/002/007/008/009/014/015/016; координация с CYR-DOC-0085/0086. Это устраняет пробел в карте зависимостей, но не закрывает решения и не создаёт producer/VLU/IR implementation. AUTH-01, детальный GA-05, Gate A/B остаются открытыми; реализация не разрешена.
+
+
+## Source-to-IR mapping authority overlap — 22 декабря 2026
+
+При cross-check CYR-DOC-0084/0088/0094 выявлена неоднозначность: CYR-DOC-0094 §17 относит source-to-IR type mapping к 0094, а CYR-DOC-0088 LOWER-002 требует canonical mapping и ErrorType rejection. В §17.1 minimal change-set audit зафиксировано предложение: 0094 владеет logical IR Type semantics; 0088 — boundary mapping/rejection/provenance; GA-05/AUTH-01 — source Type meaning. Это только proposed split, не принятое изменение authority. Требуется явная согласованная правка обоих документов; дублирующая mapping table недопустима. Gate B не закрыт.
