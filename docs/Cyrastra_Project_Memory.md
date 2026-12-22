@@ -471,3 +471,9 @@ A fresh GitHub check confirmed `develop` at `2f74b9f8937e5b4d77b3ebaef376ec3476b
 ## 29. AUTH-01 expanded Git reference evidence — 2026-12-22
 
 The repository currently exposes nine branches. Tip trees for `develop` and all other listed branch tips were checked for standalone paths corresponding to CYR-DOC-0001/0002/0003/0025/0026/0072; none were found. Tag reference enumeration returned no tags. This is bounded evidence only: it does not inspect every historical commit object or prove that text is absent inside other archive files or external backups. Keep all six records Unverified, AUTH-01 Open, and Path B unselected absent explicit owner approval. Do not infer normative language rules from source-file absence.
+
+
+
+## 30. AUTH-01 consolidated archive content traceability — 2026-12-22
+
+A content-level audit of `Cyrastra_Final_Documents.md` now supplements the earlier branch-tip path scan. The archive contains registry descriptions for all six AUTH-01 records. §27 is a detailed but explicitly Draft/Proposed grammar resolution pass relevant to CYR-DOC-0002/0072; §30 is a detailed but explicitly Draft/Proposed Type Semantics resolution pass relevant to CYR-DOC-0025. CYR-DOC-0001/0003/0026 have broad foundational, registry and integration evidence, but no independently authenticated complete original was established in this pass. All six remain Unverified. Archive content is not proof of verbatim historical source identity. The audit is `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md`. Path B remains unselected; no frontend implementation authorized; progress 1/10 (10%).
