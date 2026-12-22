@@ -222,3 +222,27 @@ No target profile, ABI decision or Gate A option is selected here. The addition 
 ## 16. Changelog
 
 - **2026-12-22:** Reconciled the minimum ABI delta with TYPE-016/017/018/019 and ABI-014/015/016, including explicit treatment of hidden parameters, indirect results, target features and conformance. No owner decision or normative status changed.
+
+
+## 17. Frontend identity and lowering-boundary completeness reconciliation — 2026-12-22
+
+A further cross-check against the P1-01 semantic producer closure package and the actual CYR-DOC-0084/0088 v0.2 decision tables found that the original minimum set in §§4–9 did not name the frontend identity/provenance producers or the receiving lowering contract as explicit owners. This is a coverage gap in the change-set summary, not a reason to create a parallel specification. The source-to-logical-IR mapping and evidence handoff cannot be closed by TYPE/IR/ABI drafts alone.
+
+The minimum cross-boundary delta is:
+
+| Owner / decision IDs | Minimum P1-01 closure content | Dependency / condition |
+|---|---|---|
+| **CYR-DOC-0084 TAST-004/005/018** | Stable declaration/Symbol ID ownership and scope; canonical Type ID relationship; explicit cross-reference rules among Node, Symbol, Type, Place and CFG identity domains. Keep source declaration identity distinct from IR function/signature identity. | GA-07/GA-14 declaration and binding policy; GA-05 and TYPE-001/006/007. |
+| **CYR-DOC-0084 TAST-009/014/015** | Source and synthetic provenance for declarations, parameters, calls, results and returns; preservation/recompute/invalidation and diagnostic provenance rules. | AUTH-01 grammar/coordinate authority and diagnostic contract; lowering and verifier consumers. |
+| **CYR-DOC-0084 TAST-010/017** | Decide the first-slice artifact lifecycle only to the degree needed by P1-01. The Typed-AST-backed, snapshot-bound VLU is a conditional strategy already proposed; do not silently claim it resolves the Frontend IR data model or lifecycle. | P1-01 VLU Contract Closure Review; CYR-DOC-0085/0086; explicit architecture disposition. |
+| **CYR-DOC-0084 TAST-011/012** | If Place/ownership facts are required, define typed handles and authority-preserving references. If ICP-1 non-applicability is accepted, carry an explicit proof reference/status rather than omitting facts. | GA-05, CYR-DOC-0083, exact-profile/snapshot-bound proof. |
+| **CYR-DOC-0088 LOWER-001/002** | Define the lowering unit and a total mapping from every admitted SourceTypeId to the approved logical IR type; reject ErrorType, unsupported and unmapped cases. Keep source Type identity, logical IR Type identity, LLVM carrier and ABI classification distinct. | AUTH-01, detailed GA-05, TYPE-001/003/005/006/022. |
+| **CYR-DOC-0088 LOWER-007** | Preserve source evaluation order, side effects and divergence through lowering; define the exact effect facts consumed by lowering and reject missing/unknown dependencies. | GA-06/GA-13, source execution authority, IR-006, CFG-021. |
+| **CYR-DOC-0088 LOWER-008/009** | Define the Smart Passing handoff only after PPP-vs-ABI-only and SP-031 decisions; define logical call/result/return to physical ABI lowering and caller/callee result reconstruction. | SP-010/013/014/020/031, ABI-006/007/008/024 and target profile. |
+| **CYR-DOC-0088 LOWER-014/015/016** | Per-fact preserve/recompute/invalidate/discharge ownership; source/synthetic diagnostic provenance; semantics-preserving lowering conformance strategy with stage-specific oracles. | CYR-DOC-0084/0085/0086, IR-009/012, verifier and conformance closure. |
+
+The semantic producer closure package already identifies declaration/binding, source typing, call graph/effects, Place/ownership applicability, source-to-logical-IR mapping and lowering preservation as distinct producer families. The new rows above connect those producer families to their owning v0.2 decision IDs. They do not require one pass per row, nor do they authorize a VLU API, frontend pass manager, IR producer or verifier implementation.
+
+**Correction to the minimum-set claim:** the smallest complete cross-document P1-01 set must include CYR-DOC-0084 and CYR-DOC-0088 alongside CYR-DOC-0089/0091/0094/0095/0083/0074. CYR-DOC-0085/0086 remain required coordination authorities for pass dependencies, invalidation and snapshot identity; their open contracts must be reconciled, not silently bypassed.
+
+No TAST or LOWER decision is closed by this audit. The v0.2 documents remain Draft / Proposed; AUTH-01 and detailed GA-05 remain blocking; Gate A/B remain Open; no implementation is authorized.
