@@ -491,3 +491,12 @@ AUTH-01 не выбран, GA-05 остаётся blocking, Gate A/B откры�
 Сравнены три варианта: узкий immutable by-value Int64 с typed proof неприменимости Place/ownership; Int64 с реальными Place/ownership facts; отказ от Int64 в текущем P1-01 с обязательным пересмотром границ milestone. Для каждого описаны Gate A/Gate B последствия, относительная стоимость, риски и условия остановки.
 
 Инженерная рекомендация — Option A только при явном утверждении всех ограничений и compiler-checkable proof. Это не решение владельца. Option B нужен, если подмножество должно поддерживать addressability/borrowing/observable aliases/cleanup. Option C требует явного изменения P1-01 scope. AUTH-01 и GA-05 остаются открытыми; прогресс 1/10 (10%).
+
+
+## Решение по первому компилятору — ICP-1 / Option A — 22 декабря 2026
+
+Владелец проекта выбрал Option A: узкий immutable by-value Int64 для первого рабочего компилятора. Ограничения адресуемости, borrowing/references, ownership-bearing payload, Drop и скрытого cleanup действуют только внутри временного профиля ICP-1. Это не отменяет и не сокращает долгосрочное видение языка Cyrastra.
+
+Поздние профили должны учитывать ранее заявленные возможности: расширенную систему типов, aliases/conversions, generics, traits/interfaces, aggregates/user-defined types, references/pointers, ownership/borrowing/lifetimes, initialization/move/copy/Drop/cleanup, расширенный control flow/error handling, async/concurrency и I/O/event loop. Для каждой возможности нужны подтверждённая authority, согласованный контракт, semantic facts и conformance tests.
+
+Option B отложен для последующих профилей, если им потребуются соответствующие семантики; Option C не выбран для текущей цели P1-01. AUTH-01, детальный GA-05 и Gate B зависимости остаются открытыми. Решение не разрешает реализацию до закрытия условий. Прогресс 1/10 (10%).
