@@ -1,7 +1,7 @@
 # Cyrastra Frontend Context Composition Proposal
 
 **Date:** 2026-12-22  
-**Status:** Owner-approved architecture; implementation added on `develop`, pending CI verification  
+**Status:** Owner-approved architecture; implementation and integration tests added on `develop`; Stage 0 CI verification pending for the latest source-identity changes  
 **Depends on:** Gate A source subset approval; AST / Source ownership boundary audit
 
 ## 1. Purpose
@@ -57,6 +57,8 @@ The parser must not depend on diagnostic rendering, and AST storage must not dep
 - A source span must identify the same source file and lie within its byte length before it is treated as validated provenance.
 - A source view is borrowed; it cannot be retained in AST, NameTable, diagnostics, symbol records, or IR.
 - AST IDs and Source IDs are distinct typed domains.
+- `SourceId` is qualified by a process-unique `SourceManager` identity plus a manager-local index; a numerically matching ID from another session must not resolve.
+- `SourceManager` is non-copyable and non-movable so its identity domain cannot be duplicated.
 - AST context reset invalidates all AST pointers and IDs from its previous epoch.
 - A frontend result must not outlive any owner required to resolve its spans unless it owns or retains an explicit source snapshot.
 - NameTable lifetime must cover all NameIds produced by the invocation; NameIds must not be used across unrelated tables.
@@ -71,15 +73,15 @@ The parser must not depend on diagnostic rendering, and AST storage must not dep
 4. Whether frontend results own source snapshots or borrow from the session.
 5. Error recovery and partial-AST validity after diagnostics.
 6. How non-trivial AST payloads are represented under the current Arena restriction.
-7. Whether the source manager needs explicit source identity validation helpers for AST creation.
+7. Whether the source manager needs explicit source identity validation helpers for AST creation. **Resolved:** `SourceId` itself carries manager identity, and `SourceManager::get` rejects foreign IDs.
 
 These are API/lifetime decisions, not language grammar decisions. They can be reviewed without selecting concrete Cyrastra syntax.
 
 ## 7. Recommended next implementation slice
 
-Before Lexer/Parser implementation, add a small grammar-independent frontend context only after the owner chooses the lifetime model. Its initial tests should cover:
+Before Lexer/Parser implementation, keep the grammar-independent frontend context under integration verification. Tests cover:
 - valid source resolution through the session;
-- unknown SourceId rejection;
+- unknown and foreign-session SourceId rejection;
 - SourceSpan out-of-range rejection;
 - same-session diagnostic provenance;
 - NameId lifetime boundary;
@@ -88,6 +90,14 @@ Before Lexer/Parser implementation, add a small grammar-independent frontend con
 
 Do not add concrete token kinds, grammar productions, AST node kinds, or source diagnostics as part of this infrastructure slice.
 
-## 8. Status
+## 8. Implementation and verification status
 
-This composition decision does not close Gate A or Gate B and does not authorize parser implementation. The Stage 0 bootstrap compiler remains a skeleton; the new tests verify infrastructure only, not source compilation.
+Implemented on `develop`:
+- `CompilationSession` owns multiple stable `FrontendInvocation` objects.
+- Each invocation owns one `AstContext` and one `NameTable`, and borrows the session `SourceManager`.
+- `FrontendInvocation::create_node_header` validates source membership and span bounds.
+- `NameId` carries NameTable identity; foreign IDs are rejected.
+- `SourceId` carries SourceManager identity; `SourceManager::get` rejects IDs issued by another manager, including the same local numeric index.
+- Integration tests cover source/diagnostic sharing within a session, isolation across sessions, invocation address stability, and diagnostic clearing without invalidating AST/source state.
+
+The preceding Stage 0 CI run passed the compiler build, unit tests and driver smoke test before the SourceId identity correction. The latest SourceId correction and added integration tests require a new CI run. This infrastructure does not implement a lexer, parser, typed AST, grammar, or source-to-IR compilation. Gate A and Gate B remain Open.
