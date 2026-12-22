@@ -259,6 +259,41 @@ TEST(AstContextTest, TraversalRejectsMutationThroughContextApi) {
     EXPECT_TRUE(context.children(root->id).empty());
 }
 
+TEST(AstContextTest, NestedReadOnlyTraversalIsSupported) {
+    AstContext context;
+    const auto* root = context.create_header(span(0, 3));
+    const auto* child = context.create_header(span(1, 2));
+    ASSERT_NE(root, nullptr);
+    ASSERT_NE(child, nullptr);
+    ASSERT_TRUE(context.append_child(root->id, child->id));
+
+    std::size_t outer_visits = 0;
+    const auto outer = context.walk_preorder(root->id, [&](const auto&) {
+        ++outer_visits;
+        const auto inner = context.walk_preorder(child->id, [](const auto&) {});
+        EXPECT_TRUE(inner.is_valid());
+        EXPECT_EQ(inner.visited_count, 1U);
+    });
+
+    EXPECT_TRUE(outer.is_valid());
+    EXPECT_EQ(outer.visited_count, 2U);
+    EXPECT_EQ(outer_visits, 2U);
+}
+
+TEST(AstContextTest, TraversalGuardIsReleasedAfterVisitorException) {
+    AstContext context;
+    const auto* root = context.create_header(span(0, 1));
+    ASSERT_NE(root, nullptr);
+
+    EXPECT_THROW(
+        (void)context.walk_preorder(root->id, [](const auto&) {
+            throw std::runtime_error("visitor failure");
+        }),
+        std::runtime_error);
+
+    EXPECT_NO_THROW((void)context.create_header(span(1, 2)));
+}
+
 TEST(AstContextTest, TraversalPropagatesVisitorExceptions) {
     AstContext context;
     const auto* root = context.create_header(span(0, 1));
