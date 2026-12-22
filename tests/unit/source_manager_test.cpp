@@ -19,6 +19,22 @@ TEST(SourceManagerTest, AssignsStableNonzeroIds) {
     EXPECT_EQ(sources.get(second)->name(), "second.cy");
 }
 
+TEST(SourceManagerTest, RejectsIdsIssuedByAnotherManager) {
+    SourceManager first;
+    SourceManager second;
+
+    const auto first_id = first.add_source("first.cy", "alpha");
+    const auto second_id = second.add_source("second.cy", "beta");
+
+    ASSERT_EQ(first_id.local_value(), second_id.local_value());
+    EXPECT_NE(first_id.manager_value(), second_id.manager_value());
+    EXPECT_NE(first_id, second_id);
+    EXPECT_NE(first.get(first_id), nullptr);
+    EXPECT_EQ(first.get(second_id), nullptr);
+    EXPECT_NE(second.get(second_id), nullptr);
+    EXPECT_EQ(second.get(first_id), nullptr);
+}
+
 TEST(SourceManagerTest, SlicesOnlyMatchingInBoundsSpans) {
     SourceManager sources;
     const auto id = sources.add_source("sample.cy", "abcdef");
