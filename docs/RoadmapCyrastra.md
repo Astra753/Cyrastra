@@ -775,3 +775,10 @@ Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-2
 Найдены семь пунктов, которые нельзя считать закрытыми: (F-01) формальное by-value и address-identity semantics в GA-05; (F-02) доказательство сохранения signed Int64 value при mapping в LLVM `i64`; (F-03) compiler-owned Place/ownership/Drop non-applicability proof; (F-04) владелец call-result/return boundary при argument-only PPP и открытом SP-031; (F-05) обязательность PPP против ABI-only пути; (F-06) call effects/divergence/exception/cleanup для one-block slice; (F-07) versioned ABI profile и независимые toolchain/layout/cache fingerprints.
 
 Добавлен dependency-ordered minimum owner-decision set и последовательность реализации после утверждения. Gate A/Gate B остаются Open; все четыре контракта Draft / Proposed. Это аудит согласованности, а не утверждение семантики или implementation readiness.
+
+
+### P1-01 Frontend-to-IR implementation boundary — 2026-12-22
+
+Created `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. The proposal recommends a Typed AST-backed, read-only Validated Lowering Unit (VLU) view for the first bounded function slice instead of prematurely requiring a separate materialized/serialized Frontend IR. It defines frontend phase outputs, required VLU identities/provenance/types/effects/Place-ownership evidence, source-to-logical-IR type mapping, candidate parameter/call/return lowering, rejection conditions, verification layers and future conformance tests.
+
+This narrows TAST-010/TAST-017 and LOWER-001 for owner review only; they remain Open. Gate A grammar/types/by-value/call-effect decisions and Gate B logical type/signature/IR verifier decisions are still prerequisites. No parser, VLU, Typed AST, IR producer/verifier, ABI classifier or backend implementation is claimed.
