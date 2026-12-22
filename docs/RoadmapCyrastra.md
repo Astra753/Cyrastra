@@ -697,3 +697,8 @@ Added `docs/Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.m
 ### Gate A closure readiness review — 2026-12-22
 
 Added `docs/Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`. It maps GA-01…GA-16 by owner-decision readiness, grammar/semantic evidence gaps, type/ABI blockers and coupled decision groups. It confirms GA-05 is the principal hard blocker, while source grammar for seven productions remains incomplete. The project can either recover verified historical source records or deliberately approve a new versioned bounded grammar/type contract; archive summaries and proposed fragments must not be presented as normative. No Gate A decision was approved and no implementation status changed.
+
+
+### P1-01 bounded source contract proposal — 2026-12-22
+
+Added `docs/Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. This is a syntax-neutral Draft / Proposed contract for the first source subset: ordinary explicitly typed functions, parameter references/direct calls, and one straight-line return. It does not invent concrete function/parameter/call spelling and leaves GA-05 type identity and Windows x64 ABI mapping unresolved. It defines two possible source-authority paths: recover historical originals or approve a new bounded contract. No parser implementation is authorized; Gate A remains Open.
