@@ -256,3 +256,16 @@ Gate B consequences remain mandatory: exact source/logical Type identity and map
 ## 24. ICP-1 owner decision reconciliation — 2026-12-22
 
 The owner has selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This selection fixes the intended profile direction and the profile-level exclusions; it does not close any Gate B decision ID. Gate B remains Open. The exact source-to-logical-Type mapping, Type identity/equality, signed-value preservation, profile/snapshot-bound Place/ownership non-applicability evidence, call effects/termination, verifier, Windows x64 ABI and Smart Passing boundary remain required. SP-031 result/return transfer remains Open, and PPP-versus-ABI-only remains unresolved. The full language feature vision and later-profile extension points must be preserved. See [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md).
+
+
+## 25. Call-effect and SP-031 ownership clarification — 2026-12-23
+
+A primary-text review of CYR-DOC-0074 §18, CYR-DOC-0089 §11, CYR-DOC-0091 §§6/11 and CYR-DOC-0095 §§8/11/16/17 clarifies the dependency boundary:
+
+- IR-006 owns the core IR effect classification and conservative treatment of unknown effects; source-level call behavior remains Gate A / CYR-DOC-0026 authority (original remains Unverified).
+- CFG-004/007/011/017/021 own the relevant reachability, exit, cleanup/unwind, verifier and non-returning-call treatment.
+- ABI-008/CYR-DOC-0095 own physical result classification, caller extraction and callee placement, subject to the selected target ABI and source/IR logical result contracts.
+- SP-031 specifically asks whether Smart Passing may optimize non-call transfer boundaries (returns, aggregates, closure/task captures). It does not itself own call-effect inference or all call-site result extraction.
+- A one-block/one-return profile still requires an owner-approved normal-return/effect restriction plus compiler-checkable call-graph/effect evidence, or explicit CFG/IR representation of unsupported exits.
+
+This is a clarification of ownership and scope only. No Gate B decision status changes; IR-006, CFG-004/007/011/017/021, ABI-008 and SP-031 remain Open.
