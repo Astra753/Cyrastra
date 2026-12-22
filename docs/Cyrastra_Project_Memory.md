@@ -260,3 +260,8 @@ The surviving archive's §24.2 contains `function identity<T>(value: T) returns 
 ### Direct-call grammar reconciliation — 2026-12-22
 
 Reviewed the surviving archive and frontend/lowering contracts for direct-call evidence. No suitable ordinary call example or complete call production was found. The bounded source contract now compares candidate call forms and records a narrow candidate grammar plus unresolved owner choices for callee form, arguments, exact typing, resolution, declaration order, recursion, evaluation order and effects. `callee(args)` remains a candidate only. Gate A remains Open; no parser implementation or source syntax has been approved.
+
+
+### Declaration collection and name-resolution update — 2026-12-22
+
+Reviewed archive §36.2, Module System summary §44, and CYR-DOC-0084 §8. The general requirement to resolve names to stable declaration identities is supported, but forward references, recursion, duplicate declarations and parameter scopes remain unverified. Gate A GA-07 proposes whole-file declaration collection/forward calls (Open); GA-08 proposes deferring direct/mutual recursion. Forward calls plus recursion exclusion require call-graph cycle detection for direct, mutual and longer cycles. The bounded source contract §17 records alternatives and candidate phase order. All remain proposals; Gate A is Open and no parser implementation is authorized.
