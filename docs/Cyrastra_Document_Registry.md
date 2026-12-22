@@ -217,7 +217,7 @@ These records were added after identifying complete Draft / Proposed sections 16
 | Документ | Тип | Статус | Назначение |
 |---|---|---|---|
 | [Full Project Audit (2026-12-22)](Cyrastra_Full_Project_Audit_2026-12-22.md) | Repository-wide audit | Findings recorded; no new owner decisions | Current branch/tree, files, architecture, decisions, implementation and CI baseline. |
-| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 96 Markdown files under `docs/`; not a normative authority register. |
+| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 98 Markdown files under `docs/` in the audited snapshot; not a normative authority register. |
 
 Эти документы дополняют 106 Canonical ID и не создают новые CYR-DOC specification records.
 
