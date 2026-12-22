@@ -229,3 +229,14 @@ This is supporting evidence, not a second decision register. CYR-DOC-0025 remain
 The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) compares three coherent alternatives: (A) narrow immutable by-value Int64 with explicit compiler-checked non-applicability proof; (B) Int64 with applicable Place/ownership facts; and (C) defer Int64 and explicitly re-scope P1-01. It records relative Gate A/Gate B consequences, implementation risks and owner prompts.
 
 Engineering recommendation: Option A, conditional on explicit approval of every exclusion and a complete typed proof. This is not an owner selection. AUTH-01 remains unselected; GA-05 remains Open / blocking. Final dispositions must be recorded here, in this canonical register.
+
+
+## 24. Owner decision — Option A for the initial compiler profile — 2026-12-22
+
+**Owner disposition: Accepted / selected for the first working compiler.** The project will use Option A (narrow immutable by-value Int64 profile) as the temporary initial compiler profile, working label **ICP-1**. The initial profile excludes observable source storage/address identity, borrowing/references, ownership-bearing payload, Drop and hidden cleanup, subject to the exact normative contract and compiler-checkable proof.
+
+**This is not a permanent language restriction.** The exclusions apply only to ICP-1. The broader Cyrastra language vision and previously documented capabilities remain in scope for later profiles and compiler phases. In particular, future work must account for richer types, aliases/conversions, generics, traits/interfaces, aggregates/user-defined types, references/pointers/addressable storage, ownership/borrowing/lifetimes, initialization/move/copy/Drop/cleanup, richer control flow/error handling, async/concurrency and I/O/event-loop capabilities. This is a preservation checklist, not a claim that those features are fully specified today. They must be recovered or explicitly approved, specified, reconciled and tracked in the roadmap before implementation.
+
+The [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) records the lifecycle boundary, extension rules and implementation prerequisites. Option B is deferred to later profiles if the admitted language requires those semantics; Option C is not selected for the current P1-01 objective.
+
+**Closure boundary:** Option A direction is selected, but GA-05's detailed source Type identity/value/alias/transfer contract remains open and blocking until AUTH-01, concrete grammar, full exclusion inventory, compiler-checkable proof and Gate B TYPE/IR/ABI/SP dependencies are closed. This selection is not implementation authorization. AUTH-01 remains Open / unselected; Gate A and Gate B remain Open.
