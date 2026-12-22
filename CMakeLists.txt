@@ -65,7 +65,7 @@ if(CYRASTRA_BUILD_TESTS)
 endif()
 
 if(CYRASTRA_ENABLE_LLVM_LINK_SMOKE)
-    find_package(LLVM 23.1.7 EXACT REQUIRED CONFIG)
+    # LLVM 23.1.7 exports LLVMSupport with a ZLIB::ZLIB link dependency.\n    find_package(ZLIB REQUIRED)\n    find_package(LLVM 23.1.7 EXACT REQUIRED CONFIG)
     message(STATUS "Cyrastra LLVM integration smoke: LLVM ${LLVM_PACKAGE_VERSION}")
     message(STATUS "LLVM CMake package: ${LLVM_DIR}")
 
