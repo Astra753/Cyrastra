@@ -13,10 +13,6 @@ public:
 
     constexpr NameId() noexcept = default;
 
-    [[nodiscard]] static constexpr NameId from_raw(value_type value) noexcept {
-        return NameId(0, value);
-    }
-
     [[nodiscard]] static constexpr NameId from_parts(
         value_type table, value_type local) noexcept {
         return NameId(table, local);
