@@ -434,3 +434,10 @@ No downstream implementation should treat unresolved Open decisions as settled b
 - Added LOWER-001…LOWER-018.
 - Cross-checked against CYR-DOC-0083 v0.2 and CYR-DOC-0084 v0.2; no direct contradiction identified in the available evidence.
 - Lifecycle remains Draft / Proposed. No implementation or test completion is claimed.
+
+
+## 17. Bounded P1-01 lowering-unit implementation proposal — 2026-12-22
+
+See `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. It proposes a function-scoped, read-only Validated Lowering Unit view over Typed AST and authoritative analysis results, followed by a bounded logical IR adapter. It narrows LOWER-001 for owner review without selecting a serialized Frontend IR or concrete API.
+
+The proposal separates frontend validation, VLU freshness/evidence checks, logical IR production, structural/type/semantic verification and target/ABI verification. It requires an approved source-Type-to-logical-IR-Type mapping and explicit call effect/termination facts. A normal-return terminator may be emitted only after the admitted source/call profile proves it correct. No concrete source syntax, Type mapping, effect lattice, opcode schema, or implementation is approved.
