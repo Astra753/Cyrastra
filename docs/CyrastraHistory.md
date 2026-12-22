@@ -463,3 +463,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Проверено, какие semantic facts обязательны для bounded P1-01 и какие могут быть исключены только через owner-approved typed proof. Snapshot, binding, source types, callee identity, call graph, CFG/effects, provenance, source-to-IR mapping и lowering preservation обязательны. Place/ownership/borrow/Drop нельзя объявить NotApplicable только на основании узкой грамматики; один return не доказывает нормальное завершение вызываемой функции.
 
 GA-05 остаётся blocking, SP-031 открыт, Gate A/B не закрыты. Никаких producer APIs или реализаций не утверждено; прогресс 1/10 (10%).
+
+
+## P1-01 frontend fact dependency graph and stage barriers — 22 декабря 2026
+
+На основе producer matrix построен кандидатный dependency graph и набор барьеров B0–B7: snapshot → syntax/declarations → binding → typed facts → flow/call context → ownership applicability → lowering evidence → VLU acceptance. Отдельно отмечены потенциальные циклы type/trait, CFG/ownership, call/effect и incremental invalidation; произвольный порядок pass-ов не допускается.
+
+Граф и барьеры Proposed, не реализованы. AUTH-01, GA-05 и Gate A/B решения остаются открытыми; прогресс 1/10 (10%).
