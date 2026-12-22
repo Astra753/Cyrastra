@@ -188,3 +188,6 @@ undefined
 
 
 - **CYR-DOC-0002 recovery follow-up:** prior Cyrastra conversation search found no identity or provenance for the “user-edited edition” mentioned in archive §14. General unavailability of historical DOCX snapshots does not establish a specific owner-declared loss. Keep Unverified; see traceability audit §12.
+
+
+- **AUTH-01 registry integrity:** full 106-record registry scan confirms three duplicated Legacy ID groups: 58326 (0012/0072), 59382 (0052/0081), and 92741 (0024/0031). Canonical IDs remain distinct. The 58326 collision prevents treating that legacy value as a unique locator for CYR-DOC-0072 without source evidence. See traceability audit §13.
