@@ -72,7 +72,6 @@ public:
         }
 
         const auto id = AstNodeId::from_parts(context_identity_, next_id_);
-        auto* header = arena_.create<AstNodeHeader>(AstNodeHeader{id, span});
         const auto required = static_cast<std::size_t>(next_id_) + 1;
         const auto previous_size = headers_.size();
         try {
@@ -80,6 +79,15 @@ public:
                 headers_.resize(required, nullptr);
                 children_.resize(required);
             }
+        } catch (...) {
+            headers_.resize(previous_size);
+            children_.resize(previous_size);
+            throw;
+        }
+
+        AstNodeHeader* header = nullptr;
+        try {
+            header = arena_.create<AstNodeHeader>(AstNodeHeader{id, span});
         } catch (...) {
             headers_.resize(previous_size);
             children_.resize(previous_size);
