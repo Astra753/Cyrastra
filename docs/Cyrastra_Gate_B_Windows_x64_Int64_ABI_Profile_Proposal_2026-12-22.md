@@ -242,3 +242,8 @@ These sources establish the platform ABI behavior only. They do not define Cyras
 ## 14. Status
 
 This is a bounded ABI profile proposal. It does not change the accepted Windows-first target decision, approve GA-05, close any ABI/SP decision, or claim ABI lowering implementation. Gate A and Gate B remain Open. The current backend evidence remains hand-authored LLVM IR to COFF, not Cyrastra source-to-object conformance.
+
+
+## 15. Smart Passing minimal contract follow-up
+
+The bounded PPP candidate is specified in `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. Smart Passing may propose only the semantic-to-carrier identity mapping after approved by-value/plain-scalar semantics and authoritative non-applicability evidence. It does not select RCX/RDX/R8/R9, stack offsets, shadow space or RAX; the independent ABI classifier owns those physical classifications. The compiler validator owns acceptance. PPP use versus an ABI-only path, fallback policy, and result/return scope remain Open.
