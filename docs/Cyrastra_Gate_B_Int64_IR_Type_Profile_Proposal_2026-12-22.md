@@ -145,3 +145,8 @@ Manual LLVM IR fixtures remain backend smoke tests and do not satisfy the source
 ## 11. Status
 
 This is a conditional IR profile proposal only. GA-05 remains Open; Gate A and Gate B remain Open. No IR type schema, Type ID, LLVM mapping, ABI classifier, parser, type checker, verifier or compiler implementation is approved or claimed.
+
+
+## 12. Conditional Windows x64 ABI profile dependency
+
+See `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. The candidate profile is target-specific and must not be encoded into the logical signed-64-bit IR type. It derives a separate physical signature under an explicit versioned profile. The profile proposal covers register/stack argument classification, shadow space, stack alignment, RAX return, and register preservation. It remains conditional on GA-05 and does not close ABI or Smart Passing decisions.
