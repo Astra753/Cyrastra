@@ -246,3 +246,18 @@ The semantic producer closure package already identifies declaration/binding, so
 **Correction to the minimum-set claim:** the smallest complete cross-document P1-01 set must include CYR-DOC-0084 and CYR-DOC-0088 alongside CYR-DOC-0089/0091/0094/0095/0083/0074. CYR-DOC-0085/0086 remain required coordination authorities for pass dependencies, invalidation and snapshot identity; their open contracts must be reconciled, not silently bypassed.
 
 No TAST or LOWER decision is closed by this audit. The v0.2 documents remain Draft / Proposed; AUTH-01 and detailed GA-05 remain blocking; Gate A/B remain Open; no implementation is authorized.
+
+
+### 17.1 Mapping-authority split requiring explicit reconciliation
+
+The cross-check exposed one authority-boundary ambiguity that must not be resolved by silently editing only one document:
+
+- CYR-DOC-0094 §17 assigns **source-to-IR type mapping** to CYR-DOC-0094.
+- CYR-DOC-0088 §14 LOWER-002 separately requires the **canonical source-to-IR type mapping and ErrorType rejection behavior**.
+
+The minimum change set should preserve the distinction between:
+1. **Logical IR type authority** — CYR-DOC-0094 owns logical IR Type identity, equality, type references and target-independent type semantics.
+2. **Boundary mapping authority** — CYR-DOC-0088 owns the total mapping from each admitted SourceTypeId to the approved logical IR Type, rejection of ErrorType/unmapped/unsupported values, and preservation of source provenance across lowering.
+3. **Source authority** — GA-05 / AUTH-01 owns the source Type meaning and admitted source inventory; neither IR document may invent it.
+
+This is a proposed responsibility split for reconciliation, not an accepted authority change. CYR-DOC-0094 §17 and CYR-DOC-0088 LOWER-002 must be amended consistently by their owners before the mapping contract can close. The exact mapping table must be shared or referenced once, not independently duplicated with potentially divergent definitions.
