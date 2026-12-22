@@ -903,3 +903,22 @@ Corrected `SourceId` to carry a process-unique SourceManager identity plus a man
 Added `frontend_session_integration_test.cpp` to cover multiple frontend invocations sharing session-owned sources and diagnostics, cross-session isolation, stable invocation addresses across owner-vector growth, and diagnostic clearing without invalidating source or AST state. Updated the frontend composition proposal to record the resolved SourceId provenance contract.
 
 **Current verification:** all SourceId changes, added tests and documentation are on `develop`; a fresh Stage 0 CI run is required. Do not mark this slice Tested until that exact head passes. Gate A and Gate B remain Open. No Lexer, Parser, grammar, typed AST or source-to-IR pipeline is implemented.
+
+
+### Frontend ownership verification — 2026-12-22
+
+Stage 0 CI #102 passed on the source-identity/integration-test commit. The workflow completed LLVM dependency setup, CMake configuration, compiler and unit-test build, CTest, and compiler-driver smoke test. This verifies the infrastructure slice, not source-language compilation.
+
+The AST/source ownership audit was updated to reflect the implemented state:
+- `CompilationSession` owns session-level SourceManager/DiagnosticEngine and multiple stable FrontendInvocation objects.
+- Each FrontendInvocation owns its AstContext and NameTable.
+- SourceId is qualified by SourceManager identity; cross-session IDs are rejected.
+- `FrontendInvocation::create_node_header` validates source membership and byte-range containment.
+- Integration tests verify multiple source files/invocations, cross-session isolation, diagnostic sharing/clearing, and invocation address stability.
+
+Remaining engineering design work before grammar-dependent AST nodes:
+- choose storage/destruction strategy for non-trivial AST payloads without weakening the current Arena contract implicitly;
+- define source encoding, byte-coordinate, BOM and newline policy before exposing stable source coordinates;
+- define frontend result/reset and diagnostic provenance behavior for later pipeline phases.
+
+Gate A and Gate B remain open. No Lexer or Parser implementation is authorized by this infrastructure verification.
