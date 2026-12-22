@@ -161,3 +161,6 @@ The [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Pla
 
 
 The [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md) defines proposed evidence authorities, lifecycle, phase ownership and invalidation across frontend, VLU, logical IR, PPP and ABI. No producer, evidence schema, validator or pass-manager protocol is implemented or approved. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
+
+
+The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) proposes typed evidence handles, explicit outcomes, immutable snapshots, dependency tracking, VLU/IR handoffs and fail-closed invalidation. It is non-normative: no producer, schema, API, pass-manager protocol or preservation verifier is approved or implemented. GA-05 remains blocking; Gate A/B remain open; progress remains 1/10 (10%).
