@@ -170,3 +170,6 @@ At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef37
 
 
 - [AUTH-01 Master Archive Content Traceability Audit](Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md) — record-by-record evidence map for the six historical source authorities; distinguishes archive-derived later resolution material from authenticated originals; non-normative.
+
+
+**AUTH-01 evidence limitation:** the current visible Library inventory contains the consolidated Markdown archive but not its referenced source DOCX or standalone source-specification DOCX files. See the AUTH-01 traceability audit for the bounded Library inventory finding and provenance caveat.
