@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `db2c99071d6826709edd75c42f4322794d5b4ca5`  
-**Scope:** all 103 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `99e2c6cd02e7e901ed632b28f14c6ec8fe201f19`  
+**Scope:** all 104 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -129,9 +129,11 @@ This is a navigation inventory, not a normative authority list. A document's exi
 
 - [`Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md`](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) — non-binding owner decision aid for Gate A and lexical/Gate B dependencies.
 
+- [`Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md`](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) — Gate B audit of logical result/return, ABI transfer and SP-031 scope.
+
 ## Inventory totals
 
-- Markdown files under `docs/`: **103**.
+- Markdown files under `docs/`: **104**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
