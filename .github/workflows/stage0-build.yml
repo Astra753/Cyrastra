@@ -1,0 +1,158 @@
+name: Stage 0 bootstrap build
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - "CMakeLists.txt"
+      - "include/**"
+      - "src/**"
+      - "tests/unit/**"
+      - "tests/toolchain/llvm-cpp/**"
+      - ".github/workflows/stage0-build.yml"
+      - "docs/ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md"
+  pull_request:
+    branches: [develop]
+    paths:
+      - "CMakeLists.txt"
+      - "include/**"
+      - "src/**"
+      - "tests/unit/**"
+      - "tests/toolchain/llvm-cpp/**"
+      - ".github/workflows/stage0-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage0-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-stage0:
+    name: MSVC x64 / C++20 / CMake / LLVM 23.1.7
+    runs-on: windows-2025
+    timeout-minutes: 35
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Record host tool versions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Write-Host "Runner OS: $env:RUNNER_OS"
+          Write-Host "Runner architecture: $env:RUNNER_ARCH"
+          Write-Host "Image version: $env:ImageVersion"
+          cmake --version
+          if ($LASTEXITCODE -ne 0) { throw "CMake is unavailable" }
+          ctest --version
+          if ($LASTEXITCODE -ne 0) { throw "CTest is unavailable" }
+          gh --version
+          if ($LASTEXITCODE -ne 0) { throw "GitHub CLI is unavailable" }
+          zstd --version
+          if ($LASTEXITCODE -ne 0) { throw "zstd is unavailable" }
+
+      - name: Download and verify official LLVM release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "23.1.7"
+          $assetName = "clang+llvm-$version-x86_64-pc-windows-msvc.tar.zst"
+          $baseUrl = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version"
+          $work = Join-Path $env:RUNNER_TEMP "cyrastra-llvm-$version"
+          New-Item -ItemType Directory -Force -Path $work | Out-Null
+
+          $archive = Join-Path $work $assetName
+          $bundle = "$archive.jsonl"
+          $tarFile = Join-Path $work "llvm.tar"
+          $extractRoot = Join-Path $work "extracted"
+          New-Item -ItemType Directory -Force -Path $extractRoot | Out-Null
+
+          Invoke-WebRequest -Uri "$baseUrl/$assetName" -OutFile $archive
+          Invoke-WebRequest -Uri "$baseUrl/$assetName.jsonl" -OutFile $bundle
+
+          $expected = "525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322"
+          $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) {
+            throw "LLVM archive SHA-256 mismatch. Expected $expected, got $actual"
+          }
+          Write-Host "LLVM archive SHA-256 verified: $actual"
+
+          $verificationOutput = Join-Path $work "attestation-verification.json"
+          gh attestation verify --repo llvm/llvm-project $archive --bundle $bundle --format json | Out-File -FilePath $verificationOutput -Encoding utf8
+          if ($LASTEXITCODE -ne 0) {
+            throw "LLVM release provenance verification failed"
+          }
+          Write-Host "LLVM release provenance verified."
+
+          zstd --long=30 -d $archive -o $tarFile
+          if ($LASTEXITCODE -ne 0) { throw "Failed to decompress the LLVM archive" }
+
+          tar -xf $tarFile -C $extractRoot
+          if ($LASTEXITCODE -ne 0) { throw "Failed to extract the LLVM archive" }
+
+          $llvmRoot = Get-ChildItem -LiteralPath $extractRoot -Directory | Select-Object -First 1
+          if (-not $llvmRoot) { throw "LLVM archive did not contain its expected root directory" }
+
+          $llvmConfig = Join-Path $llvmRoot.FullName "lib/cmake/llvm/LLVMConfig.cmake"
+          if (-not (Test-Path -LiteralPath $llvmConfig -PathType Leaf)) {
+            throw "Official LLVM archive does not contain the expected LLVM CMake package: $llvmConfig"
+          }
+
+          $llvmBin = Join-Path $llvmRoot.FullName "bin"
+          if (-not (Test-Path -LiteralPath (Join-Path $llvmBin "llvm-readobj.exe") -PathType Leaf)) {
+            throw "llvm-readobj.exe is missing from the LLVM release"
+          }
+
+          "LLVM_DIR=$(Split-Path -Parent $llvmConfig)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "LLVM_BIN=$llvmBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Configure C++20 bootstrap project
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          cmake -S . -B .cyrastra/dev-build -G "Visual Studio 17 2022" -A x64 `
+            -DCYRASTRA_BUILD_TESTS=ON `
+            -DCYRASTRA_ENABLE_LLVM_LINK_SMOKE=ON `
+            -DLLVM_DIR="$env:LLVM_DIR"
+          if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
+
+      - name: Build compiler, unit tests and LLVM C++ link smoke
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          cmake --build .cyrastra/dev-build --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { throw "Stage 0 build failed" }
+
+      - name: Run CTest suite
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          ctest --test-dir .cyrastra/dev-build -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { throw "CTest failed" }
+
+      - name: Smoke-test compiler driver
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $compiler = Join-Path $env:GITHUB_WORKSPACE "build/cyrastra.exe"
+          if (-not (Test-Path -LiteralPath $compiler -PathType Leaf)) {
+            throw "Primary compiler executable was not emitted to build/cyrastra.exe"
+          }
+
+          $version = & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw "cyrastra --version failed" }
+          Write-Host $version
+          if ($version -notmatch "0\.0\.0-dev") { throw "Unexpected compiler version output" }
+
+          $help = & $compiler --help
+          if ($LASTEXITCODE -ne 0) { throw "cyrastra --help failed" }
+          Write-Host $help
+          if ($help -notmatch "Source compilation is not implemented yet") {
+            throw "Driver must explicitly identify itself as a skeleton"
+          }
