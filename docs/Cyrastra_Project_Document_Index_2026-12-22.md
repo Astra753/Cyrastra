@@ -1,0 +1,129 @@
+# Cyrastra — Project Document Index
+
+**Snapshot:** 2026-12-22  
+**Branch:** `develop`  
+**Tree commit:** `0e0ac55e2172c987470fe200ea3b260485065efd`  
+**Scope:** all 96 tracked Markdown files under `docs/` at the snapshot above.
+
+This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
+
+## Target, build and toolchain
+
+- [`ADR_First_Compiler_Target_Windows_x86_64.md`](ADR_First_Compiler_Target_Windows_x86_64.md)
+- [`ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md`](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md)
+- [`Cyrastra_Toolchain_Linker_Artifacts_Release_Pipeline_Audit_2026-12-20.md`](Cyrastra_Toolchain_Linker_Artifacts_Release_Pipeline_Audit_2026-12-20.md)
+- [`Proposed_Windows_x86_64_Toolchain_Profile.md`](Proposed_Windows_x86_64_Toolchain_Profile.md)
+- [`Windows_x86_64_COFF_Conformance_Plan.md`](Windows_x86_64_COFF_Conformance_Plan.md)
+
+## Governance, memory and roadmap
+
+- [`CyrastraHistory.md`](CyrastraHistory.md)
+- [`Cyrastra_Compiler_Progress.md`](Cyrastra_Compiler_Progress.md)
+- [`Cyrastra_Document_Registry.md`](Cyrastra_Document_Registry.md)
+- [`Cyrastra_Documentation_Continuity_Policy.md`](Cyrastra_Documentation_Continuity_Policy.md)
+- [`Cyrastra_Final_Documents.md`](Cyrastra_Final_Documents.md)
+- [`Cyrastra_Language_Overview.md`](Cyrastra_Language_Overview.md)
+- [`Cyrastra_Open_Source_Project_Readiness.md`](Cyrastra_Open_Source_Project_Readiness.md)
+- [`Cyrastra_Philosophy_and_Positioning.md`](Cyrastra_Philosophy_and_Positioning.md)
+- [`Cyrastra_Project_Memory.md`](Cyrastra_Project_Memory.md)
+- [`Cyrastra_Source_Verification_Matrix.md`](Cyrastra_Source_Verification_Matrix.md)
+- [`RoadmapCyrastra.md`](RoadmapCyrastra.md)
+
+## Subsystem and cross-domain audits
+
+- [`Cyrastra_AST_Source_Ownership_Boundary_Audit_2026-12-22.md`](Cyrastra_AST_Source_Ownership_Boundary_Audit_2026-12-22.md)
+- [`Cyrastra_FFI_Platform_SDK_Integration_Audit_2026-12-20.md`](Cyrastra_FFI_Platform_SDK_Integration_Audit_2026-12-20.md)
+- [`Cyrastra_GC_Ownership_Pin_Provenance_Integration_Audit_2026-12-20.md`](Cyrastra_GC_Ownership_Pin_Provenance_Integration_Audit_2026-12-20.md)
+- [`Cyrastra_GC_Roots_Managed_Lifecycle_Audit_2026-12-20.md`](Cyrastra_GC_Roots_Managed_Lifecycle_Audit_2026-12-20.md)
+- [`Cyrastra_Ownership_Source_to_Draft_Traceability_Audit_2026-12-20.md`](Cyrastra_Ownership_Source_to_Draft_Traceability_Audit_2026-12-20.md)
+- [`Cyrastra_Primary_Ownership_Memory_Unsafe_Source_Recovery_Audit_2026-12-20.md`](Cyrastra_Primary_Ownership_Memory_Unsafe_Source_Recovery_Audit_2026-12-20.md)
+- [`Cyrastra_Runtime_Concurrency_Async_GC_First_Executable_Audit_2026-12-20.md`](Cyrastra_Runtime_Concurrency_Async_GC_First_Executable_Audit_2026-12-20.md)
+- [`Cyrastra_Safepoint_Root_Map_Contract_Proposal_2026-12-20.md`](Cyrastra_Safepoint_Root_Map_Contract_Proposal_2026-12-20.md)
+- [`Cyrastra_Testing_Security_Release_Engineering_Audit_2026-12-20.md`](Cyrastra_Testing_Security_Release_Engineering_Audit_2026-12-20.md)
+- [`Smart_Passing_Architecture_Audit.md`](Smart_Passing_Architecture_Audit.md)
+- [`Smart_Passing_Technical_Register.md`](Smart_Passing_Technical_Register.md)
+
+## Compiler slice and Gate A/B
+
+- [`Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md`](Cyrastra_Bounded_Compiler_Vertical_Slice_Proposal.md)
+- [`Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md`](Cyrastra_First_IR_Slice_Specification_Reconciliation_2026-12-22.md)
+- [`Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md`](Cyrastra_Frontend_Context_Composition_Proposal_2026-12-22.md)
+- [`Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`](Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`](Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md)
+- [`Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md)
+- [`Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md`](Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md)
+- [`Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md`](Cyrastra_Gate_A_Source_Grammar_Type_Evidence_Sheet_2026-12-22.md)
+- [`Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md`](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md)
+- [`Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md`](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md)
+- [`Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md`](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Worksheet_2026-12-22.md)
+- [`Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md`](Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md)
+- [`Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md`](Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md)
+- [`Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md`](Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md)
+- [`Cyrastra_Gate_B_Minimal_IR_Contract_Proposal_2026-12-22.md`](Cyrastra_Gate_B_Minimal_IR_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.md`](Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md`](Cyrastra_Gate_B_P1_01_Decision_ID_Scope_and_Readiness_Audit_2026-12-22.md)
+- [`Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`](Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`](Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md)
+- [`Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`](Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md`](Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md`](Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md)
+- [`Cyrastra_P1_01_Frontend_Stage_Applicability_Proposal_2026-12-22.md`](Cyrastra_P1_01_Frontend_Stage_Applicability_Proposal_2026-12-22.md)
+- [`Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`](Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md)
+- [`Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md`](Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md)
+- [`Cyrastra_P1_01_Owner_Decision_Packet_2026-12-22.md`](Cyrastra_P1_01_Owner_Decision_Packet_2026-12-22.md)
+- [`Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md`](Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md)
+- [`Cyrastra_Source_Coordinates_and_Arena_Policy_Review_2026-12-22.md`](Cyrastra_Source_Coordinates_and_Arena_Policy_Review_2026-12-22.md)
+- [`Cyrastra_Stage0_Diagnostic_Provenance_Verification_2026-12-22.md`](Cyrastra_Stage0_Diagnostic_Provenance_Verification_2026-12-22.md)
+
+## Historical audits, reviews and checkpoints
+
+- [`Cyrastra_Diagnostics_Spec_Source_Recovery_Review_2026-12-22.md`](Cyrastra_Diagnostics_Spec_Source_Recovery_Review_2026-12-22.md)
+- [`Cyrastra_Documentation_Consistency_Audit_2026-12-20.md`](Cyrastra_Documentation_Consistency_Audit_2026-12-20.md)
+- [`Cyrastra_End_to_End_Project_Audit_2026-12-21.md`](Cyrastra_End_to_End_Project_Audit_2026-12-21.md)
+- [`Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md`](Cyrastra_First_Vertical_Slice_Reconciliation_Audit_2026-12-21.md)
+- [`Cyrastra_Frontend_Lifetime_and_Reset_Contract_Audit_2026-12-22.md`](Cyrastra_Frontend_Lifetime_and_Reset_Contract_Audit_2026-12-22.md)
+- [`Cyrastra_IR_to_LLVM_Lowering_Boundary_Proposal_2026-12-22.md`](Cyrastra_IR_to_LLVM_Lowering_Boundary_Proposal_2026-12-22.md)
+- [`Cyrastra_Independent_Repository_Audit_2026-12-19.md`](Cyrastra_Independent_Repository_Audit_2026-12-19.md)
+- [`Cyrastra_Integrated_Dependency_Map_Audit_2026-12-20.md`](Cyrastra_Integrated_Dependency_Map_Audit_2026-12-20.md)
+- [`Cyrastra_Language_Memory_IR_Authority_Reconciliation_Audit_2026-12-20.md`](Cyrastra_Language_Memory_IR_Authority_Reconciliation_Audit_2026-12-20.md)
+- [`Cyrastra_Managed_Root_Model_Contract_Proposal_2026-12-20.md`](Cyrastra_Managed_Root_Model_Contract_Proposal_2026-12-20.md)
+- [`Cyrastra_P0_01B_Source_Verification_Tranche_01_2026-12-20.md`](Cyrastra_P0_01B_Source_Verification_Tranche_01_2026-12-20.md)
+- [`Cyrastra_PR_Integration_Review_2026-12-21.md`](Cyrastra_PR_Integration_Review_2026-12-21.md)
+- [`Cyrastra_Progress_Checkpoint_2026-12-20.md`](Cyrastra_Progress_Checkpoint_2026-12-20.md)
+- [`Cyrastra_Progress_Checkpoint_Addendum_Primary_Source_Recovery_2026-12-20.md`](Cyrastra_Progress_Checkpoint_Addendum_Primary_Source_Recovery_2026-12-20.md)
+- [`Cyrastra_Project_Wide_Audit.md`](Cyrastra_Project_Wide_Audit.md)
+- [`Cyrastra_Roadmap_Final_Consistency_Critical_Path_Audit_2026-12-20.md`](Cyrastra_Roadmap_Final_Consistency_Critical_Path_Audit_2026-12-20.md)
+- [`Cyrastra_Specification_Recovery_Plan.md`](Cyrastra_Specification_Recovery_Plan.md)
+- [`Cyrastra_Technical_Architecture_Review_2026-12-19.md`](Cyrastra_Technical_Architecture_Review_2026-12-19.md)
+- [`Cyrastra_Type_Generics_Traits_Grammar_Reconciliation_Audit_2026-12-20.md`](Cyrastra_Type_Generics_Traits_Grammar_Reconciliation_Audit_2026-12-20.md)
+
+## Standalone specifications
+
+- [`specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md`](specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md)
+- [`specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md`](specifications/CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md)
+- [`specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md`](specifications/CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md)
+- [`specifications/CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md`](specifications/CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md)
+- [`specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.2.md`](specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.2.md)
+- [`specifications/CYR-DOC-0087_Frontend_Pipeline_Conformance_Verification_v0.2.md`](specifications/CYR-DOC-0087_Frontend_Pipeline_Conformance_Verification_v0.2.md)
+- [`specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md`](specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md)
+- [`specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.2.md`](specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.2.md)
+- [`specifications/CYR-DOC-0090_IR_Memory_Addressing_Pointer_Semantics_v0.2.md`](specifications/CYR-DOC-0090_IR_Memory_Addressing_Pointer_Semantics_v0.2.md)
+- [`specifications/CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md`](specifications/CYR-DOC-0091_IR_CFG_Dominance_Analysis_v0.2.md)
+- [`specifications/CYR-DOC-0092_IR_Optimization_Framework_Pass_Manager_v0.2.md`](specifications/CYR-DOC-0092_IR_Optimization_Framework_Pass_Manager_v0.2.md)
+- [`specifications/CYR-DOC-0093_IR_Alias_Analysis_Memory_Dependence_v0.2.md`](specifications/CYR-DOC-0093_IR_Alias_Analysis_Memory_Dependence_v0.2.md)
+- [`specifications/CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md`](specifications/CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md)
+- [`specifications/CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md`](specifications/CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md)
+- [`specifications/CYR-DOC-0096_IR_Instruction_Selection_Machine_Code_Generation_v0.2.md`](specifications/CYR-DOC-0096_IR_Instruction_Selection_Machine_Code_Generation_v0.2.md)
+- [`specifications/CYR-DOC-0102_Generic_Constraints_Where_Clauses.md`](specifications/CYR-DOC-0102_Generic_Constraints_Where_Clauses.md)
+- [`specifications/CYR-DOC-0103_Generic_Associated_Types.md`](specifications/CYR-DOC-0103_Generic_Associated_Types.md)
+- [`specifications/CYR-DOC-0104_Generic_Functions_Monomorphization.md`](specifications/CYR-DOC-0104_Generic_Functions_Monomorphization.md)
+- [`specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md`](specifications/CYR-DOC-0105_Self_Hosting_Compiler_Bootstrap_v0.2.md)
+- [`specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md`](specifications/CYR-DOC-0106_Async_IO_Event_Loop_v0.2.md)
+- [`specifications/README.md`](specifications/README.md)
+
+## Inventory totals
+
+- Markdown files under `docs/`: **96**.
+- Standalone specification documents: **20**.
+- Specification directory index: `specifications/README.md`.
+- The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
