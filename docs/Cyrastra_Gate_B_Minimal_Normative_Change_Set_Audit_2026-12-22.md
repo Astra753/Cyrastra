@@ -701,3 +701,86 @@ A targeted review of CYR-DOC-0085 §§3–4, 7–10, 13, 16–18 and CYR-DOC-008
 - **CYR-DOC-0086** owns the session/artifact publication boundary and prevention of partial successful outputs. The phrase "published atomically" in §20.3 means the IR Function, its signature reference and provenance must not become a partially valid successful lowering artifact; the concrete transaction/commit mechanism remains with the owning session/artifact lifecycle and lowering-unit contract, not an invented per-function transaction API.
 
 This cross-check supports the proposed chain but does not close it. The canonical snapshot identity, frontend pass/fact lifecycle and artifact publication semantics all remain Draft / Proposed and their decision IDs remain Open.
+
+
+## 21. Call-effect, termination, and result-transfer boundary closure review — 2026-12-23
+
+**Scope:** bounded primary-text review of CYR-DOC-0089 §§9–12, 14–15, 17; CYR-DOC-0091 §§6, 11, 14–17; CYR-DOC-0092 §§10–11, 17–18; CYR-DOC-0095 §§5–8, 11, 16–17, 19, 21, 24; CYR-DOC-0074 §§5, 7, 9, 11–12, 15, 18; the P1-01 Call Graph/Effects/Termination Audit; the Result/Return Transfer Audit; the Semantic Fact Minimum Set Audit; and the Gate B Dependency Register. All v0.2 receiver specifications are Draft / Proposed, not approved normative authority. CYR-DOC-0026 and original source authorities remain Unverified.
+
+### 21.1 Authority split confirmed
+
+| Semantic/IR obligation | Owning authority / decision family | What current text establishes | Remaining closure |
+|---|---|---|---|
+| Source call effects, evaluation, divergence, panic/throw and source exits | Gate A GA-06/08/09/13; historical CYR-DOC-0026 remains Unverified | One-return syntax does not imply normal return; source control-flow meaning belongs to 0026 | Owner-approved source profile plus compiler-checkable rule or explicit IR representation |
+| Direct-call target and call operands/result shape | CYR-DOC-0088/0089; IR-005/013; ABI-006 | Callee identity and ordered logical operands are separate from physical ABI lowering | Canonical call schema, identity, type/result verifier and conformance |
+| Call effects and unknown-effect conservatism | CYR-DOC-0089 §11; IR-006; CYR-DOC-0092 §§10–11 | Missing effect annotation is not proof of purity; unknown effects are conservative | Exact effect vocabulary/lattice, summary inputs, composition and verifier ownership |
+| CFG exits, divergence and exceptional/cleanup paths | CYR-DOC-0091; CFG-004/007/011/017/021; IR-004/017 | Normal return, unwind, abort, suspension and non-termination are distinct; exceptional/cleanup edges must not be encoded as normal branches | Edge/exit taxonomy, one-block applicability, exceptional/cleanup representation or a checked exclusion proof |
+| ABI caller result extraction and callee result placement | CYR-DOC-0095; ABI-006/008/013/021/022/024 | Caller reconstructs the logical result; callee emits the logical result using the physical ABI form; exceptional behavior must be explicit | Exact ABI profile/classification, logical-to-physical mapping, paired caller/callee verifier and cleanup contract |
+| Smart Passing strategy for logical parameter/result | CYR-DOC-0074; SP-007/010/013/014/020 and ABI-025 | PPP consumes already-established semantics/evidence and cannot create them | Exact strategy and validator scope; no implicit ABI-only fallback |
+| Smart Passing on non-call transfer boundaries | CYR-DOC-0074 SP-031 | SP-031 expressly asks whether Smart Passing may optimize non-call transfer boundaries such as returns, aggregates and closure/task captures | Owner must decide whether any such boundary is in P1-01; it is not itself a call-effect or termination decision |
+
+### 21.2 Correction: SP-031 must not absorb the entire call-result ABI boundary
+
+A closer reading of CYR-DOC-0074 §18 gives SP-031 this exact scope: whether Smart Passing may optimize **non-call transfer boundaries** (returns, aggregates, closure/task captures). CYR-DOC-0074 §5 separately defines Return/result transfer as a semantic passing category; CYR-DOC-0095 §§8, 11 and 17 separately own ABI result classification, caller extraction and callee placement.
+
+Therefore the earlier shorthand “SP-031 owns call-result extraction and function-return placement” is too broad if read as transferring all physical result work to Smart Passing. The contracts must distinguish:
+
+1. **Logical call-result creation:** IR-005/0094/0089; a result-bearing call defines one SSA value of the callee's logical result type, and a no-result call defines none.
+2. **Physical caller-side result extraction:** ABI-008/0095; the caller reconstructs the logical result from the target ABI's physical return form.
+3. **Physical callee-side result placement:** ABI-008/0095; the callee emits the logical result using the same ABI contract.
+4. **Logical source return/result semantics and ownership:** GA-05/GA-09 and the source type/control-flow authorities; this is not created by PPP.
+5. **Optional Smart Passing optimization at a non-call return boundary:** SP-031; this is an additional strategy decision, not a substitute for ABI result classification or source return semantics.
+
+The Result/Return Transfer Audit's options A/B/C remain useful as broad architecture alternatives, but their labels must not imply that SP-031 alone defines caller extraction. Under argument-only PPP, ABI lowering still owns physical call-result extraction and callee result placement. If Smart Passing is proposed for a non-call return transfer, SP-031 and the full PPP/validator/evidence contract must explicitly cover that operation. No SP-031 owner option has been selected.
+
+### 21.3 One-block normal-return proof: necessary premises
+
+A one-block function with one syntactic return is not sufficient evidence for normal return. A candidate proof for the bounded P1-01 profile would require all of the following premises to be approved and mechanically checked:
+
+- admitted function bodies contain no loops, branches, hidden control transfers, or operations that can diverge;
+- each function has only the explicitly admitted direct-call structure; no indirect, intrinsic, runtime, foreign, callback or unresolved call is silently treated as an ordinary source call;
+- if recursion is excluded, the resolved module call graph is complete and every cycle (self or mutual) is rejected; forward declaration support does not waive this graph check;
+- every leaf function and every transitive callee has a compiler-owned effect/exit summary proving the approved normal-return-only profile;
+- each call target's effect/termination summary is current for the exact compilation snapshot and selected source profile;
+- unknown, missing, stale or unsupported summaries fail closed; they are not interpreted as pure, non-throwing or terminating;
+- the admitted operations themselves cannot panic, throw, unwind, cancel, allocate with cleanup obligations, or otherwise introduce an unrepresented exit/effect;
+- no hidden ownership, Drop or cleanup obligation is introduced by parameter/result transfer or by a callee.
+
+Under those premises, a finite acyclic call graph plus a restricted finite local body can support a profile-scoped normal-return argument. This is not a universal termination theorem for Cyrastra and does not prove that the premises are currently true. If any premise is not approved or cannot be proven, P1-01 must preserve the corresponding effect/CFG/ownership facts or reject the affected call/profile.
+
+### 21.4 Exact Gate B decision coverage and remaining gaps
+
+| Decision | Required P1-01 contribution | Current text coverage | Closure gap |
+|---|---|---|---|
+| IR-004 | Valid return/exit terminator; no fabricated normal return | 0089 distinguishes return and diverging termination | Exact terminator schema and source/CFG exit compatibility |
+| IR-005 | Call operand/result schema and return operation shape | 0089 assigns call/return families to 0088/0095 | Exact operation shape, result/no-result relation and verifier |
+| IR-006 | Declared/unknown effect representation and conservative composition | 0089 §11 states unknown is not pure | Effect lattice, summary contract and conformance |
+| IR-013 | Direct-call reference and selected callee identity | 0089/0095 separate direct and indirect calls | Exact Function identity binding and same-snapshot validation |
+| IR-017 | Exceptional control-flow representation | 0089 says exceptional/unwind terminators depend on runtime/CFG authority | P1-01 must either prove excluded or represent them |
+| CFG-004 | Reachability edge-kind policy | 0091 distinguishes normal-only from exceptional/cleanup reachability | Selected one-block edge/exclusion policy |
+| CFG-007 | Exit model for normal, exceptional, abort and divergence | 0091 states these are distinct | Approved exit model and verifier or bounded proof |
+| CFG-011 | Cleanup/unwind edges and Drop integration | 0091 delegates source/runtime meaning and Drop to owners | No-cleanup proof or actual edge/Drop representation |
+| CFG-017 | Verifier phase ownership and invalid-vs-unreachable outcomes | 0091 lists verifier requirements | Exact verifier handoff and negative fixtures |
+| CFG-021 | Exceptional termination and non-returning call treatment | 0091 names this explicitly | Call-summary/exit classification and proof |
+| ABI-006 | Direct call association to logical arguments/results | 0095 requires logical signature before ABI lowering | Concrete call reference/result contract and verifier |
+| ABI-008 | Physical result classification | 0095 §8 separates logical result and physical return form | Selected target profile and classification algorithm |
+| ABI-021/022 | Unwind/exception and panic/cancellation cleanup | 0095 §16 leaves runtime integration Open | Runtime/source authority and supported-profile exclusion or representation |
+| ABI-024 | ABI lowering phase after logical validation | Register marks it required | Pipeline and phase-order conformance |
+| SP-024 | Panic/unwind/abort cleanup requirements for supported runtime/target | 0074 marks Open | Runtime-specific policy; cannot be discharged by one-block form |
+| SP-031 | Optional Smart Passing on non-call returns/aggregates/captures | 0074 explicitly defines non-call transfer scope | Owner choice; must remain separate from ABI caller result extraction |
+
+### 21.5 Minimal conformance oracle after owner decisions
+
+Positive cases must prove: a fully resolved direct call; ordered arguments matching the logical signature; a result-bearing call with exactly one matching SSA result; no-result calls with no SSA result; a valid return terminator; complete acyclic call graph when recursion is excluded; every reachable callee summary accepted under the exact snapshot/profile; and paired caller/callee ABI result classification.
+
+Negative cases must reject: self-recursion and mutual recursion when excluded; unresolved or indirect calls outside the profile; unknown/stale effect summaries; a callee that may diverge, panic, throw, unwind, cancel or require cleanup when such behavior is excluded; a normal return fabricated after a non-returning/exceptional call; wrong/missing/extra call result; wrong return type; caller/callee ABI profile mismatch; and PPP claims outside its owner-approved operation scope.
+
+These are future conformance requirements, not tests currently implemented or passing.
+
+### 21.6 Disposition
+
+- Gate A GA-06/07/08/09/13 remain Open/Proposed; ICP-1 acceptance does not decide call effects or termination.
+- IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024, SP-024 and SP-031 remain Open.
+- SP-031 is narrowed to its stated non-call transfer-boundary question; it does not own the call-effect proof or the full physical ABI result boundary.
+- The one-block normal-return proof is a candidate closure route only, conditional on owner-approved premises and compiler-owned evidence.
+- No normative specification, owner decision, producer API, verifier implementation or source-to-object implementation is authorized.
