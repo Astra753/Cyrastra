@@ -588,3 +588,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## 11. GA-06/07/08/09/13 source-authority audit — 22 декабря 2026
 
 Сверены канонический Gate A register, P1-01 grammar/source proposals, Source Verification Matrix и мастер-архив §§27/36. Полных аутентифицированных source authorities для direct-call argument semantics, declaration order/forward references, recursion, return/fallthrough и call/control-flow effects в проверенном корпусе нет. §36.2–36.4 — Draft / Proposed integration material, не нормативные правила языка. Уточнены зависимости GA-07/08, GA-06/13 и GA-09/13. В Call Graph audit исправлена устаревшая формулировка о статусе Int64 с учётом позднейшего ICP-1 decision; детальный GA-05 остаётся Open. Gate A/B и AUTH-01 не закрывались. Подробности: `Cyrastra_GA06_GA07_GA08_GA09_GA13_Source_Authority_Evidence_Audit_2026-12-22.md`.
+
+
+## 12. Gate A owner-review package expanded — 22 декабря 2026
+
+В существующий Gate A Owner Decision Consolidation Packet добавлены §§12–16: отдельные варианты GA-06/07/08/09/13, минимальные conformance cases, последствия для Gate B, условные межрешенческие зависимости и шаблон фиксации решения владельца. P1-01 Gate A Owner Decision Sheet ссылается на расширенный пакет. Новый дублирующий документ не создавался. Ни один вариант не выбран; канонический Gate A register остаётся единственным источником решений. AUTH-01, Gate A и Gate B открыты; детальный GA-05 остаётся блокирующим; реализация не разрешена.
