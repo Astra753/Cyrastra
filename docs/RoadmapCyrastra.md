@@ -1033,3 +1033,10 @@ Added [Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_
 Added [Semantic Fact Minimum Set and Exclusion Proof Audit](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md). The audit confirms that snapshot, binding, source types, callee identity, call graph, CFG/effects, provenance, source-to-IR mapping and lowering preservation remain mandatory. Place/ownership/borrow/Drop may be omitted only with an owner-approved, typed, profile-scoped proof; syntax exclusions alone are insufficient. One return statement does not prove that a callee returns normally.
 
 **Next checkpoint:** close the source type/value/address-identity rule (GA-05), then define exact producer/proof contracts for call effects, CFG and Place/ownership. Do not design a PlaceNonApplicability shortcut, VLU API or pass implementation until those owner decisions and proof scopes are explicit. Progress remains 1/10 (10%).
+
+
+### P1-01 frontend fact dependency graph and stage barriers — 2026-12-22
+
+Added [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md). The candidate B0–B7 chain runs from snapshot binding through syntax/declaration, binding, typed facts, flow/call context, ownership applicability, lowering evidence and atomic VLU acceptance. It identifies potential cycles in type/trait resolution, CFG/ownership, call/effect summaries and incremental invalidation.
+
+**Next checkpoint:** close the source and semantic decisions that determine whether those cycles exist and what proofs are required: AUTH-01, GA-05, GA-06/07/08/09/13 and Place/ownership scope. Do not invent a total pass order or concrete pass APIs while those authorities remain open. Progress remains 1/10 (10%).
