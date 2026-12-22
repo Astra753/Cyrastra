@@ -2,7 +2,7 @@
 
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
-**Project stage:** Stage 0 C++20/CMake/LLVM bootstrap infrastructure is implemented and CI-verified on Windows x64. Stage 0 CI #116 passed 56/56 CTest cases, including LLVM C++ API link smoke and driver smoke checks. This is not Cyrastra source compilation: Lexer/Parser, semantic frontend, Cyrastra IR, source-to-COFF, Runtime and executable linking remain unimplemented.  
+**Project stage:** Stage 0 C++20/CMake/LLVM bootstrap infrastructure is implemented and CI-verified on Windows x64. Stage 0 CI #116 and the later revalidation #118 passed 56/56 CTest cases, including LLVM C++ API link smoke and driver smoke checks. This is not Cyrastra source compilation: Lexer/Parser, semantic frontend, Cyrastra IR, source-to-COFF, Runtime and executable linking remain unimplemented.  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -439,7 +439,7 @@ The full repository audit is recorded in `docs/Cyrastra_Full_Project_Audit_2026-
 
 Current repository snapshot: `develop` is the source of truth; `main` remains protected and untouched; `ai/arena` is experimental and was aligned with `main` at the audited snapshot. Preserve the exact project context phrase **“Astra 6.3 in arena ai”**. The audited tree contained 150 tracked files, 96 Markdown files under `docs/`, 20 standalone specification documents, 17 public headers, 8 C++ implementation files and 17 test/toolchain files.
 
-Stage 0 CI #116 passed on code commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`: official LLVM 23.1.7 hash/provenance, CMake configuration, compiler/test/LLVM C++ link smoke build, CTest 56/56 and driver smoke checks. A comparison from that code commit to the current audit head found documentation-only changes; the code paths are unchanged since the verified run. This remains bootstrap infrastructure only.
+Stage 0 CI #116 passed on code commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`; Stage 0 CI #118 later revalidated the same unchanged code paths after a docs-only ADR update. Both passed official LLVM 23.1.7 hash/provenance, CMake configuration, compiler/test/LLVM C++ link smoke build, CTest 56/56 and driver smoke checks. A comparison from that code commit to the current audit head found documentation-only changes; the code paths are unchanged since the verified run. This remains bootstrap infrastructure only.
 
 Accepted decisions: Stage 0 host stack C++20/CMake/LLVM C++ API/CTest/GoogleTest; initial target family Windows x86-64 COFF/Microsoft x64 ABI; Smart Passing separate internal package boundary. Smart Passing package implementation/API/conformance are not established. Exact target toolchain details remain open.
 
