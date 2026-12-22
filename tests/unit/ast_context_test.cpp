@@ -80,6 +80,7 @@ TEST(AstContextTest, ResetStartsANewLocalIdentitySequenceWithoutReusingContextId
     EXPECT_EQ(first_id.local_value(), 1U);
 
     context.reset();
+    EXPECT_FALSE(context.owns(first_id));
 
     const auto* second = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
     ASSERT_NE(second, nullptr);
@@ -151,6 +152,17 @@ TEST(AstContextTest, VerifierRejectsDirectAndIndirectCycles) {
     ASSERT_TRUE(indirect.append_child(first->id, second->id));
     ASSERT_TRUE(indirect.append_child(second->id, first->id));
     EXPECT_EQ(indirect.verify_structure().error, cyrastra::ast::AstVerificationError::ChildCycle);
+}
+
+TEST(AstContextTest, VerifierRejectsMutatedNodeIdentity) {
+    cyrastra::ast::AstContext context;
+    auto* header = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
+    ASSERT_NE(header, nullptr);
+
+    header->id = cyrastra::ast::AstNodeId{};
+    const auto result = context.verify_structure();
+    EXPECT_FALSE(result.is_valid());
+    EXPECT_EQ(result.error, cyrastra::ast::AstVerificationError::MalformedNodeHeader);
 }
 
 TEST(AstContextTest, VerifierAllowsSharedChildrenWithoutCycles) {
