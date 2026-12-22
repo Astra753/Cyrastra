@@ -215,3 +215,13 @@ A full heading inventory and §14 registry sweep found no dedicated complete arc
 ## AUTH-01 provenance refinement — 2026-12-22
 
 Exact identifier/title search of the full master archive found CYR-DOC-0003 (59317) and CYR-DOC-0026 (81537) only in §14 registry rows; the literal CYR-DOC identifiers do not occur in the archive body. No clause-level source citation, original metadata, checksum or revision lineage connects §§32/34/36/38/41 to either historical source. Those sections have topical correspondence only and remain Draft/Proposed material. Do not describe them as recovered clauses. Both historical records remain Unverified.
+
+
+### AUTH-01 evidence refinement — 0001/0002/0025/0072 — 2026-12-22
+
+- **0001:** §§1–13 are a broad architecture/language synopsis and §14 a registry row; no authenticated complete v1.0 or clause-level source lineage.
+- **0002:** §14 says to use a “user-edited edition” as source, but the archive does not identify that artifact by filename/date/revision/checksum/location. §27 is a later Draft/Proposed grammar resolution pass (added in archive v0.7), not proof of recovery.
+- **0025:** §30 is a detailed but Draft/Proposed Type Semantics resolution pass with Open TSR items, recorded as a later v0.8 archive addition. It is not authenticated as the original v0.1 and must not override ICP-1.
+- **0072:** §27 is a later Draft/Proposed grammar resolution pass, not a complete EBNF or authenticated v0.1. Legacy ID 58326 collides with CYR-DOC-0012 in the source registry; preserve distinct canonical IDs and track the collision separately.
+
+All four remain Unverified. The §14 pointer to the user-edited CYR-DOC-0002 edition is the next high-value recovery lead. See traceability audit §11.
