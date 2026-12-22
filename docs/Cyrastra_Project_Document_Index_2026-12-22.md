@@ -179,3 +179,6 @@ At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef37
 
 
 - **AUTH-01 archive-wide sweep:** full heading inventory and §14 registry review found no dedicated complete archive section for CYR-DOC-0003 or CYR-DOC-0026. Adjacent sections 32/34/36/38/39/41 are partial proposals, registry summaries or later integration/runtime material; §39 explicitly says frontend/IR records 84–88 were added from summaries and their full texts were not reconstructed. Both historical records remain Unverified. See [AUTH-01 Master Archive Content Traceability Audit](Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md), §9.
+
+
+- **AUTH-01 provenance boundary:** exact-ID/title search found CYR-DOC-0003/59317 and CYR-DOC-0026/81537 only in §14 registry rows. No clause-level citation chain or source metadata/checksum/revision lineage links later §§32/34/36/38/41 to either historical source. Treat these as topical correspondence only, not recovered source clauses. Both records remain Unverified; see traceability audit §10.
