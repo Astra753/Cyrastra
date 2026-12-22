@@ -314,3 +314,8 @@ Created `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. 
 ### Minimal Smart Passing Int64 contract proposal — 2026-12-22
 
 Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. Conditional proposal for a `DirectValueIdentity` plan at the bounded direct-call argument boundary. Requires explicit approval of plain by-value/no-Drop/no-reference Int64 semantics and authoritative operation/snapshot evidence. Smart Passing proposes semantic-to-carrier identity only; the ABI classifier independently chooses physical registers/stack; compiler validator owns acceptance. Unknown/stale evidence fails closed. No ABI-only fallback is authorized. Result/return scope remains open under SP-031. PPP schema/API/validator are not implemented; Gate A/B remain Open.
+
+
+### Сквозной аудит Int64 Source / IR / ABI / Smart Passing — 2026-12-22
+
+Создан `Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md`. Прямых противоречий между четырьмя bounded proposals не найдено, но цепочка не закрыта. Семь открытых пунктов: (1) GA-05 должен явно решить by-value parameter/result semantics и наблюдаемость address/object identity; (2) требуется preservation proof для signed mathematical Int64 → LLVM `i64`; (3) нужен compiler-owned Place/ownership/Drop non-applicability proof; (4) SP-031 должен определить call-result/return boundary, если PPP остаётся argument-only; (5) owner должен выбрать mandatory PPP или формально ограниченный ABI-only path; (6) source/IR должны определить call effects, divergence, exceptions и cleanup для one-block slice; (7) ABI profile identity должна быть отделена от LLVM/toolchain/data-layout fingerprints. Gate A/B остаются Open, implementation не начата.
