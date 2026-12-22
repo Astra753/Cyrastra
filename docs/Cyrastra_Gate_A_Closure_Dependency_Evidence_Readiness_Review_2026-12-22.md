@@ -154,6 +154,23 @@ A fixed-width integer may be a candidate, but no type is selected here. Int, Int
 - Gate A remains Open; Gate B remains Open.
 - Existing LLVM IR → COFF fixtures remain hand-authored backend evidence only.
 
+## 10. Call graph and effects closure update — 2026-12-22
+
+The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) sharpens the closure evidence for the coupled groups:
+
+| Decision | Newly explicit dependency | Readiness consequence |
+|---|---|---|
+| GA-06 | Call argument domain: parameter references only vs nested call results; argument evaluation order | Exact arity/type alone is insufficient; concrete grammar and semantic domain remain open |
+| GA-07 + GA-08 | Forward-call policy plus recursion exclusion | If both are selected, resolved call-graph cycle detection is mandatory |
+| GA-09 | A call result may fail to return normally | Single-return body does not prove normal completion; callee effects must be excluded or represented |
+| GA-13 | Divergence, exceptional exits, cleanup and Drop | Must be source-proven absent for the bounded profile or retained in Gate B IR/CFG/ownership contracts |
+| GA-14 | Resolved declaration identity consumed by graph analysis | Call edges must reference stable resolved identities, not repeat textual lookup |
+| GA-16 | Cycle diagnostics and deterministic call diagnostics | Cycle grouping, primary edge, secondary labels and diagnostic precedence remain open |
+
+The narrow candidate of parameter-reference-only call arguments is recommended for owner review, not accepted. Acyclicity is not by itself a universal termination theorem: it only supports a bounded normal-return argument when every other admitted operation/callee is also shown to be finite and free of exceptional or cleanup behavior. If that proof cannot be established, the relevant effect/termination/ownership analysis remains required.
+
+This update does not change any GA status, select a source type, approve PPP, or authorize implementation. Gate A and Gate B remain Open.
+
 ## 9. Changelog
 
 - **2026-12-22:** Initial decision-by-decision readiness and dependency analysis for GA-01…GA-16. Preserves the canonical Gate A register and evidence sheet as sources of truth.
