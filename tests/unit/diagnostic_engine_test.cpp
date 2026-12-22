@@ -1,4 +1,5 @@
 #include "cyrastra/diagnostics/diagnostic_engine.hpp"
+#include "cyrastra/source/source_manager.hpp"
 
 #include <gtest/gtest.h>
 
@@ -11,8 +12,10 @@ using cyrastra::source::SourceSpan;
 
 TEST(DiagnosticEngineTest, PreservesReportOrderAndPayload) {
     DiagnosticEngine diagnostics;
+    cyrastra::source::SourceManager sources;
+    const auto source_id = sources.add_source("diagnostic.cy", "abcdef");
     diagnostics.report(Severity::warning, "W0001", "first warning");
-    diagnostics.report(Severity::error, "E0001", "second message", SourceSpan{SourceId::from_raw(1), 2, 5});
+    diagnostics.report(Severity::error, "E0001", "second message", SourceSpan{source_id, 2, 5});
 
     ASSERT_EQ(diagnostics.diagnostics().size(), 2U);
     EXPECT_EQ(diagnostics.diagnostics()[0].code, "W0001");
