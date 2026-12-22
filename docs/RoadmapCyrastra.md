@@ -801,3 +801,8 @@ This narrows TAST-010/TAST-017 and LOWER-001 for owner review only; they remain 
 Создан `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md`. Рекомендация для owner review: **C++20 + CMake + LLVM C++ API (через изолированный backend adapter) + CTest/GoogleTest**. В документе сопоставлены C++20, Rust и C; разделены host language, host platform и уже принятый emitted target Windows x86-64 COFF; предложены граница LLVM integration, layout `build/` / `.cyrastra/`, dependency policy и E0 approval checklist.
 
 Это только рекомендация, не принятое решение. CYR-DOC-0105 SH-001 (Stage 0 language), SH-004 (LLVM integration) и соответствующий SH-005 host matrix остаются Open. До owner approval root CMake/source tree не создаются. C++17/CMake/nlohmann_json эксперимент из отдельной ветки другого проекта не считается решением Cyrastra.
+
+
+### E0 decision approved — Stage 0 stack — 2026-12-22
+
+Владелец утвердил C++20 + CMake + LLVM C++ API за изолированным backend adapter + CTest/GoogleTest. Первый проверяемый host CI baseline — Windows x86-64; полный host support matrix остаётся Open. SH-001 и SH-004 приняты; SH-005 частично принят только для начального CI baseline. SH-011 bootstrap trust root остаётся Open. E1 Build/Test Skeleton разрешён. Gate A/Gate B не затронуты.
