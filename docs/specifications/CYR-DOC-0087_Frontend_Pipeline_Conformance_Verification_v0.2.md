@@ -262,3 +262,10 @@ The frontend itself may be declared conformant only after an implementation exis
 - Separated frontend test obligations from general QA and compiler-wide validation.
 - Added FPC-001…FPC-025 and provisional cross-spec findings.
 - No implementation, executable test corpus, or passing conformance suite is claimed.
+
+
+## 18. P1-01 semantic fact producer matrix — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) supplies a cross-specification checklist for conformance ownership: each fixture must identify the semantic authority, producer responsibility, subject/scope, snapshot/revision, prerequisites, result state, invalidation dependencies and consumer. It also distinguishes a producer result from a Typed AST annotation and from a VLU acceptance verdict.
+
+This cross-link does not close FPC-001…025 or create executable fixtures. Producer APIs, independent semantic oracles and normative source fixtures remain dependent on the corresponding owner decisions and approved source profile. CYR-DOC-0087 v0.2 remains Draft / Proposed.
