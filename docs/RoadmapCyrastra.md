@@ -1155,3 +1155,8 @@ A targeted review of master archive §§36 and 38 added further evidence for CYR
 ### AUTH-01 archive-wide heading sweep — 2026-12-22
 
 A complete heading inventory and §14 registry sweep of `Cyrastra_Final_Documents.md` found no dedicated full section for historical CYR-DOC-0003 or CYR-DOC-0026. For 0003, §§32/34 contain adjacent ownership proposals and §39 lists later frontend/IR records 84–88 only from summaries, explicitly without reconstructing their full texts. For 0026, §§36/38/41 provide later integration and runtime lifecycle evidence, not a complete source-level control-flow contract. These findings refine the bounded archive-only conclusion; they do not prove permanent loss or change either record's Unverified status. AUTH-01 remains Open; Path B unselected. See the traceability audit §9.
+
+
+### AUTH-01 provenance assessment — 2026-12-22
+
+The full archive's exact-ID/title search found CYR-DOC-0003/59317 and CYR-DOC-0026/81537 only in §14 registry rows; the CYR-DOC identifiers do not appear in the archive body. No clause-level citation chain or original metadata/checksum/revision lineage links §§32/34/36/38/41 to those sources. The related sections provide topical correspondence only, not proof of historical derivation. Keep the sections Draft/Proposed and both source records Unverified; do not label them recovered. Next: seek owner-held originals or provenance records; Path B still requires explicit approval.
