@@ -275,3 +275,8 @@ Created `docs/Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.m
 ### CYR-DOC-0008 source recovery — 2026-12-22
 
 The full standalone Diagnostics & Error Handling Specification v0.2 was not recovered from the inspected develop tree or available Library search. The master archive lists the title and legacy numeric ID 68421 but contains only registry metadata and scattered cross-cutting notes; it explicitly warns that summaries do not replace missing original WritingBlock texts. The archive's §27.4 and CSI-GAP-005 / CSI-006 do not establish the full diagnostic contract. Do not invent diagnostic codes, severity taxonomy, localization/rendering or error policy. Recover the original source or create a new versioned authority with explicit owner approval. CYR-DOC-0008 remains Needs Source Verification; GA-16 remains Open.
+
+
+### P1-01 Frontend Readiness Matrix — 2026-12-22
+
+Created `docs/Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md`. It consolidates frontend/backend-boundary stage readiness and per-stage implementation entry criteria. Main blockers remain Gate A source grammar/type/call/control-flow decisions, missing full CYR-DOC-0008 diagnostic authority, and Gate B IR/type/effect/ABI/verifier closure. No compiler stages are implemented. Existing Windows COFF CI still tests hand-authored LLVM IR fixtures only. Non-normative scaffolding may proceed only if clearly labelled as prototype work and not claimed as Cyrastra conformance.
