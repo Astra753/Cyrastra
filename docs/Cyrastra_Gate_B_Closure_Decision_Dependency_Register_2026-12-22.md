@@ -183,3 +183,10 @@ The audit does not change the Open status of any decision. It distinguishes full
 The [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) separates logical result semantics, logical IR call-result/return validation, physical ABI result classification, caller extraction/callee placement and Smart Passing scope.
 
 SP-031 remains Open. The audit identifies three non-binding owner alternatives: argument-only PPP with ABI lowering owning result transfer; PPP extended to result/return; or a strictly specified ABI-only path. It recommends none as an accepted decision. If argument-only PPP is selected, result-side ownership and verifier obligations must be explicit in ABI/IR contracts. GA-05 remains Open / blocking; Gate A/B remain Open.
+
+
+## 14. Place / ownership non-applicability proof audit — 2026-12-22
+
+The [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md) defines the evidence needed before omitting Place, initialization, Move/Copy, Borrow, Drop and ownership facts from the bounded P1-01 profile. It separates source binding identity, semantic Place identity, logical SSA Value identity, physical address, Smart Passing carrier identity and ABI location.
+
+The audit requires an owner-approved closed type/operation profile plus compiler-checkable, exact-scope and current evidence; otherwise the relevant Place/ownership facts must be preserved. It records non-binding alternatives (profile-level proof, minimum Place/ownership facts, expanded semantics, or deferring calls/Smart Passing). No option is selected. GA-05 remains Open / blocking; Place/ownership non-applicability is not proven; SP-031 remains separately Open.
