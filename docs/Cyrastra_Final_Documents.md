@@ -1977,3 +1977,8 @@ The original CYR-DOC-0025 and original v0.1 editions of the newer IR/ABI receive
 ## E0 Stage 0 host-language and build-stack proposal — 2026-12-22
 
 - `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md` — сравнение C++20/Rust/C и рекомендация C++20 + CMake + LLVM C++ API + CTest/GoogleTest для Stage 0. Draft / Proposed; SH-001/SH-004/SH-005 остаются Open до owner approval.
+
+
+## Stage 0 host stack — owner approval — 2026-12-22
+
+- `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md` — approved by owner: C++20/CMake/LLVM C++ API/CTest/GoogleTest; initial Windows x86-64 host CI baseline. E1 implementation authorized. SH-011 remains Open.
