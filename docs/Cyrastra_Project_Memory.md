@@ -235,3 +235,8 @@ Added `docs/Cyrastra_Gate_B_CFG_Place_Smart_Passing_Reconciliation_2026-12-22.md
 ## Gate B closure dependency register — 2026-12-22
 
 Added `docs/Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md`. It consolidates the Open decision IDs from CYR-DOC-0089/0094/0095/0091/0083/0074 into a bounded Gate B dependency map. Hard prerequisites include Gate A approval, Type identity and exact admitted primitive types, logical function signatures, SSA/terminator/call/effect contracts, applicable Place/ownership proof, ABI classification and verifier conformance. Full CFG dominance/block arguments, constants, aggregates, indirect calls, FFI, async and persisted textual IR can be deferred only while excluded from the admitted subset. The one-block shape does not erase divergence/cleanup semantics; SSA identity does not replace Place identity. Explicit Smart Passing PPP remains conditional, while physical ABI classification is required for calls. All decisions remain Open; no compiler implementation was added.
+
+
+## Gate B structural IR proposal — 2026-12-22
+
+Added `docs/Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.md`. This is a Draft/Proposed bounded profile for IR-001/002/004/005/009: Module → Function → one Region → one Block; parameter and direct-call-result SSA definitions; same-block use ordering; direct calls as the only required non-terminator operation; normal return only if Gate A proves divergence/exception/cleanup behavior excluded; and separate structural, type, semantic-preservation and target/ABI verifier outcomes. No source type, opcode spelling, serialization, effect lattice or physical ABI layout is settled. Gate A and Gate B remain Open; no compiler implementation was added.
