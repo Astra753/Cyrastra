@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `80346a91e4d856bbf90e16cab058c1fca1feb630`  
+**Source tree commit:** `40123df87293bff8d022e40d9e210975332224eb  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -234,3 +234,6 @@ undefined
 
 
 - Gate B Minimal Normative Change-Set Audit §§19–20 map the direct-call identity chain and propose clause-level redlines for SourceSymbolId → IR FunctionId → LogicalSignatureId → ABI-lowered signature. The model remains owner-review material; normative specs and decisions are unchanged/Open.
+
+
+- Correction after CYR-DOC-0088 §14 primary-text review: LOWER-001 is only lowering-unit granularity, not declaration binding. Direct-call declaration binding/provenance is proposed under 0088 §§5, 6.2, 7.2, 9–11 and LOWER-014/015/016, with LOWER-009 where applicable; LOWER-002 remains source-to-IR Type mapping. All decisions remain Open.
