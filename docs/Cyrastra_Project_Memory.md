@@ -265,3 +265,8 @@ Reviewed the surviving archive and frontend/lowering contracts for direct-call e
 ### Declaration collection and name-resolution update — 2026-12-22
 
 Reviewed archive §36.2, Module System summary §44, and CYR-DOC-0084 §8. The general requirement to resolve names to stable declaration identities is supported, but forward references, recursion, duplicate declarations and parameter scopes remain unverified. Gate A GA-07 proposes whole-file declaration collection/forward calls (Open); GA-08 proposes deferring direct/mutual recursion. Forward calls plus recursion exclusion require call-graph cycle detection for direct, mutual and longer cycles. The bounded source contract §17 records alternatives and candidate phase order. All remain proposals; Gate A is Open and no parser implementation is authorized.
+
+
+### P1-01 frontend diagnostics update — 2026-12-22
+
+Created `docs/Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md` as Draft / Proposed. It proposes diagnostic fields/categories, source-span conventions, pass gating, cascade control, deterministic ordering, parser recovery constraints and conformance tests. CYR-DOC-0084 leaves coordinate units open and delegates severity/code taxonomy/localization/rendering to CYR-DOC-0008. The standalone CYR-DOC-0008 source was not found in `docs/specifications`; reconcile the full authority before adopting this proposal. GA-16 remains unclosed; no parser implementation or diagnostic code taxonomy has been approved.
