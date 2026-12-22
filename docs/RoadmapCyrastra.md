@@ -1185,3 +1185,7 @@ Cross-checked accepted ICP-1 Option A direction against archive §§27 and 30. B
 ### AUTH-01 archive changelog consistency — 2026-12-22
 
 Search of the consolidated archive found a contiguous internal changelog sequence v0.1–v0.9, with v0.7 recording §27 Grammar Resolution and v0.8 recording §30 Type Semantics Resolution. This supports internal consistency of the archive's editorial narrative, but not independent provenance: the full archive entered Git in one upload, so no earlier snapshots corroborate these version dates or source lineage. Do not treat the changelog as recovery of CYR-DOC-0002/0025/0072. See traceability audit §17.
+
+### P1-01 semantic dependency authority audit — 2026-12-22
+
+A bounded cross-contract audit of the semantic fact producer matrix, minimum semantic fact/exclusion-proof audit, frontend dependency graph, Gate B dependency register and proposed CYR-DOC-0074/0083/0088/0091/0095 contracts found no direct authority-boundary contradiction. It confirmed that producer schemas and implementations remain absent; call effects/termination have no closed model; Place/ownership/borrow/Drop applicability remains Unknown until an approved source contract and typed proof or required analyses exist; and SP-031 result/return transfer remains Open. B0–B7 are proposed barriers, not implemented stages. AUTH-01, detailed GA-05, Gate A and Gate B remain Open as previously recorded. No normative rule or implementation was added; progress remains 1/10 (10%). See `Cyrastra_P1_01_Semantic_Dependency_Authority_Audit_2026-12-22.md`.
