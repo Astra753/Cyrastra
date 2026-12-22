@@ -45,3 +45,16 @@ This was a focused P0 consistency sweep, not a claim that every line of every tr
 ## 6. Next work
 
 Continue with the remaining P0 authority/dependency documents and source-verification records in bounded batches. Prioritize exact status contradictions, stale implementation claims, and hidden assumptions that promote archive proposals to normative authority. Preserve the accepted ICP-1 direction without treating it as closure of GA-05, Gate A, Gate B or AUTH-01.
+
+
+## 7. Additional P0 dependency-document spot check
+
+A second bounded check covered the P1-01 Gate A Owner Decision Sheet, Gate A Closure Dependency Evidence Readiness Review, Historical Authority Recovery Check and Bounded Source Language Contract Proposal.
+
+- The Owner Decision Sheet has an explicit ICP-1 addendum: only the initial profile direction is accepted; AUTH-01 Path A/Path B remains unselected; detailed GA-05 and Gate A/B remain open; implementation remains gated.
+- The Readiness Review explicitly reconciles its pre-ICP-1 state and correctly keeps detailed GA-05 blocking.
+- The Historical Authority Recovery Check preserves the bounded negative-evidence conclusion, does not mark the six source records Lost, and requires explicit owner approval for Path B.
+- The Bounded Source Language Contract Proposal remains non-normative. Its statement that it accepts no source rule is consistent with the distinction that ICP-1 accepts a profile direction, not concrete grammar or detailed source semantics.
+- No further factual contradiction requiring correction was found in these four documents.
+
+This additional check remains a spot check of the named files, not a complete line-by-line sweep of the full documentation tree.
