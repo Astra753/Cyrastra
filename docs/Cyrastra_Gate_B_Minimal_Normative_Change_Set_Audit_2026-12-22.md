@@ -574,3 +574,111 @@ Positive fixtures remain blocked until GA-05/AUTH-01, TYPE-001/003/005/006/007/0
 - Next work should reconcile the precise declaration-to-function binding owner and TYPE-022 ↔ ABI-001/002 identity rule, then produce a clause-level redline for the direct-call tuple. Physical ABI profile work follows only after logical call identity is closed.
 
 This audit supplements §§17–18 and does not supersede any owning specification or the Gate B Dependency Register.
+
+
+## 20. Clause-level direct-call identity redline proposal
+
+This section turns §19 findings into a minimal P1-01 owner-review proposal. It is not normative text and does not close IR-013, ABI-006, TYPE-022, ABI-001/002 or TAST-004/018. The proposed design deliberately excludes indirect calls, overload resolution, cross-module linking, function pointers, FFI and stable external symbol identity.
+
+### 20.1 Recommended minimal identity model
+
+For the bounded direct-call slice, use the following non-interchangeable chain:
+
+SourceSymbolId → IR FunctionId → LogicalSignatureId → ABI-LoweredSignatureId
+
+The chain is provenance/binding plus typed references, not ID aliasing:
+
+- **SourceSymbolId** remains the frontend/source declaration identity.
+- **IR FunctionId** is newly allocated in the destination IR module and identifies the IR function entity.
+- **LogicalSignatureId** identifies the canonical logical parameter/result contract, independent of any one function declaration.
+- **ABI-LoweredSignatureId** identifies the physical call contract derived under one explicit target ABI/profile/version and required layout dependencies.
+- **SSA ValueId** identifies each call operand/result value and is never a function/signature identity.
+
+Recommended minimal P1-01 relation: each IR Function has exactly one LogicalSignatureId; multiple IR Functions may reference the same logical signature. This avoids conflating declaration identity with signature equivalence.
+
+### 20.2 Proposed clause for CYR-DOC-0084 — resolved callable reference
+
+**Target:** §§8–9, TAST-004 and TAST-018.
+
+> A successfully resolved direct callable reference must identify exactly one source declaration through a typed Symbol reference in its owning module/session/snapshot identity domain. The reference must preserve the selected declaration identity independently of identifier spelling and independently of the callable's logical signature. An unresolved, ambiguous, stale or foreign-domain callable reference remains an explicit error and must not be lowered as a valid callee. The frontend representation may carry a reference to the source semantic signature facts and provenance, but it does not allocate an IR FunctionId or define LogicalSignatureId.
+
+**TAST-004 closure evidence:** shadowed declarations with identical spelling have distinct Symbol IDs; foreign module/session/snapshot handles reject; declaration identity survives resolution and lowering provenance; no spelling-based re-resolution.
+
+**TAST-018 closure evidence:** references are typed by identity domain and carry the owning snapshot/context; SourceSymbolId cannot be passed where IR FunctionId, IR Type ID or LogicalSignatureId is expected.
+
+### 20.3 Proposed clause for CYR-DOC-0088 — declaration binding during lowering
+
+**Target:** §4 authority map, lowering preconditions/outputs, LOWER-001 and relevant provenance decision.
+
+> For each admitted resolved direct callable declaration, lowering must consume the validated frontend Symbol reference and create or reference exactly one destination IR Function entity for that declaration within the active IR module. The resulting IR Function must retain an explicit provenance/binding edge to the source declaration identity and must reference the approved LogicalSignatureId derived from the validated source semantic signature facts. Lowering must not recover declaration identity from source spelling, must not merge distinct declarations because their signatures are equal, and must reject missing, ambiguous, stale or foreign-domain binding facts. The binding edge and signature reference must be published atomically with the lowered function entity.
+
+The source-to-IR declaration binding is a lowering/provenance operation, not a type mapping. It must not be hidden inside the source-to-IR Type table or delegated to ABI lowering.
+
+**Closure evidence:** one-to-one binding for each admitted source declaration within the declared lowering scope; two distinct source declarations remain distinct IR Function IDs even when they share one LogicalSignatureId; repeated use of the same declaration resolves to the same IR Function within one lowering snapshot; stale or mismatched snapshots reject; provenance is queryable without spelling-based lookup.
+
+### 20.4 Proposed clause for CYR-DOC-0089 — IR Function and direct-call operation
+
+**Target:** §§3–5, §12 call model, IR-001/002/005/009/012/013.
+
+> An IR Function entity has one unique FunctionId within its owning IR module identity domain, one validated LogicalSignatureId, and zero or one source-declaration provenance reference as permitted by the lowering/linkage context. FunctionId identifies the IR function entity; it is not a SymbolId, TypeId, LogicalSignatureId, SSA ValueId or backend symbol. A direct-call operation references one IR FunctionId and an ordered sequence of SSA operand references; its result definition, if any, is determined by the referenced function's logical signature. The call operation does not repeat or independently redefine the callee signature. The verifier resolves the FunctionId, obtains its single LogicalSignatureId and checks operand/result conformance against that signature before ABI lowering.
+
+The source-declaration provenance reference is not mandatory for compiler/runtime-generated functions without a source declaration; such functions must carry an explicit synthetic/compiler origin.
+
+**Minimal direct-call tuple:** (callee FunctionId, ordered argument SSA ValueIds, optional result SSA ValueId, call-effect/termination facts owned by the relevant semantic contract). The signature is obtained from the referenced Function entity; no independent call-site signature ID is introduced in the minimal slice.
+
+**IR-013 closure evidence:** valid same-module callee; exactly one signature; operand count/order/type match; result/no-result matches; declaration provenance is valid where required; call effects/termination are explicit; stale or foreign FunctionId rejects.
+
+### 20.5 Proposed clause for CYR-DOC-0094 — function type constructor
+
+**Target:** §5.2–5.3, §6, TYPE-022.
+
+Recommended minimal relation for owner review:
+
+> A Function IR Type is a target-independent type constructor whose payload references one canonical LogicalSignatureId defined by CYR-DOC-0095. It does not duplicate the ordered parameter/result schema. The Function TypeId remains an IR Type identity governed by CYR-DOC-0094; the referenced LogicalSignatureId remains a callable-contract identity governed by CYR-DOC-0095. Equality/canonicalization of Function IR Types must follow an explicit rule over the referenced LogicalSignatureId and any additional function-type qualifiers admitted by the type authority. It must not collapse distinct source declarations or FunctionIds.
+
+This is the recommended model, not an accepted decision. If the owners prefer a structurally embedded signature instead, they must define one canonicalization authority and forbid a second competing LogicalSignatureId representation. P1-01 must not carry both independently canonicalized forms.
+
+**TYPE-022 closure evidence:** a function TypeId resolves to exactly one valid LogicalSignatureId; parameter/result Type IDs resolve through 0094; no recursive identity ambiguity; equality/canonicalization follows ABI-002 identity rules; changing the signature invalidates the dependent Function TypeId/cache.
+
+### 20.6 Proposed clause for CYR-DOC-0095 — logical signature and ABI derivation
+
+**Target:** §§3–6, §§9–10, ABI-001/002/006 and ABI-024.
+
+> A LogicalSignatureId identifies a canonical logical callable contract consisting of the ordered parameter IR TypeIds, result/no-result representation, and only those signature-level attributes/effects whose semantic owners have approved them. Its identity is independent of SourceSymbolId, IR FunctionId, function spelling, SSA ValueIds, Function TypeId, backend symbol and ABI-lowered signature identity. Multiple IR Function entities may reference one LogicalSignatureId. A logical signature must be validated before any target ABI lowering.
+
+> ABI lowering derives an ABI-lowered signature identity from the LogicalSignatureId plus the fully identified target ABI/profile/version, relevant layout environment and target features. The derived identity must not mutate or replace LogicalSignatureId. Caller and callee must agree on compatible derived ABI contracts; mismatch is a hard validation failure.
+
+For the minimal direct-call slice, ABI-006 should reference the IR FunctionId and obtain the signature through that function entity. ABI-006 must not invent a second callee identity or a separate call-site signature identity. If the ABI layer stores a redundant signature reference for caching/diagnostics, it must be validated equal to the function's LogicalSignatureId and invalidated with the same dependencies.
+
+**ABI-001/002/006/024 closure evidence:** signature schema and equality tests; same signature/different functions; one function/one signature; direct call resolves the function; ABI lowering preserves logical signature identity; profile/version mismatch rejects; phase-order test proves logical IR verification precedes ABI lowering.
+
+### 20.7 Cross-document dependency and invalidation contract
+
+A change to any of the following must invalidate all dependent records downstream:
+
+- source declaration identity, selected binding or module context;
+- source semantic parameter/result Type facts or source profile revision;
+- canonical SourceType → IR Type mapping revision;
+- IR Type identity/equality/canonicalization revision;
+- ordered parameter/result Type IDs or signature-level semantic attributes;
+- LogicalSignatureId canonicalization/schema revision;
+- IR Function-to-signature binding;
+- call operands/result shape/effect/termination facts;
+- target ABI/profile/version, target features or layout environment;
+- ABI-lowered signature and physical classification result.
+
+The invalidation contract must be integrated with frontend snapshot ownership (0085/0086), lowering handoff (0088), IR verification/optimization (0089/0092) and ABI cache ownership (0095). A stable numeric ID alone is not proof that its referenced semantic fact is current.
+
+### 20.8 Decision disposition
+
+| Decision | Redline target | Status |
+|---|---|---|
+| TAST-004/018 | Typed source declaration references and identity-domain separation | Open |
+| LOWER-001 / provenance | SourceSymbolId → IR FunctionId binding edge | Open |
+| TYPE-022 | Function TypeId → LogicalSignatureId relation | Open |
+| IR-001/002/005/009/012/013 | Function identity, direct-call tuple and verifier | Open |
+| ABI-001/002/006/024 | LogicalSignatureId schema/identity, direct-call association and phase order | Open |
+| ABI-003/004/005/007/008 | Physical ABI profile/classification | Open; subsequent phase |
+| ABI-033 | Backend symbol/linkage identity | Deferred for in-memory P1-01; required before stable external/linkage contract |
+
+**Disposition:** owner-review redline only. No normative specification was edited. No function identity schema, signature interner, IR call builder/verifier or ABI lowering implementation is authorized. GA-05 detailed contract and AUTH-01 remain blocking; Gate A/B remain Open.
