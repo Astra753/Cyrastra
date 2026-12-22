@@ -194,3 +194,14 @@ The checked-in project material does not settle host implementation language, bu
 The generic source/session/AST infrastructure described as safe pre-Gate scaffolding in earlier sections is now implemented on `develop` and verified by Stage 0 CI #102. In particular, SourceId is manager-qualified; SourceManager rejects foreign IDs; CompilationSession owns multiple stable FrontendInvocation objects; each invocation owns an AstContext and NameTable; and node-header creation validates source membership and byte-range containment. Integration tests cover multiple source files and invocations, cross-session isolation, diagnostics sharing/clearing, and invocation address stability.
 
 This update changes only the implementation-evidence column for engineering scaffolding. It does not close Gate A or Gate B and does not change the blocked status of a conforming lexer, parser, resolver, type checker, control-flow frontend, ownership analysis, Cyrastra IR builder/verifier, LLVM lowering, or source-to-COFF pipeline. Stage 0 CI #102 is infrastructure verification, not a Cyrastra source conformance result. See [Stage 0 CI #102](https://github.com/Astra753/Cyrastra/actions/runs/51031510832) and the updated AST/source ownership audit.
+
+## 14. Seven-production grammar closure audit update — 2026-12-22
+
+The [Gate A Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md) refines the Parser row and Gate A blocker:
+
+- Five required areas have partial evidence only (function header, parameter list, result annotation, body/statement and return).
+- Direct-call grammar and visibility/declaration ordering remain unresolved.
+- No complete concrete production exists; the bounded contract's abstract grammar is syntax-neutral and not parseable.
+- Lexer readiness additionally requires the minimum token/trivia/identifier/keyword/encoding contract, not just the seven parser categories.
+
+The parser stage remains Blocked. This does not change owner decisions, GA-05 or Gate A/B status and does not authorize implementation.
