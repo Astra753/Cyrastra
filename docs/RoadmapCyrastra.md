@@ -517,6 +517,18 @@ The [Gate A Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Gramm
 
 Next dependency is unchanged: select Path A (recover historical source authorities) or Path B (explicitly approve a new versioned bounded authority). If Path B is selected, author a separate normative P1-01 grammar/lexical contract and trace every production to GA decisions. Do not write conformance source fixtures or begin a conforming Lexer/Parser before this authority is approved. No path is selected here; Gate A/B remain Open, GA-05 remains blocking, and compiler progress remains 1/10 (10%).
 
+#### 7.3.3 Historical authority recovery checkpoint — 2026-12-22
+
+The [Historical Authority Recovery Check](Cyrastra_Gate_A_Historical_Authority_Recovery_Check_2026-12-22.md) found no standalone original for CYR-DOC-0001/0002/0003/0025/0026/0072 in the currently connected Library or checked repository trees/searches. This is bounded availability, not proof of permanent loss; keep all six Unverified.
+
+Operational next step:
+1. Owner may provide an exact historical export or verified external locator; then verify provenance and completeness before using it.
+2. If no original is available, owner must explicitly approve Path B: a new versioned normative bounded P1-01 authority.
+3. Do not infer grammar, GA-05 source types, diagnostics or semantic rules from absence of originals.
+4. Keep Lexer/Parser implementation blocked until the new or recovered authority is approved.
+
+No path is selected by this checkpoint. Gate A/B remain Open; GA-05 remains blocking; progress remains 1/10 (10%).
+
 ### 7.4 Required build UX
 
 Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
