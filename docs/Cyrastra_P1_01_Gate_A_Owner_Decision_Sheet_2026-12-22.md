@@ -104,3 +104,17 @@ These are not new Gate A decisions, but Gate A approval cannot be considered imp
 ## 10. Current-state reconciliation — 2026-12-22
 
 This sheet was assembled before the ICP-1 owner decision. Its statement that all choices are unselected is historical and is superseded only for the initial compiler profile direction: ICP-1 Option A is Accepted. AUTH-01 Path A/Path B remains unselected. GA-05 detailed source Type identity/value/alias/transfer contract remains Open / blocking. All other GA decisions retain their individually recorded statuses; this addendum does not blanket-approve the sheet's recommendations. Gate A and Gate B remain Open, and implementation remains gated.
+
+
+## 11. GA-06 / GA-07 / GA-08 / GA-09 / GA-13 decision packet — 2026-12-22
+
+The expanded [Gate A Owner Decision Consolidation Packet](Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md) §§12–16 now provides explicit alternatives, minimum conformance cases, Gate B consequences and a decision-record template for these five items. It does not select an option.
+
+Current individual states remain:
+- GA-06 — Proposed; no option selected.
+- GA-07 — Open; no option selected.
+- GA-08 — Proposed; no option selected.
+- GA-09 — Proposed; no option selected.
+- GA-13 — Proposed; no option selected.
+
+The packet's review sequence is non-binding. A continuation request does not constitute a choice. Final dispositions must be recorded in the canonical Gate A register. ICP-1 Option A remains Accepted as a profile direction only; detailed GA-05 remains Open / blocking. AUTH-01, Gate A and Gate B remain Open. No implementation is authorized.
