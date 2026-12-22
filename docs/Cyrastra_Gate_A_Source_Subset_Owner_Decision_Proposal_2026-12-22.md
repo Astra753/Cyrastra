@@ -141,3 +141,8 @@ A separate non-normative proposal, `Cyrastra_P1_01_Frontend_Diagnostics_Contract
 ## 12. Owner decision consolidation packet — 2026-12-22
 
 Added `Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md` as a review aid. The canonical GA-01…GA-16 register in this document remains authoritative. The packet classifies project-policy decisions, contract-dependent decisions and the GA-05 type/ABI blocker; groups coupled decisions; and defines the owner decision-recording protocol. It does not approve any item or change any status. Gate A remains Open.
+
+
+## 13. GA-05 source scalar and Windows ABI investigation — 2026-12-22
+
+See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The archive lists Int64 and proposes Int = Int64, but CYR-DOC-0025 remains Unverified and the archive material is not Accepted. Int64 is the strongest candidate for owner review, not an approved type. The proposed minimal profile would admit only canonical Int64, no aliases/literals/arithmetic/conversions, with parameter/call-result forwarding. GA-05 remains Open pending an approved source type contract, source-to-IR mapping, and Windows x64 parameter/return classification.
