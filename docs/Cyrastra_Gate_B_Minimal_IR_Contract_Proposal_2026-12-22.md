@@ -205,3 +205,8 @@ A follow-up dependency review is recorded in `Cyrastra_Gate_B_CFG_Place_Smart_Pa
 ## 14. Closure dependency register — 2026-12-22
 
 The consolidated dependency register is `docs/Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md`. It maps the Open decisions in CYR-DOC-0089/0094/0095/0091/0083/0074 to the bounded P1-01 slice, distinguishes hard prerequisites from feature-dependent deferrals, and records the Gate A dependencies. It does not close any specification decision or replace the owning decision tables. In particular, exact source types remain Gate A-blocked; CFG dominance algorithms and block arguments can be deferred for a one-block profile, while termination/divergence rules cannot; Place/ownership omission needs an explicit proof; ABI classification is required for physical calls, while PPP applicability remains conditional. Gate B remains Open.
+
+
+## 15. Minimal structural contract proposal — 2026-12-22
+
+Added `Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.md` for IR-001/002/004/005/009. It proposes a bounded Module → Function → one Region → one Block profile, parameter and direct-call-result SSA definitions, same-block use ordering, a normal-return positive profile with explicit unresolved divergence/exception/cleanup gating, a direct-call-only operation inventory, and four logical verifier outcomes (structural, type, semantic-preservation, target/ABI). No opcode spelling, serialized schema, source type, effect lattice or ABI layout is approved. Gate A remains a hard prerequisite and Gate B remains Open.
