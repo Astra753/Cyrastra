@@ -197,3 +197,10 @@ The audit requires an owner-approved closed type/operation profile plus compiler
 The [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md) maps evidence authorities, producers, consumers, snapshot dependencies, phase ownership and invalidation for Place/ownership non-applicability evidence and dependent PPP/ABI decisions.
 
 It recommends (non-binding) a compiler-owned evidence ledger over immutable compilation snapshots, with typed evidence handles and explicit failure states. It distinguishes normative profile approval from per-compilation conformance proof, and PPP proposal from compiler validation. The exact schema, producer authority, VLU lifecycle and pass-manager invalidation protocol remain unresolved. No API or implementation is approved. GA-05 remains Open / blocking; Gate A/B remain Open.
+
+
+## 16. Evidence lifecycle and invalidation contract proposal — 2026-12-22
+
+The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) turns the compiler-owned evidence pipeline audit into a candidate lifecycle contract: distinct identity domains, typed evidence handles, explicit outcomes, named producers, dependency closure, immutable snapshots, VLU acceptance, IR evidence preservation, mutation classes and invalidation/preservation certificates.
+
+This remains Draft / Proposed and non-normative. It does not choose the PlaceNonApplicability producer, approve an evidence schema, VLU API, pass-manager protocol or preservation-certificate verifier. AUTH-01 and GA-05 remain open; Gate A/B remain open; no implementation is authorized.
