@@ -712,3 +712,8 @@ A targeted review of the surviving master archive §24.2 found the generic funct
 ### Direct-call grammar reconciliation — 2026-12-22
 
 The bounded source contract now includes a direct-call syntax options analysis (§16). The archive has no suitable ordinary call example or complete call production; `callee(args)` is recommended only as a candidate by analogy with parameter-list syntax. The proposal separates callee form, argument grammar/domain, arity/type checking, name resolution, forward references, recursion, evaluation order and call effects. CYR-DOC-0084/0088 provide semantic and lowering constraints, not surface grammar. No owner decision is closed and parser implementation remains unauthorized.
+
+
+### Declaration collection and name-resolution reconciliation — 2026-12-22
+
+The bounded source contract now records a candidate declaration-collection/name-resolution model (§17). General evidence supports resolving names to stable declaration identities (archive §36.2; CYR-DOC-0084 §8), but does not settle forward references, recursion, duplicate names or parameter scopes. Gate A GA-07 whole-file collection/forward calls remains Open; GA-08 recursion exclusion remains Proposed. If forward calls are allowed and recursion excluded, deterministic call-graph cycle detection is required; declaration collection alone is insufficient. No syntax/semantic decision was accepted and no parser implementation was started.
