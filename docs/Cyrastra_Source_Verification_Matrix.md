@@ -43,7 +43,7 @@
 |---|---:|---|---:|---|---|
 | CYR-DOC-0001 | 1 | Техническая спецификация языка Cyrastra v1.0 | 73184 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0002 | 2 | Lexer & Parser Specification v0.1 | 84621 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
-| CYR-DOC-0003 | 3 | Semantic Analysis Specification v0.1 | 59317 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0003 | 3 | Semantic Analysis Specification v0.1 | 59317 | Unverified | Архив §14 registry summary; §36.2–36.8 — поздний Draft/Proposed integration audit с этапами Type/Trait/Control Flow/Ownership Analysis и открытыми gaps; оригинал и самостоятельная полная спецификация не подтверждены |
 | CYR-DOC-0004 | 4 | Cyrastra IR Specification v0.1 | 61482 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0005 | 5 | Runtime Specification v0.1 | 83164 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0006 | 6 | Standard Library Specification v0.1 | 93618 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
@@ -66,7 +66,7 @@
 | CYR-DOC-0023 | 23 | Cyrastra GUI Designer Specification v0.1 | 86429 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
 | CYR-DOC-0024 | 24 | Cyrastra Architecture Consistency Audit v0.1 | 92741 | Partial / Missing | Аудитный материал §§36/38; точная привязка версий v0.1/v0.2 требует проверки |
 | CYR-DOC-0025 | 25 | Cyrastra Type Semantics Specification v0.1 | 74629 | Unverified | Мастер-документ §30: подробный resolution pass; исходник отдельной спецификации не подтверждён |
-| CYR-DOC-0026 | 26 | Cyrastra Control Flow & Execution Semantics Specification v0.1 | 81537 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
+| CYR-DOC-0026 | 26 | Cyrastra Control Flow & Execution Semantics Specification v0.1 | 81537 | Unverified | Архив §14 registry summary; §36.2–36.8 — поздний Draft/Proposed CFG/evaluation-order/suspension integration material; §§38.2–38.6 — audit summary and open gaps; оригинал и полный normative contract не подтверждены |
 | CYR-DOC-0027 | 27 | Cyrastra Ownership & Lifetime Semantics Specification v0.1 | 52941 | Unverified | Мастер-документ §§32/34: подробные ownership/lifetime resolution passes; исходник отдельно не подтверждён |
 | CYR-DOC-0028 | 28 | Cyrastra Concurrency & Memory Model Specification v0.1 | — | Partial / Missing | Первоначальный документ неполон; §7 содержит только сводное описание |
 | CYR-DOC-0029 | 29 | Concurrency & Memory Model — дополнительные разделы 7–17 | 46291 | Unverified | DOCX §14 / архивная запись и сводные разделы §§1–15; независимый полный оригинал не подтверждён |
