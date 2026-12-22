@@ -1,6 +1,6 @@
 # Cyrastra P1-01 Pre-Gate Engineering Scaffolding Readiness Audit — 2026-12-22
 
-**Status:** Engineering readiness audit — Draft / Proposed; no architecture or language decision approved  
+**Status:** Historical pre-implementation snapshot — superseded in repository-state observations by E0/E2 work on `develop`; Gate A/B and language decisions remain unapproved  
 **Branch:** `develop`  
 **Scope:** Repository and engineering work that can safely precede Gate A/Gate B closure  
 **Reviewed:** README, CONTRIBUTING, .gitignore, CI workflows, repository root/tests layout, P1-01 Frontend Readiness Matrix, CYR-DOC-0084–0088, Frontend-to-IR Implementation Contract.
@@ -194,3 +194,10 @@ If the owner does not want to choose the host/build stack yet, continue only wit
 ## 11. Changelog
 
 - **2026-12-22:** Initial repository/pre-gate readiness audit. Confirmed absence of compiler source/build/test infrastructure at repository root; classified safe scaffolding, disposable prototypes and blocked conforming components; proposed E0–E4 milestones.
+
+
+## 8. Superseding implementation evidence — 2026-12-22
+
+Sections 2 and 4 describe the repository before the subsequent E0/E2 implementation. They must not be read as the current repository inventory. Since that snapshot, the project selected and implemented a C++20/CMake bootstrap skeleton, added `src/`, `include/`, compiler and test targets, and introduced SourceManager, manager-qualified SourceId, CompilationSession, FrontendInvocation, generic AstContext/NameTable infrastructure, and integration tests. Stage 0 CI #102 passed the configure/build/CTest/driver-smoke workflow. The current implementation state is summarized in `Cyrastra_P1_01_Frontend_Readiness_Matrix_2026-12-22.md` §13 and `Cyrastra_AST_Source_Ownership_Boundary_Audit_2026-12-22.md`.
+
+This supersession is strictly about engineering scaffolding and repository state. It does not approve the Cyrastra source grammar, source type inventory, diagnostics authority, IR contract, ABI classifier or Smart Passing rules. Gate A and Gate B remain Open; Lexer and Parser remain blocked as conforming implementations.
