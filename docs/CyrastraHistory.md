@@ -442,3 +442,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Проведена сверка evidence lifecycle proposal с CYR-DOC-0083/0085/0086/0088/0092. Зафиксировано разделение ответственности: 0086 — snapshot/session identity; 0085 — frontend stage/fact lifecycle; 0083 и семантические спецификации — авторитетные semantic facts; 0088 — frontend-to-IR handoff; 0092 — post-IR analysis preservation/invalidation. Evidence ledger не должен становиться общей semantic authority или заменой pass manager.
 
 Также уточнено, что v0.2 документы 0085/0086/0092 — новые Draft / Proposed редакции после owner-declared loss v0.1, а не восстановленные оригиналы. Решения не закрыты, реализация не начата, прогресс остаётся 1/10 (10%).
+
+
+## P1-01 VLU contract closure review — 22 декабря 2026
+
+Проведена сверка VLU с CYR-DOC-0084/0085/0086/0088/0092. Разделены frontend artifacts, authoritative semantic facts, VLU acceptance verdict и read-only capability. Зафиксированы 11 owner decisions: granularity/module context, representation, acceptance model, snapshot identity, dependency closure, lifetime, atomicity, target independence и evidence preservation.
+
+Добавлены требования к транзитивному dependency closure, безопасному lifetime и атомарной публикации Accepted VLU. Рекомендации не являются решениями. GA-05 остаётся blocking, Gate A/B открыты, VLU не реализован, прогресс остаётся 1/10 (10%).
