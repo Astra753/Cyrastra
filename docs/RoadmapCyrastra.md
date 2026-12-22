@@ -1259,3 +1259,8 @@ Added §20 to `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`
 ### Correction to direct-call redline decision mapping — 2026-12-23
 
 Primary-text review of CYR-DOC-0088 §14 corrected §20.3 of the direct-call redline audit: LOWER-001 exclusively governs lowering-unit granularity and is not the declaration-binding owner. The proposed SourceSymbolId → IR FunctionId binding/provenance belongs in CYR-DOC-0088 §§5, 6.2, 7.2, 9–11 and is supported by LOWER-014/015/016, with LOWER-009 for call/return handoff where applicable. LOWER-002 remains solely source-to-IR Type mapping. The audit §20.9 records this correction; all IDs remain Open.
+
+
+### Direct-call snapshot/pass authority cross-check — 2026-12-23
+
+Added §20.10 to the direct-call identity audit after reviewing CYR-DOC-0085/0086. Authority split: 0086 owns canonical session/snapshot identity and artifact publication; 0085 owns frontend pass/fact lifecycle and invalidation coordination; name/scope resolution produces Symbol facts; 0084 represents Symbol references; 0088 consumes validated references/snapshot and creates IR binding/provenance; 0089 owns IR Function/call structure. The direct-call proposal must reference 0086's canonical snapshot identity, not invent another. SESSION-001/002/007/008 and FRONT-005/008/009/010 remain Open. No implementation authorized.
