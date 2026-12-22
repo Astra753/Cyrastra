@@ -578,3 +578,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## 9. Продолжение аудита — 22 декабря 2026
 
 Проведён focused P0 consistency sweep документов Gate A, P1-01 grammar, Gate B, GA-05, Source Verification Matrix, Roadmap и Project Memory. Подтверждено: ICP-1 Option A direction Accepted; детальный GA-05 Open / blocking; AUTH-01 Path A/Path B не выбран; Gate A/B Open; реализация frontend/IR/ABI/Smart Passing/source-to-COFF не разрешена. §27 и §30 мастер-архива остаются Draft / Proposed, не нормативными источниками. Старые pre-ICP-1 формулировки в Gate A proposal помечены как исторические; Roadmap уже содержит явное supersession notice. Подробности: `Cyrastra_P0_ICP1_Consistency_Sweep_2026-12-22.md`. Проверка ограниченная, не построчный аудит всех Markdown-файлов.
+
+
+## 10. P1-01 semantic dependency audit — 22 декабря 2026
+
+Проведена bounded cross-contract проверка semantic fact producer matrix, semantic minimum/exclusion-proof audit, frontend dependency graph, Gate B register и proposed CYR-DOC-0074/0083/0088/0091/0095. Прямых противоречий в authority boundaries не обнаружено. Подтверждено, что producer schemas/implementations отсутствуют; call effects/termination не имеют закрытой модели; Place/ownership/borrow/Drop applicability остаётся Unknown до нормативного source contract и typed proof либо необходимых анализов; SP-031 result/return transfer остаётся Open. B0–B7 — proposed barriers, не реализованные стадии. Gate status и compiler progress не изменились. Подробности: `Cyrastra_P1_01_Semantic_Dependency_Authority_Audit_2026-12-22.md`.
