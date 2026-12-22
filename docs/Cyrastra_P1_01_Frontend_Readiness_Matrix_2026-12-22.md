@@ -173,3 +173,16 @@ This matrix is an engineering readiness assessment, not an approval. Gate A and 
 The detailed investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. A repository-level review of CYR-DOC-0094/0095/0074 v0.2 confirms that these receiver specifications deliberately separate source type meaning, IR type identity, layout, target ABI classification and Smart Passing validation. Their original v0.1 documents are marked Lost — Owner Declared; v0.2 are new editions, not reconstructions.
 
 **GA-05 remains blocked.** `Int64` is the strongest candidate for owner review, not an accepted type. TYPE-003/005/006, ABI-001/002/003/004/005/007/008/010/015/016 and SP-008/010/013/014/020/021 remain relevant open dependencies. The accepted Windows x64 ABI family and existing hand-authored LLVM i64 COFF fixtures do not establish a Cyrastra source-type mapping or compiler-owned ABI classifier.
+
+
+## 12. Repository / pre-Gate engineering scaffolding audit — 2026-12-22
+
+See `Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md`. A fresh repository-root inspection confirms no `src/`, `include/`, root build-system manifest, compiler executable or frontend/unit test harness is present. The only current test tree is the hand-authored LLVM IR → Windows AMD64 COFF toolchain suite. Documentation CI validates local Markdown links only.
+
+This refines §5's safe-preparation list:
+- after host implementation language/build generator selection: repository build/test skeleton and CI;
+- semantics-neutral prototypes: immutable raw source-byte buffer with opaque identity/revision, in-process session IDs, provisional diagnostic transport, fixture metadata/reporting;
+- disposable experiments only: lexer/parser fixtures, coordinate-unit experiments, synthetic IR/VLU, LLVM integration harness;
+- blocked as conforming implementation: decoder/public SourceSpan, lexer/parser, resolver/type checker, effect/ownership analysis, trusted VLU, IR builder/verifier, ABI classifier/Smart Passing and source-to-COFF.
+
+The checked-in project material does not settle host implementation language, build generator, production LLVM integration mode, or test framework. These are E0 engineering choices, separate from Gate A/B. The audit defines E0–E4 and an E1 Definition of Done. Gate A/B remain Open; no implementation status is upgraded.
