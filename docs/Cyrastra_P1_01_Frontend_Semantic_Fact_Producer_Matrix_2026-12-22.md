@@ -191,3 +191,10 @@ Before code-level producer APIs are specified:
 ## 13. Dependency graph follow-up — 2026-12-22
 
 The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) turns the producer families in this matrix into a candidate dependency graph and stage-barrier sequence. It identifies module call graph, effects/termination and CFG/ownership as dependent domains, and requires explicit cycle protocols rather than arbitrary pass ordering. The graph is non-normative; it does not define concrete producer APIs or pass IDs.
+
+
+## 14. Semantic producer closure package — 2026-12-22
+
+The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) converts this matrix into a closure order and minimum producer contract template. It requires each producer to define authority, artifact identity, fact identity/scope, prerequisites, output schema, completeness, failure states, validation, invalidation, determinism and publication. It also specifies that non-applicability must be represented by an explicit typed proof rather than absence of facts.
+
+This does not create pass IDs or APIs. GA-05 remains blocking; all producer families remain proposals pending their owning decisions.
