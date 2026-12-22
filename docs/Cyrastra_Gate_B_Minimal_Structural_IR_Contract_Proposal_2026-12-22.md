@@ -269,3 +269,8 @@ The hand-authored LLVM IR → Windows AMD64 COFF tests remain separate backend c
 ## 11. Changelog
 
 - **2026-12-22:** Initial bounded structural IR proposal for IR-001/002/004/005/009. Preserves open source, type, effect, ownership, and ABI decisions.
+
+
+## 12. Frontend handoff follow-up — 2026-12-22
+
+The bounded frontend-to-IR handoff is proposed in `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. Its candidate VLU feeds this structural profile with one function's resolved logical signature, ordered parameter values, direct-call callee identities/operands, result values, return operand and provenance. The VLU does not itself define IR schemas or Type IDs. The source-to-logical-IR Type mapping, call effect/termination contract, and Gate A approvals remain hard prerequisites. No lowering implementation is claimed.
