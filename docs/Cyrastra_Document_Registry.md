@@ -212,10 +212,19 @@ These records were added after identifying complete Draft / Proposed sections 16
 Эти supporting artifacts не являются новыми canonical CYR-DOC specifications и не меняют статусы исходных authority documents, Gate A или Gate B.
 
 
+## Repository-wide audit and navigation artifacts
+
+| Документ | Тип | Статус | Назначение |
+|---|---|---|---|
+| [Full Project Audit (2026-12-22)](Cyrastra_Full_Project_Audit_2026-12-22.md) | Repository-wide audit | Findings recorded; no new owner decisions | Current branch/tree, files, architecture, decisions, implementation and CI baseline. |
+| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 96 Markdown files under `docs/`; not a normative authority register. |
+
+Эти документы дополняют 106 Canonical ID и не создают новые CYR-DOC specification records.
+
 ## Дополнительно зарегистрированная E0 ADR proposal
 
 | Документ | Тип | Статус дизайна | Статус реализации |
 |---|---|---|---|
-| [Stage 0 Implementation Language and Build System Proposal](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md) | Architecture Decision Record | Accepted by owner 2026-12-22 | E1 implementation in progress |
+| [Stage 0 Implementation Language and Build System Proposal](ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md) | Architecture Decision Record | Accepted by owner 2026-12-22 | E1 bootstrap skeleton implemented; Stage 0 CI #116 passed |
 
-Предлагает C++20/CMake/LLVM C++ API/CTest/GoogleTest; не закрывает SH-001/SH-004/SH-005 и не разрешает создание compiler source tree до явного решения владельца.
+Фиксирует принятое решение C++20/CMake/LLVM C++ API/CTest/GoogleTest и initial Windows x64 host CI baseline. Stage 0 CI #116 подтверждает bootstrap skeleton и LLVM C++ link smoke; документ не закрывает Gate A/B и не доказывает компиляцию исходников Cyrastra.
