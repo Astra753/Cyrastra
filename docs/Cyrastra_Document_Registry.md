@@ -248,3 +248,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
 | [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md) | Gate B cross-contract closure audit | Audit / Proposed; no owner decision | Separates logical result/return semantics, physical ABI result transfer and Smart Passing scope; enumerates SP-031 alternatives and required verifier/conformance evidence. |
+
+
+| [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md) | Gate B semantic proof audit | Audit / Proposed; no owner decision | Defines proof obligations and compiler-checkable evidence for omitting Place/ownership/initialization/Move/Borrow/Drop facts in the bounded P1-01 profile. Does not claim non-applicability is proven. |
