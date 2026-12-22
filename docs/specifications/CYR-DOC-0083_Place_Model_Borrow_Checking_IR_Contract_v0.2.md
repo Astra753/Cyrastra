@@ -492,3 +492,10 @@ This section records a review against the surviving consolidated archive text. I
 No direct contradiction was established between the v0.2 draft and the surviving archive evidence reviewed above. This is a **provisional consistency result**, not proof of full specification compatibility: the complete originals for several dependent documents are unavailable, and the relevant IR, pointer-provenance and layout contracts are not yet independently formalized.
 
 The v0.2 document remains Draft / Proposed. PLACE-001…PLACE-025 remain open unless separately resolved and accepted by the project owner.
+
+
+## 20. P1-01 semantic fact producer matrix — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) maps canonical Place, initialization/Move, borrow/reborrow and Drop facts to their semantic authorities and producer responsibilities. It clarifies that this specification defines the shared Place/borrow/ownership-to-IR contract, while source-level ownership/lifetime rules remain under CYR-DOC-0027 and the applicable language authorities. It does not claim that a Place/ownership analysis pass exists.
+
+PLACE-001…019 remain Open/Proposed as listed in §14. In particular Place identity, MovePath granularity, BorrowFact/region schema, NLL, Drop/cleanup representation and verifier placement remain unresolved. No Place API or implementation is approved by this cross-link.
