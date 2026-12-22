@@ -510,3 +510,9 @@ Option B отложен для последующих профилей, если
 ## Устранение устаревших статусов Gate A / Gate B — 22 декабря 2026
 
 При продолжении сквозного аудита обнаружены исторические абзацы в канонических Gate A/Gate B регистрах, которые до сих пор могли читаться как актуальное «Option A не выбрана / профиль не утверждён». Они приведены к явному историческому статусу и связаны с решением §24: ICP-1 Option A direction Accepted; AUTH-01 path не выбран; детальный GA-05 и Gate A/B остаются открытыми. Уточнено, что принятие профиля не закрывает TYPE/IR/ABI/SP decisions и не разрешает реализацию frontend/IR. Код компилятора не менялся, прогресс остаётся 1/10 (10%).
+
+
+
+## Полная сверка owner decision artifacts — 22 декабря 2026
+
+Расширен аудит до owner review artifacts и recovery/GA-05 материалов. Устранены противоречия между принятым ICP-1 и старыми статусами в P1-01 Owner Decision Packet, Gate A Consolidation Packet, Owner Decision Sheet, GA-05 Closure Audit, Readiness Review, Bounded Grammar Draft, Historical Authority Recovery Check, Gate A Worksheet и Document Registry. Исторические рекомендации сохранены как исторические. Текущий статус: ICP-1 Option A direction Accepted; AUTH-01 Path A/Path B не выбран; шесть исторических спецификаций остаются Unverified; детальный GA-05, Gate A и Gate B открыты. Код компилятора не менялся, реализация frontend не разрешена, прогресс 1/10 (10%).
