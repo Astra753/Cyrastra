@@ -154,7 +154,7 @@ A fixed-width integer may be a candidate, but no type is selected here. Int, Int
 - Gate A remains Open; Gate B remains Open.
 - Existing LLVM IR → COFF fixtures remain hand-authored backend evidence only.
 
-## 10. Call graph and effects closure update — 2026-12-22
+## 8.1 Call graph and effects closure update — 2026-12-22
 
 The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) sharpens the closure evidence for the coupled groups:
 
