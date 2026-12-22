@@ -500,3 +500,8 @@ AUTH-01 не выбран, GA-05 остаётся blocking, Gate A/B откры�
 Поздние профили должны учитывать ранее заявленные возможности: расширенную систему типов, aliases/conversions, generics, traits/interfaces, aggregates/user-defined types, references/pointers, ownership/borrowing/lifetimes, initialization/move/copy/Drop/cleanup, расширенный control flow/error handling, async/concurrency и I/O/event loop. Для каждой возможности нужны подтверждённая authority, согласованный контракт, semantic facts и conformance tests.
 
 Option B отложен для последующих профилей, если им потребуются соответствующие семантики; Option C не выбран для текущей цели P1-01. AUTH-01, детальный GA-05 и Gate B зависимости остаются открытыми. Решение не разрешает реализацию до закрытия условий. Прогресс 1/10 (10%).
+
+
+## Сквозная сверка после решения ICP-1 — 22 декабря 2026
+
+После выбора владельцем ICP-1 выполнена сверка актуального состояния репозитория и устранены устаревшие статусы: RoadmapCyrastra, Project Memory, Full Project Audit, Gate A register, Gate B dependency register, Compiler Progress и CONTRIBUTING приведены в соответствие с принятым профилем. Зафиксировано важное разделение: Option A/ICP-1 Accepted как направление первого компилятора, но AUTH-01, детальный GA-05, Gate A/B и реализационные допуски остаются открытыми. Проверены основные C++20 Stage 0 интерфейсы/реализации, ownership boundaries, source spans, diagnostics, NameTable, AST graph/traversal, CMake и CI workflows. Подтверждённых дефектов в просмотренном инфраструктурном коде не выявлено; CR-only newline/source-coordinate policy остаётся открытой и должна быть решена до закрепления поведения line mapping. Документационные проверки для последнего набора изменений прошли успешно (run 51089138428).
