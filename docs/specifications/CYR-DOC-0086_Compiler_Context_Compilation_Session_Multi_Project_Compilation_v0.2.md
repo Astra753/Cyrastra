@@ -460,3 +460,10 @@ The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B
 The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) treats CYR-DOC-0086 as the authority for canonical session/snapshot identity and compatibility, not for semantic fact production. Frontend and IR facts must reference the canonical snapshot and declare their own artifact/fact revisions and dependencies; the session layer coordinates compatibility and invalidation but does not compute binding, type, CFG, Place or ownership facts.
 
 SESSION-001…028 remain Open. Identity allocation/encoding, dependency schema, cache validity, reuse granularity and publication/lifetime details are not closed by this cross-link.
+
+
+## 25. P1-01 frontend fact dependency graph — 2026-12-22
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](../Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) treats snapshot binding as the foundational B0 barrier and requires every downstream fact/artifact to reference the canonical snapshot and compatible dependency revision. It keeps session identity/invalidation coordination separate from semantic fact production and frontend stage ordering.
+
+SESSION-001…028 remain Open. No snapshot schema, cache key or stage barrier is approved by this cross-link.
