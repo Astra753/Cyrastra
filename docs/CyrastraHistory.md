@@ -477,3 +477,10 @@ GA-05 остаётся blocking, SP-031 открыт, Gate A/B не закрыт
 Собран closure package: порядок owner-решений, минимальный шаблон producer contract, матрица producer families, требования к typed non-applicability proof, отдельные вопросы call/effect/termination и checklist допуска реализации. Зафиксировано, что отсутствие фактов не означает NotApplicable, а GA-05 и source value/address semantics блокируют типизацию, Place applicability и source-to-IR mapping.
 
 AUTH-01 не выбран, GA-05 остаётся blocking, Gate A/B открыты. Producer API и VLU не реализованы; прогресс 1/10 (10%).
+
+
+## GA-05 source type identity and value semantics audit — 22 декабря 2026
+
+Проведён отдельный аудит GA-05: разделены доказательства из архивного обзора, Draft-раздела §30, кандидатного Int64-контракта и downstream IR/ABI/Smart Passing/Place-предложений. Выделены независимые незакрытые решения по Type identity, representation, alias policy, by-value параметрам/результатам, address observability и ownership/Drop.
+
+Подтверждено: ABI Windows x64 не утверждает исходный тип Cyrastra, LLVM i64 не является определением source type, а отсутствие синтаксиса указателей само по себе не доказывает неприменимость Place/ownership. CYR-DOC-0025 остаётся Unverified, AUTH-01 не выбран, GA-05 блокирует дальнейшую реализацию. Прогресс 1/10 (10%).
