@@ -331,3 +331,19 @@ The option-by-option review is recorded in [Gate B Readiness — GA-06 / GA-07 /
 **Decision boundary:** owner profile restrictions can choose which constructs are admitted, but still require normative wording, deterministic rejection and conformance tests. IR/TYPE/ABI/CFG/PLACE/SP schemas, verifier obligations, evidence lifecycle and target classification require technical specification and proof; they cannot be closed by owner preference alone.
 
 No option is selected by this review. ICP-1 Option A remains Accepted as a profile direction only; detailed GA-05, Gate A and Gate B remain Open. No Gate B decision ID is closed and no implementation is authorized.
+
+
+## 19. Minimal normative change-set review — 2026-12-22
+
+The [Gate B Minimal Normative Change-Set Audit](Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md) maps current v0.2 draft coverage to the smallest P1-01 additions by owning specification. It distinguishes reusable invariants from profile-specific narrowing and genuinely missing contracts. Key findings:
+
+- IR-006 already states unknown effects must remain conservative; refine its profile summary instead of duplicating the rule.
+- IR-009 already provides a minimum structural rejection boundary; add explicit verifier phase ownership and fail-closed state transitions.
+- TYPE-001/003/005/006/022 still require the exact ICP-1 type/signature contract; GA-05 remains upstream and blocking.
+- ABI-003/004/005/007/008 require a versioned target profile and concrete parameter/result classification; do not infer Windows x64 rules from the host toolchain.
+- CFG-017/021 remain hard boundaries; CFG-007/011 may be deferred only with a valid termination and Place/Drop non-applicability proof.
+- PLACE-013/014/017/018/025 require either a compiler-owned exact-profile proof or preservation/validation of applicable facts.
+- SP-010/013/014/020/031 remain conditional/open; PPP versus ABI-only and argument-only versus result/return scope are not selected.
+- GA-08 recursion needs a separate interprocedural call-graph contract; CFG dominance is not a substitute.
+
+This is a proposed change set, not normative approval. No owner option or Gate B ID is closed; AUTH-01 and detailed GA-05 remain open; implementation remains unauthorized.
