@@ -589,3 +589,8 @@ The Gate B minimal change-set audit §17.2 now contains a concrete owner-review 
 ## TYPE / ABI logical identity interaction audit — 2026-12-22
 
 Gate B minimal change-set audit §18 reviews TYPE-001/003/005/006/007/022 against ABI-001/002. Keep distinct identity domains: SourceTypeId, logical IR Type ID, function declaration/Symbol ID, LogicalSignatureId, ABI-lowered signature identity and backend/LLVM function type. Unresolved boundary: TYPE-022 function-type constructor versus ABI-001 logical callable signature schema and ABI-002 signature identity. Proposed owner-review split: 0094 owns function-type IR constructor; 0095 owns logical signature record/identity and physical ABI derivation; 0089 IR-013 owns call operation structure; 0084 owns source declaration identity. All decisions remain Open; GA-05/AUTH-01 remain blocking; no normative spec or implementation was changed.
+
+
+## End-to-end direct-call identity chain audit — 2026-12-23
+
+Gate B minimal change-set audit §19 traces CYR-DOC-0084 → 0088 → 0089 → 0094 → 0095 and backend/linkage. Keep distinct Source Symbol ID, IR Function ID, IR Type ID, LogicalSignatureId, SSA Value ID, ABI-lowered signature identity and backend symbol/linkage identity. Unresolved: complete source Symbol-to-IR Function binding edge, Function-to-LogicalSignatureId reference/identity rule, and full direct-call verifier tuple/snapshot checks. TAST/LOWER/TYPE/IR/ABI decisions remain Open; GA-05/AUTH-01 remain blocking. No normative spec or implementation changed.
