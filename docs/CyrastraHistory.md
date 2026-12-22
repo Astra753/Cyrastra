@@ -583,3 +583,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## 10. P1-01 semantic dependency audit — 22 декабря 2026
 
 Проведена bounded cross-contract проверка semantic fact producer matrix, semantic minimum/exclusion-proof audit, frontend dependency graph, Gate B register и proposed CYR-DOC-0074/0083/0088/0091/0095. Прямых противоречий в authority boundaries не обнаружено. Подтверждено, что producer schemas/implementations отсутствуют; call effects/termination не имеют закрытой модели; Place/ownership/borrow/Drop applicability остаётся Unknown до нормативного source contract и typed proof либо необходимых анализов; SP-031 result/return transfer остаётся Open. B0–B7 — proposed barriers, не реализованные стадии. Gate status и compiler progress не изменились. Подробности: `Cyrastra_P1_01_Semantic_Dependency_Authority_Audit_2026-12-22.md`.
+
+
+## 11. GA-06/07/08/09/13 source-authority audit — 22 декабря 2026
+
+Сверены канонический Gate A register, P1-01 grammar/source proposals, Source Verification Matrix и мастер-архив §§27/36. Полных аутентифицированных source authorities для direct-call argument semantics, declaration order/forward references, recursion, return/fallthrough и call/control-flow effects в проверенном корпусе нет. §36.2–36.4 — Draft / Proposed integration material, не нормативные правила языка. Уточнены зависимости GA-07/08, GA-06/13 и GA-09/13. В Call Graph audit исправлена устаревшая формулировка о статусе Int64 с учётом позднейшего ICP-1 decision; детальный GA-05 остаётся Open. Gate A/B и AUTH-01 не закрывались. Подробности: `Cyrastra_GA06_GA07_GA08_GA09_GA13_Source_Authority_Evidence_Audit_2026-12-22.md`.
