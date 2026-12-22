@@ -633,3 +633,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## Clause-level mapping authority reconciliation proposal — 22 декабря 2026
 
 В §17.2 Gate B Minimal Normative Change-Set Audit добавлен конкретный redline-проект для CYR-DOC-0094/0088/0084. Предложено: 0094 определяет единственную canonical mapping table; 0088 применяет её и проверяет totality, revisions, rejection и provenance; 0084 задаёт frontend reference domains и ErrorType lifecycle, не создавая собственную mapping table. Уточнено различие source semantic Type identity и logical IR Type ID. Добавлены предложения для 0094 §17, 0088 §§4/6.1/13.2/LOWER-002, 0084 TAST-005/007/018 и общие conformance cases. Это материал для owner review; нормативные спецификации не редактировались, решения не закрыты, Gate A/B остаются открытыми.
+
+
+## TYPE / ABI logical identity interaction audit — 22 декабря 2026
+
+В §18 Gate B Minimal Normative Change-Set Audit выполнена сверка TYPE-001/003/005/006/007/022 с ABI-001/002. Разделены SourceTypeId, logical IR Type ID, function declaration/Symbol ID, LogicalSignatureId, ABI-lowered signature identity и backend function type. Выявлена необходимость явно согласовать TYPE-022 (function-type constructor) с ABI-001/002 (logical callable signature schema/identity). Предложено для owner review: 0094 владеет IR function-type constructor; 0095 — logical signature record/identity и ABI derivation; 0089 IR-013 — call operation; 0084 — source declaration identity. Все решения остаются Open; GA-05/AUTH-01 блокируют положительные normative fixtures. Нормативные спецификации и реализация не менялись.
