@@ -367,3 +367,10 @@ This edition has been checked against the surviving integration material and CYR
 See `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. For the first bounded slice it proposes retaining Typed AST as the source-oriented semantic authority and exposing a read-only, compilation-snapshot-bound Validated Lowering Unit (VLU) view over one function and its dependencies. The VLU is a handoff contract, not necessarily a separately allocated or serialized Frontend IR. This is a conditional implementation strategy, not a resolution of TAST-010/TAST-017. A materialized Frontend IR remains available if later requirements justify it.
 
 The VLU requires resolved declaration identities, total type results, source provenance, explicit call effects/termination, required Place/ownership facts or authoritative profile-scoped non-applicability evidence, and dependency freshness. Missing or stale facts reject lowering. No implementation or Gate A/Gate B decision is implied.
+
+
+## 22. P1-01 VLU contract closure review — 2026-12-22
+
+The [P1-01 VLU Contract Closure Review](../Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) clarifies that a Typed AST-backed VLU is a conditional first-slice strategy, not a resolution of TAST-010/TAST-017 or a hidden materialized Frontend IR. It separates artifact identity from semantic-fact handles and the VLU acceptance verdict, and identifies the need for module-context dependencies, snapshot-bound lifetime and explicit evidence dispositions at lowering.
+
+TAST-002/003/004/010/017/018 remain open. CYR-DOC-0084 v0.2 remains Draft / Proposed; no representation or identity API is approved.
