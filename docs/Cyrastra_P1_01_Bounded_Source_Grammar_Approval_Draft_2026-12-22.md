@@ -392,6 +392,12 @@ No implementation begins until these steps are complete:
 | Gate B minimal IR/CFG/type/ABI/verifier | Open |
 | Lexer/Parser implementation | Not authorized |
 
-## 12. Changelog
+## 12. Owner decision review aid
 
-- **2026-12-22:** Initial 0.1-draft approval package assembled from existing evidence and proposals. No source rule, token policy, type, diagnostic code, Path B selection or implementation authorization is accepted by this document.
+The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) lists the unresolved owner choices, non-binding engineering recommendations and consequences for grammar, AST/frontend, diagnostics and Gate B. It is not a second decision register; record actual decisions only in the canonical [Gate A Source Subset Owner Decision Proposal](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md).
+
+No option is selected by this link or by the recommendations in the sheet. This grammar draft remains Draft / Proposed and non-normative; Path B remains unselected, GA-05 remains blocking, and implementation remains unauthorized.
+
+## 13. Changelog
+
+- **2026-12-22:** Linked the consolidated owner decision sheet; no owner decision was recorded. Initial 0.1-draft approval package assembled from existing evidence and proposals. No source rule, token policy, type, diagnostic code, Path B selection or implementation authorization is accepted by this document.
