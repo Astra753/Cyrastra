@@ -407,3 +407,10 @@ The [Gate B Evidence Pipeline Authority Reconciliation Audit](../Cyrastra_Gate_B
 The [Frontend Semantic Fact Producer Matrix](../Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) operationalizes §9 as an audit checklist: every downstream fact needs a semantic authority, identifiable producer, subject/scope, snapshot/revision, prerequisites, validity/invalidation contract, representation/query interface and failure/unknown state.
 
 The matrix distinguishes semantic authority from producer and from this specification's lifecycle-coordination role. It identifies incomplete producer interfaces for binding, typing, call graph, CFG/effects, Place/ownership and provenance. FRONT-001…025 remain Open; this v0.2 edition remains Draft / Proposed and does not claim a frontend pass manager or producer implementation exists.
+
+
+## 24. P1-01 frontend fact dependency graph and stage barriers — 2026-12-22
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](../Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) derives a candidate dependency graph and B0–B7 barrier checklist from §9 and the P1-01 fact matrix. It reinforces that the stage list in §5 is dependency-oriented, not an unconditional total ordering, and that semantic cycles require explicit iteration/convergence/failure contracts.
+
+This proposal does not create pass IDs, APIs or executable barriers. FRONT-001…025 remain Open; this v0.2 edition remains Draft / Proposed.
