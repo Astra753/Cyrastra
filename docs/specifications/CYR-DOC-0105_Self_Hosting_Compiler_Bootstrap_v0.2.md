@@ -10,7 +10,7 @@
 - **Related specifications:** CYR-DOC-0004 Cyrastra IR; CYR-DOC-0007 Build System & Package Management; CYR-DOC-0013 Cross-Platform & ABI; CYR-DOC-0014 Compiler Optimization; CYR-DOC-0064 Build Orchestration & Task Graph; CYR-DOC-0065 Build Reproducibility & Deterministic Compilation; CYR-DOC-0066 Compiler Toolchain Management; CYR-DOC-0067 SDK & Platform Toolchain Integration; CYR-DOC-0085 Frontend Pass Manager & Semantic Pipeline; CYR-DOC-0086 Compiler Context & Compilation Session; CYR-DOC-0088 Frontend–IR Boundary & Lowering; CYR-DOC-0089 IR Core Instruction Set & Value Model; CYR-DOC-0092 IR Optimization Framework & Pass Manager; CYR-DOC-0096 IR Instruction Selection & Machine Code Generation; CYR-DOC-0097 Linker, Symbol Resolution & Binary Linking; CYR-DOC-0098 Executable Format, Runtime Bootstrap & Program Startup.
 - **Last updated:** 2026-12-19
 
-> **Status notice:** Self-hosting is a project development goal, not a claim about the current implementation. The Stage 0 implementation language, minimum Stage 1 language subset, bootstrap trust model, comparison policy, and conformance gates remain Open. This specification does not claim that any bootstrap stage or self-hosted compiler exists.
+> **Status notice:** Self-hosting is a project development goal, not a claim about the current implementation. The Stage 0 implementation language and initial build/test stack are owner-approved; the minimum Stage 1 language subset, bootstrap trust model, comparison policy, complete host matrix, and conformance gates remain Open. This specification does not claim that any bootstrap stage or self-hosted compiler exists.
 
 ## 1. Purpose
 
@@ -261,11 +261,11 @@ CYR-DOC-0087 owns the general compiler conformance infrastructure. CYR-DOC-0064/
 
 All decisions remain Open:
 
-- **SH-001:** Stage 0 implementation language and implementation toolchain.
+- **SH-001 — Accepted (2026-12-22):** Stage 0 implementation language is C++20. Primary build system is CMake; test orchestration is CTest with GoogleTest. Exact tool versions are tracked in the Stage 0 ADR and build configuration.
 - **SH-002:** Minimum Cyrastra language subset required for Stage 1.
 - **SH-003:** S0 compiler architecture and which frontend/backend components it implements.
-- **SH-004:** Whether S0 uses LLVM directly and which backend/toolchain version is supported.
-- **SH-005:** Stage 0 host/target support matrix.
+- **SH-004 — Accepted (2026-12-22):** S0 uses LLVM in-process through the LLVM C++ API, isolated behind the backend adapter. The exact LLVM release/library integration remains subject to pinned dependency and CI verification.
+- **SH-005 — Partially accepted (2026-12-22):** Windows x86-64 is the first verified Stage 0 host CI baseline. This does not close the complete supported host matrix or imply that emitted target and host support are identical.
 - **SH-006:** Exact Stage 1 source organization and compiler self-hosting boundary.
 - **SH-007:** Stage 2 and later-stage bootstrap sequence.
 - **SH-008:** Compiler source, generated source, and dependency policy.
@@ -338,3 +338,8 @@ Self-hosting may be declared achieved only after an implemented S0→S1→S2 cha
 See `ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md`. It recommends C++20 as the Stage 0 host language, CMake as the single primary build system, LLVM C++ libraries behind a narrow backend adapter, and CTest/GoogleTest for test orchestration/unit testing. Windows x86-64 is recommended as the first verified host CI baseline, while host-platform support remains distinct from the already accepted Windows x86-64 emitted target.
 
 This proposal is not an approval. **SH-001 (Stage 0 implementation language), SH-004 (direct LLVM integration strategy), and the relevant SH-005 host-support decision remain Open.** The exact LLVM release/library-link compatibility, MSVC minimum, CMake minimum, test framework pin, dependency acquisition and bootstrap trust policy also require verification and owner decisions. No C++ source tree, CMake build, LLVM C++ library link or compiler executable is claimed to exist.
+
+
+## 22. Owner approval — Stage 0 host stack — 2026-12-22
+
+The owner approved the Stage 0 recommendation: C++20, CMake as the single primary build system, LLVM C++ API behind a narrow backend adapter, CTest + GoogleTest, and Windows x86-64 as the first verified host CI baseline. The E1 build/test skeleton is authorized. SH-001 and SH-004 are Accepted; SH-005 is only partially accepted for the initial CI baseline. SH-011 bootstrap trust root remains Open. Gate A and Gate B remain Open. This approval does not authorize concrete Cyrastra grammar, type, IR, ABI, runtime, or executable-linking decisions.
