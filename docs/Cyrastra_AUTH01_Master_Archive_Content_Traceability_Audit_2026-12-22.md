@@ -115,3 +115,29 @@ Section 38 further records unresolved startup/shutdown interactions involving as
 The §36 introduction explicitly says the audit concerns available consolidated documentation and is not a line-by-line verification of every original WritingBlock specification. Its method distinguishes confirmed decisions, proposals and open questions; it does not treat Proposed as Accepted. This limitation is decisive: §§36 and 38 can be used to trace dependencies and locate unresolved questions, but not as replacements for CYR-DOC-0003 or CYR-DOC-0026.
 
 The Source Verification Matrix evidence descriptions for 0003 and 0026 have been refined to mention these archive sections. Both statuses remain **Unverified**. This audit does not close AUTH-01, select Path B, approve frontend pass order, or authorize compiler implementation.
+
+
+## 9. Archive-wide heading and registry sweep — 2026-12-22
+
+A complete heading inventory of the 1,985-line `Cyrastra_Final_Documents.md` snapshot was reviewed, together with the full §14 registry and the relevant later sections. No standalone section titled or identified as the historical CYR-DOC-0003 Semantic Analysis Specification v0.1 or CYR-DOC-0026 Control Flow & Execution Semantics Specification v0.1 was found. The archive's §14 entries remain short registry descriptions, not the source specifications.
+
+### 9.1 CYR-DOC-0003 — additional adjacent material
+
+- §32 (Ownership & Lifetime Resolution — Phase 1) and §34 (Ownership & Lifetime Resolution — Phase 2) contain detailed ownership/borrow-checking proposals. They cover only a subset of the semantic-analysis scope and do not establish the full historical semantic-analysis contract.
+- §36 contains the later frontend-stage integration model and explicitly identifies gaps; it remains Draft/Proposed integration-audit material.
+- §39 says that registry entries for frontend/IR documents were added from available summaries and that full texts were not reconstructed. In particular, records 84–88 include Typed AST/Frontend IR, Frontend Pass Manager/Semantic Pipeline, Frontend Pipeline Conformance and Frontend–IR Boundary contracts, but the archive provides descriptions rather than their full text.
+
+**Classification:** no dedicated complete semantic-analysis source was located in the archive. Adjacent ownership and frontend summaries are useful dependency evidence only. CYR-DOC-0003 remains Unverified.
+
+### 9.2 CYR-DOC-0026 — additional adjacent material
+
+- §36 contains later Draft/Proposed evaluation-order, divergence, suspension and CFG integration evidence, plus unresolved grammar-to-CFG questions.
+- §38 records startup/shutdown and lifecycle gaps, including async main, cancellation, panic and cleanup. This is architecture-audit material, not a source-level control-flow semantics specification.
+- §41 (Executable Format, Runtime Bootstrap & Program Startup) provides later runtime startup/shutdown material, but does not define the complete language-level semantics of scopes, conditionals, loops, return, defer, panic, closures and async/await.
+- §14 contains the registry summary for CYR-DOC-0026; no dedicated full section for that historical record appears in the heading inventory.
+
+**Classification:** no dedicated complete control-flow/execution source was located in the archive. The related sections are later integration/runtime evidence only. CYR-DOC-0026 remains Unverified.
+
+### 9.3 Search boundary and conclusion
+
+The pass covered the full visible heading inventory and registry of the consolidated Markdown archive, not every historical DOCX/WritingBlock byte or external backup. It therefore supports the bounded conclusion that no dedicated full source section for 0003 or 0026 is present in this archive snapshot; it does not prove permanent loss. No normative rules are inferred from absence. AUTH-01 remains Open; Path B remains unselected; no implementation gate is closed.
