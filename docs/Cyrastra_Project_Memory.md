@@ -459,3 +459,9 @@ Before conforming source implementation, close: (1) AUTH-01 and the normative IC
 Option B is deferred to later profiles if needed; Option C is not selected for the current P1-01 objective. No producer API, VLU, parser, typed frontend, IR builder/verifier, ABI classifier or source-to-COFF pipeline is authorized or implemented by this decision. Compiler progress remains 1/10 (10%), Stage 0 bootstrap infrastructure only.
 
 Canonical decision: docs/Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md. Canonical Gate A register: docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md §24. This memory summary does not replace either authority.
+
+
+
+## 28. Repository and CI continuation checkpoint — 2026-12-22
+
+A fresh GitHub check confirmed `develop` at `2f74b9f8937e5b4d77b3ebaef376ec3476bf0e2e` and protected `main` unchanged at `ddad7ff7db119be788a178318b68848ce66c38fa`. The latest Documentation checks run `51091330621` completed successfully for the current develop HEAD. Branch inventory currently includes `ai/arena`, `arena/05ddf818-cyrastra`, `develop`, five documentation/workflow branches and `main`; this branch list alone does not establish historical authority provenance or prove source documents are absent from every historical commit. `develop` is 995 commits ahead of `main`; do not merge or alter `main` as part of this continuation. No Path B authorization was given. Continue AUTH-01 evidence work without creating normative replacement authority. Compiler progress remains 1/10 (10%).
