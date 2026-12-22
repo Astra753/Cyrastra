@@ -240,3 +240,8 @@ Added `docs/Cyrastra_Gate_B_Closure_Decision_Dependency_Register_2026-12-22.md`.
 ## Gate B structural IR proposal — 2026-12-22
 
 Added `docs/Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.md`. This is a Draft/Proposed bounded profile for IR-001/002/004/005/009: Module → Function → one Region → one Block; parameter and direct-call-result SSA definitions; same-block use ordering; direct calls as the only required non-terminator operation; normal return only if Gate A proves divergence/exception/cleanup behavior excluded; and separate structural, type, semantic-preservation and target/ABI verifier outcomes. No source type, opcode spelling, serialization, effect lattice or physical ABI layout is settled. Gate A and Gate B remain Open; no compiler implementation was added.
+
+
+### Gate A closure readiness review — 2026-12-22
+
+Added `docs/Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`. This review preserves the canonical GA-01…GA-16 register and evidence sheet, distinguishes owner-controlled restrictions from evidence-blocked semantics and the GA-05 type/ABI blocker, and groups coupled decisions. It records two legitimate routes for missing source authority: recover and verify the historical records, or create a new explicitly approved bounded source contract. No owner decision was made; Gate A and Gate B remain Open. Parser/type-checker implementation is still blocked by missing approved grammar and source type semantics.
