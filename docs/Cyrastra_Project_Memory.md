@@ -255,3 +255,8 @@ Added `docs/Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.
 ### Concrete syntax evidence refinement — 2026-12-22
 
 The surviving archive's §24.2 contains `function identity<T>(value: T) returns T { return value }` and related generic declaration examples. This partially supports the proposed spelling of function introducer, parameter annotations, result clause and body/return form, but remains Draft / Proposed evidence and does not prove a complete non-generic production. No direct-call grammar/example was found in the reviewed material; call syntax such as `callee(argument)` remains an owner decision. Seven required grammar productions remain unclosed, and no parser implementation is authorized. Gate A remains Open.
+
+
+### Direct-call grammar reconciliation — 2026-12-22
+
+Reviewed the surviving archive and frontend/lowering contracts for direct-call evidence. No suitable ordinary call example or complete call production was found. The bounded source contract now compares candidate call forms and records a narrow candidate grammar plus unresolved owner choices for callee form, arguments, exact typing, resolution, declaration order, recursion, evaluation order and effects. `callee(args)` remains a candidate only. Gate A remains Open; no parser implementation or source syntax has been approved.
