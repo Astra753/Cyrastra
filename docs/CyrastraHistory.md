@@ -574,3 +574,7 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## AUTH-01: внутренняя последовательность changelog мастер-архива — 22 декабря 2026
 
 Полный поиск changelog-style записей подтвердил непрерывную внутреннюю последовательность v0.1–v0.9. В ней v0.7 указывает на добавление §27 Core Grammar Resolution, v0.8 — §30 Type Semantics Resolution. Это подтверждает внутреннюю согласованность редакционной истории архива, но не независимое происхождение: весь Markdown-архив вошёл в Git одним upload-коммитом, без предшествующих снимков. Нельзя считать эту последовательность доказательством датировки, авторства или восстановления CYR-DOC-0002/0025/0072. См. traceability audit §17.
+
+## 9. Продолжение аудита — 22 декабря 2026
+
+Проведён focused P0 consistency sweep документов Gate A, P1-01 grammar, Gate B, GA-05, Source Verification Matrix, Roadmap и Project Memory. Подтверждено: ICP-1 Option A direction Accepted; детальный GA-05 Open / blocking; AUTH-01 Path A/Path B не выбран; Gate A/B Open; реализация frontend/IR/ABI/Smart Passing/source-to-COFF не разрешена. §27 и §30 мастер-архива остаются Draft / Proposed, не нормативными источниками. Старые pre-ICP-1 формулировки в Gate A proposal помечены как исторические; Roadmap уже содержит явное supersession notice. Подробности: `Cyrastra_P0_ICP1_Consistency_Sweep_2026-12-22.md`. Проверка ограниченная, не построчный аудит всех Markdown-файлов.
