@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `7d21b450c795d954a6b9ec2ed753763fc45ea320`  
-**Scope:** all 111 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `ea5c8281b83e326a587acf5f3698df535861d422`  
+**Scope:** all 112 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -140,11 +140,11 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md`](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) — cross-spec authority map for evidence lifecycle and invalidation.
 
 - [`Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md`](Cyrastra_P1_01_VLU_Contract_Closure_Review_2026-12-22.md) — VLU boundary closure review and owner-decision list.
-- [`Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md`](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) — semantic fact authority/producer matrix for the P1-01 VLU.\n- [`Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md`](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) — mandatory facts and exclusion-proof requirements for P1-01.
+- [`Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md`](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) — semantic fact authority/producer matrix for the P1-01 VLU.\n- [`Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md`](Cyrastra_P1_01_Semantic_Fact_Minimum_Set_and_Exclusion_Proof_Audit_2026-12-22.md) — mandatory facts and exclusion-proof requirements for P1-01.\n- [`Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md`](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) — proposed fact dependency graph and B0–B7 stage barriers.
 
 ## Inventory totals
 
-- Markdown files under `docs/`: **111**.
+- Markdown files under `docs/`: **112**.
 - Standalone specification documents: **20**.
 - Specification directory index: `specifications/README.md`.
 - The full repository file inventory and non-document implementation/test status are recorded in [Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md).
