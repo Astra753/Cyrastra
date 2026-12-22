@@ -687,3 +687,17 @@ The invalidation contract must be integrated with frontend snapshot ownership (0
 ### 20.9 Correction after CYR-DOC-0088 primary-text review
 
 A targeted reread of CYR-DOC-0088 §14 found that the earlier §20.3 target label was too broad: **LOWER-001 is exclusively the lowering-unit granularity decision** (function/module/region scope). It does not own declaration-to-function binding. The declaration-binding proposal is therefore targeted to the existing semantic-preservation, call-lowering, provenance, validation and invalidation clauses (§§5, 6.2, 7.2, 9–11), with LOWER-014/015/016 and LOWER-009 as applicable. LOWER-002 remains exclusively the source-to-IR Type mapping decision. No new decision ID is invented, and no existing ID is closed. This correction supersedes the earlier LOWER-001 reference in §20.3.
+
+
+### 20.10 Snapshot and frontend-pass authority cross-check
+
+A targeted review of CYR-DOC-0085 §§3–4, 7–10, 13, 16–18 and CYR-DOC-0086 §§3–7, 9–12, 16, 18–19 confirms the intended authority split and narrows the redline's lifecycle wording:
+
+- **CYR-DOC-0086** owns canonical compiler-context, compilation-session, snapshot, unit/project identity and compatibility. The direct-call binding record must reference its canonical session/snapshot identity; it must not invent a parallel CompilationSnapshotId domain. SESSION-001/002/007/008 and relevant dependency/cache decisions remain Open.
+- **CYR-DOC-0085** owns frontend pass orchestration, semantic-fact producer/consumer dependencies, frontend fact validity and frontend invalidation coordination. Name/scope resolution remains the producer of resolved Symbol references; 0085 coordinates the pass/fact lifecycle but does not itself become the name-resolution authority. FRONT-005/008/009/010 and related decisions remain Open.
+- **CYR-DOC-0084** owns the frontend representation of Symbol references and their typed identity-domain boundaries. It does not own the source name-resolution algorithm or IR Function allocation.
+- **CYR-DOC-0088** consumes the resolved Symbol reference and compatible session/snapshot context, translates the selected declaration into the destination IR Function entity, and preserves the source-to-IR provenance/binding edge. It must not redo name lookup or manufacture a new source Symbol identity.
+- **CYR-DOC-0089** owns the IR Function/call entities and structural verifier, while consuming the session/snapshot and frontend provenance references.
+- **CYR-DOC-0086** owns the session/artifact publication boundary and prevention of partial successful outputs. The phrase "published atomically" in §20.3 means the IR Function, its signature reference and provenance must not become a partially valid successful lowering artifact; the concrete transaction/commit mechanism remains with the owning session/artifact lifecycle and lowering-unit contract, not an invented per-function transaction API.
+
+This cross-check supports the proposed chain but does not close it. The canonical snapshot identity, frontend pass/fact lifecycle and artifact publication semantics all remain Draft / Proposed and their decision IDs remain Open.
