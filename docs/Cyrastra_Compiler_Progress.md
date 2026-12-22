@@ -14,7 +14,7 @@ The line tracks the ten implementation milestones below. A milestone turns green
 
 | # | Milestone | Status | Evidence / exit criteria |
 |---:|---|---|---|
-| 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #116 passed for commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`. This is infrastructure, not Cyrastra source compilation. |
+| 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #116 passed for code commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`; run #118 later revalidated the unchanged code after a documentation-only update. This is infrastructure, not Cyrastra source compilation. |
 | 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Gate A authority audit is complete: the grammar/type/semantic source authorities remain Unverified and the archive only has a syntax overview. See [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). Gate B dependency register and bounded Int64/IR/ABI proposals remain Draft / Proposed. Owner approval or historical-source recovery is still required; source encoding/coordinates and toolchain details also remain open. |
 | 3 | Lexer and parser | **Not started** | Lexer/parser implementation, source spans, deterministic diagnostics, positive/negative grammar fixtures, recovery tests. |
 | 4 | Name resolution and typed frontend | **Not started** | Function and parameter scopes, declaration/reference resolution, type checking, call/argument/return validation, semantic diagnostics. |
@@ -37,6 +37,7 @@ The line tracks the ten implementation milestones below. A milestone turns green
 - Session-level diagnostic provenance validation.
 - Unit and integration test coverage for the infrastructure above.
 - Stage 0 CI #116 passed: https://github.com/Astra753/Cyrastra/actions/runs/51057312894
+- Stage 0 CI #118 revalidated the unchanged code and passed: https://github.com/Astra753/Cyrastra/actions/runs/51065278888
 
 ### Explicitly not completed
 - The compiler does not yet lex or parse Cyrastra source.
