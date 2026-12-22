@@ -2,7 +2,8 @@
 
 **Audit date:** 2026-12-22  
 **Audited branch:** `develop`  
-**Audit base commit:** `e2d8f15b2955d82b61896ce536e0a37630facbdb`  
+**Baseline source-tree commit:** `0e0ac55e2172c987470fe200ea3b260485065efd`  
+**Audit artifacts:** full audit and index added after the baseline; current tree now includes both.  
 **Protected branch:** `main` — not modified  
 **Audit type:** repository-wide inventory, decision/provenance reconciliation, architecture, implementation, tests, CI and documentation consistency  
 **Status:** Findings recorded; targeted documentation corrections applied. This report does not approve any open language or architecture decision.
@@ -21,7 +22,7 @@ The main systemic issue is not missing files from GitHub: the current tree is co
 
 | ID | Priority | Finding | Status |
 |---|---|---|---|
-| AUD-01 | P0 | Project Document Registry does not index most supporting engineering documents; 60 Markdown documents are not individually named there. | Mitigated by a new complete 96-file document index; registry link still to be added. |
+| AUD-01 | P0 | Project Document Registry does not index most supporting engineering documents; 60 Markdown documents are not individually named there. | Mitigated by a new complete document index, linked from Registry and README; index now lists all 98 docs Markdown files. |
 | AUD-02 | P0 | Project Memory top-level status and Smart Passing wording are stale/ambiguous; latest P1-01 Gate B scope audit is not yet reflected. | Correction required. |
 | AUD-03 | P0 | The 2026-12-21 End-to-End Audit and older Project-Wide Audit contain stale target/toolchain and repository snapshots. | Historical snapshots must be explicitly superseded. |
 | AUD-04 | P1 | Registry and Source Verification Matrix had different provenance wording for 12 Lost-original records. | Aligned in commit `0347ba9bd31c51bfd24df75c6c0419ec47d15d7d`; normalized categories unchanged. |
@@ -99,9 +100,9 @@ At the audited tree snapshot:
 
 | Area | Count |
 |---|---:|
-| Tracked files (blobs) | 150 |
-| Markdown files across repository | 100 |
-| Markdown files under `docs/` | 96 |
+| Tracked files (blobs) at original baseline | 150 |
+| Markdown files across repository at original baseline | 100 |
+| Markdown files under `docs/` at original baseline | 96 |
 | Standalone specification documents under `docs/specifications/` | 20 |
 | Public headers under `include/` | 17 |
 | C++ implementation files under `src/` | 8 |
@@ -109,15 +110,15 @@ At the audited tree snapshot:
 | Unit-test translation units | 10 |
 | GitHub Actions workflows | 3 |
 
-The 20 standalone specification documents are all represented in `docs/specifications/README.md`. The repository also contains the 208 KB consolidated `Cyrastra_Final_Documents.md` archive, `CyrastraHistory.md`, Roadmap, Project Memory, source matrix, registry and numerous dated audits/proposals/checkpoints.
+The two audit artifacts added after the original source-tree baseline increase the current repository to 152 tracked files, 102 Markdown files overall and 98 Markdown files under `docs/`. The 20 standalone specification documents are all represented in `docs/specifications/README.md`. The repository also contains the 208 KB consolidated `Cyrastra_Final_Documents.md` archive, `CyrastraHistory.md`, Roadmap, Project Memory, source matrix, registry and numerous dated audits/proposals/checkpoints.
 
 ### 4.2 Registry gap
 
-The canonical registry has 106 unique Canonical IDs, and every local Markdown link currently present in it resolves. However, the registry is not a complete navigation index for the wider documentation corpus: **60 supporting Markdown documents under `docs/` are not individually named in the registry**. This includes current Gate A/Gate B support artifacts, dated audits, implementation readiness reviews, source-coordinate reviews and historical checkpoints.
+The canonical registry has 106 unique Canonical IDs, and every local Markdown link currently present in it resolves. However, the registry is not a complete navigation index for the wider documentation corpus: **60 supporting Markdown documents under `docs/` are not individually named in the registry**. The complete [Project Document Index](Cyrastra_Project_Document_Index_2026-12-22.md) is now linked from both the Registry and README and lists all 98 Markdown documents currently under `docs/`. This includes current Gate A/Gate B support artifacts, dated audits, implementation readiness reviews, source-coordinate reviews and historical checkpoints.
 
 This is not evidence that those files are absent or untracked. It is a discoverability/ownership problem: future work can overlook an existing decision or repeat an audit because the document is not easy to find from the central index.
 
-**Correction created:** [Cyrastra Project Document Index](Cyrastra_Project_Document_Index_2026-12-22.md). It lists all 96 Markdown files under `docs/` at the audit snapshot. It is a navigation inventory, not a second authority register.
+**Correction created:** [Cyrastra Project Document Index](Cyrastra_Project_Document_Index_2026-12-22.md). It lists all 98 Markdown files currently under `docs/`. It is a navigation inventory, not a second authority register.
 
 ### 4.3 Specification inventory
 
