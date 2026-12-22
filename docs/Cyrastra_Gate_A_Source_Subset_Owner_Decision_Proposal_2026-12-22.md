@@ -131,3 +131,8 @@ Added `Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md` a
 ## 10. Declaration collection and resolution follow-up — 2026-12-22
 
 GA-07 and GA-08 require joint review. The archive's §36.2 and CYR-DOC-0084 §8 support the general requirement that names resolve to declaration identities, but do not establish forward-reference or recursion policy. GA-07's whole-file declaration collection/forward-call rule remains an owner proposal. If forward calls are permitted while recursion is excluded, the implementation must detect and reject direct, mutual and longer call-graph cycles; declaration collection alone does not enforce acyclicity. The bounded source contract §17 records the alternatives, recommended phase order, duplicate-name/parameter policy and required conformance cases. No status is changed by this clarification.
+
+
+## 11. Frontend diagnostics contract follow-up — 2026-12-22
+
+A separate non-normative proposal, `Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md`, now reconciles CYR-DOC-0084 diagnostic/provenance constraints with the bounded P1-01 profile. It proposes diagnostic categories, pass gating, cascade control, deterministic ordering, source-span conventions and conformance families. It does not close GA-16. Exact source coordinate units, severity/code taxonomy, wording, error precedence and parser recovery remain open. The standalone CYR-DOC-0008 authority was not found in the current `docs/specifications` directory and must be reconciled before adoption.
