@@ -722,3 +722,8 @@ The bounded source contract now records a candidate declaration-collection/name-
 ### Frontend diagnostics contract proposal — 2026-12-22
 
 Created `docs/Cyrastra_P1_01_Frontend_Diagnostics_Contract_Proposal_2026-12-22.md`. It records the diagnostic data model, candidate error categories, source-coordinate alternatives, pass gating, cascade suppression, deterministic ordering, parser recovery boundaries and conformance tests. The standalone CYR-DOC-0008 source was not found in the current `docs/specifications` directory; CYR-DOC-0084 delegates taxonomy/code allocation/rendering to it. GA-16 remains Proposed/Open; no coordinate unit, recovery algorithm or wording was approved. No frontend implementation status changes.
+
+
+### CYR-DOC-0008 source recovery review — 2026-12-22
+
+Created `docs/Cyrastra_Diagnostics_Spec_Source_Recovery_Review_2026-12-22.md`. The repository's inspected develop tree and available Library search expose only the master archive's registry entry (legacy ID 68421) and scattered diagnostic notes, not the full standalone v0.2 specification. The archive itself warns that summaries do not replace missing original WritingBlock texts. CYR-DOC-0084 remains the available authority for source spans/provenance and recovery invariants; diagnostic code namespace, severity taxonomy, localization/rendering and full error policy remain unverified. If the original cannot be recovered, create a new explicitly versioned authority rather than mislabeling a reconstruction as recovered v0.2. GA-16 remains Open.
