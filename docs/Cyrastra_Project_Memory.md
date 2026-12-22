@@ -574,3 +574,8 @@ The minimal Gate B change-set was extended after checking CYR-DOC-0084/0088 and 
 ## Source-to-IR mapping authority overlap — 2026-12-22
 
 A cross-check identified an unresolved ownership overlap: CYR-DOC-0094 §17 assigns source-to-IR type mapping to 0094, while CYR-DOC-0088 LOWER-002 also requires the canonical mapping and ErrorType rejection behavior. The proposed but unapproved split is 0094 = logical IR Type semantics; 0088 = total source-boundary mapping/rejection/provenance; GA-05/AUTH-01 = source Type meaning. Both specifications must be reconciled explicitly, with one authoritative mapping table. No authority change or Gate B closure is inferred.
+
+
+## Corrected source-to-IR mapping authority finding — 2026-12-22
+
+The earlier audit wording was inaccurate. CYR-DOC-0094 §17 assigns source-to-IR mapping to CYR-DOC-0088, while CYR-DOC-0088 §6.1 and §13.2 LOWER-CF-02 defer exact/concrete mapping to CYR-DOC-0094; LOWER-002 separately requires canonical mapping and ErrorType rejection. Candidate owner-review reconciliation: 0094 owns one canonical mapping table; 0088 owns total consumption/rejection/provenance/version validation; 0084 owns frontend references and ErrorType lifecycle; GA-05/AUTH-01 own source meaning and admitted source inventory. This is not an accepted authority reassignment. Both documents need consistent edits before closure. The corrected analysis is in §17.1 of the minimal normative change-set audit.
