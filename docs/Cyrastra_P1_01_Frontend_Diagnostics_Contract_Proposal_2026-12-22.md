@@ -213,3 +213,16 @@ This document is Draft / Proposed and non-normative. It does not close GA-16, de
 The source-recovery review is recorded in `Cyrastra_Diagnostics_Spec_Source_Recovery_Review_2026-12-22.md`. The available master archive lists the legacy title *Diagnostics & Error Handling Specification v0.2* with numeric document ID 68421, but contains no literal CYR-DOC-0008 identifier and no full diagnostic specification text. Its opening note explicitly warns that summaries do not replace unavailable original WritingBlock texts.
 
 The archive's §27.4 parser/source-span summary and CSI-GAP-005 / CSI-006 are useful cross-cutting evidence, not the missing specification. In particular, its semicolon recovery point is not adopted for P1-01 because semicolon syntax remains unapproved. No diagnostic code namespace, severity taxonomy, localization/rendering contract, or full error policy was recovered. All fields/categories in this document remain proposals pending either recovery of the original source or owner approval of a newly versioned authority.
+
+## 14. Call-graph diagnostic dependency reconciliation — 2026-12-22
+
+The [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) confirms that a recursion-cycle diagnostic is conditional on the owner selecting GA-08 recursion exclusion. If GA-07 forward calls are also allowed, the frontend must first resolve direct-call edges to stable declaration identities and then reject every cycle in the resulting graph.
+
+The diagnostic contract remains open on:
+- one diagnostic per strongly connected component versus another bounded grouping policy;
+- deterministic primary call-edge selection;
+- ordering of secondary call-edge/declaration labels;
+- precedence relative to unresolved-call and type diagnostics;
+- behavior when a malformed declaration prevents a reliable graph edge.
+
+No cycle diagnostic code, severity, wording or grouping policy is accepted here. CYR-DOC-0008 recovery or a new owner-approved diagnostic authority remains required. Do not invent stable codes from the category names in this proposal.
