@@ -1145,3 +1145,8 @@ Completed a content-level review of the consolidated archive, not just branch-ti
 ### AUTH-01 Library inventory evidence — 2026-12-22
 
 The currently visible Library was recursively enumerated (45 items). It contains the consolidated Markdown archive but not the referenced source DOCX or standalone source-specification DOCX files for the six target authorities. The DOCX provenance/count claims in the archive have not been independently rechecked from source bytes in this pass. This is bounded to the current Library inventory and does not exclude external cloud copies/backups. Next: if an external original/export is available, compare its bytes and metadata; otherwise continue archive-only clause traceability without declaring historical loss or choosing Path B. AUTH-01 remains Open; Path B unselected.
+
+
+### AUTH-01 semantic/control-flow archive traceability — 2026-12-22
+
+A targeted review of master archive §§36 and 38 added further evidence for CYR-DOC-0003 and CYR-DOC-0026. For 0003, §36.2–36.8 provides a later Draft/Proposed frontend stage model, cross-pass invariants and unresolved integration gaps; for 0026, it provides evaluation-order, divergence, suspension and CFG-related evidence, with additional lifecycle gaps in §38. These sections explicitly describe an integration audit of available consolidated material, not line-by-line verification of the original WritingBlock specifications. The Source Verification Matrix evidence notes were refined; both records remain Unverified. Next: continue clause-level comparison and investigate whether the master archive has further dedicated material for these records. AUTH-01 remains Open; Path B remains unselected; no implementation gate is closed.
