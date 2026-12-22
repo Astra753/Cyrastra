@@ -182,3 +182,4 @@ At the latest continuation checkpoint, `develop` is `2f74b9f8937e5b4d77b3ebaef37
 
 
 - **AUTH-01 provenance boundary:** exact-ID/title search found CYR-DOC-0003/59317 and CYR-DOC-0026/81537 only in §14 registry rows. No clause-level citation chain or source metadata/checksum/revision lineage links later §§32/34/36/38/41 to either historical source. Treat these as topical correspondence only, not recovered source clauses. Both records remain Unverified; see traceability audit §10.
+undefined
