@@ -124,3 +124,10 @@ No reviewed source authority establishes forward function references, recursion 
 ## 13. GA-05 scalar candidate follow-up — 2026-12-22
 
 The detailed investigation is recorded in `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. The master archive §3 lists Int64 and describes Int = Int64; §30.2 proposes fixed-width integer ranges and aliases, but remains Draft / Proposed. CYR-DOC-0025 is still Unverified. Int64 is a plausible single-type candidate for owner review only. No type is approved. Bool must not be equated with LLVM i1, and LLVM i64 must not be treated as the source type definition. GA-05 remains Open.
+
+
+## 14. GA-05 receiver specification reconciliation — 2026-12-22
+
+The current repository editions CYR-DOC-0094 v0.2, CYR-DOC-0095 v0.2 and CYR-DOC-0074 v0.2 were reviewed directly. CYR-DOC-0094 §17 assigns source type meaning/compatibility to CYR-DOC-0025 and source-to-IR mapping to CYR-DOC-0088; its TYPE-003/005/006 and GAP-0094-01/07 remain Open. CYR-DOC-0095 §§4–7/18 separates logical signatures from ABI-lowered signatures and leaves target-specific classification open (GAP-0095-03; ABI-001/002/003/004/005/007/008/010/015/016). CYR-DOC-0074 §§11–13 keeps PPP conceptual and target classification/LLVM mapping open (SP-008/010/013/014/020/021).
+
+The v0.2 changelogs state that original v0.1 editions are Lost — Owner Declared and these are new editions, not reconstructions. They cannot be treated as recovered source-type or ABI authority. `Int64` remains a candidate only. See `Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`. GA-05 remains Open.
