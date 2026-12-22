@@ -996,3 +996,10 @@ Added [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_P
 Added [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md). It maps the producer/consumer trust boundaries from approved source profile through frontend analyses, VLU, logical IR verification, PPP validation and ABI lowering. It also defines a snapshot-bound evidence lifecycle, explicit Unknown/Stale/Rejected/InternalFailure states, dependency invalidation requirements and negative conformance families.
 
 **Next checkpoint:** after AUTH-01 and GA-05 close, choose the authoritative Place/ownership proof producer(s), define evidence identities/statuses/dependencies and the VLU/pass-manager invalidation protocol. Then reconcile the IR evidence-preservation contract and verifier handoffs. Do not implement an evidence API against unapproved source semantics. SP-031 and PPP-vs-ABI-only remain separate owner decisions. Progress remains 1/10 (10%).
+
+
+### Evidence lifecycle and invalidation contract — 2026-12-22
+
+Added [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md). It proposes a concrete review model for typed evidence handles, explicit positive/negative/unknown/stale outcomes, named producer authority, immutable compilation snapshots, dependency closure, VLU acceptance, IR evidence preservation and pass invalidation. It also distinguishes default invalidation from independently verified preservation certificates.
+
+**Next checkpoint:** reconcile this candidate model with the applicable authority in CYR-DOC-0083/0084/0088/0092, then obtain owner choices for producer authority, evidence identity/status schema, VLU lifetime, mutation declarations and preservation verifier. No API or pass-manager behavior should be implemented before those decisions and GA-05 close. PPP-vs-ABI-only and SP-031 remain separate decisions. Progress remains 1/10 (10%).
