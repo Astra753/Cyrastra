@@ -346,3 +346,13 @@ Created a new Draft / Proposed edition of Async I/O & Event Loop, assigned canon
 - Уточнены Smart Passing audit, PR integration review и historical repository audit.
 
 **Статус:** сквозной аудит документационного корпуса текущего Git-репозитория завершён. P0-01B, owner decisions, compiler/runtime implementation, conformance и release readiness остаются открытыми.
+
+## Полный сквозной аудит репозитория и актуализация статусов — 22 декабря 2026
+
+Проведён новый полный аудит `develop`: дерево файлов, ветки/PR, реестр, Source Verification Matrix, 20 standalone specifications, проектная память, Roadmap, архитектурные аудиты, CMake, исходники, тесты и CI. Итоговый документ: [Cyrastra Full Project Audit](Cyrastra_Full_Project_Audit_2026-12-22.md). Для предотвращения повторного пропуска существующих материалов создан [Project Document Index](Cyrastra_Project_Document_Index_2026-12-22.md), содержащий все 98 Markdown-файлов под `docs/` на текущем снимке.
+
+Текущая инвентаризация: 152 tracked files, 102 Markdown files overall, 98 Markdown files under `docs/`, 20 standalone specification documents, 17 public headers, 8 C++ implementation files and 17 test/toolchain files. Registry and Source Verification Matrix retain 106 unique Canonical IDs and normalized source-disposition totals 78 Unverified, 8 Partial / Missing, 17 Lost original versions, 3 Partial — archive text available. Provenance wording for 12 Lost-original entries was aligned in the matrix; no category count or source status was promoted.
+
+Stage 0 host stack C++20/CMake/LLVM C++ API/CTest/GoogleTest is owner-accepted. Stage 0 CI #116 passed 56/56 CTest cases, LLVM C++ link smoke and driver smoke checks on the verified code commit. The first target family Windows x86-64/COFF/Microsoft x64 ABI is owner-accepted; exact linker, SDK, deployment baseline and full toolchain profile remain Open. Smart Passing's separate internal package boundary remains Accepted, but package code/API/validator/conformance are not implemented.
+
+Gate A and Gate B remain Open. GA-05 source type inventory remains unselected; Int64 is a candidate only. No Lexer/Parser, typed frontend, Cyrastra IR/verifier, source-to-COFF compiler path, Runtime or executable linker exists. Compiler milestone progress remains 1/10 (10%). The 2026-12-21 end-to-end audit and earlier project-wide checkpoints are historical snapshots and now carry explicit current-state corrections. `main` remains untouched. Preserve the project context phrase **“Astra 6.3 in arena ai”**.
