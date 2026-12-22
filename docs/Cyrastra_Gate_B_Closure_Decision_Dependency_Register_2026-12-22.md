@@ -204,3 +204,10 @@ It recommends (non-binding) a compiler-owned evidence ledger over immutable comp
 The [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md) turns the compiler-owned evidence pipeline audit into a candidate lifecycle contract: distinct identity domains, typed evidence handles, explicit outcomes, named producers, dependency closure, immutable snapshots, VLU acceptance, IR evidence preservation, mutation classes and invalidation/preservation certificates.
 
 This remains Draft / Proposed and non-normative. It does not choose the PlaceNonApplicability producer, approve an evidence schema, VLU API, pass-manager protocol or preservation-certificate verifier. AUTH-01 and GA-05 remain open; Gate A/B remain open; no implementation is authorized.
+
+
+## 17. Evidence pipeline authority reconciliation — 2026-12-22
+
+The [Evidence Pipeline Authority Reconciliation Audit](Cyrastra_Gate_B_Evidence_Pipeline_Authority_Reconciliation_Audit_2026-12-22.md) reconciles the candidate lifecycle model with CYR-DOC-0083/0085/0086/0088/0092. It assigns session/snapshot identity to 0086, frontend fact lifecycle to 0085, semantic fact authority to the owning semantic specifications, frontend-to-IR handoff to 0088 and post-IR analysis invalidation/preservation to 0092. It explicitly rejects treating the evidence ledger or either pass manager as an alternative source of language semantics.
+
+CYR-DOC-0085/0086/0092 v0.2 are new Draft / Proposed editions after owner-declared loss of v0.1 originals; their cross-spec reviews remain provisional and decision IDs remain Open. The audit recommends domain-owned evidence lifecycles joined by session identity. No owner decision or implementation status changes.
