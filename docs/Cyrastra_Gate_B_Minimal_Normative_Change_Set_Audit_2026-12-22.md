@@ -248,16 +248,19 @@ The semantic producer closure package already identifies declaration/binding, so
 No TAST or LOWER decision is closed by this audit. The v0.2 documents remain Draft / Proposed; AUTH-01 and detailed GA-05 remain blocking; Gate A/B remain Open; no implementation is authorized.
 
 
-### 17.1 Mapping-authority split requiring explicit reconciliation
+### 17.1 Mapping-authority overlap — corrected after primary-text verification
 
-The cross-check exposed one authority-boundary ambiguity that must not be resolved by silently editing only one document:
+The initial wording of this subsection misreported the authority map in CYR-DOC-0094 §17. That table does **not** assign source-to-IR mapping to CYR-DOC-0094; it explicitly names CYR-DOC-0088. The actual conflict is between the two specifications:
 
-- CYR-DOC-0094 §17 assigns **source-to-IR type mapping** to CYR-DOC-0094.
-- CYR-DOC-0088 §14 LOWER-002 separately requires the **canonical source-to-IR type mapping and ErrorType rejection behavior**.
+- CYR-DOC-0094 §17 assigns **Source-to-IR type mapping** to CYR-DOC-0088.
+- CYR-DOC-0088 §6.1 says **exact source-to-IR type mapping belongs to CYR-DOC-0094**; its §13.2 LOWER-CF-02 likewise defers concrete mapping to CYR-DOC-0094.
+- CYR-DOC-0088 §14 LOWER-002 nevertheless requires the canonical mapping and ErrorType rejection behavior.
 
-The minimum change set should preserve the distinction between:
-1. **Logical IR type authority** — CYR-DOC-0094 owns logical IR Type identity, equality, type references and target-independent type semantics.
-2. **Boundary mapping authority** — CYR-DOC-0088 owns the total mapping from each admitted SourceTypeId to the approved logical IR Type, rejection of ErrorType/unmapped/unsupported values, and preservation of source provenance across lowering.
-3. **Source authority** — GA-05 / AUTH-01 owns the source Type meaning and admitted source inventory; neither IR document may invent it.
+The evidence therefore supports an unresolved cross-document ownership contradiction, not the earlier proposed split as written. A minimal reconciliation candidate is:
 
-This is a proposed responsibility split for reconciliation, not an accepted authority change. CYR-DOC-0094 §17 and CYR-DOC-0088 LOWER-002 must be amended consistently by their owners before the mapping contract can close. The exact mapping table must be shared or referenced once, not independently duplicated with potentially divergent definitions.
+1. **CYR-DOC-0094 owns the canonical mapping definition/table**, because CYR-DOC-0088 §6.1 already names it as the mapping authority and CYR-DOC-0094 owns logical IR Type semantics. The table must reference the admitted source inventory from GA-05/AUTH-01 and must not invent source semantics.
+2. **CYR-DOC-0088 owns the lowering-consumer contract**: require total application of the canonical mapping for every admitted source type; reject ErrorType, unsupported and unmapped cases; preserve provenance and validate the mapping version/identity. LOWER-002 should be rewritten as this consumer obligation, with an explicit normative reference to the single mapping table in CYR-DOC-0094, rather than a second mapping definition.
+3. **CYR-DOC-0084 owns frontend representation and references**, including typed-node references to canonical Type IDs and ErrorType/ErrorNode lifecycle, but not the source type semantics or the mapping table itself.
+4. **GA-05 / AUTH-01 own source meaning and the admitted source inventory**. Neither IR specification may infer or expand that inventory.
+
+This is a recommended reconciliation for owner review, not an accepted authority change. Before closure, amend CYR-DOC-0094 §17 and CYR-DOC-0088 §§4, 6.1, 13.2 and LOWER-002 consistently. Preserve one authoritative mapping table and explicit consumer conformance tests. No decision is closed by this audit.
