@@ -529,6 +529,12 @@ Operational next step:
 
 No path is selected by this checkpoint. Gate A/B remain Open; GA-05 remains blocking; progress remains 1/10 (10%).
 
+#### 7.3.4 P1-01 bounded grammar approval package — 2026-12-22
+
+Created [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md). It consolidates candidate EBNF for the narrow function/parameter/result/body/return shape, leaves direct-call syntax and statement termination explicitly OPEN, inventories the minimum lexical decisions, and traces semantic/diagnostic requirements to Gate A and Gate B.
+
+This is an owner-review package only. It does not select Path B, turn archive examples into accepted grammar, close GA-05, or authorize Lexer/Parser implementation. Next: review the explicit OPEN items, resolve Path A/Path B, and record owner choices in the canonical Gate A register. Source fixtures remain blocked until concrete grammar and lexical policy are approved. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
 ### 7.4 Required build UX
 
 Preserve the project requirement: one primary executable in build/; internal/intermediate artifacts under .cyrastra/; incremental builds enabled by default; CLI cyrastra; project configuration cyrastra.toml; user-facing workflow comparable in simplicity to g++.
