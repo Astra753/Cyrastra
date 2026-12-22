@@ -70,7 +70,7 @@ Gate A remains **Open** until:
 
 Until then, do not implement a parser against inferred syntax. Gate B may continue as a dependency review only; it must not freeze source syntax or a scalar type list.
 
-## 8. Call graph and effects review questions — 2026-12-22
+## 4.1 Call graph and effects review questions — 2026-12-22
 
 Use the [Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) alongside GA-06…GA-09 and GA-13. Before those decisions can be closed, the owner review must explicitly answer:
 
