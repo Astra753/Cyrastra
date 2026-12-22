@@ -357,3 +357,8 @@ A cross-check of the minimum change-set audit against the full TYPE/ABI decision
 ### Frontend identity and lowering-boundary completeness refinement — 2026-12-22
 
 A further cross-check of the minimum Gate B change set against CYR-DOC-0084/0088 and the semantic producer closure package found that source declaration/type identity, provenance, source-to-logical-IR mapping, effect/evaluation preservation and VLU/lowering handoff must be explicit in the owning frontend/lowering contracts. The minimal set therefore includes CYR-DOC-0084 (TAST-004/005/009/010/011/012/014/015/017/018 as applicable) and CYR-DOC-0088 (LOWER-001/002/007/008/009/014/015/016), coordinated with CYR-DOC-0085/0086. This is a coverage correction, not closure or implementation authorization. See §17 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`.
+
+
+### Source-to-IR mapping authority overlap — 2026-12-22
+
+The CYR-DOC-0094 §17 authority map assigns source-to-IR type mapping to the type specification, while CYR-DOC-0088 LOWER-002 also owns the canonical source-to-IR mapping and ErrorType rejection contract. The minimum change-set audit §17.1 records a proposed split: 0094 owns logical IR Type semantics; 0088 owns the total source-boundary mapping and rejection/provenance handoff; GA-05/AUTH-01 owns source Type meaning. This is an unresolved cross-document authority overlap, not an accepted reassignment. The owners must reconcile the two normative documents and avoid duplicated mapping tables. No Gate B decision is closed.
