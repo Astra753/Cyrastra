@@ -274,3 +274,20 @@ The accepted ICP-1 decision was cross-checked against the actual text of §27 Co
 | Gate A / Gate B and implementation authorization | Open / not authorized |
 
 **Conclusion:** ICP-1 is a narrow profile direction, not blanket ratification of the archive's later grammar/type proposals. Keep §27/§30 Draft / Proposed, keep GA-05 detailed contract Open, and do not start Lexer/Parser or typed frontend implementation on the strength of those sections.
+## 17. Internal archive changelog sequence — 2026-12-22
+
+A complete search for changelog-style version entries found a contiguous sequence v0.1 through v0.9 in the current archive:
+
+| Archive version | Location | Recorded addition |
+|---|---:|---|
+| v0.1 | §17 | Initial consolidated edition / registry of 82 records |
+| v0.2 | §17 | Generic Constraints & Where Clauses |
+| v0.3 | §19 | Trait Implementation & Coherence Rules |
+| v0.4 | §20 | Trait Composition & Supertrait Semantics |
+| v0.5 | §23 | Generic Associated Types & Associated Type Semantics |
+| v0.6 | §25 | Generic Functions & Monomorphization; Project Status Review |
+| v0.7 | §29 | Core Grammar Resolution Phase 1 (§27) |
+| v0.8 | §31 | Type Semantics Resolution Phase 1 (§30) |
+| v0.9 | §33 | Ownership & Lifetime Resolution Phase 1 (§32) |
+
+This is positive evidence of internal consistency in the consolidated archive's own changelog: the listed v0.1–v0.9 entries are contiguous and align with the cited section additions. It does **not** provide independent timestamps, source artifacts, authorship, checksums or clause-level provenance for any version. Since the entire archive entered Git in one initial upload, this sequence remains archive-authored history rather than externally corroborated revision history. Do not treat this as recovery of the original CYR-DOC-0002/0025/0072 sources.
