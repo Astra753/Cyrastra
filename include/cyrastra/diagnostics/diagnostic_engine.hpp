@@ -15,9 +15,11 @@ public:
     void report(Severity severity, std::string code, std::string message,
                 source::SourceSpan primary_span);
 
+    // Non-owning view: references/iterators may be invalidated by report() or clear().
     [[nodiscard]] const std::vector<Diagnostic>& diagnostics() const noexcept;
     [[nodiscard]] std::size_t error_count() const noexcept;
     [[nodiscard]] bool has_errors() const noexcept;
+    // Clears diagnostic records only; it does not affect source or AST state.
     void clear() noexcept;
 
 private:
