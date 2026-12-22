@@ -245,3 +245,8 @@ Added `docs/Cyrastra_Gate_B_Minimal_Structural_IR_Contract_Proposal_2026-12-22.m
 ### Gate A closure readiness review — 2026-12-22
 
 Added `docs/Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`. This review preserves the canonical GA-01…GA-16 register and evidence sheet, distinguishes owner-controlled restrictions from evidence-blocked semantics and the GA-05 type/ABI blocker, and groups coupled decisions. It records two legitimate routes for missing source authority: recover and verify the historical records, or create a new explicitly approved bounded source contract. No owner decision was made; Gate A and Gate B remain Open. Parser/type-checker implementation is still blocked by missing approved grammar and source type semantics.
+
+
+### P1-01 bounded source contract proposal — 2026-12-22
+
+Added `docs/Cyrastra_P1_01_Bounded_Source_Language_Contract_Proposal_2026-12-22.md`. The proposal specifies the intended semantic subset independently from unresolved concrete syntax, lists archive-derived candidate vocabulary without freezing it, and identifies the source type/ABI evidence required by GA-05. It remains Draft / Proposed and non-normative; no source syntax, scalar type or owner decision is accepted, and no implementation status changes. Gate A and Gate B remain Open.
