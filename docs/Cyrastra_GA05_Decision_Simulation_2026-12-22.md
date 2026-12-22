@@ -204,3 +204,12 @@ No source fixtures are normative until the grammar and lexical authority is appr
 ## 11. Changelog
 
 - **2026-12-22:** Compared narrow by-value Int64, Int64 with applicable Place/ownership facts, and deferral of Int64 with P1-01 re-scope. Added Gate A/Gate B consequences, relative cost/risk, owner decision prompts and stop conditions. No owner decision or implementation status changed.
+
+
+## 12. Owner disposition — 2026-12-22
+
+The project owner selected **Option A for the first working compiler**, with the temporary versioned profile label **ICP-1**. Option B is deferred to later profiles if/when addressable, borrowed or ownership-bearing source constructs are admitted. Option C is not selected for the current P1-01 objective.
+
+This owner decision does not permanently remove any previously documented Cyrastra language capability. ICP-1 exclusions are local to the initial compiler profile only; later profiles must account for the broader language vision and specify the required semantic facts and compatibility rules. See the [Initial Compiler Profile A Decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md).
+
+The selection is a direction, not implementation authorization. AUTH-01, the exact GA-05 source type contract, full exclusion inventory, typed proof, source grammar, Gate B dependencies and SP-031 remain open.
