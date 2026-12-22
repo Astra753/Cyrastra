@@ -649,7 +649,7 @@ The 2026-12-21 closeout above is a historical repository snapshot, not the curre
 Corrections to the 2026-12-21 checkpoint:
 - The first target family is now owner-accepted: Windows x86-64, COFF, Microsoft x64 ABI. Exact linker/SDK/deployment/data-layout details remain Open.
 - Stage 0 host stack is owner-accepted: C++20/CMake/LLVM C++ API/CTest/GoogleTest.
-- Stage 0 bootstrap support code exists. CI #116 passed 56/56 CTest cases, LLVM C++ link smoke and driver smoke checks. This is not a Cyrastra source compiler.
+- Stage 0 bootstrap support code exists. CI #116 and later revalidation #118 passed 56/56 CTest cases, LLVM C++ link smoke and driver smoke checks. This is not a Cyrastra source compiler.
 - The separate Windows COFF fixture workflow exists but has no run found in the current `develop` Actions history; hand-authored LLVM IR fixtures are not source compiler conformance.
 - The Registry and Source Verification Matrix contain 106 unique IDs with the same normalized source-disposition totals: 78 Unverified, 8 Partial / Missing, 17 Lost original versions, 3 Partial — archive text available. Twelve Lost-original provenance descriptions were aligned in the matrix on 2026-12-22.
 - The current implementation progress remains 1/10 (10%); Gate A and Gate B remain Open; GA-05 source type inventory is unselected.
