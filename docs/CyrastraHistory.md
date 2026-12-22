@@ -638,3 +638,8 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 ## TYPE / ABI logical identity interaction audit — 22 декабря 2026
 
 В §18 Gate B Minimal Normative Change-Set Audit выполнена сверка TYPE-001/003/005/006/007/022 с ABI-001/002. Разделены SourceTypeId, logical IR Type ID, function declaration/Symbol ID, LogicalSignatureId, ABI-lowered signature identity и backend function type. Выявлена необходимость явно согласовать TYPE-022 (function-type constructor) с ABI-001/002 (logical callable signature schema/identity). Предложено для owner review: 0094 владеет IR function-type constructor; 0095 — logical signature record/identity и ABI derivation; 0089 IR-013 — call operation; 0084 — source declaration identity. Все решения остаются Open; GA-05/AUTH-01 блокируют положительные normative fixtures. Нормативные спецификации и реализация не менялись.
+
+
+## End-to-end direct-call identity chain audit — 23 декабря 2026
+
+В §19 Gate B Minimal Normative Change-Set Audit проверена цепочка CYR-DOC-0084 → 0088 → 0089 → 0094 → 0095 и backend/linkage boundary. Разделены Source Symbol ID, IR Function ID, IR Type ID, LogicalSignatureId, SSA Value ID, ABI-lowered signature identity и backend symbol/linkage identity. Выявлены незакрытые связи Source Symbol → IR Function и IR Function → LogicalSignatureId, а также неполный direct-call verifier contract. TAST/LOWER/TYPE/IR/ABI решения остаются Open; GA-05/AUTH-01 блокируют положительные fixtures. Нормативные спецификации и реализация не менялись.
