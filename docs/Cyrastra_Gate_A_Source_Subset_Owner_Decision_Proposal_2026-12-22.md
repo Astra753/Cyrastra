@@ -194,3 +194,10 @@ A separate [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_
 The EBNF is deliberately marked Draft / Proposed. It uses archive-supported declaration vocabulary as partial evidence, but labels direct-call syntax and statement termination unresolved. The lexical contract is an open decision inventory, not an accepted lexer specification. The draft does not choose Path B, approve GA-01…GA-16, select a source type or authorize implementation.
 
 Owner review remains required for all seven production areas, lexical rules, GA-05 source types, name resolution/order/recursion, call effects, diagnostics and the Gate B transfer/verifier boundary. Gate A/B remain Open; GA-05 remains Open / blocking.
+
+
+## 20. Consolidated owner decision sheet — 2026-12-22
+
+The [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md) consolidates options, non-binding engineering recommendations and downstream consequences for AUTH-01, GA-01…GA-16, the lexical contract and cross-cutting Gate B dependencies.
+
+This is a review aid only. The present document remains the sole canonical Gate A decision register. No option in the sheet is selected by default; owner decisions must be recorded here with rationale and status. Path A/Path B remains unselected, GA-05 remains Open / blocking, and Gate A/B remain Open.
