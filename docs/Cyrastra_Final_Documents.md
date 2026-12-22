@@ -1957,3 +1957,8 @@ The original CYR-DOC-0025 and original v0.1 editions of the newer IR/ABI receive
 ## Smart Passing bounded Int64 proposal — 2026-12-22
 
 - `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md` — conditional proposal for the first Smart Passing identity plan, its evidence, validation, invalidation and test obligations. Draft / Proposed; no package API or implementation.
+
+
+## Сквозной аудит P1-01 Int64 Source / IR / ABI / Smart Passing — 2026-12-22
+
+- `Cyrastra_P1_01_Int64_Source_IR_ABI_Smart_Passing_Cross_Contract_Audit_2026-12-22.md` — согласованность четырёх bounded proposals, семь unresolved findings, минимальный набор owner decisions и зависимый порядок реализации. Audit / Proposed; не закрывает Gate A/B и не меняет implementation status.
