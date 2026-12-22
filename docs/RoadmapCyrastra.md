@@ -806,3 +806,8 @@ This narrows TAST-010/TAST-017 and LOWER-001 for owner review only; they remain 
 ### E0 decision approved — Stage 0 stack — 2026-12-22
 
 Владелец утвердил C++20 + CMake + LLVM C++ API за изолированным backend adapter + CTest/GoogleTest. Первый проверяемый host CI baseline — Windows x86-64; полный host support matrix остаётся Open. SH-001 и SH-004 приняты; SH-005 частично принят только для начального CI baseline. SH-011 bootstrap trust root остаётся Open. E1 Build/Test Skeleton разрешён. Gate A/Gate B не затронуты.
+
+
+## Stage 0 / E1 implementation update — 2026-12-22
+
+The owner-approved C++20/CMake/LLVM C++ API/CTest/GoogleTest host stack has entered E1. The repository now contains a minimal CMake project, a support library, a CLI skeleton with `--help` and `--version`, two initial GoogleTest cases, and an LLVM C++ API module construction/verifier smoke test. The primary executable is configured for `build/`; CMake intermediates remain under `.cyrastra/dev-build/`. Source compilation is explicitly not implemented. Initial CI runs verify the official LLVM 23.1.7 archive and provenance but exposed CMake package dependency/target-name integration issues; the latest patch adds a zstd imported-target compatibility bridge. E1 remains **in progress** until CI passes build, LLVM link, CTest and driver smoke steps. No P1-01 source-to-object implementation is claimed.
