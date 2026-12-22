@@ -74,3 +74,7 @@ The prior branch-tip scan remains a separate bounded finding: no standalone file
 This audit does not select AUTH-01 Path B, approve a grammar, close GA-05, settle control-flow/effect/termination semantics, close Gate A or Gate B, or authorize Lexer/Parser, semantic analysis, typed frontend, VLU, IR, ABI or source-to-object implementation.
 
 Compiler implementation progress remains 1/10 (10%).
+
+## 7. Current Library inventory check — 2026-12-22
+
+The visible personal Library inventory was enumerated recursively (45 items). It contains `Cyrastra_Final_Documents.md`, `Cyrastra_Document_Registry.md`, `CyrastraHistory.md` and `RoadmapCyrastra.md`, but no `.docx` file named `Cyrastra_Full_Technical_Documentation_v1.2.docx` or its `(1)` duplicate, and no separate source-specification `.docx` for the six target records. This establishes only that these files are not present in the currently visible Library inventory; it does not rule out an external Drive/OneDrive copy, an older Library location not in scope, an export, or an archive payload. The master DOCX is therefore still referenced by the Markdown archive's provenance note, but its bytes were not independently inspected in this pass. Do not claim its checksum, paragraph/table counts or original content were freshly verified here.
