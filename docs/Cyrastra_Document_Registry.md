@@ -217,10 +217,11 @@ These records were added after identifying complete Draft / Proposed sections 16
 | Документ | Тип | Статус | Назначение |
 |---|---|---|---|
 | [Full Project Audit (2026-12-22)](Cyrastra_Full_Project_Audit_2026-12-22.md) | Repository-wide audit | Findings recorded; no new owner decisions | Current branch/tree, files, architecture, decisions, implementation and CI baseline. |
-| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 101 Markdown files under `docs/` in the updated snapshot; not a normative authority register. |
+| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 102 Markdown files under `docs/` in the updated snapshot; not a normative authority register. |
 | [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) | Gate A/B cross-contract audit | Draft / Proposed; no owner decision | Clarifies call-argument domain, acyclicity, call effects, conditional termination proof and argument/result boundary. |
 
 
+| [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md) | Gate A grammar/lexical approval package | Draft / Proposed; not normative; Path B not selected | Candidate EBNF, lexical decision inventory, semantic and diagnostic constraints, Gate A/Gate B traceability; no owner approval or implementation authorization. |
 | [Gate A Historical Authority Recovery Check](Cyrastra_Gate_A_Historical_Authority_Recovery_Check_2026-12-22.md) | Gate A historical source authority availability audit | Draft / Proposed; bounded availability only | Rechecks connected Library and repository sources for six historical language authorities; does not declare them lost or select Path A/Path B. |
 | [Gate A Seven Grammar Productions Closure Audit](Cyrastra_Gate_A_Seven_Grammar_Productions_Closure_Audit_2026-12-22.md) | Gate A grammar evidence/closure audit | Draft / Proposed; no owner decision | Classifies the seven required productions, lexical dependencies and concrete-grammar readiness; no syntax approval. |
 
