@@ -260,3 +260,10 @@ No normative fixtures should be authored until the source grammar/profile is app
 ## 10. Changelog
 
 - **2026-12-22:** Reviewed the P1-01 VLU proposal against CYR-DOC-0084/0085/0086/0088/0092. Separated frontend artifacts, semantic facts, VLU acceptance verdict and read-only capability; identified module-context, dependency closure, lifetime, atomicity, target-independence and evidence-preservation decisions. No owner decisions or implementation status changed.
+
+
+## 11. Semantic fact producer matrix follow-up — 2026-12-22
+
+The [Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) now audits each fact required by VLU: snapshot, syntax/recovery, binding, source types, selected operations, call graph, CFG/reachability/divergence, effects/termination, Place, initialization/Move, borrow/reborrow, Drop, provenance, artifact identity, source-to-IR mapping and lowering preservation.
+
+The matrix distinguishes semantic authority, concrete producer, representation owner, lifecycle coordinator, boundary validator and consumer. It finds that the authority map is useful but producer interfaces are not yet closed: pass IDs/APIs, fact identity/scope, prerequisites, dependency closure and unknown/error states remain incomplete. CYR-DOC-0085 §9 requires these fields but does not itself instantiate the producer implementations. GA-05, source ownership and relevant PLACE/TAST/FRONT/SESSION/LOWER decisions remain open. No VLU validator or semantic producer is claimed implemented.
