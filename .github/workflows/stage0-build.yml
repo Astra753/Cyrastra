@@ -119,7 +119,7 @@ jobs:
           cmake -S . -B .cyrastra/dev-build -G "Visual Studio 18 2026" -A x64 `
             -DCYRASTRA_BUILD_TESTS=ON `
             -DCYRASTRA_ENABLE_LLVM_LINK_SMOKE=ON `
-            -DLLVM_DIR="$env:LLVM_DIR"
+            -DLLVM_DIR="$env:LLVM_DIR" `\n            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
           if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
 
       - name: Build compiler, unit tests and LLVM C++ link smoke
