@@ -1160,3 +1160,8 @@ A complete heading inventory and §14 registry sweep of `Cyrastra_Final_Document
 ### AUTH-01 provenance assessment — 2026-12-22
 
 The full archive's exact-ID/title search found CYR-DOC-0003/59317 and CYR-DOC-0026/81537 only in §14 registry rows; the CYR-DOC identifiers do not appear in the archive body. No clause-level citation chain or original metadata/checksum/revision lineage links §§32/34/36/38/41 to those sources. The related sections provide topical correspondence only, not proof of historical derivation. Keep the sections Draft/Proposed and both source records Unverified; do not label them recovered. Next: seek owner-held originals or provenance records; Path B still requires explicit approval.
+
+
+### AUTH-01 foundational/grammar/type provenance — 2026-12-22
+
+Reviewed archive §§1–15, §17, §§27/29 and §§30/31. CYR-DOC-0001 has only broad synopsis material in §§1–13 plus a registry row. CYR-DOC-0002's registry row points to a “user-edited edition” as source, but the referenced artifact is not identified by filename, revision, checksum or location; §27 is a later Draft/Proposed grammar resolution pass added in v0.7. CYR-DOC-0025's §30 is a later Draft/Proposed Type Semantics resolution pass added in v0.8, with Open TSR items; it is not an authenticated v0.1 original and does not override ICP-1. CYR-DOC-0072's §27 is likewise later Draft/Proposed and not complete EBNF. Legacy ID 58326 collides between CYR-DOC-0012 and 0072; canonical IDs stay distinct. All four source records remain Unverified. Next recovery lead: locate the user-edited CYR-DOC-0002 source edition.
