@@ -1204,3 +1204,8 @@ The existing Gate A Owner Decision Consolidation Packet was expanded (rather tha
 ### Gate A → Gate B crosswalk — 2026-12-22
 
 The expanded Gate A owner packet now includes §17 mapping GA-06/07/08/09/13 to the relevant Gate B obligations: IR-004/005/006/009/013, TYPE-022, ABI-001/002/006/007/008/024/025, applicable CFG-003/004/007/011/017/021, IR-007/008, Place/Drop dependencies and SP-031. No dedicated recursion decision ID was found in the checked Gate B register; recursion policy remains a Gate A call-graph decision with downstream IR/effect/termination consequences. This is a dependency crosswalk, not closure. Gate B remains Open; SP-031 remains Open; no ABI/PPP path selected.
+
+
+### Gate B readiness by GA-06/07/08/09/13 options — 2026-12-22
+
+Completed a bounded option-by-option review of the five Gate A owner choices against the current IR/CFG/TYPE/ABI/PLACE/SP v0.2 drafts and existing P1-01 readiness audits. Result: draft topic coverage exists, but no option is Gate B-ready for implementation or closure. GA-06/07/09/13 have partial, option-dependent coverage; GA-08 has no dedicated Gate B recursion decision ID. Owner profile restrictions can narrow the source subset but still require normative clauses, deterministic rejection and conformance. Technical schemas, verifier/evidence obligations, ABI classification and Place/ownership proof require specification and compiler-verifiable evidence. See `Cyrastra_Gate_B_Readiness_GA06_GA07_GA08_GA09_GA13_Options_Audit_2026-12-22.md`. All Gate A options remain unselected; Gate A/B remain Open; no implementation authorized.
