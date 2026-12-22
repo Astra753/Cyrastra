@@ -301,3 +301,16 @@ Added `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md`,
 ### AUTH-01 evidence refinement — CYR-DOC-0003 and CYR-DOC-0026
 
 The Source Verification Matrix now records additional archive evidence from §§36 and 38: later semantic frontend stage/invariant material for CYR-DOC-0003 and later evaluation-order/CFG/divergence/suspension integration material for CYR-DOC-0026. These sections are Draft/Proposed integration-audit content, not authenticated original specifications. Both records remain Unverified.
+
+
+## Legacy-ID collision inventory — 2026-12-22
+
+A complete scan of the 106 registry rows confirms exactly three duplicated non-empty Legacy IDs:
+
+| Legacy ID | Canonical records | Document titles |
+|---|---|---|
+| 58326 | CYR-DOC-0012; CYR-DOC-0072 | Security & Safety Specification v0.1; Language Grammar Completion Specification v0.1 |
+| 59382 | CYR-DOC-0052; CYR-DOC-0081 | Memory Testing & Sanitizer Integration Specification v0.1; Trait Composition & Supertrait Semantics Specification v0.1 |
+| 92741 | CYR-DOC-0024; CYR-DOC-0031 | Architecture Consistency Audit v0.1; Architecture Consistency Audit v0.2 |
+
+Canonical IDs remain unique and unchanged. Legacy IDs are source metadata and must not be silently reassigned. For CYR-DOC-0072, Legacy ID 58326 is not a unique locator until the original source evidence resolves the collision. No source status is changed.
