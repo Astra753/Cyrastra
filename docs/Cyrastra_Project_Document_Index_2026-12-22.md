@@ -2,8 +2,8 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `e218cff04a447e0623180125f46676b299cff820`  
-**Scope:** all 121 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `61b87c62186b54879fa4ac9bc26b8c5dc5b896a7`  
+**Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -205,3 +205,8 @@ undefined
 - [`Cyrastra_Gate_B_Readiness_GA06_GA07_GA08_GA09_GA13_Options_Audit_2026-12-22.md`](Cyrastra_Gate_B_Readiness_GA06_GA07_GA08_GA09_GA13_Options_Audit_2026-12-22.md) — option-by-option Gate B coverage, owner-versus-normative decision boundary and remaining closure evidence for GA-06/07/08/09/13.
 
 - Gate A Owner Decision Consolidation Packet §18 links the readiness findings. No Gate A option or Gate B decision ID was closed; ICP-1 direction accepted, detailed GA-05 and Gate A/B remain open; no implementation authorized.
+
+
+- [`Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`](Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md) — ID-by-ID minimum amendments to existing v0.2 Gate B drafts; separates reusable invariants, missing normative contracts, conditional obligations and upstream blockers.
+
+- Gate A Owner Decision Consolidation Packet §19 links the change-set review. No owner option or Gate B ID was closed; AUTH-01 and detailed GA-05 remain open; no implementation authorized.
