@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `4e656d4432cf929c62ed392fdcd2aa9abb48f7de`  
+**Source tree commit:** `02b4856945109899da51820ceed75dde88f28bc7`  
 **Scope:** all 120 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -196,3 +196,5 @@ undefined
 - **AUTH-01 Git-history boundary:** the master archive entered Git as a whole in ddad7ff on 18 December; §27 and §30 were already present in that initial upload. No pre-upload Git snapshots establish the v0.7/v0.8 editorial lineage. The repository tree has no DOC/DOCX/PDF file. The earlier DOCX v1.2 availability claim conflicts with the 22 December visible-Library inventory and is now treated as historical/unverified. See [AUTH-01 Master Archive Content Traceability Audit](Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md), §§14–15.
 - **ICP-1 / archive proposal boundary:** §§27/30 remain Draft / Proposed and are not blanket-approved by ICP-1. No grammar in §27 is the approved P1-01 grammar; no IntN/UIntN family or alias proposal in §30 is accepted by implication. Exact ICP-1 grammar and GA-05 identity/value/alias contract remain Open. See traceability audit §16.
 - [`Cyrastra_GA06_GA07_GA08_GA09_GA13_Source_Authority_Evidence_Audit_2026-12-22.md`](Cyrastra_GA06_GA07_GA08_GA09_GA13_Source_Authority_Evidence_Audit_2026-12-22.md) — source evidence classification and dependencies for direct calls, declaration order, recursion, returns and control-flow/effects.
+
+- Gate A owner-review package refreshed: `Cyrastra_Gate_A_Owner_Decision_Consolidation_Packet_2026-12-22.md` §§12–16 now provide GA-06/07/08/09/13 options, conformance cases, Gate B consequences and a decision-record template; `Cyrastra_P1_01_Gate_A_Owner_Decision_Sheet_2026-12-22.md` links to the expanded packet. No owner option selected.
