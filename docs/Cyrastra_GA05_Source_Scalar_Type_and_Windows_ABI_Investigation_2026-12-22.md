@@ -256,3 +256,10 @@ This confirms that a signed 64-bit scalar is compatible with the broad integer a
 The current hand-authored LLVM fixtures provide useful corroboration for selected 5/6-argument stack layout and RAX return mechanics. They remain backend smoke tests only; no Cyrastra-generated source-to-object evidence exists.
 
 **No status change:** GA-05, TYPE-003/005/006 and ABI-001/002/003/004/005/007/008/010/015 remain Open or otherwise unapproved under their owning registers.
+
+
+## 14. Decision-ready bounded source type proposal — 2026-12-22
+
+Created `Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`. It translates the investigation into a concrete owner-review candidate: canonical signed fixed-width `Int64` only; no aliases in P1-01; parameter/result positions only; exact type identity; forwarding-only expressions; no literals, operators, conversions, locals or pointer/aggregate uses. It separately records the proposed plain-scalar/no-Drop/no-reference ownership category as an explicit owner decision rather than inferring it from “scalar”.
+
+The proposal also separates source Type identity, Cyrastra IR Type ID, LLVM `i64`, and Windows ABI classification; maps the relevant Gate B TYPE/ABI/Smart Passing dependencies; and provides source/IR/ABI conformance test categories. No type is approved, no normative contract is created, and GA-05 remains Open.
