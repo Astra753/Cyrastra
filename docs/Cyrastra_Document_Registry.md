@@ -217,7 +217,8 @@ These records were added after identifying complete Draft / Proposed sections 16
 | Документ | Тип | Статус | Назначение |
 |---|---|---|---|
 | [Full Project Audit (2026-12-22)](Cyrastra_Full_Project_Audit_2026-12-22.md) | Repository-wide audit | Findings recorded; no new owner decisions | Current branch/tree, files, architecture, decisions, implementation and CI baseline. |
-| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 98 Markdown files under `docs/` in the audited snapshot; not a normative authority register. |
+| [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_2026-12-22.md) | Navigation inventory | Snapshot of `develop` | Lists all 99 Markdown files under `docs/` in the updated snapshot; not a normative authority register. |
+| [P1-01 Call Graph, Effects and Termination Closure Audit](Cyrastra_P1_01_Call_Graph_Effects_and_Termination_Closure_Audit_2026-12-22.md) | Gate A/B cross-contract audit | Draft / Proposed; no owner decision | Clarifies call-argument domain, acyclicity, call effects, conditional termination proof and argument/result boundary. |
 
 Эти документы дополняют 106 Canonical ID и не создают новые CYR-DOC specification records.
 
