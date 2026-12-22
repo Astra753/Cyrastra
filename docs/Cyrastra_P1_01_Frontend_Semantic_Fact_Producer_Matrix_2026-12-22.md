@@ -186,3 +186,8 @@ Before code-level producer APIs are specified:
 ## 12. Changelog
 
 - **2026-12-22:** Audited semantic fact producer and authority responsibilities across CYR-DOC-0083/0084/0085/0086/0088/0092. Separated semantic authority, producer, representation owner, coordinator, validator and consumer; identified incomplete producer interfaces and closure dependencies. No owner decision or implementation status changed.
+
+
+## 13. Dependency graph follow-up — 2026-12-22
+
+The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) turns the producer families in this matrix into a candidate dependency graph and stage-barrier sequence. It identifies module call graph, effects/termination and CFG/ownership as dependent domains, and requires explicit cycle protocols rather than arbitrary pass ordering. The graph is non-normative; it does not define concrete producer APIs or pass IDs.
