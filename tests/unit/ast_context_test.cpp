@@ -74,16 +74,17 @@ TEST(AstContextTest, ReportsRegisteredNodeCountAndClearsRegistryOnReset) {
 
 TEST(AstContextTest, ResetStartsANewLocalIdentitySequenceWithoutReusingContextIdentity) {
     cyrastra::ast::AstContext context;
-    const auto first = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
+    const auto* first = context.create_header({cyrastra::source::SourceId::from_raw(1), 0, 1});
     ASSERT_NE(first, nullptr);
-    EXPECT_EQ(first->id.local_value(), 1U);
+    const auto first_id = first->id;
+    EXPECT_EQ(first_id.local_value(), 1U);
 
     context.reset();
 
-    const auto second = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
+    const auto* second = context.create_header({cyrastra::source::SourceId::from_raw(1), 1, 2});
     ASSERT_NE(second, nullptr);
     EXPECT_EQ(second->id.local_value(), 1U);
-    EXPECT_NE(first->id, second->id);
+    EXPECT_NE(first_id, second->id);
 }
 
 TEST(AstContextTest, StoresOrderedChildEdges) {
