@@ -153,3 +153,8 @@ A separate content-level audit of `docs/Cyrastra_Final_Documents.md` is now reco
 ## 13. Current visible Library inventory — 2026-12-22
 
 The Library was enumerated recursively and returned 45 items. It includes the consolidated `Cyrastra_Final_Documents.md` and project continuity Markdown files, but no master DOCX named `Cyrastra_Full_Technical_Documentation_v1.2.docx` (or its `(1)` duplicate) and no standalone source-specification DOCX for the six target records. Thus the master DOCX provenance metadata is presently visible only as a statement in the Markdown archive, not as independently inspected bytes in this Library inventory. This does not rule out an external cloud drive, prior export, backup or other account location. Keep AUTH-01 Open and all six records Unverified; do not claim fresh DOCX checksum or structural verification.
+
+
+## 14. Additional historical-authority recovery evidence — 2026-12-22
+
+The archive content audit now covers foundational/grammar/type records 0001, 0002, 0025 and 0072 in addition to the prior 0003/0026 pass. §§1–13 are only a broad language/architecture synopsis for 0001. §14's 0002 row explicitly points to a “user-edited edition” as source, but that artifact is not identified in the archive; this becomes the next targeted recovery lead. §§27 and 30 are later Draft/Proposed grammar/type resolution passes (archive v0.7/v0.8 additions), not authenticated originals. Legacy ID 58326 is duplicated between CYR-DOC-0012 and CYR-DOC-0072; canonical IDs remain distinct. All six AUTH-01 records remain Unverified; see traceability audit §11.
