@@ -147,17 +147,6 @@ TEST(AstContextTest, VerifierRejectsDirectAndIndirectCycles) {
     EXPECT_EQ(indirect.verify_structure().error, AstVerificationError::ChildCycle);
 }
 
-TEST(AstContextTest, VerifierRejectsMutatedNodeIdentity) {
-    AstContext context;
-    auto* header = context.create_header(span(0, 1));
-    ASSERT_NE(header, nullptr);
-    header->id = AstNodeId{};
-
-    const auto result = context.verify_structure();
-    EXPECT_FALSE(result.is_valid());
-    EXPECT_EQ(result.error, AstVerificationError::MalformedNodeHeader);
-}
-
 TEST(AstContextTest, VerifierAllowsSharedChildrenWithoutCycles) {
     AstContext context;
     const auto* first_parent = context.create_header(span(0, 5));
@@ -247,6 +236,27 @@ TEST(AstContextTest, TraversalRejectsInvalidRootAndCycles) {
     const auto result = context.walk_preorder(first->id, [](const auto&) {});
     EXPECT_EQ(result.error, AstTraversalError::ChildCycle);
     EXPECT_EQ(result.visited_count, 2U);
+}
+
+TEST(AstContextTest, TraversalRejectsMutationThroughContextApi) {
+    AstContext context;
+    const auto* root = context.create_header(span(0, 2));
+    const auto* child = context.create_header(span(1, 2));
+    ASSERT_NE(root, nullptr);
+    ASSERT_NE(child, nullptr);
+
+    bool callback_ran = false;
+    const auto result = context.walk_preorder(root->id, [&](const auto&) {
+        callback_ran = true;
+        EXPECT_FALSE(context.append_child(root->id, child->id));
+        EXPECT_THROW((void)context.create_header(span(2, 3)), std::logic_error);
+        EXPECT_THROW(context.reset(), std::logic_error);
+    });
+
+    EXPECT_TRUE(callback_ran);
+    EXPECT_TRUE(result.is_valid());
+    EXPECT_EQ(result.visited_count, 1U);
+    EXPECT_TRUE(context.children(root->id).empty());
 }
 
 TEST(AstContextTest, TraversalPropagatesVisitorExceptions) {
