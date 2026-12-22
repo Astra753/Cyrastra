@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <string>
 #include <vector>
 
 namespace cyrastra::compiler {
@@ -17,8 +18,12 @@ public:
     [[nodiscard]] source::SourceManager& sources() noexcept;
     [[nodiscard]] const source::SourceManager& sources() const noexcept;
 
-    [[nodiscard]] diagnostics::DiagnosticEngine& diagnostics() noexcept;
     [[nodiscard]] const diagnostics::DiagnosticEngine& diagnostics() const noexcept;
+    void report_diagnostic(diagnostics::Severity severity, std::string code, std::string message);
+    [[nodiscard]] bool report_diagnostic(
+        diagnostics::Severity severity, std::string code, std::string message,
+        source::SourceSpan primary_span);
+    void clear_diagnostics() noexcept;
 
     [[nodiscard]] FrontendInvocation& create_frontend_invocation();
     [[nodiscard]] FrontendInvocation* frontend_invocation(std::size_t index) noexcept;
