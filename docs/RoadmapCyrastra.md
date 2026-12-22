@@ -982,3 +982,10 @@ Created [P1-01 Gate A Owner Decision Sheet](Cyrastra_P1_01_Gate_A_Owner_Decision
 Added [Gate B Result and Return Transfer Closure Audit](Cyrastra_Gate_B_Result_Return_Transfer_Closure_Audit_2026-12-22.md). It distinguishes logical source/IR result semantics from physical ABI result transport and the optional Smart Passing result boundary. SP-031 remains open with three explicit owner alternatives: argument-only PPP (ABI lowering owns result extraction/placement), result-inclusive PPP, or a formally constrained ABI-only path. The audit supplies responsibility boundaries, required invariants and post-approval conformance families; it does not select an option.
 
 **Next checkpoint:** record SP-031 in the canonical Gate B register, then reconcile the selected option with minimal IR, ABI lowering and verifier contracts. GA-05 source type/value semantics remains a hard prerequisite. No implementation authorization or compiler progress change follows from this audit; progress remains 1/10 (10%).
+
+
+### Place / ownership non-applicability proof — 2026-12-22
+
+Added [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md). The audit formalizes the missing evidence between an SSA parameter value and the source-level Place/ownership model. It requires exact type/operation/profile scoping, approved binding and by-value semantics, an explicit excluded-feature inventory, compiler-owned evidence and fail-closed invalidation. It also distinguishes a profile-level proof from actual Place/ownership analysis facts.
+
+**Next checkpoint:** close GA-05 and the source authority path before deciding whether P1-01 can use a narrow profile-level non-applicability proof or needs a minimum Place/ownership model. Then reconcile the approved profile with CYR-DOC-0083/CYR-DOC-0088 and decide PPP-required vs explicitly validated ABI-only vs deferred calls. SP-031 remains a separate result/return decision. No implementation is authorized; progress remains 1/10 (10%).
