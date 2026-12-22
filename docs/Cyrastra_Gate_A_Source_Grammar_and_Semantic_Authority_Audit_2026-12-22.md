@@ -128,6 +128,32 @@ Until Gate A is closed:
 
 Once Gate A is closed, Gate B must still close the minimal IR/type/call/return/verifier contracts before source-to-IR implementation is considered conforming.
 
+
+## 9. Deeper review of surviving master-archive grammar material
+
+A second pass over the accessible master archive confirms that it contains more than the short overview in §4, but the additional material is still explicitly non-final:
+
+- **§27, “Core Grammar Resolution — Phase 1”** labels itself Draft / Proposed and says it is a set of harmonizing decisions and fragments, not a complete EBNF and not a frozen grammar.
+- **§27.2** lists GRR-001…GRR-010 as Proposed or Open. These include multiword token handling, block-tail behavior, `for`, nested generic closers, `await`/`spawn`, match patterns, break/continue, tuple/function types, `type` aliases and `Err` naming.
+- **§27.3** supplies partial productions for `Type`, `ForStatement`, `AwaitExpression`, `SpawnExpression`, `MatchExpression`, `BreakStatement`, `ContinueStatement`, `ReturnStatement`, `FunctionType` and `TupleType`. It explicitly says these are normalizing fragments, not complete EBNF; `Pattern`, `TypeList`, `Range`, tuple expressions and await precedence still need full rules.
+- **§27.4** gives implementation guidance for maximal-munch lexing, multiword constructs, generic-aware parsing, AST category separation, SourceSpan and recovery synchronization. These are requirements/proposals in a Draft section, not verified historical Lexer/Parser authority.
+- **§27.5–27.6** enumerate unresolved statement termination, pattern grammar, precedence/associativity, ranges, loop expressions, explicit generic calls, type aliases, tuple consistency and cross-document checks.
+- **§24.2** contains generic-function examples such as `function identity<T>(value: T) returns T { return value }`; this is an example inside a Draft / Proposed section and does not by itself define the complete ordinary-function grammar or the first-slice semantics.
+- **§3–4** are summary-level type and syntax descriptions. The type list and alias statements coexist with explicitly open overflow, conversion, Float and alias questions.
+
+### 9.1 What this changes
+
+The previous conclusion should be read precisely: **the master archive contains partial grammar fragments and detailed implementation guidance, but no complete, accepted grammar for the proposed P1-01 source subset**. It is therefore inaccurate to say that no grammar fragments survive; it remains accurate that the available fragments do not authorize a conforming lexer/parser.
+
+This evidence narrows the recovery task. A new bounded P1-01 contract can reuse and reconcile the surviving fragments, but must label every adopted rule as a new owner-approved decision unless its historical authority is recovered and verified. In particular, the GRR proposals must not be silently promoted to Accepted.
+
+### 9.2 Library/source availability check
+
+The currently accessible personal Library listing was checked recursively. It exposes the consolidated `Cyrastra_Final_Documents.md`, the registry, history and roadmap, but no standalone files for CYR-DOC-0001, 0002, 0003, 0025, 0026 or 0072. The master archive itself says the earlier v0.1–v1.1 editions were found in Library, but those source files are not present in the current accessible listing. This is a bounded availability observation, **not proof that the originals were deleted or permanently lost**.
+
+Accordingly, keep all six records **Unverified**. Do not change them to Lost without an explicit owner declaration or a verified source-disposition record. The original source documents may still be recoverable from the user's historical exports or another storage location.
+
+
 ## 8. Conclusion
 
 The blocker is now precisely identified: the repository has a syntax overview and a set of new downstream representation proposals, but not verified source grammar and semantic authorities for the bounded slice. The next valid milestone is **authority recovery or explicit owner approval of a new bounded contract**, not speculative parser code.
