@@ -782,3 +782,15 @@ Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-2
 Created `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-22.md`. The proposal recommends a Typed AST-backed, read-only Validated Lowering Unit (VLU) view for the first bounded function slice instead of prematurely requiring a separate materialized/serialized Frontend IR. It defines frontend phase outputs, required VLU identities/provenance/types/effects/Place-ownership evidence, source-to-logical-IR type mapping, candidate parameter/call/return lowering, rejection conditions, verification layers and future conformance tests.
 
 This narrows TAST-010/TAST-017 and LOWER-001 for owner review only; they remain Open. Gate A grammar/types/by-value/call-effect decisions and Gate B logical type/signature/IR verifier decisions are still prerequisites. No parser, VLU, Typed AST, IR producer/verifier, ABI classifier or backend implementation is claimed.
+
+
+### P1-01 Pre-Gate engineering scaffolding readiness audit — 2026-12-22
+
+Создан `Cyrastra_P1_01_PreGate_Engineering_Scaffolding_Readiness_Audit_2026-12-22.md`. Повторная проверка root repository подтвердила отсутствие `src/`, `include/`, root build manifest, compiler executable и frontend/unit test harness. В `tests/` присутствует только hand-authored LLVM IR → Windows AMD64 COFF suite; Docs CI проверяет локальные Markdown-ссылки.
+
+Работы разделены на три класса:
+- безопасное инженерное основание после E0 (выбор host implementation language, build generator, LLVM integration mode, test framework): build/test skeleton и CI;
+- только provisional prototypes: raw immutable source-byte buffer, opaque in-process source/session identities, provisional diagnostic transport, fixture metadata, lexer/parser experiments, synthetic IR/VLU;
+- заблокированная conforming implementation: production decoder/SourceSpan, lexer/parser, resolver/type checker, effects/ownership, trusted VLU, IR builder/verifier, ABI classifier/Smart Passing и source-to-COFF.
+
+Добавлены этапы E0–E4 и DoD для E1. Следующий инженерный prerequisite — выбрать host language и build generator; это не Gate A/B решение. Gate A/B остаются Open, implementation status не повышен.
