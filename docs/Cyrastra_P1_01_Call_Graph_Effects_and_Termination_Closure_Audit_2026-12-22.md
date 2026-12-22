@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — Call Graph, Effects and Termination Closure Audit
 
 **Date:** 2026-12-22  
-**Status:** Engineering audit / Draft follow-up — no owner decision or implementation status changed  
+**Status:** Engineering audit / Draft follow-up — no owner decision or implementation status changed by this audit; later ICP-1 reconciliation is recorded in §7  
 **Branch:** develop  
 **Scope:** Gate A GA-06…GA-09 and GA-13, with Gate B CFG/call-effect/Place/Smart Passing dependencies.
 
@@ -161,7 +161,7 @@ Gate B must retain its own authority for logical call/result operations, CFG ter
 
 - Gate A remains Open.
 - Gate B remains Open.
-- GA-05 remains Open / blocking; Int64 is a candidate only.
+- GA-05 remains Open / blocking for the detailed source Type contract. The ICP-1 Option A direction (one canonical signed 64-bit source type, immutable logical by-value parameter/result semantics, and no observable source address identity in the initial profile) was accepted after this audit's original drafting. The accepted direction does not close exact Type identity, value domain, alias policy, representation, transfer contract or source-to-IR mapping.
 - GA-06…GA-09 and GA-13 remain Proposed/Open as recorded in the canonical register.
 - No call-effect, termination, recursion or ownership rule is accepted by this audit.
 - No Lexer, Parser, call-graph analysis, CFG analysis, IR verifier, ABI classifier, Smart Passing API/validator or source-to-COFF compiler is implemented by this document.
@@ -170,3 +170,17 @@ Gate B must retain its own authority for logical call/result operations, CFG ter
 ## 8. Changelog
 
 - **2026-12-22:** Initial call-graph/effects/termination closure audit. Identified the unresolved call-argument domain, conditional structural termination proof, call-graph acyclicity obligation and argument/result passing boundary. No owner decision or implementation status changed.
+
+
+## 9. Post-audit ICP-1 status reconciliation — 2026-12-22
+
+This document predates the owner's acceptance of the ICP-1 Option A initial-profile direction. Its earlier statement that Int64 was only a candidate is historical and is superseded as to direction only. Current controlling state:
+
+- ICP-1 Option A direction is Accepted for the first working compiler only.
+- GA-05 remains Open / blocking for the detailed source Type identity, exact value domain, alias policy, representation, parameter/result transfer and source-to-IR mapping.
+- GA-06, GA-07, GA-08, GA-09 and GA-13 remain Proposed/Open in the canonical Gate A register. GA-14 and GA-16 remain as separately recorded dependencies.
+- AUTH-01 remains Open; Path A/Path B is unselected; Gate A and Gate B remain Open.
+- No call/effect/termination/recursion/cleanup rule was accepted by the ICP-1 direction decision.
+- No implementation authorization follows from the accepted direction.
+
+This reconciliation changes no historical analysis in §§1–6; it updates only the current status interpretation.
