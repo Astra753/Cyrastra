@@ -124,7 +124,7 @@ Only the backend adapter should depend on LLVM headers and LLVM-specific classes
 
 The compiler should use LLVM libraries in-process for production backend integration. Command-line tools (`llvm-as`, `opt`, `llc`, `llvm-readobj`) remain valuable for independent tests, diagnostics and toolchain smoke checks, but should not become an accidental permanent subprocess architecture.
 
-A small isolated experiment must confirm that the selected official Windows LLVM distribution can be consumed from the selected MSVC/CMake environment before the backend integration is treated as established. The current workflow proves command-line archive/provenance/COFF behavior only; it does not yet prove C++ library linking.
+The isolated LLVM C++ integration smoke test is now implemented and passed in Stage 0 CI #116 on commit `ee55e3004aac6020e5f4fef2a71bb3a8596bbb26`: the official LLVM 23.1.7 Windows archive hash and provenance were verified, CMake found the exact LLVM package, and the `LLVMCore` / `LLVMSupport` C++ link smoke target built and passed. This proves the bootstrap environment can link the selected LLVM C++ libraries; it does not prove a Cyrastra IR backend or source-to-object compilation.
 
 ## 5. Build and artifact layout
 
@@ -225,7 +225,8 @@ The owner may approve the recommendation as a whole or change individual items. 
 - SH-011 remains Open: this ADR's dependency pinning does not by itself settle the complete bootstrap trust root.
 - Gate A and Gate B remain Open.
 - E1 source/build/test skeleton is authorized; implementation claims are limited to files and successful CI evidence actually present.
-- Existing LLVM 23.1.7 Windows archive and COFF workflow prove command-line toolchain artifact/provenance/COFF checks, not LLVM C++ API link compatibility.
+- Stage 0 CI #116 verifies LLVM 23.1.7 archive hash/provenance and builds/runs the LLVM C++ API link smoke target. This is bootstrap integration evidence only; it does not prove Cyrastra backend lowering or compiler-generated COFF output.
+- The separate Windows COFF fixture workflow is present, but no run for it was found in the current `develop` Actions history. Hand-authored LLVM IR fixtures must not be presented as Cyrastra compiler conformance.
 - The prior C++17/CMake/nlohmann_json experiment belonged to a separate project branch and is not treated as an explicit Cyrastra host-language decision.
 
 ## 12. Changelog
