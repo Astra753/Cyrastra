@@ -309,3 +309,8 @@ Created `Cyrastra_Gate_B_Int64_IR_Type_Profile_Proposal_2026-12-22.md`. It is co
 ### Windows x64 Int64 ABI profile proposal — 2026-12-22
 
 Created `Cyrastra_Gate_B_Windows_x64_Int64_ABI_Profile_Proposal_2026-12-22.md`. It proposes a versioned, bounded Windows x64 ABI profile for the candidate signed Int64-only P1-01 slice: positional integer registers RCX/RDX/R8/R9, stack arguments beyond position four, 32-byte shadow/home area, 16-byte stack alignment outside prolog/epilog regions subject to platform exceptions, RAX scalar return up to 64 bits, and relevant GPR volatile/nonvolatile sets. This remains a proposal and is separate from target-independent logical IR type identity. The document compares PPP-every-call, ABI-only trivial path, and uniform Smart Passing identity-plan options; none is approved. Gate A/B and ABI/SP decisions remain Open.
+
+
+### Minimal Smart Passing Int64 contract proposal — 2026-12-22
+
+Created `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. Conditional proposal for a `DirectValueIdentity` plan at the bounded direct-call argument boundary. Requires explicit approval of plain by-value/no-Drop/no-reference Int64 semantics and authoritative operation/snapshot evidence. Smart Passing proposes semantic-to-carrier identity only; the ABI classifier independently chooses physical registers/stack; compiler validator owns acceptance. Unknown/stale evidence fails closed. No ABI-only fallback is authorized. Result/return scope remains open under SP-031. PPP schema/API/validator are not implemented; Gate A/B remain Open.
