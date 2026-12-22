@@ -186,3 +186,11 @@ No production is closed. The audit identifies a required lexical appendix in add
 The [Historical Authority Recovery Check](Cyrastra_Gate_A_Historical_Authority_Recovery_Check_2026-12-22.md) rechecked the connected Library and repository corpus. No standalone original was found for CYR-DOC-0001, 0002, 0003, 0025, 0026 or 0072. The connected Library exposes the consolidated archive and project navigation files; exact title search returned no separate original. Checked repository trees/searches likewise exposed no standalone source-authority files.
 
 This is a bounded availability result, not proof of permanent loss. Keep all six records Unverified. Path A is not presently retrievable from connected sources; it remains possible if the owner supplies an exact export or authoritative external locator. Path B remains the practical alternative only after explicit owner approval of a new versioned bounded authority. No path is selected here. GA-05 remains Open / blocking; Gate A remains Open; no source rule or implementation authorization changes.
+
+## 19. P1-01 grammar approval draft — 2026-12-22
+
+A separate [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_Grammar_Approval_Draft_2026-12-22.md) now assembles candidate EBNF, the lexical decision inventory, semantic constraints, diagnostics/recovery requirements and a Gate A/Gate B traceability matrix.
+
+The EBNF is deliberately marked Draft / Proposed. It uses archive-supported declaration vocabulary as partial evidence, but labels direct-call syntax and statement termination unresolved. The lexical contract is an open decision inventory, not an accepted lexer specification. The draft does not choose Path B, approve GA-01…GA-16, select a source type or authorize implementation.
+
+Owner review remains required for all seven production areas, lexical rules, GA-05 source types, name resolution/order/recursion, call effects, diagnostics and the Gate B transfer/verifier boundary. Gate A/B remain Open; GA-05 remains Open / blocking.
