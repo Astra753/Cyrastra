@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `51f2d75045626cfb8fefb174b143f1bd79fb50ef`  
+**Source tree commit:** `bcb09ed852c0c0dd175cead6619b862ed1967fa9`  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -213,3 +213,6 @@ undefined
 
 
 - Gate B minimal normative change-set audit §15 now reconciles the full physical target closure: TYPE-016/017/018/019 and ABI-014/015/016 are explicit requirements for emitted P1-01 calls; ABI-012/013 require explicit profile exclusions to defer; ABI-034 supplies executable target conformance. This is an audit refinement, not ABI selection or Gate B closure.
+
+
+- Gate B minimal normative change-set audit §17 now includes CYR-DOC-0084 frontend identity/provenance and CYR-DOC-0088 lowering-boundary obligations (TAST and LOWER decisions), coordinated with CYR-DOC-0085/0086. No TAST/LOWER decision closed; no producer/VLU/lowering implementation authorized.
