@@ -191,3 +191,5 @@ undefined
 
 
 - **AUTH-01 registry integrity:** full 106-record registry scan confirms three duplicated Legacy ID groups: 58326 (0012/0072), 59382 (0052/0081), and 92741 (0024/0031). Canonical IDs remain distinct. The 58326 collision prevents treating that legacy value as a unique locator for CYR-DOC-0072 without source evidence. See traceability audit §13.
+
+- **AUTH-01 Git-history boundary:** the master archive entered Git as a whole in ddad7ff on 18 December; §27 and §30 were already present in that initial upload. No pre-upload Git snapshots establish the v0.7/v0.8 editorial lineage. The repository tree has no DOC/DOCX/PDF file. The earlier DOCX v1.2 availability claim conflicts with the 22 December visible-Library inventory and is now treated as historical/unverified. See [AUTH-01 Master Archive Content Traceability Audit](Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md), §§14–15.
