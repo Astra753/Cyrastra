@@ -811,3 +811,21 @@ This narrows TAST-010/TAST-017 and LOWER-001 for owner review only; they remain 
 ## Stage 0 / E1 implementation update — 2026-12-22
 
 The owner-approved C++20/CMake/LLVM C++ API/CTest/GoogleTest host stack has entered E1. The repository now contains a minimal CMake project, a support library, a CLI skeleton with `--help` and `--version`, two initial GoogleTest cases, and an LLVM C++ API module construction/verifier smoke test. The primary executable is configured for `build/`; CMake intermediates remain under `.cyrastra/dev-build/`. Source compilation is explicitly not implemented. Initial CI runs verify the official LLVM 23.1.7 archive and provenance but exposed CMake package dependency/target-name integration issues; the latest patch adds a zstd imported-target compatibility bridge. E1 remains **in progress** until CI passes build, LLVM link, CTest and driver smoke steps. No P1-01 source-to-object implementation is claimed.
+
+## E1/E2 implementation checkpoint — 2026-12-22
+
+### E1 — Stage 0 bootstrap skeleton
+
+Windows CI #10 passed: C++20 compiler driver built, LLVM 23.1.7 C++ API smoke target linked, CTest reported 3/3 passing, and `cyrastra --version` / `--help` smoke checks passed. Evidence: https://github.com/Astra753/Cyrastra/actions/runs/51004744579. This validates the host build skeleton and LLVM integration only; the driver explicitly reports that source compilation is not implemented.
+
+### E2 — initial compiler core infrastructure (implementation in progress)
+
+Implemented on `develop`:
+- `SourceId` and half-open byte-based `SourceSpan`.
+- Immutable `SourceFile` with bounded slicing and zero-based line index lookup by byte offset.
+- `SourceManager` with stable nonzero IDs and stable heap-owned file addresses.
+- Structured `Diagnostic` / `DiagnosticEngine` with severity, code, message, optional primary span, report-order preservation and error counting.
+- Per-compilation `CompilationSession` owning source and diagnostic state.
+- Unit tests for these invariants.
+
+The byte offset is an internal source-storage coordinate only. User-facing line/column encoding, Unicode display width, diagnostic catalogue/text, ordering/precedence across compiler phases, parser recovery, and arena/AST identity policy remain open. No normative language semantics or grammar are introduced by this infrastructure. E2 remains unverified until the expanded Windows CI suite passes.
