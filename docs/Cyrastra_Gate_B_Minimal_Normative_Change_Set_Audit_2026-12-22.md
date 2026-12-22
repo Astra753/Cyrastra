@@ -77,11 +77,15 @@ The existing ABI draft already establishes logical/physical separation and ident
 | ABI-003/004/005 | §23 leaves native convention and target profile/versioning open. | Select and version the exact Windows x64 target ABI profile, or explicitly defer physical call emission. Do not infer platform ABI from the host toolchain. | Blocker |
 | ABI-006 | §23 identifies direct/indirect representation details as Open. | Define direct-call target reference and logical argument/result association; indirect calls excluded if not selected. | Add |
 | ABI-007/008 | §23 identifies parameter and return classification as Open. | Define classification for the exact admitted signature set, including Int64 parameters/results, caller/callee agreement and unsupported-type rejection. | Add + target blocker |
+| ABI-014/015/016 | §23 leaves caller/callee frame responsibilities, register assignment/call-preserved state, stack alignment and outgoing argument area Open. | For the selected Windows x64 profile, define the minimum caller/callee responsibilities, register classes and preserved/clobbered sets, stack alignment, outgoing argument area and any required frame rules for every admitted parameter/result count. Unsupported cases must be rejected; do not defer these as generic backend details if physical calls are emitted. | Add + target blocker |
+| TYPE-016/017/018/019 | §20 leaves layout-environment identity, target-specific layout facts, size/alignment semantics and layout-query results Open. | Define the target/layout environment identity consumed by ABI classification and the minimum Int64 size/alignment facts and query failure model. Keep target-independent logical Type identity separate from target-specific layout facts. | Add + target blocker |
 | ABI-010 | §23 leaves integer extension/truncation open. | Define whether the selected Int64 profile requires any extension/truncation at the ABI boundary and how signedness is preserved. | Conditional |
 | ABI-024 | §23 identifies lowering phase placement as Open. | State exact phase order: logical IR and signature validation before physical ABI classification/lowering and target emission. | Narrow |
 | ABI-025 | §23 identifies Smart Passing validation interface as Open. | Resolve only after the owner chooses PPP or ABI-only. If PPP, define plan/ABI validation handshake; if ABI-only, define the direct classifier-owned path and explicitly disallow unvalidated plan influence. | Conditional blocker |
 
 **Target warning:** ABI-007/008 cannot be closed with a generic statement that "Int64 is passed in a register." The selected platform ABI, data model, caller/callee rules and emitted object compatibility need a versioned target contract and fixtures.
+
+The minimal target closure also includes ABI-014/015/016 and TYPE-016/017/018/019. If the selected P1-01 profile has no hidden parameters or indirect results, ABI-012/013 may be explicitly deferred only after the profile says so; their Open status must not be mistaken for an implicit no-hidden-parameter guarantee. ABI-031 is conditional on target-feature-dependent classification, while ABI-034 is required for executable target conformance evidence.
 
 ## 7. CFG and termination — CYR-DOC-0091 v0.2
 
@@ -194,3 +198,27 @@ Each fixture must identify its owning phase, input snapshot, expected diagnostic
 ## 14. Changelog
 
 - **2026-12-22:** Initial minimum normative change-set audit. Reconciles existing v0.2 clauses with P1-01 decision IDs and specifies narrow additions, dependencies and conformance families. No owner decision or normative status changed.
+
+
+## 15. Target-profile completeness reconciliation — 2026-12-22
+
+A final cross-check against the full ABI and type decision tables identified a precision gap in §6: naming a versioned Windows x64 profile and parameter/result classification is necessary but not a sufficient minimal physical-call contract. The selected profile must also close the target/layout environment and the physical caller/callee mechanics used by every admitted signature.
+
+For any profile that emits physical calls, the minimum target closure therefore includes:
+
+- **TYPE-016/017/018/019:** stable layout-environment identity; separation of target-independent logical type facts from target-specific layout facts; the admitted Int64 size/alignment semantics; and a defined query result/error model.
+- **ABI-003/004/005:** native calling-convention identity, target ABI profile schema and profile version/compatibility.
+- **ABI-007/008:** parameter and result classification for the exact admitted signature set.
+- **ABI-014/015/016:** caller/callee stack-frame responsibilities, register assignment and call-preserved/clobbered sets, stack alignment, outgoing argument area and applicable platform frame rules.
+- **ABI-024:** exact logical-validation → ABI-classification/lowering → target-emission phase order.
+- **ABI-034:** executable caller/callee conformance fixtures for the selected target/profile.
+
+ABI-012/013 (hidden parameter inventory and indirect-result initialization) may be deferred only if the approved P1-01 profile explicitly excludes all cases that require them and negative fixtures prove rejection. ABI-031 is conditional on target-feature-dependent classification. ABI-028/cache invalidation can be deferred only for a strictly immutable, non-persisted first slice; it becomes required before cached classification reuse or mutation.
+
+This refinement does not require implementing a general-purpose stack-frame generator or full ABI feature set. It requires a complete contract for the exact admitted Int64 signature range. If parameter counts or other admitted shapes can exceed the direct-register subset, stack-passed cases must be classified or explicitly rejected. The existing Gate B P1-01 Scope and Readiness Audit already marks the relevant target/layout and register/stack responsibilities as hard; this section reconciles the minimal change-set wording with that audit.
+
+No target profile, ABI decision or Gate A option is selected here. The addition is an audit correction only; Gate B remains Open and implementation remains unauthorized.
+
+## 16. Changelog
+
+- **2026-12-22:** Reconciled the minimum ABI delta with TYPE-016/017/018/019 and ABI-014/015/016, including explicit treatment of hidden parameters, indirect results, target features and conformance. No owner decision or normative status changed.
