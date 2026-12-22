@@ -428,3 +428,10 @@ Audit, canonical Gate A register, Evidence Sheet, Readiness Matrix и Roadmap с
 Добавлен [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md). Он описывает границы доверия и ответственности между approved source profile, frontend analyses, VLU, logical IR verifier, Smart Passing validator и ABI classifier. Зафиксированы требования к snapshot-bound evidence, producer identity, зависимостям, состояниям Unknown/Stale/Rejected/InternalFailure и invalidation после изменений.
 
 Это архитектурный аудит, не утверждённый API или реализация. Конкретный producer, evidence schema, VLU lifecycle и pass-manager protocol остаются открытыми. GA-05 блокирует дальнейшее закрытие; Gate A/B открыты; прогресс остаётся 1/10 (10%).
+
+
+## Gate B evidence lifecycle and invalidation contract proposal — 22 декабря 2026
+
+Добавлен [Gate B Evidence Lifecycle and Invalidation Contract Proposal](Cyrastra_Gate_B_Evidence_Lifecycle_and_Invalidation_Contract_Proposal_2026-12-22.md). Документ конкретизирует candidate-модель typed evidence handles, producer authority, explicit outcome states, immutable compilation snapshots, dependency graph, VLU acceptance, IR evidence preservation, mutation classes и invalidation/preservation certificates.
+
+Это Draft / Proposed, не утверждённый API. Не выбраны producer PlaceNonApplicability, schema, VLU lifecycle или pass-manager protocol. GA-05 остаётся blocking, Gate A/B открыты, прогресс остаётся 1/10 (10%).
