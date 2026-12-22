@@ -359,3 +359,14 @@ Implemented code on `develop`:
 - Unit tests cover identity, slicing, line indexing, source pointer stability, diagnostic ordering/count/clear, and session isolation.
 
 This is implementation infrastructure only. It does not settle canonical source grammar, display-coordinate conventions, diagnostic wording/codes, parser recovery, error precedence, AST arena design or type/semantic rules. The expanded E2 code and tests passed Stage 0 Windows CI #27 on commit `3d98f7e05f0ad301db0f250371a14bf2c32661bd`: C++ build succeeded, CTest reported 13/13 passing, and the compiler driver smoke check passed. Evidence: https://github.com/Astra753/Cyrastra/actions/runs/51005780981. This is the first Tested status for the E2 infrastructure; it is not evidence of source compilation.
+
+## 16. E2 arena and identity infrastructure update — 2026-12-22
+
+Added after the initial E2 CI checkpoint:
+- `support::Arena`: compilation-lifetime monotonic storage using `std::pmr::monotonic_buffer_resource`; supports object construction only for trivially destructible types and aligned raw byte allocation. `reset()` invalidates all allocations. Non-trivial object destruction is deliberately unsupported rather than silently skipped.
+- `support::StrongId<Tag>`: distinct compile-time ID domains with zero invalid sentinel and 32-bit raw value.
+- `names::NameId` and `symbols::SymbolId`: distinct strong-ID domains. SymbolId is only an identity type; no symbol resolution/table semantics are claimed.
+- `names::NameTable`: exact-byte interning, stable IDs and stable spelling views. No case folding, Unicode normalization, identifier validation or namespace rules are applied.
+- Added tests for arena construction/alignment/reset, name interning/UTF-8 byte preservation/stable views, and compile-time NameId/SymbolId separation.
+
+These components are implementation scaffolding, not approved language semantics. The new tests await Windows CI verification.
