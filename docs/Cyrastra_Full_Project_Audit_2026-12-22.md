@@ -330,11 +330,11 @@ Verified steps include:
 - CTest: **56/56 passed**;
 - driver `--version` and `--help` smoke checks.
 
-A comparison from that code commit to the audited `develop` head showed only documentation changes; no source/header/test/CMake/workflow code paths changed after the verified code commit. Thus the current source tree is the same code tested by #116, although #116 is not a run on the latest documentation-only commit.
+A comparison from that code commit to the audited `develop` head showed only documentation changes; no source/header/test/CMake/workflow code paths changed after the verified code commit. Thus the current source tree is the same code tested by #116, although #116 is not a run on the latest documentation-only commit. A later Stage 0 run #118 was triggered by an ADR-only documentation change and was still in progress at the time of this audit update; do not treat it as passed until GitHub reports success.
 
 ### 8.2 Documentation CI
 
-[Documentation checks #334](https://github.com/Astra753/Cyrastra/actions/runs/51063148770) passed on the prior audit head. It validates local Markdown links. It does not validate external URLs, specification semantics, code, source provenance or compiler behavior.
+[Documentation checks #352](https://github.com/Astra753/Cyrastra/actions/runs/51065465679) passed on commit `fc295d152fe9e3eb25d53e714963b9dddefdade3`, after the full audit, index, Registry/README links and Project Memory/History updates. It validates local Markdown links. It does not validate external URLs, specification semantics, code, source provenance or compiler behavior.
 
 A new docs run is required after the current audit/index corrections.
 
