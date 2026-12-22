@@ -1254,3 +1254,8 @@ Completed §19 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22
 ### Direct-call identity clause redline proposal — 2026-12-23
 
 Added §20 to `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`: a bounded owner-review redline for the source declaration → IR Function → LogicalSignature → ABI-lowered signature chain. Recommended minimal model: SourceSymbolId is preserved as provenance; lowering binds it to a new IR FunctionId; each IR Function references exactly one LogicalSignatureId; multiple functions may share a signature; direct-call IR references FunctionId plus ordered SSA operands/result and obtains the signature from the function. TYPE-022 Function Type is proposed as a target-independent TypeId wrapper/reference to LogicalSignatureId. 0088 owns binding/provenance validation, 0089 owns IR Function/call structure and verifier, 0094 owns Function Type constructor, 0095 owns LogicalSignatureId and ABI derivation. Owner review only; normative specifications remain unchanged and all relevant decisions remain Open.
+
+
+### Correction to direct-call redline decision mapping — 2026-12-23
+
+Primary-text review of CYR-DOC-0088 §14 corrected §20.3 of the direct-call redline audit: LOWER-001 exclusively governs lowering-unit granularity and is not the declaration-binding owner. The proposed SourceSymbolId → IR FunctionId binding/provenance belongs in CYR-DOC-0088 §§5, 6.2, 7.2, 9–11 and is supported by LOWER-014/015/016, with LOWER-009 for call/return handoff where applicable. LOWER-002 remains solely source-to-IR Type mapping. The audit §20.9 records this correction; all IDs remain Open.
