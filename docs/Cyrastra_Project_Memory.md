@@ -2,7 +2,7 @@
 
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
-**Project stage:** Cross-document audit of the available repository corpus completed on 2026-12-21; semantic decisions and implementation remain open. No working compiler/runtime implementation has been confirmed.  
+**Project stage:** Stage 0 host stack approved and E1 C++20 build/test skeleton committed to `develop` on 2026-12-22. The first LLVM C++ API integration CI run is still being stabilized; no successful compiler build/LLVM link/CTest result is claimed yet. Source-to-object compiler functionality and runtime remain unimplemented.  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -341,3 +341,8 @@ Created `Cyrastra_P1_01_Frontend_to_IR_Implementation_Contract_Proposal_2026-12-
 ### Stage 0 stack — owner-approved — 2026-12-22
 
 Owner explicitly approved C++20, CMake, LLVM C++ API behind a narrow backend adapter, CTest + GoogleTest, and Windows x86-64 as the first verified host CI baseline. E1 build/test skeleton is authorized. SH-001 and SH-004 Accepted; SH-005 partially accepted only for initial CI baseline; SH-011 trust root remains Open. This does not close Gate A/B or approve source grammar, source types, IR schema, ABI/Smart Passing, runtime, or executable linking.
+
+
+## 14. Stage 0 implementation status — 2026-12-22
+
+Owner-approved Stage 0 stack: C++20, CMake, LLVM C++ API behind a narrow adapter, CTest + GoogleTest, first verified host CI baseline Windows x86-64. E1 skeleton now exists on `develop`: root `CMakeLists.txt`, `src/driver/main.cpp`, `src/support/version.cpp`, public version header, initial GoogleTest cases, and LLVM C++ API link/IR-verifier smoke source. The driver supports only `--help` and `--version` and explicitly says source compilation is not implemented. Build output is intended in `build/`; CMake intermediates in `.cyrastra/dev-build/`. CI has verified LLVM 23.1.7 archive SHA-256 and provenance and installed zlib/zstd, but the latest configure attempt failed because LLVM's exported LLVMSupport target expected `zstd::libzstd_static`; a compatibility imported-target bridge was added and requires another CI run. Until a run passes, do not claim that the C++ build, LLVM link, unit tests, or driver smoke test have passed.
