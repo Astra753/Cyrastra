@@ -347,3 +347,8 @@ The [Gate B Minimal Normative Change-Set Audit](Cyrastra_Gate_B_Minimal_Normativ
 - GA-08 recursion needs a separate interprocedural call-graph contract; CFG dominance is not a substitute.
 
 This is a proposed change set, not normative approval. No owner option or Gate B ID is closed; AUTH-01 and detailed GA-05 remain open; implementation remains unauthorized.
+
+
+### ABI target-profile completeness refinement — 2026-12-22
+
+A cross-check of the minimum change-set audit against the full TYPE/ABI decision tables clarified that Windows x64 profile identity and Int64 parameter/result classification alone are insufficient for physical call emission. The exact admitted signature range also requires TYPE-016/017/018/019 (layout-environment identity and Int64 size/alignment facts) plus ABI-014/015/016 (caller/callee frame responsibilities, register assignment and preserved/clobbered sets, stack alignment and outgoing argument area). ABI-012/013 may be deferred only if the approved profile explicitly excludes hidden parameters and indirect results with rejection fixtures; ABI-031 is conditional on target-feature-dependent classification; ABI-034 is required for executable target conformance. See §15 of `Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md`. This is a coverage correction, not an ABI selection or closure. Gate B remains Open; no implementation authorized.
