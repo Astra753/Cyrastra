@@ -190,3 +190,10 @@ SP-031 remains Open. The audit identifies three non-binding owner alternatives: 
 The [Gate B Place / Ownership Non-Applicability Proof Audit](Cyrastra_Gate_B_Place_Ownership_NonApplicability_Proof_Audit_2026-12-22.md) defines the evidence needed before omitting Place, initialization, Move/Copy, Borrow, Drop and ownership facts from the bounded P1-01 profile. It separates source binding identity, semantic Place identity, logical SSA Value identity, physical address, Smart Passing carrier identity and ABI location.
 
 The audit requires an owner-approved closed type/operation profile plus compiler-checkable, exact-scope and current evidence; otherwise the relevant Place/ownership facts must be preserved. It records non-binding alternatives (profile-level proof, minimum Place/ownership facts, expanded semantics, or deferring calls/Smart Passing). No option is selected. GA-05 remains Open / blocking; Place/ownership non-applicability is not proven; SP-031 remains separately Open.
+
+
+## 15. Compiler-owned evidence pipeline audit — 2026-12-22
+
+The [Gate B Compiler-Owned Evidence Pipeline Audit](Cyrastra_Gate_B_Compiler_Owned_Evidence_Pipeline_Audit_2026-12-22.md) maps evidence authorities, producers, consumers, snapshot dependencies, phase ownership and invalidation for Place/ownership non-applicability evidence and dependent PPP/ABI decisions.
+
+It recommends (non-binding) a compiler-owned evidence ledger over immutable compilation snapshots, with typed evidence handles and explicit failure states. It distinguishes normative profile approval from per-compilation conformance proof, and PPP proposal from compiler validation. The exact schema, producer authority, VLU lifecycle and pass-manager invalidation protocol remain unresolved. No API or implementation is approved. GA-05 remains Open / blocking; Gate A/B remain Open.
