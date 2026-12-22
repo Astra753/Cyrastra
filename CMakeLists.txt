@@ -69,6 +69,7 @@ if(CYRASTRA_BUILD_TESTS)
         tests/unit/diagnostic_engine_test.cpp
         tests/unit/compilation_session_test.cpp
         tests/unit/frontend_invocation_test.cpp
+        tests/unit/frontend_session_integration_test.cpp
         tests/unit/arena_test.cpp
         tests/unit/name_table_test.cpp
         tests/unit/strong_id_test.cpp
