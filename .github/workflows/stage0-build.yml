@@ -119,9 +119,9 @@ jobs:
           if (-not $env:VCPKG_INSTALLATION_ROOT) { throw "VCPKG_INSTALLATION_ROOT is unavailable on this runner" }
           $vcpkg = Join-Path $env:VCPKG_INSTALLATION_ROOT "vcpkg.exe"
           if (-not (Test-Path -LiteralPath $vcpkg -PathType Leaf)) { throw "vcpkg.exe is unavailable" }
-          & $vcpkg install zlib:x64-windows
-          if ($LASTEXITCODE -ne 0) { throw "Failed to install zlib for LLVM CMake package" }
-          & $vcpkg list | Select-String "zlib"
+          & $vcpkg install zlib:x64-windows zstd:x64-windows
+          if ($LASTEXITCODE -ne 0) { throw "Failed to install zlib/zstd for LLVM CMake package" }
+          & $vcpkg list | Select-String "zlib|zstd"
 
       - name: Configure C++20 bootstrap project
         shell: pwsh
