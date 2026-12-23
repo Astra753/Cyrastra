@@ -851,3 +851,8 @@ Added `Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md`. Review
 ### Diagnostic subsystem audit — 2026-12-23
 
 Added `docs/Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md`. The current Stage 0 diagnostic store owns message/code payloads, preserves report-call order, stores at most one optional primary SourceSpan, and counts error/fatal severities. CompilationSession validates source identity and span bounds before storage. The audit records DIAG-01…DIAG-08 covering severity versus recovery, unconstrained code strings, missing producer/phase/snapshot provenance, absent secondary labels/fix-its, lack of global deterministic ordering, counter-policy gaps, missing renderer and absent recovery/emission gating. No code change or GA-16 decision was made. AUTH-01, GA-16, Gate A and Gate B remain open; compiler progress remains 1/10 (10%).
+
+
+### Diagnostic boundary test refinement — 2026-12-23
+
+Commit `7c927f0e33dd1ab64893488d45f17e2f02ade31e` adds integration tests for `CompilationSession::report_diagnostic`: reversed source ranges are rejected and a zero-length `[0,0)` span at EOF is accepted for an empty source. The existing suite already covered foreign manager-qualified SourceIds and end offsets outside the source. This is test-only coverage; no production implementation or source-language policy changed. Stage 0 CI verification is pending.
