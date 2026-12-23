@@ -282,3 +282,12 @@ Repository review located new Draft / Proposed editions for CYR-DOC-0074 and CYR
 The proposed Smart Passing boundary is now mapped more precisely: compiler analyses produce semantic facts and scoped evidence; layout/ABI owners constrain legal representations; Smart Passing proposes a provenance-bearing Physical Passing Plan; a compiler-owned validator independently accepts/rejects it; lowering/backend consume only a current validated plan. Direct/indirect physical representation does not imply source Copy/Borrow/Move.
 
 Still Open: stable package API and PPP schema, fact-query protocol, exact pipeline placement, strategy legality/fallback, invalidation, ABI profile closure, package linkage and conformance. No Smart Passing implementation or target was added. Gate A/B and implementation restrictions are unchanged. Compiler progress remains 1/10 (10%).
+
+
+### ICP-1 Smart Passing strategy-legality audit — 2026-12-23
+
+A bounded strategy matrix was added to the Smart Passing Architecture Audit and cross-linked from the Technical Register and Gate B dependency register.
+
+The only current PPP candidate is conditional `DirectValueIdentity` for exact resolved direct-call arguments. It adds no address, temporary, copy, move, borrow, split, coercion or storage reuse and does not assign physical locations. ABI classification independently owns register/stack/indirect/result transport and remains mandatory. Place/ownership non-applicability requires a compiler-owned typed proof; unknown or stale evidence rejects the plan. No ABI-only fallback is implicitly allowed. Argument-only PPP is the conservative proposal, but SP-031 remains Open.
+
+The audit separates semantic ownership cleanup from call effects, normal return and runtime exceptional cleanup. It does not approve the exact Int64 source contract, PPP route, ABI profile or result scope. No code, CMake target or tests were added. Gate A/B remain Open and compiler milestone progress remains 1/10 (10%).
