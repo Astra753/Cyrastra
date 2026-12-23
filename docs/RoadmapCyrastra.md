@@ -1635,3 +1635,8 @@ Corrected the milestone-2 wording: Path B is selected and CYR-SPEC-P1-01 v0.1.0 
 ### Gate B Minimal Contract Draft — 2026-12-24
 
 Created [Cyrastra P1-01 Gate B Minimal Normative Contract Draft v0.1.0](specifications/Cyrastra_P1_01_Gate_B_Minimal_Normative_Contract_Draft_v0.1.0.md). It consolidates proposed responsibility boundaries for logical IR/SSA, types and signatures, direct calls/effects, termination, Place/ownership proof, mandatory ABI classification, optional Smart Passing, verifier phases and conformance evidence. It does not approve any decision ID, close Gate A/B, or authorize conforming frontend/IR implementation. Path B has already been selected; remaining work is to resolve detailed Gate A source semantics and owner decisions, not to choose the authority path again. Compiler progress remains 1/10 (10%).
+
+
+### 7.3.2 Decision readiness reconciliation — 2026-12-24
+
+A cross-register audit now reconciles Path B with the canonical Gate A/Gate B registers and the P1-01 Gate B minimal contract draft: `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md`. Path B is selected and establishes CYR-SPEC-P1-01 v0.1.0 as a new authority track; historical source originals remain Unverified. Detailed GA-05 remains Open / blocking. GA-06/07/08/09/13, the empty-parameter/argument grammar consistency issue, Place/ownership proof, ABI profile, PPP-vs-ABI-only and SP-031 remain unresolved. The next work is owner-decision readiness and evidence closure, not frontend implementation. Gate A/B remain Open.
