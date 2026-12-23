@@ -974,3 +974,8 @@ Added a separate CI workflow for a non-production manifest-mode compatibility te
 ### Path B — new P1-01 authority created — 2026-12-24
 
 Owner selected Path B. Added CYR-SPEC-P1-01 v0.1.0 as a new versioned authority under `docs/specifications/`. The document explicitly separates the accepted Path B provenance decision from still-unapproved language rules. Historical authorities remain Unverified; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+### vcpkg manifest-mode experiment completed — 2026-12-24
+
+Workflow run #51441937400 completed successfully on Windows x64. Two clean manifest-mode configure/build/CTest runs passed and resolved identical package inventories. The tested run used workflow revision e965b97, before assertion hardening in ca9172; the stronger zlib-presence assertion has not yet been exercised by a run on the corrected revision. Result is experimental evidence only; production dependency policy remains unchanged and unapproved.
