@@ -324,3 +324,8 @@ Added [P1-01 Minimal Normative Change-Set Execution Plan](Cyrastra_P1_01_Minimal
 ### 2026-12-23 — P1-01 clause-level normative edit checklist
 
 Added [P1-01 Clause-Level Normative Edit Checklist](Cyrastra_P1_01_Clause_Level_Normative_Edit_Checklist_2026-12-23.md). It maps Gate A GA-01…GA-16 and Gate B IR/CFG/TYPE/ABI/PLACE/SP/LOWER decisions to their existing owning documents, minimum edit/disposition, closure evidence and upstream blockers. It is an editorial navigation aid only; no normative authority or owner decision is created.
+
+
+### 2026-12-23 — Identity, snapshot and VLU cross-specification audit
+
+Added `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-12-23.md`. The audit reviewed CYR-DOC-0084/0085/0086/0088/0089/0094/0095 and the VLU closure review. It found no unconditional direct contradiction, but identified seven closure seams: target-independent VLU vs target-bearing snapshot identity; Symbol→Function→LogicalSignature mapping; module-context dependencies; source-to-IR type mapping; fact closure/atomic acceptance; verifier stage claims; conditional Place/ownership/Drop applicability. All remain proposals/open; no owner decisions changed.
