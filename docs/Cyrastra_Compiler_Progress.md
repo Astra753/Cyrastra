@@ -314,3 +314,8 @@ Created `Cyrastra_Gate_A_Unified_GA01_GA16_Readiness_Matrix_2026-12-23.md` as th
 ## 2026-12-23 — Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence audit
 
 Created `Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md`. The audit consolidates the required chain from approved source profile and semantic facts through snapshot compatibility, VLU acceptance, logical IR, independent verifier phases, optional PPP validation, ABI classification and backend/object evidence. It confirms that proposals are not an approved implementation baseline: detailed GA-05, source call/effect/return semantics, evidence producers/lifecycle, VLU, IR/type mapping, ABI profile and PPP-vs-ABI-only remain open. No source compiler implementation or positive fixture is authorized. Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Minimal normative change-set execution plan
+
+Created `Cyrastra_P1_01_Minimal_Normative_Change_Set_Execution_Plan_2026-12-23.md` after confirming the existing 2026-12-22 Gate B Minimal Normative Change-Set Audit already contains detailed clause-level coverage. The new plan avoids duplicating that work: one source authority route (AUTH-01 Path A or explicit Path B), owner-approved GA-05 and remaining Gate A decisions, then targeted amendments to existing frontend/snapshot/lowering/IR/CFG/Place/Type/ABI/Smart Passing specifications. No new normative rules or implementation permissions were introduced. Gate A/B remain Open; progress remains 1/10 (10%).
