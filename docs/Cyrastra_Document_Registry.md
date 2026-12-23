@@ -498,3 +498,6 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 
 | CYR-P1-01-GA05-WORKSHEET | P1-01 GA-05 Closure Worksheet | 0.1.0 | Engineering decision aid; detailed clauses remain Open/Proposed | `docs/specifications/Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md` | 2026-12-24 | Reconciles accepted ICP-1 premises and detailed D01–D12 choices after Path B selection |
 | CYR-P1-01-GRAMMAR-AUDIT | P1-01 Grammar Consistency Audit | 0.1.0 | Audit; findings and corrections Proposed | `docs/specifications/Cyrastra_P1_01_Grammar_Consistency_Audit_v0.1.0.md` | 2026-12-24 | Identifies grammar candidate inconsistencies and unresolved lexical/name/call semantics |
+
+
+| CYR-AUDIT-STAGE0-FRONTEND-FOUNDATION | Stage 0 Frontend Foundation Code Audit | 0.1.0 | Audit; follow-up hardening recommended | `docs/audits/Cyrastra_Stage0_Frontend_Foundation_Code_Audit_v0.1.0.md` | 2026-12-24 | Reviews source manager, spans, names, generic AST substrate, diagnostics, sessions, Arena, driver, CMake and tests |
