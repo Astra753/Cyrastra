@@ -463,3 +463,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Standard Library, Core Library & Runtime API Architecture Audit](Cyrastra_StandardLibrary_Core_Runtime_API_Architecture_Audit_2026-12-23.md) | Standard Library/runtime readiness audit | Non-normative; no owner decision | Records STD-01…STD-38. Original Standard Library and Runtime/System API authorities remain Unverified. Separates language primitives, pure Core Library, memory/ownership support, platform APIs, data formats, async/concurrency and interop. Defines no public API or implementation permission. |
+
+
+## Stage 0 Testing / CI / Fuzzing / Sanitizer / Conformance Evidence Audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Stage 0 Testing, CI, Fuzzing, Sanitizer & Conformance Evidence Audit](Cyrastra_Stage0_Testing_CI_Fuzzing_Sanitizer_Conformance_Audit_2026-12-23.md) | Testing/CI implementation and evidence audit | Non-normative; no owner decision | Counts 56 GoogleTest unit cases + 2 CLI + 1 LLVM C++ link-smoke = 59 CTest cases. Separates hand-authored LLVM IR/COFF smoke from Cyrastra compiler evidence. Records QA-CI-01…16, QA-LANG-01…08, QA-HARD-01…06, QA-PERF-01…03 and QA-REL-01…04. No source compiler, conformance corpus, fuzz/sanitizer/static-analysis, benchmark or release pipeline is implemented. |

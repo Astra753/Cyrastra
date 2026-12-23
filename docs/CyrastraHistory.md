@@ -926,3 +926,4 @@ Added `Cyrastra_FFI_ABI_Ownership_Callback_Bridge_CrossSpec_Audit_2026-12-23.md`
 ### 2026-12-23 — Standard Library / Core Library / Runtime API audit
 
 Added `Cyrastra_StandardLibrary_Core_Runtime_API_Architecture_Audit_2026-12-23.md`. Findings STD-01…STD-38 integrate source type/generic/error semantics, String/UTF-8, bytes, collections, allocator/ownership, filesystem/path, process/environment, time/math, formatting/logging, JSON/CSV, networking/async, Runtime, modules and bootstrap. Proposed L0–L6 layers separate pure Core Library from platform/runtime-bound APIs. First EXE capability scope is intentionally minimal; broad Standard Library is not a prerequisite. No API or implementation was approved; progress remains 1/10 (10%).
+undefined
