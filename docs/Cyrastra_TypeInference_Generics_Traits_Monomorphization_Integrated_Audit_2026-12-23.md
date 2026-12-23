@@ -212,3 +212,8 @@ Until the relevant authorities are accepted:
 ## Follow-up Trait Implementation / Coherence audit — 2026-12-23
 
 The follow-up [Trait Implementation, Coherence & Supertrait Closure Audit](Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md) adds COH-01…COH-18. It explicitly limits conclusions to surviving archive summaries: proposed package-local orphan rule, conservative overlap rejection, no impl specialization for v1.0, unresolved blanket/negative/auto traits, and supertrait/default-method/associated-item/object-upcast topics. The complete §19/§20 bodies were not present in the inspected repository, so these are not treated as recovered or accepted normative clauses. The follow-up separates coherence validation, candidate applicability, trait selection, projection normalization and proof publication. All owner/source and Gate A/B statuses remain unchanged.
+
+
+## Follow-up Trait Objects / Dynamic Dispatch audit — 2026-12-23
+
+The follow-up [Trait Objects, Dynamic Dispatch, Object Safety & ABI Closure Audit](Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.md) adds TO-01…TO-22. The only surviving object-specific text is the Draft / Proposed 0103 §22.8 recommendation to bind associated types needed for object-safe representation and conservatively reject GAT-bearing traits unless a selected form is VTable-safe. It does not establish a fat-pointer layout, VTable schema, source syntax, object lifetime, object-safety method rules, upcast representation or default dispatch policy. The follow-up separates source trait/ownership semantics from physical ABI and runtime representation. All owner/source and Gate A/B statuses remain unchanged.
