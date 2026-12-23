@@ -491,3 +491,6 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Artifact | Type | Status | Scope |
 |---|---|---|---|
 | vcpkg manifest-mode experiment run #51441937400 | CI evidence | Success (with assertion-revision caveat) | Two isolated Windows x64 manifest-mode configure/build/CTest passes and identical package inventory. Run used pre-hardening workflow revision e965b97; corrected zlib assertion in ca9172 is not yet independently verified. Production classic mode unchanged. |
+
+
+| CYR-P1-01-GRAMMAR-CANDIDATE | P1-01 Grammar Candidate | 0.1.0 | Proposed; review only, not normative | `docs/specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.0.md` | 2026-12-24 | New grammar candidate under Path B; no clause approved and no parser implementation authorized |
