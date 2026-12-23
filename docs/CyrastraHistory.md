@@ -901,3 +901,8 @@ Added `Cyrastra_Ownership_Borrowing_Lifetime_Memory_Integration_Closure_Audit_20
 ### 2026-12-23 — Runtime / GC / Allocator / Roots / Safepoints audit
 
 Added `Cyrastra_Runtime_GC_Allocator_Roots_Safepoints_Architecture_Audit_2026-12-23.md`. Findings RTGC-01…RTGC-32 separate the implemented compiler Arena from future application allocators, and distinguish R0/R1 first executable from conditional Managed GC (R2), concurrency, async and FFI. Consolidates open root/safepoint, metadata, initialization, reclamation, finalization, relocation, Task/TLS/FFI, runtime-domain, allocator and conformance requirements. No GC strategy, source rule, owner decision or production code changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Concurrency / Threads / Tasks / Synchronization audit
+
+Added `Cyrastra_Concurrency_Threads_Tasks_Synchronization_Architecture_Audit_2026-12-23.md`. Findings CONC-01…CONC-32 consolidate gaps across Task/Thread, Scheduler/Executor/ThreadPool/Event Loop, Send/Sync, atomics, synchronization, channels, TaskGroups, cancellation, panic, TLS, FFI, runtime instances, GC roots and shutdown. No scheduler topology, memory-order rule, source semantics, owner decision or production code changed; progress remains 1/10 (10%).

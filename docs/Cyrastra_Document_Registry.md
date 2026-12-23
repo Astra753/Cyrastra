@@ -428,3 +428,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Runtime, GC, Allocator, Roots & Safepoints Architecture Audit](Cyrastra_Runtime_GC_Allocator_Roots_Safepoints_Architecture_Audit_2026-12-23.md) | Runtime/GC architecture and readiness audit | Non-normative; no owner decision | Records RTGC-01…RTGC-32. Runtime/GC source authorities remain Unverified or Partial/Missing; Managed Root Model and Safepoint/Root Map are Proposed. Separates compiler-internal Arena from future runtime allocators and R0/R1 first executable from conditional Managed GC. No GC algorithm or runtime API approved. |
+
+
+## Concurrency / Threads / Tasks / Synchronization audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Concurrency, Threads, Tasks & Synchronization Architecture Audit](Cyrastra_Concurrency_Threads_Tasks_Synchronization_Architecture_Audit_2026-12-23.md) | Cross-specification architecture/readiness audit | Non-normative; no owner decision | Records CONC-01…CONC-32. 0028/0030/0035–0041 remain Unverified or Partial/Missing; 0106 v0.2 remains Draft/Proposed with AIO-001…032 Open. Separates Task/Thread and Scheduler/Executor/ThreadPool/Event Loop; no scheduler, memory order, Send/Sync or cancellation policy approved. |
