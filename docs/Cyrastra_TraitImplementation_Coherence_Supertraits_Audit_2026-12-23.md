@@ -219,3 +219,8 @@ This map is provisional and does not reassign any canonical authority.
 ## 8. Changelog
 
 - **2026-12-23:** Added COH-01…COH-18 based on the surviving archive summary and existing cross-specification audits. Explicitly records that full §19/§20 text was not present in the inspected repository. No production code, owner decision, source rule or gate status changed.
+
+
+## Follow-up Trait Objects / Dynamic Dispatch audit — 2026-12-23
+
+The [Trait Objects, Dynamic Dispatch, Object Safety & ABI Closure Audit](Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.md) adds TO-01…TO-22. It depends on the supertrait and impl coherence contracts but does not assume the missing 0080 source. In particular, object upcasting requires both a validated supertrait path and an approved runtime metadata/ABI mapping; trait selection alone is insufficient. No source rule or owner decision changed.
