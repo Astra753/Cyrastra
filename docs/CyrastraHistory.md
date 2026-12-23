@@ -846,3 +846,8 @@ Added `Cyrastra_SourceLifecycle_Diagnostics_Revalidation_Audit_2026-12-23.md`. R
 ### 2026-12-23 — SourceSpan / Byte-Coordinate Boundary Audit
 
 Added `Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md`. Reviewed SourceSpan, SourceFile, SourceManager, session validation and diagnostics. Recorded COORD-01…COORD-06: byte-based coordinates, LF-only line indexing, EOF/trailing-LF behavior, empty-slice ambiguity, distinction between structural and file-bounds validity, and absence of diagnostic coordinate presentation. No C++ code or authority decision changed; compiler progress remains 1/10 (10%).
+
+
+### Diagnostic subsystem audit — 2026-12-23
+
+Added `docs/Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md`. The current Stage 0 diagnostic store owns message/code payloads, preserves report-call order, stores at most one optional primary SourceSpan, and counts error/fatal severities. CompilationSession validates source identity and span bounds before storage. The audit records DIAG-01…DIAG-08 covering severity versus recovery, unconstrained code strings, missing producer/phase/snapshot provenance, absent secondary labels/fix-its, lack of global deterministic ordering, counter-policy gaps, missing renderer and absent recovery/emission gating. No code change or GA-16 decision was made. AUTH-01, GA-16, Gate A and Gate B remain open; compiler progress remains 1/10 (10%).
