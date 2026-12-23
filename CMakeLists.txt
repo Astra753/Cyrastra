@@ -64,7 +64,7 @@ foreach(config DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
     )
 endforeach()
 
-if(CYRASTRA_BUILD_TESTS)
+if(CYRASTRA_BUILD_TESTS AND BUILD_TESTING)
     include(FetchContent)
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
