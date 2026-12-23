@@ -215,3 +215,8 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 ## 13. Changelog
 
 - **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
+
+
+## 14. GA-05 and grammar audit follow-up — 2026-12-24
+
+Added two review artifacts under the Path B authority: `Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md` and `Cyrastra_P1_01_Grammar_Consistency_Audit_v0.1.0.md`. The worksheet reconciles accepted ICP-1 premises against the still-open detailed D01–D12 decisions. The grammar audit identifies an internal inconsistency: optional empty parameter/argument lists are admitted syntactically although the proposed return-expression domain and acyclic-call restriction provide no terminal value for a zero-parameter function. It also records open namespace, forward-reference, effects and lexical details. The suggested non-empty-list correction remains Proposed; no grammar clause is approved. Gate A/B remain Open.
