@@ -278,3 +278,8 @@ See [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audit](Cyrastra_GA14_
 The project owner explicitly selected **Path B**: create a new, versioned bounded P1-01 source-language authority rather than treating inaccessible historical originals as recovered. The new authority is `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md` (CYR-SPEC-P1-01 v0.1.0).
 
 This decision authorizes the new specification track only. It does not approve GA-01…GA-16, does not close detailed GA-05, and does not automatically promote the existing recommendations to Accepted. ICP-1 Option A direction remains Accepted as previously recorded. Gate A and Gate B remain Open; conforming Lexer/Parser implementation remains blocked until the relevant clauses and fixtures are approved.
+
+
+## 18. Path B status reconciliation — 2026-12-24
+
+Section 17 is the current owner disposition for AUTH-01: **Path B is selected** and the new bounded authority track is `CYR-SPEC-P1-01 v0.1.0`. Earlier statements in this register that Path A/Path B remains unselected (including historical follow-ups before §17) describe the state when written and are superseded for the authority-path choice. They must not be used as the current status. This does **not** recover or verify CYR-DOC-0002/0003/0025/0026/0072; those historical records remain Unverified. Path B does not approve GA-01…GA-16, close detailed GA-05, or authorize conforming Lexer/Parser or source-to-IR implementation. Current status remains: ICP-1 Option A direction Accepted; detailed GA-05 Open / blocking; Gate A and Gate B Open. See `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md`.
