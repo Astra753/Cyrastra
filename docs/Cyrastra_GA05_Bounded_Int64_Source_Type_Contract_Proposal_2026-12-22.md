@@ -225,3 +225,8 @@ See the [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_
 The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) now separates the accepted ICP-1 Option A direction from twelve unresolved detailed source-type clauses (D01–D12). It covers source Type identity/spelling, width/domain, representation, aliases, legal positions/expressions, parameter binding, argument transfer, result transfer, Drop/ownership, compatibility, identity-layer boundaries and target/Smart Passing separation.
 
 The packet does not choose AUTH-01 Path A/Path B. Its review identifiers are not canonical Gate A IDs and its engineering recommendations are not owner decisions. The accepted ICP-1 premises remain accepted; detailed GA-05 remains Open / blocking until a versioned normative authority and compiler-checkable closure evidence exist. No implementation is authorized.
+
+
+## 15. Path B reconciliation — 2026-12-24
+
+The owner selected Path B. The new source authority is CYR-SPEC-P1-01 v0.1.0. This supersedes the proposal's former unresolved authority-path question only; it does not approve the candidate spelling `Int64`, exact value domain, representation, alias policy, expression inventory, or any Gate B mapping. Those remain governed by the GA-05 closure worksheet and canonical GA register. CYR-DOC-0025 remains Unverified, not recovered or superseded.
