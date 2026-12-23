@@ -1365,3 +1365,17 @@ The Stage 0 CLI regression test previously combined CTest `WILL_FAIL` and `PASS_
 2. **Smart Passing internal package (P0-06A):** граница и модель поставки уже Accepted (2026-12-19): отдельный внутренний пакет/компонент, встроенный в состав Cyrastra Compiler, а не отдельная пользовательская зависимость. Его API, semantic inputs/outputs, место в pipeline, разрешённость физических стратегий, compiler-side validator и conformance ещё требуется определить. Пакетная изоляция сама по себе не гарантирует ускорение; эффективность подтверждается корректностью и benchmarks.
 
 Не смешивать внутренний Smart Passing package с каталогом `.cyrastra/`: первое — архитектурная граница кода компилятора, второе — файловое пространство служебных артефактов. Ни одна из этих будущих возможностей пока не реализована как готовая функция пользовательского компилятора. Прогресс остаётся 1/10 (10%).
+
+## 2026-12-23 — подтверждение CI и уточнение implementation gaps
+
+**CI:** Stage 0 run #124 (`51326837184`) успешно завершился для code commit `2d37c388`. Все шаги Windows x64/MSVC прошли: проверка LLVM 23.1.7 и provenance, установка zlib/zstd, CMake configure, сборка, CTest и driver smoke. Текущая вершина `develop` включает последующие документационные коммиты; код, проверенный run #124, после этого не менялся.
+
+**Build/artifact layout — фактическое состояние:**
+- `.gitignore` игнорирует `/build/` и `/.cyrastra/`.
+- CMake помещает основной Stage 0 executable в `build/`.
+- Stage 0 workflow размещает CMake build tree в `.cyrastra/dev-build/`.
+- Пока отсутствуют пользовательская команда `cyrastra build`, нормативная схема per-project cache, правила cache key/invalidation, cleanup и end-to-end гарантия минимального набора финальных артефактов. Следовательно, требование «не засорять проект файлами» зафиксировано частично на уровне bootstrap, но не реализовано как полноценный build UX.
+
+**Smart Passing — фактическое состояние:** текущий CMake объединяет базовые компоненты в `cyrastra_support`; отдельного Smart Passing target/package в коде пока нет. Архитектура внутреннего пакета и поставки вместе с компилятором уже Accepted. Реализация должна следовать после closure API, semantic inputs, Physical Passing Plan, compiler-side validation и ABI/layout/ownership authorities. Placeholder target до определения API не добавлять.
+
+Не менять milestone progress: 1/10 (10%). Lexer/Parser и дальнейшая компиляция Cyrastra source остаются заблокированы открытыми AUTH-01 / GA-05 / Gate A/B решениями.
