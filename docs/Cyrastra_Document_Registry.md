@@ -365,3 +365,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
 | [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Reviews Diagnostic/DiagnosticEngine/CompilationSession reporting: owned payload, severity/error accounting, source-span validation, producer provenance, ordering, related locations, recovery, renderer and test gaps. Records DIAG-01…DIAG-08; no GA-16 or source-language policy is approved. |
+
+
+## SourceManager identity and registration audit — 2026-12-23
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [SourceManager Identity & Source Registration Audit](Cyrastra_SourceManager_Identity_Registration_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Reviews manager-qualified SourceId, in-memory registration, immutable SourceFile storage, duplicate names, opaque source names, append-only source set, lifetime, concurrency and tests. Records SRCM-01…SRCM-08. Does not approve filesystem, module, import or snapshot semantics. |
