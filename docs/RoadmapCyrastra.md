@@ -1464,3 +1464,7 @@ The new [AST, NameTable & Arena Infrastructure Audit](Cyrastra_AST_NameTable_Are
 ## 2026-12-23 — Source lifecycle and diagnostics checkpoint
 
 The [Source Lifecycle & Diagnostics Revalidation Audit](Cyrastra_SourceLifecycle_Diagnostics_Revalidation_Audit_2026-12-23.md) confirms the current synchronous ownership model is sound in inspected paths, but invocation state is not bound to a frozen source snapshot. Source-set revision, diagnostic lifetime beyond the session, reset/reuse and incremental invalidation must be closed through the existing snapshot and diagnostic authorities before APIs or tests are added. Keep Stage 0 single-owner/single-threaded; do not infer module compilation from multiple stored files. No immediate code change; Gate A/B remain Open and compiler progress remains 10%.
+
+## 2026-12-23 — Source coordinate checkpoint
+
+The [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md) found no span arithmetic defect. Stage 0 uses byte offsets and LF-based line indexing; source encoding, accepted newline forms, display columns and diagnostic rendering remain authority-level work. Keep storage coordinates separate from editor/terminal presentation. The checked-slice API ambiguity is documented; no speculative API change was made. Gate A/B remain Open; compiler progress remains 10%.
