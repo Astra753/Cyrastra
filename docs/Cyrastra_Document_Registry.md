@@ -329,3 +329,8 @@ Added [P1-01 Clause-Level Normative Edit Checklist](Cyrastra_P1_01_Clause_Level_
 ### 2026-12-23 — Identity, snapshot and VLU cross-specification audit
 
 Added `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-12-23.md`. The audit reviewed CYR-DOC-0084/0085/0086/0088/0089/0094/0095 and the VLU closure review. It found no unconditional direct contradiction, but identified seven closure seams: target-independent VLU vs target-bearing snapshot identity; Symbol→Function→LogicalSignature mapping; module-context dependencies; source-to-IR type mapping; fact closure/atomic acceptance; verifier stage claims; conditional Place/ownership/Drop applicability. All remain proposals/open; no owner decisions changed.
+
+
+### 2026-12-23 — Smart Passing / ABI / Place / IR cross-specification audit
+
+Added `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. It reviews 0074/0083/0089/0090/0094/0095 and the Smart Passing technical register. No unconditional direct contradiction was established; eight open seams cover package API, PPP-vs-ABI-only route, verifier responsibility, physical-carrier identity, strategy legality, SP-031 result scope, invalidation/determinism and package lifecycle. No authority status or owner decision changed.
