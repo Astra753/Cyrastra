@@ -1645,3 +1645,8 @@ A cross-register audit now reconciles Path B with the canonical Gate A/Gate B re
 ### 7.3.3 Gate A owner resolution packet — 2026-12-24
 
 Created `Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_1_v0.1.0.md`. It converts the detailed GA-05 D01–D12 worksheet and call/return audits into one coherent review package. Proposed defaults include one canonical signed-64-bit mathematical value type, no aliases/conversions, immutable by-value parameters/results, direct same-unit calls with parameter-reference arguments, whole-file declaration collection, cycle rejection, one return and a closed no-locals/no-operators/no-control-flow subset. It also exposes two unresolved contract points: empty parameter/argument lists have no terminal value producer, and acyclicity does not prove normal return without an explicit call-effect contract. All items remain Proposed/Open; no owner decision or gate status changed.
+
+
+### 7.3.4 Gate B owner resolution packet — 2026-12-24
+
+Created [Cyrastra P1-01 Gate B Owner Resolution Packet, Batch 1](specifications/Cyrastra_P1_01_Gate_B_Owner_Resolution_Packet_Batch_1_v0.1.0.md). The packet maps exact decision groups to their canonical owners across IR, TYPE, CFG, PLACE, ABI and Smart Passing. It preserves unresolved states and records bounded recommendations plus closure evidence. Critical invariants include distinct source/IR/LLVM/ABI identity domains, separate call/effect/normal-return facts, explicit exit kinds, evidence-based Place/ownership applicability, mandatory ABI classification, and unresolved PPP-vs-ABI-only/SP-031 scope. No owner decision was approved; Gate A/B remain Open. Compiler progress remains 1/10 (10%).
