@@ -749,3 +749,11 @@ The Stage 0 run #121 for the CLI/CMake fix commit was still in progress at revie
 - Smart Passing должен иметь отдельную внутреннюю package boundary и поставляться вместе с компилятором, а не как отдельная внешняя зависимость. Модель package boundary/delivery уже отмечена в Roadmap как Accepted (2026-12-19); API и интеграция остаются задачей P0-06A.
 
 Проверка репозитория на 2026-12-23: `.gitignore` исключает `/build/` и `/.cyrastra/`; CMake направляет `cyrastra` в `build/`, а Stage 0 workflow размещает development build tree в `.cyrastra/dev-build/`. Это подтверждает только bootstrap layout. Пользовательский build pipeline, инкрементальный кэш и Smart Passing package ещё не реализованы. Не считать `.cyrastra/dev-build/` готовым кешем компиляции исходников Cyrastra.
+
+## 2026-12-23 — Stage 0 CI #124 и аудит package/build boundaries
+
+Stage 0 workflow #124 (`51326837184`) завершился успешно. Windows x64/MSVC прошёл верификацию LLVM 23.1.7, установку zlib/zstd, конфигурацию и сборку CMake, CTest и smoke-test драйвера. Проверенный code commit — `2d37c388`; последующие изменения в рассматриваемой последовательности были документационными.
+
+Повторно проверены `CMakeLists.txt`, `.gitignore`, Stage 0 и Windows COFF workflows. Подтверждено: основной bootstrap executable направляется в `build/`, внутреннее CMake build tree CI — в `.cyrastra/dev-build/`, обе папки исключены из Git. Это ещё не полноценный пользовательский incremental build/cache contract.
+
+Отдельно зафиксирован gap Smart Passing: архитектура внутреннего пакета с поставкой вместе с компилятором принята, но CMake пока содержит только общий `cyrastra_support` target; отдельного Smart Passing package/target и API нет. Не добавлять техническую заглушку, пока не закрыты источники семантики, ABI/layout и контракт API. Реализация языка не продвинута; общий статус — 1/10 milestone.
