@@ -1591,3 +1591,8 @@ Stage 0 CI passed 59/59 tests on commit `bcb3c9ce`. Follow-up log review found t
 ## 2026-12-24 — Stage 0 CI revalidation
 
 The latest `develop` commit `b6b0f8d2baacddc69e6691d3c987ad4559412e79` passed Stage 0 push workflow run #134 (`51439869590`). The corrected Visual Studio generator inventory step completed successfully alongside CMake configuration capture, the disabled-test-option matrix, compiler/unit-test/LLVM-link-smoke build, CTest suite and driver smoke test. Documentation checks also passed (run `51439869556`). This is bootstrap-infrastructure evidence only; it does not change the 1/10 compiler milestone, authorize Lexer/Parser work, or close Gate A/B.
+
+
+## 2026-12-24 — Isolated vcpkg manifest-mode CI experiment
+
+Added `.github/workflows/vcpkg-manifest-experiment.yml` on `develop`. It is separate from the production Stage 0 workflow and tests manifest-mode resolution for only the existing direct dependencies `zlib` and `zstd`, while retaining the current classic-mode path unchanged. The experiment derives a baseline from the actual runner vcpkg checkout, verifies LLVM 23.1.7 by SHA-256 and GitHub attestation, configures two independent build/install directories under `.cyrastra/dev-build/manifest-experiment/`, runs the build and CTest in both, and compares resolved package inventories. This is a compatibility/repeatability experiment, not a pinned dependency policy or an accepted migration. CI run #1 was queued/in progress at documentation time; no result is claimed.
