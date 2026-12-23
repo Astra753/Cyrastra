@@ -790,3 +790,8 @@ Created [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA0
 ## 2026-12-23 — Integrated GA-14/15/16 audit
 
 Created [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audit](Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md). The audit separates source name binding from visibility/linkage and from object-format symbol representation; requires SymbolId ownership/snapshot validation and prohibits downstream textual re-resolution; and defines diagnostic producer boundaries and evidence lifecycle requirements. AUTH-01, GA-07, GA-14, GA-15, GA-16 and Gate B contracts remain open. No owner decision, normative authority, implementation permission or gate status changed. Compiler progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Unified Gate A GA-01…GA-16 readiness matrix
+
+Created [Unified Gate A GA-01…GA-16 Readiness Matrix](Cyrastra_Gate_A_Unified_GA01_GA16_Readiness_Matrix_2026-12-23.md). The matrix consolidates all sixteen decisions, current dispositions, evidence needs, critical dependencies, implementation consequences and Gate A exit criteria. It explicitly distinguishes the accepted ICP-1 Option A direction from the still-open detailed GA-05 source Type/ABI contract, and records AUTH-01 as unselected. The canonical owner-decision proposal remains the only decision register. No owner options, normative authorities or implementation permissions were changed; Gate A/B remain Open and compiler progress remains 1/10 (10%).
