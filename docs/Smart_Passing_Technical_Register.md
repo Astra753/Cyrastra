@@ -501,3 +501,8 @@ The accepted ICP-1 Option A direction is not a completed GA-05 source type contr
 ## 2026-12-23 — GA-05 dependency audit cross-reference
 
 The [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md) adds a cross-contract dependency view. It does not change Smart Passing task status: source transfer/type facts remain upstream authorities; Place/ownership non-applicability requires compiler-owned evidence; call effects and normal-return evidence are independent; PPP remains untrusted until compiler validation; ABI classification is mandatory; SP-031 and PPP-vs-ABI-only remain Open. No Smart Passing implementation/API is authorized.
+
+
+## 2026-12-23 — Cross-specification audit disposition
+
+The audit `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md` adds no new Smart Passing decision. Keep SP-008/009/010/011/013/014, SP-020/ABI-025, SP-031 and the strategy legality/API/invalidation contracts Open as recorded. Preserve the separation between semantic facts, PPP proposal, compiler-owned validation, ABI classification and backend legalization. The accepted package boundary does not authorize an implementation target before the contract gates close.
