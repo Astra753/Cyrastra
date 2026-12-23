@@ -306,3 +306,18 @@ The focused Place/Ownership audit §14 supplies the current P1-01 applicability 
 - PLACE-001/006/007/009/010/012/013/014/015/016/017/018/025 remain individually applicable, conditionally excludable or open as classified in the audit; no blanket "ownership N/A" flag is permitted.
 
 The candidate CleanupNonApplicabilityProof is too broad unless narrowed to source ownership/Drop cleanup only. Suggested working name: OwnershipCleanupNonApplicabilityProof. This does not certify no runtime cleanup or normal return. No PLACE or Gate B status changes.
+
+
+## 28. GA-05 detailed source Type decision crosswalk — 2026-12-23
+
+The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) defines review cards D01–D12 and separates source-owner decisions from Gate B closure. The principal downstream mapping is:
+
+- D01/D02/D03/D04/D10: TYPE-001/002/003/005/006/007/022/028; logical Type identity, signed width/domain, representation-preservation, alias/equality and signature references.
+- D05: IR-004/005/006/013 and TYPE-022/028; admitted operation/position inventory and rejection before lowering.
+- D06: PLACE-001/003/006/007 and stable declaration/binding identity; source parameter binding is not interchangeable with SSA value identity.
+- D07: ABI-006/007/008, SP-010/013/020, PLACE-009/010/012 and closed call/effect dependencies.
+- D08: ABI-007/008, IR-005/006/009/013 and SP-031; result/return transfer remains independent from argument-only PPP.
+- D09: PLACE-013/014/017/018/025, IR-007/008/009, CYR-DOC-0083/0088/0092, CallEffectSummary and NormalReturnProof.
+- D11/D12: logical signature and type identity remain distinct from LLVM carrier, ABI-lowered signature and Smart Passing implementation.
+
+This is a dependency crosswalk, not closure. AUTH-01 remains unselected; detailed GA-05 and all listed Gate B decisions remain Open unless their canonical register states otherwise. No implementation is authorized.
