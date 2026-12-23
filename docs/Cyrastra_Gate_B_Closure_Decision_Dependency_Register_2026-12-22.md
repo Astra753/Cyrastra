@@ -359,3 +359,8 @@ See [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audi
 ## 2026-12-23 — Identity, snapshot and VLU cross-specification audit
 
 See `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-12-23.md`. The audit adds no Gate B decision and does not change any disposition. It clarifies that the Symbol→Function→LogicalSignature→ABI-lowered Signature mapping, module-context dependency, snapshot/target compatibility, atomic VLU acceptance, verifier stage claims and conditional Place/Drop proof route must be closed in their existing owner specifications. Keep Gate B Open.
+
+
+## 8. Authority-path reconciliation — 2026-12-24
+
+Historical sections of this register that describe AUTH-01 Path A/Path B as unselected predate the owner decision in the canonical Gate A register §17. **Path B is now selected**: the project is creating a new versioned bounded P1-01 source authority, CYR-SPEC-P1-01 v0.1.0. The historical source records remain Unverified and are not recovered. This changes only the authority-path status; it does not close Gate A, detailed GA-05, any GA-06…GA-16 decision, or any Gate B decision. All dependent Gate B IDs remain Open unless their owning specification explicitly records closure. See `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md`.
