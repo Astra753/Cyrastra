@@ -198,3 +198,21 @@ The [Frontend Fact Dependency Graph and Stage Barriers Proposal](Cyrastra_P1_01_
 The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) converts this matrix into a closure order and minimum producer contract template. It requires each producer to define authority, artifact identity, fact identity/scope, prerequisites, output schema, completeness, failure states, validation, invalidation, determinism and publication. It also specifies that non-applicability must be represented by an explicit typed proof rather than absence of facts.
 
 This does not create pass IDs or APIs. GA-05 remains blocking; all producer families remain proposals pending their owning decisions.
+
+
+## 15. Minimal compiler-owned proof contract decomposition — 2026-12-23
+
+Gate B Minimal Normative Change-Set Audit §22 decomposes the candidate P1-01 proof requirements into six typed contract families without creating a universal evidence authority:
+
+- SnapshotCompatibility — session/snapshot compatibility check owned by CYR-DOC-0086; it is not a semantic producer.
+- CallGraphCompleteness — frontend call/declaration analysis under approved source rules, coordinated by CYR-DOC-0085.
+- CallGraphAcyclicity — derived graph property, required only if GA-08 selects recursion prohibition; otherwise an explicit fixed-point/effect protocol is needed.
+- CallEffectSummary — source operation/call effects under approved source/control-flow authority, coordinated by CYR-DOC-0085.
+- NormalReturnProof — derived function + transitive-callee proof; one syntactic return is not sufficient.
+- CleanupNonApplicabilityProof — still unavailable pending GA-05 and source ownership/Drop/runtime closure.
+
+ExceptionalExitClassification is a required dimension of the source CallEffectSummary/NormalReturnProof, not a seventh independent semantic authority. Source CFG facts before lowering are distinct from the IR CFG owned by CYR-DOC-0091. CYR-DOC-0085 owns frontend fact lifecycle; 0086 snapshot identity; 0087 conformance oracles; 0088 lowering handoff; 0092 post-IR analysis lifecycle.
+
+PlaceNonApplicability and CleanupNonApplicability are distinct proofs. A proof for one cannot discharge the other. The contracts require category-specific typed outputs, exact subject/snapshot scope, dependency closure, provenance, validity states and invalidation; no generic EvidenceRecord schema or C++ API is approved.
+
+All source/Gate A, FRONT, SESSION, FPC, LOWER, VLU and applicable Gate B decisions remain Open. No producer API or implementation is authorized.
