@@ -777,3 +777,7 @@ Stage 0 workflow #124 (`51326837184`) завершился успешно. Windo
 Доказательство неприменимости Place/ownership должно быть typed, compiler-owned, полным и привязанным к точному профилю/snapshot. Неизвестные/устаревшие факты отклоняют PPP; ABI-only fallback не подразумевается. Аргументный PPP не доказывает корректность результатов/return; SP-031 остаётся Open. Отдельно сохранено различие между отсутствием source Drop cleanup и отсутствием panic/unwind/runtime cleanup.
 
 Нормативные решения не утверждались, исходный код и CMake не менялись, Smart Passing target/API/tests не добавлялись. Gate A/B остаются Open; прогресс компилятора — 1/10 (10%).
+
+## 2026-12-23 — GA-05 D01–D12 consistency audit
+
+Created [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md). Reconciled all twelve review cards with Gate A GA-05/06/09, Place/ownership non-applicability, semantic-fact minimum set, evidence lifecycle, ABI and Smart Passing proposals. Key dependency corrections: D05 expression positions must be enumerated separately; D07 requires closed callee graph and call-effect proof; D08 source result semantics are distinct from ABI physical result handling and SP-031 PPP scope; D09 ownership/Drop proof cannot establish normal return or runtime exceptional cleanup. No owner decision, gate status or implementation status changed. AUTH-01 remains unselected; GA-05 and Gate A/B remain Open; compiler progress remains 10%.
