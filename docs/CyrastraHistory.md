@@ -830,3 +830,7 @@ Audited the actual source tree, CMake build graph, driver, Stage 0 and Windows C
 ### 2026-12-23 — CMake test-option correction
 
 Applied the independent Stage 0 build-system cleanup in commit `cd0df10`: GoogleTest dependency setup, unit-test target and discovery now share the combined project/CTest testing condition. CI verification remains pending; no language or compiler pipeline implementation changed.
+
+### 2026-12-23 — Compilation Session & Frontend Infrastructure audit
+
+Added `Cyrastra_Compilation_Session_Frontend_Infrastructure_Audit_2026-12-23.md` after reviewing CompilationSession, FrontendInvocation, SourceManager, SourceFile, DiagnosticEngine, tests, CMake and Stage 0 CI. Recorded CSI-01…CSI-08: current lifetime/identity safeguards; undefined invocation/module granularity; mutable source-set/snapshot gap; diagnostic attribution/order gap; narrow diagnostic-clear semantics; absent same-session concurrency contract; incomplete decoding/display coordinates; and a Stage 0 CLI newline defect. Corrected the CLI error line endings in `src/driver/main.cpp`. No language rules or gate statuses changed; progress remains 1/10 (10%).
