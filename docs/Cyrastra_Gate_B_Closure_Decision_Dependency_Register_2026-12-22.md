@@ -293,3 +293,16 @@ Authority clarifications:
 - PlaceNonApplicability and CleanupNonApplicability are independent proof obligations.
 
 All listed dependencies remain Open where previously marked Open. This mapping is not a decision, closure proof or implementation authorization.
+
+
+## 27. ICP-1 ownership cleanup proof scope and Place applicability — 2026-12-23
+
+The focused Place/Ownership audit §14 supplies the current P1-01 applicability matrix. The key dependencies are:
+
+- GA-05 must define immutable/mutable parameter binding, semantic Place/root applicability, source address observability, exact canonical Int64 identity, no-Drop/no-reference payload, and logical value transfer.
+- GA-06/09 must close direct-call argument and result semantics, including implicit borrow, retention/escape and transfer behavior.
+- GA-07/08 must make the callee set complete and settle declaration visibility/recursion policy before transitive call proofs.
+- GA-13 plus runtime/IR exit contracts must handle divergence, panic, unwind, abort, cancellation and exceptional continuations. A no-Drop property does not waive these.
+- PLACE-001/006/007/009/010/012/013/014/015/016/017/018/025 remain individually applicable, conditionally excludable or open as classified in the audit; no blanket "ownership N/A" flag is permitted.
+
+The candidate CleanupNonApplicabilityProof is too broad unless narrowed to source ownership/Drop cleanup only. Suggested working name: OwnershipCleanupNonApplicabilityProof. This does not certify no runtime cleanup or normal return. No PLACE or Gate B status changes.
