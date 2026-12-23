@@ -686,3 +686,10 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 GA-05 не закрывает mutability параметров, storage/address observability, implicit borrow, Copy/Move observability и external-call boundary. Candidate no-Drop property не утверждён. Уточнено, что CleanupNonApplicabilityProof может охватывать только source ownership/Drop cleanup и не доказывает normal return или отсутствие panic/unwind/abort/cancellation/runtime cleanup. Предложено рабочее имя OwnershipCleanupNonApplicabilityProof без утверждения API.
 
 Синхронизированы Gate B audit §23, Semantic Fact Producer Matrix §16, Dependency Register §27, Roadmap, History, Project Memory и Owner Decision Packet. CYR-DOC-0027 остаётся Unverified, 0083 v0.2 — Draft/Proposed, все PLACE решения Open. Реализация и процент прогресса не изменены.
+
+
+## Пакет детальных решений GA-05 — 23 декабря 2026
+
+Создан Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md с двенадцатью review cards D01–D12. Он не переоткрывает уже принятое направление ICP-1 Option A, а отделяет его принятые premises от незакрытых деталей source Type: canonical identity/spelling, signed width/domain, representation, aliases, legal positions/expressions, parameter binding, argument/result transfer, ownership/Drop, exact compatibility и границы source/IR/LLVM/ABI.
+
+Пакет разделяет owner-approved profile restrictions, нормативные clauses и compiler/Gate B proof obligations. AUTH-01 Path A/Path B остаётся невыбранным, CYR-DOC-0025 — Unverified, детальный GA-05 — Open / blocking. Новые owner decisions и разрешение реализации не создавались.
