@@ -785,3 +785,8 @@ Created [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Co
 ## 2026-12-23 — Integrated GA-06/07/08/09/13 closure audit
 
 Created [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA13_Integrated_Closure_Audit_2026-12-23.md). Cross-checked the Gate A owner options, Gate B readiness, call-graph/effects/termination audit, result/return transfer audit and identity/evidence-lifecycle findings. Clarified that GA-07/14 stable declaration identity precedes graph construction; GA-08 acyclicity is conditional on recursion exclusion; GA-06 argument domain determines sequencing; GA-09 syntactic return does not prove normal return; GA-13 requires effect/exit closure for every admitted callee. Distinct evidence categories and snapshot invalidation are preserved. No owner choice, normative spec, gate status or implementation status changed. Compiler progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Integrated GA-14/15/16 audit
+
+Created [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audit](Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md). The audit separates source name binding from visibility/linkage and from object-format symbol representation; requires SymbolId ownership/snapshot validation and prohibits downstream textual re-resolution; and defines diagnostic producer boundaries and evidence lifecycle requirements. AUTH-01, GA-07, GA-14, GA-15, GA-16 and Gate B contracts remain open. No owner decision, normative authority, implementation permission or gate status changed. Compiler progress remains 1/10 (10%).
