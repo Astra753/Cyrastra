@@ -340,3 +340,7 @@ No status changes: AUTH-01 remains unselected; detailed GA-05 and Gate A/B remai
 ## 2026-12-23 — GA-05 D01–D12 cross-contract reconciliation
 
 See [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md). The audit confirms that D05 depends jointly on GA-03/04/06/09/11/12/13; D07 requires call-graph, recursion and call-effect closure; D08 separates source result meaning from ABI result extraction and SP-031 PPP scope; D09 is limited to source ownership/Drop cleanup and cannot establish normal return or runtime cleanup. No TYPE/IR/CFG/PLACE/ABI/SP decision is closed. No producer API, VLU, verifier or frontend implementation is authorized.
+
+## 2026-12-23 — Integrated Gate A call/effect closure cross-reference
+
+See [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA13_Integrated_Closure_Audit_2026-12-23.md). The audit separates CallGraphCompleteness, conditional CallGraphAcyclicity, CallEffectSummary, NormalReturnProof and source OwnershipCleanupNonApplicabilityProof. These are conceptual evidence categories, not approved APIs or pass IDs. Snapshot compatibility, producer ownership, dependency closure and invalidation are mandatory. PlaceNonApplicability and no-Drop evidence cannot establish normal return or absence of runtime exceptional cleanup. Gate B remains Open.
