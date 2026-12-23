@@ -97,13 +97,8 @@ No compiler coverage flags, coverage collection, report generation or threshold 
 ### QA-CI-06 — No static-analysis job is configured
 The project enables MSVC `/W4 /permissive- /Zc:__cplusplus` and non-MSVC warning flags in CMake, but the reviewed workflows do not run clang-tidy, clang static analyzer, CodeQL or another explicit static-analysis configuration. Warning flags are useful but not equivalent to static analysis. Tool selection and policy remain open.
 
-### QA-CI-07 — CMake option interaction is not independently matrix-tested
-The previous combined-condition fix is structurally correct in CMake, but CI currently exercises the enabled default path. No dedicated configure/build matrix proves the combinations:
-- `CYRASTRA_BUILD_TESTS=OFF`;
-- `BUILD_TESTING=OFF`;
-- both disabled;
-- LLVM link smoke enabled/disabled independently.
-A small configure-only matrix would catch accidental target/dependency creation in disabled modes. It can be added independently of source-language implementation once CI budget is chosen.
+### QA-CI-07 — CMake option interaction is now configure-tested for disabled modes
+The Stage 0 workflow now runs a configure-only PowerShell matrix for `CYRASTRA_BUILD_TESTS=OFF` with CTest enabled, `BUILD_TESTING=OFF` with the project option enabled, and both disabled. Each case asserts zero registered CTest cases and that GoogleTest was not fetched. The normal CI configuration separately exercises both options enabled with LLVM link smoke enabled. This covers the test-registration/dependency truth table without building redundant configurations. LLVM link-smoke on/off remains exercised by the main CI and default CMake behavior rather than a full independent matrix.
 
 ### QA-CI-08 — Unit test registration depends on GoogleTest discovery
 `gtest_discover_tests` creates CTest cases from the test executable. The current workflow builds and runs them successfully. Future test binary startup/discovery failures should be reported distinctly from individual assertion failures.
@@ -245,3 +240,7 @@ No release signing, key lifecycle, revocation, publisher identity or attestation
 - LLVM C++ API link smoke: `toolchain;llvm-link`.
 
 This is a low-risk Stage 0 harness improvement. It does not create missing compiler tests or imply language conformance. Stage 0 CI must execute on the resulting code commit before the change is considered verified.
+
+## 14. CMake test-option matrix implementation — 2026-12-23
+
+Added `tests/cmake/verify-test-options.ps1` and wired it into Stage 0 CI. It configures all three disabled combinations of `CYRASTRA_BUILD_TESTS` and `BUILD_TESTING`, verifies that CTest enumerates zero tests, and verifies GoogleTest is not fetched. The main Stage 0 configuration exercises both options enabled and LLVM link smoke enabled. This closes the previous QA-CI-07 configure-matrix gap for test registration and unnecessary dependency fetching. The new workflow run is the required verification; no compiler language behavior changed.

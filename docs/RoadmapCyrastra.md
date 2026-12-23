@@ -1558,3 +1558,7 @@ Added [Stage 0 Testing, CI, Fuzzing, Sanitizer & Conformance Evidence Audit](Cyr
 ## 2026-12-23 — CTest labels
 
 Added CTest labels for the existing test layers: `unit`, `cli`, and `toolchain;llvm-link`. This is a Stage 0 test-harness improvement only; it does not add language conformance tests or change compiler behavior. Verification is pending.
+
+## 2026-12-23 — CMake test-option matrix
+
+Added a configure-only CI matrix for the three disabled combinations of `CYRASTRA_BUILD_TESTS` and `BUILD_TESTING`. The script verifies zero CTest registrations and no GoogleTest fetch in each configuration. This improves Stage 0 build-system regression coverage without changing compiler behavior.

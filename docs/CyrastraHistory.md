@@ -931,3 +931,7 @@ undefined
 ### 2026-12-23 — CTest evidence labels
 
 Added CTest labels for unit tests, CLI checks and LLVM C++ link smoke. The labels enable selective test runs and clearer CI summaries; no test semantics, language rules or implementation gates changed. Stage 0 CI verification is pending.
+
+### 2026-12-23 — CMake test-option matrix
+
+Added a PowerShell configure-only matrix to Stage 0 CI covering all disabled combinations of the project test option and CTest. The checks assert no tests are registered and GoogleTest is not fetched. The ordinary CI configuration covers the enabled case. Verification is pending.

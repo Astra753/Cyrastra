@@ -132,6 +132,13 @@ jobs:
           cmake -S . -B .cyrastra/dev-build -G "Visual Studio 18 2026" -A x64 -DCYRASTRA_BUILD_TESTS=ON -DCYRASTRA_ENABLE_LLVM_LINK_SMOKE=ON -DLLVM_DIR="$env:LLVM_DIR" -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
           if ($LASTEXITCODE -ne 0) { throw "CMake configuration failed" }
 
+      - name: Verify CMake test-option combinations
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          & tests/cmake/verify-test-options.ps1
+          if ($LASTEXITCODE -ne 0) { throw "CMake test-option verification failed" }
+
       - name: Build compiler, unit tests and LLVM C++ link smoke
         shell: pwsh
         run: |

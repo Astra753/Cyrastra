@@ -447,3 +447,7 @@ Added [Stage 0 Testing, CI, Fuzzing, Sanitizer & Conformance Evidence Audit](Cyr
 ### CTest evidence labels — 2026-12-23
 
 Added explicit CTest labels in CMake: `unit` for GoogleTest-discovered cases, `cli` for driver smoke/failure tests, and `toolchain;llvm-link` for the LLVM C++ API link smoke. This enables selective execution and clearer evidence reporting without changing test semantics. Stage 0 CI verification is pending on the code commit. No language/compiler behavior or gate status changed; progress remains 1/10 (10%).
+
+### CMake test-option matrix — 2026-12-23
+
+Added `tests/cmake/verify-test-options.ps1` and a Stage 0 CI step to exercise the three disabled combinations of `CYRASTRA_BUILD_TESTS` and `BUILD_TESTING`. Each must register zero CTest tests and must not fetch GoogleTest. Verification is pending; no language/compiler semantics changed.
