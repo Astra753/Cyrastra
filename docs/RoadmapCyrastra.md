@@ -1,9 +1,9 @@
 # RoadmapCyrastra.md
 
-**Срез:** 23 декабря 2026  
-**Текущая стадия:** Stage 0 bootstrap-инфраструктура компилятора реализована и прошла Windows CI; полноценная компиляция исходного кода Cyrastra ещё не реализована. Lexer/Parser, typed frontend, Cyrastra IR lowering, COFF object emission, Runtime и executable linking остаются впереди.  
+**Срез:** 24 декабря 2026  
+**Текущая стадия:** Stage 0 bootstrap-инфраструктура компилятора реализована и повторно прошла Windows CI; полноценная компиляция исходного кода Cyrastra ещё не реализована. Lexer/Parser, typed frontend, Cyrastra IR lowering, COFF object emission, Runtime и executable linking остаются впереди.  
 **Оперативный план:** порядок архитектурных зависимостей — §7.3; полный implementation backlog и проверяемый прогресс — [Compiler Progress Dashboard](Cyrastra_Compiler_Progress.md). P0-01B ведётся параллельно с bounded compiler vertical slice.  
-**Границы доказательств:** Stage 0 CI #124 подтверждает только bootstrap-инфраструктуру, 58 CTest cases, LLVM C++ link smoke и skeleton driver smoke-test; проверенный code commit — `2d37c388`. Это не доказательство компиляции программ Cyrastra.
+**Границы доказательств:** Stage 0 push workflow run #134 (`51439869590`) на commit `b6b0f8d2baacddc69e6691d3c987ad4559412e79` завершился успешно: конфигурация CMake, инвентаризация MSVC/SDK, матрица опций тестирования, сборка, CTest и driver smoke-test прошли. Это подтверждает только bootstrap-инфраструктуру, а не компиляцию программ Cyrastra.
 
 ## 1. Карта проекта
 
@@ -1586,3 +1586,8 @@ Assessed manifest mode with a pinned registry baseline as the preferred candidat
 ## 2026-12-24 — Visual Studio generator metadata inventory correction
 
 Stage 0 CI passed 59/59 tests on commit `bcb3c9ce`. Follow-up log review found that the CMake inventory script was looking for compiler metadata in flat paths that the Visual Studio generator does not use. Updated the script to search nested CMakeFiles metadata and generated project XML for SDK/toolset settings. This is diagnostic-only; a fresh Stage 0 run must verify it.
+
+
+## 2026-12-24 — Stage 0 CI revalidation
+
+The latest `develop` commit `b6b0f8d2baacddc69e6691d3c987ad4559412e79` passed Stage 0 push workflow run #134 (`51439869590`). The corrected Visual Studio generator inventory step completed successfully alongside CMake configuration capture, the disabled-test-option matrix, compiler/unit-test/LLVM-link-smoke build, CTest suite and driver smoke test. Documentation checks also passed (run `51439869556`). This is bootstrap-infrastructure evidence only; it does not change the 1/10 compiler milestone, authorize Lexer/Parser work, or close Gate A/B.
