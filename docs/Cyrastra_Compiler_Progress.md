@@ -513,3 +513,8 @@ Added `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md`
 ## Gate A decision package update — 2026-12-24
 
 Created `Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_1_v0.1.0.md` as a consolidated owner-review artifact for GA-05 and coupled call/return decisions. This is specification preparation only. No source compiler code or frontend implementation was added; compiler milestone progress remains **1/10 (10%)**. Gate A and Gate B remain Open.
+
+
+### Gate B owner resolution packet — 2026-12-24
+
+Created `docs/specifications/Cyrastra_P1_01_Gate_B_Owner_Resolution_Packet_Batch_1_v0.1.0.md`. This is a decision traceability/review artifact, not normative approval. It maps IR-001/002/004/005/006/009/012/013; TYPE-001/003/005/006/022/028/029/030; CFG-001/002/004/007/011/017/021; selected PLACE decisions; ABI-001/002/003/004/006/007/008/024/025; SP-010/013/014/020/031 to their canonical owners, dependencies, recommendations and conformance evidence. No owner decisions or gates were closed. Source compiler implementation remains unchanged; progress stays **1/10 (10%)**.
