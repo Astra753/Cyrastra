@@ -740,3 +740,12 @@ The Stage 0 run #121 for the CLI/CMake fix commit was still in progress at revie
 ### 2026-12-23 — исправлена проверка CLI в CTest
 
 Локальный эксперимент с CTest 3.31.6 выявил дефект тестового harness: совместное использование `WILL_FAIL TRUE` и `PASS_REGULAR_EXPRESSION` приводило к Failed даже при наличии ожидаемого сообщения. Вместо этого добавлен `tests/cmake/expect_cli_failure.cmake`, отдельно проверяющий ненулевой exit code и текст диагностики. Скрипт проверен локально на контролируемой тестовой программе. В Stage 0 workflow добавлены path-фильтры `tests/cmake/**` для push и pull request. Успех Windows CI для последних commits пока не подтверждён.
+
+## 2026-12-23 — уточнение двух требований к внутреннему устройству и build UX
+
+Пользователь дополнительно подтвердил важность двух связанных, но разных требований:
+
+- компилятор не должен засорять проект множеством видимых промежуточных файлов: основной результат — один executable в `build/`, служебные и кэшируемые данные — в `.cyrastra/`;
+- Smart Passing должен иметь отдельную внутреннюю package boundary и поставляться вместе с компилятором, а не как отдельная внешняя зависимость. Модель package boundary/delivery уже отмечена в Roadmap как Accepted (2026-12-19); API и интеграция остаются задачей P0-06A.
+
+Проверка репозитория на 2026-12-23: `.gitignore` исключает `/build/` и `/.cyrastra/`; CMake направляет `cyrastra` в `build/`, а Stage 0 workflow размещает development build tree в `.cyrastra/dev-build/`. Это подтверждает только bootstrap layout. Пользовательский build pipeline, инкрементальный кэш и Smart Passing package ещё не реализованы. Не считать `.cyrastra/dev-build/` готовым кешем компиляции исходников Cyrastra.
