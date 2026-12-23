@@ -1337,3 +1337,8 @@ The packet distinguishes owner-approved profile restrictions from normative spec
 **Planning estimate:** the earlier 12–18 figure means roughly that many normative document revisions/closure edits, not 12–18 guaranteed new files. It is a working budget, not a gate criterion. The canonical Gate A/Gate B registers and owning specifications determine actual completion.
 
 **Current blockers:** AUTH-01 path; detailed GA-05; GA-06/07/08/09/13 owner dispositions; source grammar/evaluation/effect/termination authority; IR/type/signature/ABI contracts; conditional Place/ownership proof; PPP-vs-ABI-only/SP-031; verifier and conformance evidence. Compiler implementation progress remains 1/10 (10%); no downstream implementation is authorized.
+
+
+### AUTH-01 recovery recheck — 2026-12-23
+
+The connected Library was re-enumerated and the consolidated archive's §14, §27 and §30 were rechecked. The specific §14 lead for CYR-DOC-0002 (“user-edited edition”) still has no retrievable filename or locator. §27/§30 remain Draft / Proposed and cannot substitute for original grammar/type authorities. Path A is not presently actionable from the checked Library/repository corpus; external recovery remains possible. Path B remains unselected and requires explicit owner authorization. Continue bounded recovery and provenance work without creating normative rules or changing compiler progress (10%).
