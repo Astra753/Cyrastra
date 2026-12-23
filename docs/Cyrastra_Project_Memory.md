@@ -621,3 +621,10 @@ Gate B audit §19 heading and scope explicitly include CYR-DOC-0088 §§4–7, 9
 Gate B audit §21 maps P1-01 obligations across IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024 and SP-024/031. One block plus one syntactic return does not prove normal return. A candidate proof requires owner-approved profile restrictions, a complete direct-call graph, acyclicity if recursion is excluded, current compiler-owned callee effect/exit summaries and fail-closed handling of unknown/stale evidence.
 
 Important scope correction from CYR-DOC-0074 §18: SP-031 concerns Smart Passing on non-call transfer boundaries (returns, aggregates, closure/task captures), not call-effect inference or all physical call-result extraction. Logical call-result creation is IR-owned; physical caller extraction/callee placement is ABI-008/CYR-DOC-0095-owned; source return semantics are Gate A-owned; SP-024 separately covers panic/unwind/abort cleanup. No decision closed.
+
+
+## Semantic proof contract decomposition — 2026-12-23
+
+Gate B audit §22 proposes six domain-owned contract families: SnapshotCompatibility (0086 validation, not a semantic producer), CallGraphCompleteness, conditional CallGraphAcyclicity (only if GA-08 excludes recursion), CallEffectSummary, NormalReturnProof and CleanupNonApplicabilityProof. ExceptionalExitClassification is part of source call-effect/normal-return facts. Source CFG before lowering is distinct from CYR-DOC-0091 IR CFG. PlaceNonApplicability and CleanupNonApplicability are separate proofs.
+
+Ownership: 0085 frontend fact lifecycle; 0086 snapshot/session identity; 0087 conformance; 0088 lowering handoff; 0092 post-IR analysis lifecycle. No generic EvidenceRecord schema, parallel pass manager, new Snapshot ID, API, pass ID or implementation permission. All source and Gate B decisions remain Open; compiler progress remains 10%.
