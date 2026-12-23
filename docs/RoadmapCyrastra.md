@@ -1287,3 +1287,14 @@ Added §22 to the Gate B Minimal Normative Change-Set Audit and synchronized the
 The proposed minimum is six domain-owned contract families: SnapshotCompatibility (0086 validation, not a semantic producer), CallGraphCompleteness, conditional CallGraphAcyclicity (only if GA-08 bans recursion), CallEffectSummary, NormalReturnProof and CleanupNonApplicabilityProof. ExceptionalExitClassification is a dimension of source call-effect/normal-return facts. Source CFG before lowering is distinct from CYR-DOC-0091's IR CFG. PlaceNonApplicability does not prove CleanupNonApplicability.
 
 This is contract decomposition only. It does not create a universal evidence ledger, pass manager, snapshot identity, C++ API or pass IDs. AUTH-01, GA-05, GA-06/07/08/09/13, FRONT, SESSION, FPC, LOWER, VLU and applicable Gate B decisions remain Open. No implementation authorized; compiler progress remains 10%.
+
+
+### ICP-1 Place/ownership applicability audit — 2026-12-23
+
+Gate B Place/Ownership Non-Applicability Audit §14 evaluates the bounded Int64 candidate by exact semantic feature. A narrow profile may eventually exclude aggregate projections, borrow/NLL, partial moves, user-defined Drop, async ownership, unsafe/raw-pointer and FFI machinery, but only after explicit owner approval and compiler-enforced profile membership.
+
+The proof cannot remove source declaration identity, exact Type identity, parameter binding semantics, call/result transfer, call escape policy or complete direct-call resolution. GA-05 remains Open: binding mutability, storage/address observability, implicit borrow, Copy/Move observability and external-call boundaries remain unresolved.
+
+Critical correction: candidate CleanupNonApplicabilityProof covers at most source ownership/Drop cleanup. It cannot certify normal return or absence of panic/unwind/abort/cancellation/runtime cleanup; those remain CallEffectSummary / NormalReturnProof and runtime/IR responsibilities. Suggested working name OwnershipCleanupNonApplicabilityProof is not an approved API.
+
+CYR-DOC-0027 remains Unverified; 0083 v0.2 is a new Draft/Proposed edition, not recovered original. No PLACE decisions closed, no owner Option selected, no implementation authorized; compiler progress remains 10%.
