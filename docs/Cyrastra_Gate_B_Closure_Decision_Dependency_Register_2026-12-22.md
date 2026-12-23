@@ -354,3 +354,8 @@ The integrated GA-14/15/16 audit identifies additional Gate B prerequisites: bin
 ## 2026-12-23 — Integrated Gate B readiness cross-reference
 
 See [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audit](Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md). This cross-reference consolidates the dependency chain without changing any IR/TYPE/CFG/PLACE/ABI/SP/VLU decision status. The key distinction is retained: approved source semantics and compiler-produced semantic evidence precede VLU and logical IR; verifier phases remain separate; Smart Passing proposals are untrusted until compiler validation; ABI classification is independently required; and source ownership/Drop non-applicability does not establish normal return or absence of runtime cleanup. All Gate B decisions remain as previously recorded.
+
+
+## 2026-12-23 — Identity, snapshot and VLU cross-specification audit
+
+See `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-12-23.md`. The audit adds no Gate B decision and does not change any disposition. It clarifies that the Symbol→Function→LogicalSignature→ABI-lowered Signature mapping, module-context dependency, snapshot/target compatibility, atomic VLU acceptance, verifier stage claims and conditional Place/Drop proof route must be closed in their existing owner specifications. Keep Gate B Open.
