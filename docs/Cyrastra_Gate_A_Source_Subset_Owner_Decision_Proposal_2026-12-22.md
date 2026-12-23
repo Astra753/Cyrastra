@@ -266,3 +266,8 @@ The non-normative [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_
 ## 2026-12-23 — Integrated GA-06/07/08/09/13 audit cross-reference
 
 The [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA13_Integrated_Closure_Audit_2026-12-23.md) reconciles the owner option cards with Gate B evidence obligations. It does not replace this canonical decision register. No option selected; GA-06/08/09/13 remain Proposed and GA-07 remains Open. GA-14 stable identity is a prerequisite for graph construction. Forward references plus recursion exclusion require complete call-graph validation. Acyclicity alone does not establish normal return; GA-13 needs compiler-owned callee effect/exit evidence or explicit downstream representation. AUTH-01 remains unselected; no frontend implementation is authorized.
+
+
+## 2026-12-23 — GA-14/15/16 integrated closure audit
+
+See [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audit](Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md). GA-14 remains Proposed pending source lookup/namespace/scope/identifier-equality and SymbolId lifecycle rules. GA-15 remains Proposed; source visibility, compiler linkage and LLVM/COFF symbol representation must be specified separately. GA-16 remains Proposed pending CYR-DOC-0008 reconciliation, coordinate/code/severity/order/recovery policy. GA-07 is coupled to GA-14; no owner option was selected and no status changed.
