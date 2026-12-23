@@ -766,3 +766,14 @@ Stage 0 workflow #124 (`51326837184`) завершился успешно. Windo
 Сверена предложенная цепочка ответственности: semantic/ownership/Place/CFG/alias/provenance facts → layout/ABI constraints → Smart Passing Physical Passing Plan → независимая compiler-owned validation → lowering/backend. Подтверждено, что ABI classification не подменяется Smart Passing, а физическая indirect/direct форма не определяет source-level Borrow/Copy/Move.
 
 Обновлены Smart Passing Architecture Audit, Technical Register, Compiler Progress и Roadmap. Нормативные решения не утверждались, API/PPP schema и validator остаются Open, implementation target не добавлялся, Gate A/B не закрыты. Прогресс компилятора остаётся 1/10 (10%).
+
+
+## 2026-12-23 — матрица допустимости Smart Passing для ICP-1
+
+Сверены минимальное предложение `DirectValueIdentity`, подробный GA-05 decision packet, Place/ownership non-applicability audit, evidence pipeline и ABI/result contracts. В Smart Passing Architecture Audit §11 внесена матрица стратегий и границ ответственности; Smart Passing Technical Register и Gate B dependency register дополнены crosswalk.
+
+Ключевое уточнение: `DirectValueIdentity` — только условный semantic-to-carrier identity plan для аргументов direct call. Он не выбирает физические регистры/стек и не создаёт address/temp/copy/move/borrow/split/coercion. ABI classifier независимо классифицирует физические аргументы и результаты. Физическая indirect передача не означает source Borrow, а direct — source Copy.
+
+Доказательство неприменимости Place/ownership должно быть typed, compiler-owned, полным и привязанным к точному профилю/snapshot. Неизвестные/устаревшие факты отклоняют PPP; ABI-only fallback не подразумевается. Аргументный PPP не доказывает корректность результатов/return; SP-031 остаётся Open. Отдельно сохранено различие между отсутствием source Drop cleanup и отсутствием panic/unwind/runtime cleanup.
+
+Нормативные решения не утверждались, исходный код и CMake не менялись, Smart Passing target/API/tests не добавлялись. Gate A/B остаются Open; прогресс компилятора — 1/10 (10%).
