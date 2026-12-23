@@ -916,3 +916,8 @@ The resulting distinction is:
 The candidate CleanupNonApplicabilityProof is too broad unless its scope is narrowed to **source ownership/Drop cleanup non-applicability**. Exceptional/runtime exit behavior remains a separate CallEffectSummary / NormalReturnProof and runtime/IR responsibility. A more precise candidate name is OwnershipCleanupNonApplicabilityProof; this is a naming/scope recommendation only, not an approved API.
 
 CYR-DOC-0027 v0.1 remains Unverified; CYR-DOC-0083 v0.2 remains a new Draft/Proposed edition with PLACE decisions Open. The audit does not establish a Place-free source language, close any PLACE item, select owner Option A, or authorize implementation.
+
+
+## 11. Path B status reconciliation — 2026-12-24
+
+The earlier AUTH-01 paragraph in §3 and later statements that Path A/Path B remains unselected are historical snapshots. The owner selected Path B on 2026-12-24; CYR-SPEC-P1-01 v0.1.0 is the new bounded authority track. Historical source originals remain Unverified and are not recovered. The substantive Gate B blockers in this audit remain: detailed GA-05 clauses, GA-06/07/08/09/13 source decisions, call/effect/termination semantics, Place/ownership proof, ABI and Smart Passing decisions, and verifier/conformance evidence. Path B alone does not close any of them or authorize implementation. See the P1-01 Decision Readiness Reconciliation v0.1.0.
