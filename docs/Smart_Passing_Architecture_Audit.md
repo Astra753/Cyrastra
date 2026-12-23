@@ -272,3 +272,7 @@ This is an engineering recommendation, not an owner decision. SP-031 remains Ope
 - Conformance oracles and performance measurements after semantic correctness is established.
 
 **Disposition:** the matrix narrows the candidate design but does not close any owner decision. No Smart Passing CMake target, API, validator, tests or implementation is added. Compiler progress remains 1/10 (10%).
+
+## 2026-12-23 — GA-05 D01–D12 dependency reconciliation
+
+The [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md) confirms the Smart Passing boundary: D07's source argument transfer must be established before a PPP proposal; D08 logical result semantics do not themselves decide PPP result/return coverage; ABI result classification/extraction remains mandatory; SP-031 remains Open. D09 ownership-cleanup evidence cannot be treated as proof of no exceptional effects or normal return. PPP remains a proposal consumed by an independent compiler validator; no ABI-only fallback or package API is approved.
