@@ -1342,3 +1342,7 @@ The packet distinguishes owner-approved profile restrictions from normative spec
 ### AUTH-01 recovery recheck — 2026-12-23
 
 The connected Library was re-enumerated and the consolidated archive's §14, §27 and §30 were rechecked. The specific §14 lead for CYR-DOC-0002 (“user-edited edition”) still has no retrievable filename or locator. §27/§30 remain Draft / Proposed and cannot substitute for original grammar/type authorities. Path A is not presently actionable from the checked Library/repository corpus; external recovery remains possible. Path B remains unselected and requires explicit owner authorization. Continue bounded recovery and provenance work without creating normative rules or changing compiler progress (10%).
+
+### Stage 0 implementation evidence — 2026-12-23
+
+A source-tree review confirms the implemented layer is infrastructure only: source storage/spans, manager-qualified IDs, diagnostics, compilation session, frontend invocation ownership, name interning and generic AST graph storage. The driver still exposes only help/version and explicitly states source compilation is not implemented. No Lexer, Parser, language-specific AST schema, semantic resolver/type checker, Cyrastra IR or source-to-object path exists yet. Stage 0 bootstrap CI run #112 on source commit `81dbb71037d8af5569e20f728950f4886aac13c7` succeeded, covering the configured MSVC x64/C++20 build, tests and LLVM C++ link smoke. This is infrastructure verification, not compiler frontend completion. Progress remains 10%; Gate A/B implementation gates remain unchanged.
