@@ -856,3 +856,8 @@ Added `docs/Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md`. T
 ### Diagnostic boundary test refinement — 2026-12-23
 
 Commit `7c927f0e33dd1ab64893488d45f17e2f02ade31e` adds integration tests for `CompilationSession::report_diagnostic`: reversed source ranges are rejected and a zero-length `[0,0)` span at EOF is accepted for an empty source. The existing suite already covered foreign manager-qualified SourceIds and end offsets outside the source. This is test-only coverage; no production implementation or source-language policy changed. Stage 0 CI verification is pending.
+
+
+### SourceManager identity and registration audit — 2026-12-23
+
+Added `docs/Cyrastra_SourceManager_Identity_Registration_Audit_2026-12-23.md`. Findings SRCM-01…SRCM-08 document manager-qualified SourceId allocation, stable SourceFile ownership, opaque names, duplicate registration behavior, append-only source-set visibility, thread-safety limits, manager lifetime, public SourceFile construction and byte-preserving registration. No production code or language policy changed. AUTH-01, Gate A and Gate B remain open; compiler progress remains 1/10 (10%).
