@@ -223,3 +223,8 @@ The [Gate B Minimal Normative Change-Set Audit](Cyrastra_Gate_B_Minimal_Normativ
 **Planning estimate:** approximately 12–18 normative document revisions/closure edits remain as a working budget, not 12–18 guaranteed new files. The actual exit criterion is complete owner-approved contracts and passing conformance evidence, not a document count.
 
 **Progress remains 1/10 (10%).** Stage 0 infrastructure is verified; no Cyrastra source Lexer, Parser, typed frontend, Cyrastra IR, ABI classifier, source-to-COFF lowering or linked executable is implemented. No implementation gate is being bypassed.
+
+
+### Connected Library source-recovery recheck — 2026-12-23
+
+A fresh recursive Library inventory and targeted archive search were completed. The visible `/Cyrastra` collection contains the project navigation/archive Markdown records but no standalone historical source authority or the named master DOCX v1.2. The archive's §14 provides a specific lead for CYR-DOC-0002: “use the user-edited edition as the source”; however, no filename, version, locator or content for that edition was recovered. §27 and §30 are confirmed as Draft / Proposed derivative resolution sections, not original normative authorities. AUTH-01 Path A/Path B remains unselected; all six historical authorities remain Unverified. Detailed GA-05 remains Open / blocking. No implementation authorization or progress change. Progress remains 1/10 (10%).
