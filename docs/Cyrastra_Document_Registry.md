@@ -504,3 +504,6 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 
 
 | CYR-P1-01-GATE-B-CROSS-CONTRACT-AUDIT | P1-01 Gate B Cross-Contract Consistency Audit | 0.1.0 | Audit; recommendations only, no Gate B decision approved | `docs/audits/Cyrastra_P1_01_Gate_B_Cross_Contract_Consistency_Audit_v0.1.0.md` | 2026-12-24 | Reconciles logical IR, type/signature, call/effects, Place/ownership, ABI classifier, Smart Passing and verifier boundaries |
+
+
+| CYR-P1-01-GATE-B-MINIMAL-CONTRACT | P1-01 Gate B Minimal Normative Contract Draft | 0.1.0 | Draft / Proposed; no owner decision approved | `docs/specifications/Cyrastra_P1_01_Gate_B_Minimal_Normative_Contract_Draft_v0.1.0.md` | 2026-12-24 | Consolidates proposed logical IR, SSA, type/signature, calls/effects, termination, Place/ownership, ABI, Smart Passing, verifier and conformance boundaries |
