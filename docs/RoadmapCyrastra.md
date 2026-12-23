@@ -1,9 +1,9 @@
 # RoadmapCyrastra.md
 
-**Срез:** 22 декабря 2026  
+**Срез:** 23 декабря 2026  
 **Текущая стадия:** Stage 0 bootstrap-инфраструктура компилятора реализована и прошла Windows CI; полноценная компиляция исходного кода Cyrastra ещё не реализована. Lexer/Parser, typed frontend, Cyrastra IR lowering, COFF object emission, Runtime и executable linking остаются впереди.  
 **Оперативный план:** порядок архитектурных зависимостей — §7.3; полный implementation backlog и проверяемый прогресс — [Compiler Progress Dashboard](Cyrastra_Compiler_Progress.md). P0-01B ведётся параллельно с bounded compiler vertical slice.  
-**Границы доказательств:** Stage 0 CI подтверждает только bootstrap-инфраструктуру, 56 тестов, LLVM C++ link smoke и skeleton driver smoke-test. Это не доказательство компиляции программ Cyrastra.
+**Границы доказательств:** Stage 0 CI #124 подтверждает только bootstrap-инфраструктуру, 58 CTest cases, LLVM C++ link smoke и skeleton driver smoke-test; проверенный code commit — `2d37c388`. Это не доказательство компиляции программ Cyrastra.
 
 ## 1. Карта проекта
 
