@@ -979,3 +979,8 @@ Owner selected Path B. Added CYR-SPEC-P1-01 v0.1.0 as a new versioned authority 
 ### vcpkg manifest-mode experiment completed — 2026-12-24
 
 Workflow run #51441937400 completed successfully on Windows x64. Two clean manifest-mode configure/build/CTest runs passed and resolved identical package inventories. The tested run used workflow revision e965b97, before assertion hardening in ca9172; the stronger zlib-presence assertion has not yet been exercised by a run on the corrected revision. Result is experimental evidence only; production dependency policy remains unchanged and unapproved.
+
+
+### P1-01 grammar candidate added — 2026-12-24
+
+Added CYR-P1-01 Grammar Candidate v0.1.0 as a review-only EBNF and lexical/semantic candidate beneath the new Path B authority. It is intentionally bounded to ordinary functions, typed parameters, direct calls and a single return. The candidate explicitly marks every clause Proposed and maps decisions to GA-01…GA-16. No grammar rule was approved, Gate A/B remain Open, and no Lexer/Parser implementation has begun. Compiler progress remains 1/10 (10%).
