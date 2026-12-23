@@ -1,6 +1,6 @@
 # Cyrastra — compiler implementation progress
 
-**Snapshot:** 2026-12-24  
+**Snapshot:** 2026-12-24 (Gate B cross-contract audit update)  
 **Branch:** `develop`  
 **North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
 
@@ -15,7 +15,7 @@ The line tracks the ten implementation milestones below. A milestone turns green
 | # | Milestone | Status | Evidence / exit criteria |
 |---:|---|---|---|
 | 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #124 passed for code commit `2d37c3888b1a3df4e215f5f59b5762ba20200692`; all 58 CTest cases passed, including the corrected extra-argument CLI test and LLVM C++ link smoke. This is infrastructure, not Cyrastra source compilation. |
-| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Owner selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This is a profile direction, not closure of the detailed GA-05 source Type/value/alias/transfer contract. AUTH-01 and historical source authorities remain Unverified; exact grammar/lexical rules, call/effect/termination semantics, compiler-checkable Place/ownership proof, logical IR/verifier, ABI/Smart Passing and SP-031 remain open. See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
+| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Owner selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This is a profile direction, not closure of the detailed GA-05 source Type/value/alias/transfer contract. Path B was selected on 2026-12-24 and CYR-SPEC-P1-01 v0.1.0 is the new authority track; this does not recover historical source originals, which remain Unverified. Exact grammar/lexical rules, call/effect/termination semantics, detailed GA-05, compiler-checkable Place/ownership proof, logical IR/verifier, ABI/Smart Passing and SP-031 remain open. See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
 | 3 | Lexer and parser | **Not started** | Lexer/parser implementation, source spans, deterministic diagnostics, positive/negative grammar fixtures, recovery tests. |
 | 4 | Name resolution and typed frontend | **Not started** | Function and parameter scopes, declaration/reference resolution, type checking, call/argument/return validation, semantic diagnostics. |
 | 5 | Cyrastra IR and verifier | **Not started** | Accepted IR core contract, deterministic lowering, structural/type/effect verification, invalid-IR rejection, verifier tests. |
