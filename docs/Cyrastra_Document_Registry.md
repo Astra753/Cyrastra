@@ -379,3 +379,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Type Inference, Generics, Traits & Monomorphization Integrated Closure Audit](Cyrastra_TypeInference_Generics_Traits_Monomorphization_Integrated_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Reconciles available archive-derived 0102–0104 drafts with Unverified source authorities and downstream frontend/IR/ABI/cache boundaries. Records TGM-01…TGM-17. |
+
+
+## Trait Implementation / Coherence / Supertraits audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Trait Implementation, Coherence & Supertrait Closure Audit](Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Reviews surviving summaries of archive §§19–20 and records COH-01…COH-18. Full original section bodies were not present in the inspected repository; CYR-DOC-0081/0082 remain Unverified. |
