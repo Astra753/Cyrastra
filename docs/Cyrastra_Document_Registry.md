@@ -339,3 +339,9 @@ Added `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. It re
 ### 2026-12-23 — Compiler Pipeline & Build Architecture audit
 
 Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The audit checks the actual source tree, CMake graph, driver and CI workflows against the planned pipeline and artifact UX. It records seven findings: absent source compiler stages (expected and gated), inconsistent CMake test-option semantics, future target-boundary policy, LLVM smoke evidence limits, dependency reproducibility, Windows-only host CI evidence and unimplemented user build/cache UX. No normative authority or gate status changed.
+
+## Дополнительно зарегистрированный инфраструктурный аудит — 2026-12-23
+
+| Документ | Тип | Статус | Содержание / границы |
+|---|---|---|---|
+| [Compilation Session & Frontend Infrastructure Audit](Cyrastra_Compilation_Session_Frontend_Infrastructure_Audit_2026-12-23.md) | Stage 0 implementation/readiness audit | Non-normative; no owner decision | Reviews CompilationSession, FrontendInvocation, SourceManager, diagnostics, multi-file/parallel boundaries and driver behavior. Records CSI-01…CSI-08; no language authority or Gate A/Gate B status changes. |
