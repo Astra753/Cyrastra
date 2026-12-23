@@ -336,3 +336,7 @@ The [Smart Passing Architecture Audit §11](Smart_Passing_Architecture_Audit.md#
 - CallGraphCompleteness, CallEffectSummary, NormalReturnProof and source ownership-cleanup proof are distinct obligations. A no-Drop proof does not establish normal return or absence of runtime exceptional cleanup.
 
 No status changes: AUTH-01 remains unselected; detailed GA-05 and Gate A/B remain Open; SP-008/009/010/011/013/014/015/020/031 and ABI-025 remain Open. This crosswalk does not authorize implementation.
+
+## 2026-12-23 — GA-05 D01–D12 cross-contract reconciliation
+
+See [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md). The audit confirms that D05 depends jointly on GA-03/04/06/09/11/12/13; D07 requires call-graph, recursion and call-effect closure; D08 separates source result meaning from ABI result extraction and SP-031 PPP scope; D09 is limited to source ownership/Drop cleanup and cannot establish normal return or runtime cleanup. No TYPE/IR/CFG/PLACE/ABI/SP decision is closed. No producer API, VLU, verifier or frontend implementation is authorized.
