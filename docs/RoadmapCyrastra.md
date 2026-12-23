@@ -1574,3 +1574,7 @@ The first inventory CI attempt discovered Visual Studio/MSVC versions but failed
 ## 2026-12-23 — Resolved CMake configuration capture
 
 Added a CI step to record resolved CMake generator, Windows SDK selection, compiler identity, vcpkg triplets/manifest mode and LLVM package path from CMakeCache. This supplements the installed-toolchain inventory without pinning versions.
+
+## 2026-12-24 — CMake configuration inventory correction
+
+Corrected the resolved CMake configuration capture script after the first run exposed a PowerShell cache parsing/exit-state defect. This was an evidence collection failure after successful configure, not a C++ build failure. Verification is pending.

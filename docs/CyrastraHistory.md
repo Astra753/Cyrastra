@@ -947,3 +947,7 @@ Corrected the Windows inventory script to read compiler and linker version metad
 ### 2026-12-23 — Resolved CMake configuration capture
 
 Added a PowerShell step that records resolved generator/SDK/compiler/vcpkg/LLVM configuration from CMakeCache. It distinguishes available SDK installations from the SDK selected for the build. No toolchain version is newly mandated.
+
+### 2026-12-24 — CMake inventory correction
+
+Reworked CMakeCache parsing and generated metadata inspection; removed stale `$LASTEXITCODE` coupling after PowerShell script invocation. The previous CI run failed after successful configure and before compilation. Verification is pending.

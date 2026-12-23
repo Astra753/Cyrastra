@@ -252,3 +252,7 @@ Added `tests/cmake/record-windows-toolchain.ps1` to capture the actual Visual St
 ## 16. Resolved CMake configuration identity — 2026-12-23
 
 Added `tests/cmake/record-cmake-configure-identity.ps1` and a Stage 0 step immediately after CMake configure. It reads the generated CMake cache and reports the actual generator instance/platform/toolset, selected Windows SDK cache entry when present, system version, compiler identity/version, toolchain file, vcpkg triplets/manifest mode and LLVM_DIR. This closes the evidence gap between enumerating installed SDKs and observing the SDK selected by CMake. It does not enforce a particular version. Verification is pending.
+
+## 17. CMake configuration inventory parser correction — 2026-12-24
+
+Corrected the CMake cache parser to use explicit delimiter positions and inspect generated compiler/system metadata files. Removed a stale `$LASTEXITCODE` check after the PowerShell script invocation; PowerShell terminating errors still fail the step. The previous failure was limited to the inventory step after successful configure, so no compiler build or CTest result was produced for that run. Verification of the correction is pending.

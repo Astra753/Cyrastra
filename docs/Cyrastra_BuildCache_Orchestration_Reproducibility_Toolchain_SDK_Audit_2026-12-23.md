@@ -194,3 +194,7 @@ Added `tests/cmake/record-windows-toolchain.ps1` and a Stage 0 workflow step aft
 ## 10. Inventory script correction — 2026-12-23
 
 The first CI execution of the inventory step successfully discovered Visual Studio 18.13.12503.80 and MSVC toolset 14.52.37025, but failed when invoking `cl.exe /Bv` through a nested `cmd.exe`/`vcvarsall.bat` command. The failure occurred before CMake configuration and does not indicate a compiler or project build failure. The script now resolves `cl.exe` and `link.exe` directly under the selected MSVC toolset and reads their PE file/product version metadata, avoiding shell activation and compiler exit-code ambiguity. This is a diagnostic-only correction; the next Stage 0 run must verify it.
+
+## 12. CMake cache parser and exit-state correction — 2026-12-24
+
+The first run of the resolved-configuration capture followed a successful CMake configure, but the PowerShell parser reported ordinary CMake cache fields as absent and the workflow then failed on a stale `$LASTEXITCODE` check. The failure occurred in the evidence-collection step, before build/test execution. Reworked cache parsing to split each cache record at its first `:` and `=`, added generated compiler/system metadata-file inspection, and removed the unrelated native-process exit-code check after invoking the PowerShell script. Required-file and parsing failures remain terminating errors. The script reports missing optional fields honestly; it does not infer a selected SDK from the installed SDK list. Stage 0 verification is pending.

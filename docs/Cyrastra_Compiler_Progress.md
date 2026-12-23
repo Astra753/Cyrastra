@@ -459,3 +459,7 @@ Added a Stage 0 CI inventory script to record actual Visual Studio, MSVC, Window
 ### Resolved CMake configuration capture — 2026-12-23
 
 Stage 0 CI now reads the generated CMake cache after configuration and reports resolved generator, SDK, compiler, vcpkg triplet/manifest and LLVM package identity fields. This distinguishes installed SDKs from the SDK actually selected by CMake. Values are observational only; verification is pending.
+
+### CMake configuration inventory correction — 2026-12-24
+
+Corrected CMake cache parsing and removed a stale native exit-code check after the PowerShell inventory script. The previous run configured successfully but failed before compilation in the reporting step. Generated compiler/system metadata is now also inspected. CI verification is pending.
