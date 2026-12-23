@@ -273,3 +273,12 @@ Current implementation evidence: `.gitignore` excludes `/build/` and `/.cyrastra
 - Build layout audit: `.gitignore` excludes `/build/` and `/.cyrastra/`; CMake places the compiler executable under `build/`; Stage 0 CI uses `.cyrastra/dev-build/` for the CMake build tree. This confirms bootstrap layout only. It does not yet define or implement a user-facing `cyrastra build` command, per-project cache layout, cache invalidation, cleanup policy, or a guarantee of one final artifact for every target/link mode.
 - Internal package audit: current CMake has `cyrastra_support` as the shared static library for foundational compiler components; there is no distinct Smart Passing CMake target/package in the implementation. This is an implementation gap against the accepted package architecture, not a reason to create a placeholder before the Smart Passing API and authority contracts are closed.
 - No language rules, frontend code, or Smart Passing implementation were added. Milestone progress remains 1/10 (10%).
+
+
+### Smart Passing v0.2 contract reconciliation — 2026-12-23
+
+Repository review located new Draft / Proposed editions for CYR-DOC-0074 and CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096. This corrects the earlier audit inventory: these documents exist, but they are not recovered historical originals and are not owner-approved normative authorities. CYR-DOC-0027, source ABI CYR-DOC-0075 and source layout CYR-DOC-0076 remain Unverified.
+
+The proposed Smart Passing boundary is now mapped more precisely: compiler analyses produce semantic facts and scoped evidence; layout/ABI owners constrain legal representations; Smart Passing proposes a provenance-bearing Physical Passing Plan; a compiler-owned validator independently accepts/rejects it; lowering/backend consume only a current validated plan. Direct/indirect physical representation does not imply source Copy/Borrow/Move.
+
+Still Open: stable package API and PPP schema, fact-query protocol, exact pipeline placement, strategy legality/fallback, invalidation, ABI profile closure, package linkage and conformance. No Smart Passing implementation or target was added. Gate A/B and implementation restrictions are unchanged. Compiler progress remains 1/10 (10%).
