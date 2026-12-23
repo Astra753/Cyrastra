@@ -677,3 +677,12 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 В §22 Gate B Minimal Normative Change-Set Audit определены шесть кандидатных контрактных семейств: SnapshotCompatibility, CallGraphCompleteness, условный CallGraphAcyclicity, CallEffectSummary, NormalReturnProof и CleanupNonApplicabilityProof. Уточнено, что ExceptionalExitClassification входит в source call-effect/normal-return facts; source CFG до lowering не тождественен IR CFG из CYR-DOC-0091; PlaceNonApplicability не доказывает CleanupNonApplicability.
 
 Синхронизированы Semantic Fact Producer Matrix, Semantic Producer Closure Package, Gate B Dependency Register, Frontend Dependency Graph, Evidence Pipeline Authority Reconciliation и Roadmap. Сохранены границы CYR-DOC-0085/0086/0087/0088/0092. Это инженерная декомпозиция, а не утверждение семантики, API, pass ID или разрешение реализации. AUTH-01, GA-05, GA-06/07/08/09/13 и связанные Gate B решения остаются Open; прогресс компилятора не изменён.
+
+
+## ICP-1 Place/ownership applicability audit — 23 декабря 2026
+
+В §14 Gate B Place/Ownership Non-Applicability Proof Audit проверена фактическая поверхность bounded Int64 proposal. Установлено, что projections, borrow/NLL, partial moves, user-defined Drop, async ownership, unsafe/raw-pointer и FFI machinery потенциально можно исключить только после явного owner approval и compiler-enforced profile membership. Source declaration identity, exact Type identity, parameter binding, call/result transfer, escape policy и complete direct-call resolution остаются обязательными или открытыми.
+
+GA-05 не закрывает mutability параметров, storage/address observability, implicit borrow, Copy/Move observability и external-call boundary. Candidate no-Drop property не утверждён. Уточнено, что CleanupNonApplicabilityProof может охватывать только source ownership/Drop cleanup и не доказывает normal return или отсутствие panic/unwind/abort/cancellation/runtime cleanup. Предложено рабочее имя OwnershipCleanupNonApplicabilityProof без утверждения API.
+
+Синхронизированы Gate B audit §23, Semantic Fact Producer Matrix §16, Dependency Register §27, Roadmap, History, Project Memory и Owner Decision Packet. CYR-DOC-0027 остаётся Unverified, 0083 v0.2 — Draft/Proposed, все PLACE решения Open. Реализация и процент прогресса не изменены.
