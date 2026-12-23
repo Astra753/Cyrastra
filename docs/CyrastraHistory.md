@@ -999,3 +999,12 @@ Added `docs/audits/Cyrastra_Stage0_Frontend_Foundation_Code_Audit_v0.1.0.md`. Re
 ### Documentation CI consolidation note — 2026-12-24
 
 Documentation check run #1071 passed on the preceding complete documentation snapshot. Runs #1072–#1074 were cancelled because subsequent documentation commits arrived while prior checks were running. A fresh check is expected for this consolidated history update; no CI success is inferred from the cancelled runs.
+
+
+### Gate B cross-contract consistency audit — 2026-12-24
+
+Added `docs/audits/Cyrastra_P1_01_Gate_B_Cross_Contract_Consistency_Audit_v0.1.0.md`. The audit checks the bounded logical IR type/signature, call/return, Windows x64 ABI and Smart Passing proposals as one pipeline. It found no contradiction in the top-level responsibility split, but confirmed unresolved closure dependencies around GA-05, call effects/normal return, Place/ownership/Drop proof, ABI/toolchain fingerprinting, verifier phase ownership and SP-031. ABI classification remains mandatory for physical calls; PPP remains optional and unselected. No decision or compiler implementation was approved.
+
+### Compiler Progress authority-path wording corrected — 2026-12-24
+
+Updated milestone 2 to reflect the owner's Path B selection and new CYR-SPEC-P1-01 authority track. Historical originals remain Unverified; the authority-path decision itself is no longer open. The compiler remains at 1/10 milestones (10%).
