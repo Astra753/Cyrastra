@@ -42,6 +42,7 @@ cyrastra_enable_warnings(cyrastra)
 if(CYRASTRA_BUILD_TESTS AND BUILD_TESTING)
     add_test(NAME cyrastra.driver.help COMMAND cyrastra --help)
     set_tests_properties(cyrastra.driver.help PROPERTIES
+        LABELS "cli"
         PASS_REGULAR_EXPRESSION "Source compilation is not implemented yet"
     )
 
@@ -51,6 +52,9 @@ if(CYRASTRA_BUILD_TESTS AND BUILD_TESTING)
             "-DARG1=--version"
             "-DARG2=unexpected"
             -P "${PROJECT_SOURCE_DIR}/tests/cmake/expect_cli_failure.cmake"
+    )
+    set_tests_properties(cyrastra.driver.rejects_extra_arguments PROPERTIES
+        LABELS "cli"
     )
 endif()
 
@@ -95,7 +99,9 @@ if(CYRASTRA_BUILD_TESTS AND BUILD_TESTING)
     cyrastra_enable_warnings(cyrastra_unit_tests)
 
     include(GoogleTest)
-    gtest_discover_tests(cyrastra_unit_tests)
+    gtest_discover_tests(cyrastra_unit_tests
+        PROPERTIES LABELS "unit"
+    )
 endif()
 
 if(CYRASTRA_ENABLE_LLVM_LINK_SMOKE)
@@ -134,5 +140,8 @@ if(CYRASTRA_ENABLE_LLVM_LINK_SMOKE)
 
     if(BUILD_TESTING)
         add_test(NAME cyrastra.llvm-cpp-link-smoke COMMAND cyrastra_llvm_link_smoke)
+        set_tests_properties(cyrastra.llvm-cpp-link-smoke PROPERTIES
+            LABELS "toolchain;llvm-link"
+        )
     endif()
 endif()

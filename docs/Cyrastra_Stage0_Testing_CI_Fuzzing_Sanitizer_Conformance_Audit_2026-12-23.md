@@ -88,8 +88,8 @@ GoogleTest 1.15.2 is downloaded by exact release URL and SHA-256. LLVM 23.1.7 is
 ### QA-CI-03 — CTest has no explicit per-test timeout policy
 The reviewed CMake does not set project-wide or per-test TIMEOUT properties. Current tests are small, but future fuzz, parser, verifier and integration tests need bounded execution and clear timeout classification. Add timeout values when test categories and expected runtime are known; do not guess a global limit now.
 
-### QA-CI-04 — Test labels and evidence categories are not yet structured
-The current CTest list has no explicit labels separating unit, CLI, LLVM-link, COFF, integration, sanitizer, fuzz or conformance categories. As the suite grows, labels will enable selective runs and clear CI reports. This is a future harness improvement, not a blocker for current Stage 0.
+### QA-CI-04 — Test labels are now partially structured
+At the audited baseline the CTest list had no explicit labels. A follow-up CMake change now labels GoogleTest cases `unit`, the two driver checks `cli`, and the LLVM C++ link smoke `toolchain;llvm-link`. This enables selective CTest runs and label summaries for the current 59-case Stage 0 suite. COFF smoke remains a separate workflow; integration, sanitizer, fuzz and language-conformance labels await those test layers.
 
 ### QA-CI-05 — No coverage instrumentation/reporting is configured
 No compiler coverage flags, coverage collection, report generation or threshold policy appears in the reviewed CMake/workflows. Coverage percentage alone is not a correctness oracle; first define target coverage and semantic evidence needs.
@@ -235,3 +235,13 @@ No release signing, key lifecycle, revocation, publisher identity or attestation
 ## 12. Changelog
 
 - **2026-12-23:** Added QA-CI-01…QA-CI-16, QA-LANG-01…QA-LANG-08, QA-HARD-01…QA-HARD-06, QA-PERF-01…QA-PERF-03 and QA-REL-01…QA-REL-04. Counted the current 56 GoogleTest cases plus two CLI and one LLVM C++ link-smoke case (59 CTest total); separated hand-authored LLVM IR COFF evidence from Cyrastra compiler evidence; audited workflow scope, dependency pinning, missing conformance/fuzz/sanitizer/static-analysis/benchmark/release layers. No production code, source rule, owner decision or gate status changed.
+
+
+## 13. Implementation follow-up — CTest labels
+
+**2026-12-23:** Added CTest labels without changing test behavior:
+- GoogleTest-discovered cases: `unit`;
+- driver help and argument-rejection cases: `cli`;
+- LLVM C++ API link smoke: `toolchain;llvm-link`.
+
+This is a low-risk Stage 0 harness improvement. It does not create missing compiler tests or imply language conformance. Stage 0 CI must execute on the resulting code commit before the change is considered verified.

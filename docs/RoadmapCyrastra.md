@@ -1553,3 +1553,8 @@ Added [Standard Library, Core Library & Runtime API Architecture Audit](Cyrastra
 ## 2026-12-23 — Stage 0 Testing / CI / Fuzzing / Sanitizer / Conformance audit
 
 Added [Stage 0 Testing, CI, Fuzzing, Sanitizer & Conformance Evidence Audit](Cyrastra_Stage0_Testing_CI_Fuzzing_Sanitizer_Conformance_Audit_2026-12-23.md). Exact current inventory is 56 GoogleTest unit cases + 2 CLI + 1 LLVM C++ link-smoke = 59 CTest cases. The COFF workflow tests hand-authored LLVM IR; docs CI checks local Markdown links only. Recorded QA-CI, QA-LANG, QA-HARD, QA-PERF and QA-REL findings and a dependency-aware remediation sequence. No language compiler/conformance corpus, fuzz/sanitizer, benchmark or release pipeline is claimed. No code, owner decision or gate status changed; progress remains 1/10 (10%).
+
+
+## 2026-12-23 — CTest labels
+
+Added CTest labels for the existing test layers: `unit`, `cli`, and `toolchain;llvm-link`. This is a Stage 0 test-harness improvement only; it does not add language conformance tests or change compiler behavior. Verification is pending.
