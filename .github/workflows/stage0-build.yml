@@ -19,6 +19,7 @@ on:
       - "include/**"
       - "src/**"
       - "tests/unit/**"
+      - "tests/cmake/**"
       - "tests/toolchain/llvm-cpp/**"
       - ".github/workflows/stage0-build.yml"
   workflow_dispatch:
