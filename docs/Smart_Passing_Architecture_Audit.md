@@ -281,3 +281,8 @@ The [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consis
 ## 2026-12-23 — Gate B integrated readiness cross-reference
 
 See [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audit](Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md). The audit preserves the accepted internal bundled package architecture, but does not close PPP schema/API, invocation placement, validator ownership, invalidation, ABI handoff, or SP-031 result/return scope. PPP remains a candidate producer of untrusted strategy proposals only; compiler-owned validation and independent ABI classification remain mandatory if PPP is selected. No ABI-only fallback or PPP-for-every-call route is implicitly selected.
+
+
+## 2026-12-23 — Smart Passing / ABI / Place / IR cross-spec audit
+
+See `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. The review confirms the intended authority split but records eight closure seams: API ownership, PPP-vs-ABI-only route, verifier responsibility, physical carrier identity, strategy legality, SP-031 result scope, plan invalidation/determinism and package lifecycle. The internal bundled package architecture remains Accepted; no placeholder target or implementation is authorized.
