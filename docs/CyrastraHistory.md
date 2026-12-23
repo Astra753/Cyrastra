@@ -757,3 +757,12 @@ Stage 0 workflow #124 (`51326837184`) завершился успешно. Windo
 Повторно проверены `CMakeLists.txt`, `.gitignore`, Stage 0 и Windows COFF workflows. Подтверждено: основной bootstrap executable направляется в `build/`, внутреннее CMake build tree CI — в `.cyrastra/dev-build/`, обе папки исключены из Git. Это ещё не полноценный пользовательский incremental build/cache contract.
 
 Отдельно зафиксирован gap Smart Passing: архитектура внутреннего пакета с поставкой вместе с компилятором принята, но CMake пока содержит только общий `cyrastra_support` target; отдельного Smart Passing package/target и API нет. Не добавлять техническую заглушку, пока не закрыты источники семантики, ABI/layout и контракт API. Реализация языка не продвинута; общий статус — 1/10 milestone.
+
+
+## 2026-12-23 — сверка новых редакций Smart Passing и IR-контрактов
+
+Исправлена инвентаризация документации Smart Passing. Найдены новые редакции CYR-DOC-0074 v0.2 и CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096 v0.2. Реестр помечает их Draft / Proposed; исторические v0.1 для 0074 и 0083–0096 имеют статус Lost — Owner Declared. Источники CYR-DOC-0027, 0075 и 0076 остаются Unverified.
+
+Сверена предложенная цепочка ответственности: semantic/ownership/Place/CFG/alias/provenance facts → layout/ABI constraints → Smart Passing Physical Passing Plan → независимая compiler-owned validation → lowering/backend. Подтверждено, что ABI classification не подменяется Smart Passing, а физическая indirect/direct форма не определяет source-level Borrow/Copy/Move.
+
+Обновлены Smart Passing Architecture Audit, Technical Register, Compiler Progress и Roadmap. Нормативные решения не утверждались, API/PPP schema и validator остаются Open, implementation target не добавлялся, Gate A/B не закрыты. Прогресс компилятора остаётся 1/10 (10%).
