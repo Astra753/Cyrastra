@@ -493,3 +493,8 @@ Record final owner choices only in the canonical Gate A register and the relevan
 ## 11. Changelog
 
 - **2026-12-23:** Created a detailed GA-05 owner decision packet aligned with the accepted ICP-1 Option A direction. Separated accepted profile premises from open source Type clauses, provided twelve review cards, distinguished owner restrictions from normative/compiler proof obligations, and preserved AUTH-01 and Gate B blockers. No owner decision or implementation status changed.
+
+
+## 15. Authority-path reconciliation — 2026-12-24
+
+The owner selected **Path B** on 2026-12-24. The new authority track is CYR-SPEC-P1-01 v0.1.0 at `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md`. This is a new bounded specification, not recovered historical text. The earlier statement in §1 that AUTH-01 remains unselected is historical and is superseded by this dated decision note. D01–D05 and D10 remain detailed owner choices; D06–D09 and D11–D12 retain accepted direction/premises but require exact normative wording and compiler proof. See `Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md`. No detailed GA-05 clause is approved by Path B alone; Gate A/B remain Open.
