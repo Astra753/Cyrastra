@@ -871,3 +871,8 @@ Added `Cyrastra_TypeInference_Generics_Traits_Monomorphization_Integrated_Audit_
 ### 2026-12-23 — Trait Implementation / Coherence / Supertraits audit
 
 Added `Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md`. Findings COH-01…COH-18 record the surviving archive-summary signals and missing closure contracts for orphan rules, overlap, blanket/negative/auto traits, impl specialization, supertraits, default methods, associated items, object upcasting, proof lifecycle and incremental invalidation. Full archive §§19–20 were not available in the inspected repository; CYR-DOC-0081/0082 remain Unverified. No source rule, owner decision, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Trait Objects / Dynamic Dispatch / Object Safety audit
+
+Added `Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.md`. Findings TO-01…TO-22 record the missing 0080/source authority, limited 0103 GAT/object-safety proposal, VTable and object representation gaps, method-level object safety, associated-type binding, ownership/lifetime/Drop, upcasting, dispatch policy, ABI, async/generic methods, FFI, devirtualization and incremental invalidation. No source rule, owner decision, production code or gate status changed; progress remains 1/10 (10%).
