@@ -1601,3 +1601,8 @@ Added `.github/workflows/vcpkg-manifest-experiment.yml` on `develop`. It is sepa
 ## 2026-12-24 — New P1-01 source authority (Path B)
 
 The project owner selected Path B. Created CYR-SPEC-P1-01 v0.1.0 as a new versioned bounded source-language authority. It establishes provenance, status vocabulary, the proposed P1-01 scope, grammar/type/call/diagnostic blockers and Gate A exit criteria. This is not a recovery of historical source documents. GA-01…GA-16 remain individually Proposed/Open except previously accepted decisions; detailed GA-05 remains Open/blocking. Gate A/B remain Open. No Lexer/Parser implementation begins from assumed syntax. Compiler progress remains 1/10 (10%).
+
+
+## 2026-12-24 — vcpkg manifest-mode experiment result
+
+Workflow run [#51441937400](https://github.com/Astra753/Cyrastra/actions/runs/51441937400) completed successfully on Windows x64. Both isolated manifest-mode configure/build/CTest runs passed; package inventory comparison passed and reported identical resolved package versions/architectures. The workflow run used commit `e965b971d06ea0945dc2912e24d2e43b905eee71`, before the subsequent assertion-hardening commit `ca9172048862edf32eab56071346b9e6bab1da66`. Therefore the experiment demonstrates successful repeated manifest resolution/build/test on the tested runner, while the tightened zlib-presence assertion itself still lacks a run on the corrected workflow revision. This remains an isolated experiment: production classic-mode dependency setup is unchanged, and no manifest/baseline policy is adopted.
