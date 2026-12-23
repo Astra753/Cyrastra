@@ -449,3 +449,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Linker, Object Model & Artifact Metadata Architecture Audit](Cyrastra_Linker_ObjectModel_ArtifactMetadata_Architecture_Audit_2026-12-23.md) | Linker/object/artifact readiness audit | Non-normative; no owner decision | Records LINK-01…LINK-34. Separates hand-authored LLVM IR COFF fixture evidence from Cyrastra source symbols, compiler-generated objects and executable linking. CYR-DOC-0097/0099, 0059, 0065–0067 remain Unverified; linker choice and artifact schema remain open. |
+
+
+## FFI / ABI / Ownership / Callback / Bridge cross-specification audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [FFI ABI, Ownership, Callback & Bridge Cross-Specification Audit](Cyrastra_FFI_ABI_Ownership_Callback_Bridge_CrossSpec_Audit_2026-12-23.md) | Integrated FFI readiness audit | Non-normative; no owner decision | Records FFI-X-01…FFI-X-34. Separates source FFI, internal Runtime ABI, foreign ABI, platform ABI and bridge adapters; proposes F0–F6 staging. FFI authorities remain Unverified/Partial; no C/C++ ABI or FFI syntax is approved. |

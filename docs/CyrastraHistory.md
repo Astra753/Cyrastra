@@ -916,3 +916,8 @@ Added `Cyrastra_Runtime_Lifecycle_Process_ABI_Bootstrap_Executable_Model_Audit_2
 ### 2026-12-23 — Linker / Object Model / Artifact Metadata audit
 
 Added `Cyrastra_Linker_ObjectModel_ArtifactMetadata_Architecture_Audit_2026-12-23.md`. Findings LINK-01…LINK-34 distinguish existing LLVM COFF object smoke evidence from missing Cyrastra source symbol production, compiler-generated objects, linker invocation, executable output and metadata validation. Consolidates mangling/linkage, relocation, object compatibility, target/toolchain/build/artifact identity, cache/reproducibility, trust and atomic publication gaps. No linker, metadata schema, owner decision or production code changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — FFI / ABI / Ownership / Callback / Bridge cross-specification audit
+
+Added `Cyrastra_FFI_ABI_Ownership_Callback_Bridge_CrossSpec_Audit_2026-12-23.md`. Findings FFI-X-01…FFI-X-34 integrate the earlier FFI/platform audit with IR ABI, Place/Borrow/Drop, allocator/GC roots, concurrency, runtime lifecycle and linker evidence. Proposed F0–F6 staging separates the first executable from public FFI, direct calls, retained handles, callbacks, foreign threads, language bridges and plugins. No C/C++ ABI profile, FFI syntax or implementation was approved; progress remains 1/10 (10%).
