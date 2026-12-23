@@ -267,3 +267,8 @@ The packet keeps the following separate:
 - compiler/Gate B proof requirements (profile membership, source-to-IR preservation, verifier/provenance/invalidation, ABI and SP-031).
 
 AUTH-01 Path A/Path B remains unselected; CYR-DOC-0025 remains Unverified; GA-05 detailed contract remains Open / blocking. The packet does not create normative authority or authorize implementation.
+
+
+## 16. Authority-path reconciliation — 2026-12-24
+
+The owner selected Path B. CYR-SPEC-P1-01 v0.1.0 is now the new versioned authority track; this does not recover CYR-DOC-0025 or any other historical original. Earlier AUTH-01 unselected statements in this audit are historical. The accepted ICP-1 Option A premises remain binding within their recorded scope; detailed GA-05 remains Open pending explicit owner choices, normative wording and compiler-checkable proof. The new GA-05 closure worksheet is `specifications/Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md`. Gate A/B remain Open.
