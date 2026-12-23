@@ -175,3 +175,18 @@ No decision is closed by this proposal.
 ## 12. Changelog
 
 - **2026-12-22:** Derived a candidate dependency graph and stage barriers from the semantic fact producer matrix and P1-01 profile. Identified semantic cycles, module-context requirements and conservative invalidation dependencies. No owner decision or implementation status changed.
+
+
+## 13. Source proof contracts versus post-IR analyses — 2026-12-23
+
+Gate B audit §22 refines the candidate proof families without changing the B0–B7 proposal:
+
+- SnapshotCompatibility is coordinated by CYR-DOC-0086.
+- CallGraphCompleteness and (if GA-08 excludes recursion) CallGraphAcyclicity are frontend/module facts coordinated by CYR-DOC-0085.
+- CallEffectSummary and NormalReturnProof are source-level facts over approved source operations, source CFG and transitive callee summaries.
+- ExceptionalExitClassification is a dimension of those source facts; its later encoding as IR terminators/edges belongs to CYR-DOC-0089/0091/0095 and applicable runtime contracts.
+- CleanupNonApplicabilityProof is separate from PlaceNonApplicability and remains unavailable pending GA-05 and source ownership/Drop/runtime closure.
+
+This corrects a possible reading of the previous graph: CYR-DOC-0091's IR CFG analysis is not the producer of the source CFG needed to decide whether frontend lowering is valid. CYR-DOC-0092 owns post-IR analysis lifecycle; CYR-DOC-0087 is a conformance oracle, not a semantic producer; CYR-DOC-0088 validates lowering handoff.
+
+If recursion is permitted, the call graph/effect dependency cycle requires the explicit iteration/convergence/failure protocol described by CYR-DOC-0085 §7.3. No producer APIs, pass IDs, owner decisions or implementations are added.
