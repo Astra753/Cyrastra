@@ -496,3 +496,10 @@ Created two review artifacts under the Path B specification track. The GA-05 wor
 ### Stage 0 frontend foundation audit — 2026-12-24
 
 Code review of the current Stage 0 foundation completed and recorded in `docs/audits/Cyrastra_Stage0_Frontend_Foundation_Code_Audit_v0.1.0.md`. No release-blocking issue found in intended usage paths. Several non-blocking API/contract follow-ups were identified. This is audit evidence only; no source frontend or compiler milestone completed. Progress remains **1/10 (10%)**.
+
+
+## Latest contract work — 2026-12-24
+
+Created the P1-01 Gate B Minimal Normative Contract Draft v0.1.0. It is a consolidation draft only: no IR/TYPE/CFG/PLACE/ABI/SP decision was approved, and no compiler implementation credit is added. Path B is selected; do not list authority-path selection as pending. Historical source originals remain Unverified. Gate A and Gate B remain Open, and the implementation progress remains **1/10 (10%)**.
+
+**Next contract action:** reconcile the owner decision sheet and canonical Gate A/Gate B registers against this draft; obtain explicit dispositions for detailed GA-05 and call/effect/termination semantics, then the minimal IR/type/verifier/Place/ABI/Smart Passing decisions. Do not start a conforming Lexer/Parser or source-to-IR pipeline before the required gates close.
