@@ -334,3 +334,8 @@ Added `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-
 ### 2026-12-23 — Smart Passing / ABI / Place / IR cross-specification audit
 
 Added `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. It reviews 0074/0083/0089/0090/0094/0095 and the Smart Passing technical register. No unconditional direct contradiction was established; eight open seams cover package API, PPP-vs-ABI-only route, verifier responsibility, physical-carrier identity, strategy legality, SP-031 result scope, invalidation/determinism and package lifecycle. No authority status or owner decision changed.
+
+
+### 2026-12-23 — Compiler Pipeline & Build Architecture audit
+
+Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The audit checks the actual source tree, CMake graph, driver and CI workflows against the planned pipeline and artifact UX. It records seven findings: absent source compiler stages (expected and gated), inconsistent CMake test-option semantics, future target-boundary policy, LLVM smoke evidence limits, dependency reproducibility, Windows-only host CI evidence and unimplemented user build/cache UX. No normative authority or gate status changed.
