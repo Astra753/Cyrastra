@@ -866,3 +866,8 @@ Added `docs/Cyrastra_SourceManager_Identity_Registration_Audit_2026-12-23.md`. F
 ### 2026-12-23 — Type Inference / Generics / Traits / Monomorphization audit
 
 Added `Cyrastra_TypeInference_Generics_Traits_Monomorphization_Integrated_Audit_2026-12-23.md`. Findings TGM-01…TGM-17 record source-authority gaps and cross-specification seams, including the 0102/0104 where-clause placement discrepancy, type equality, solver/coherence ordering, GAT normalization, generic method scope, impl specialization terminology, monomorphization/cache identity, resource limits, code sharing and ABI/export/reflection boundaries. No owner decision, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Trait Implementation / Coherence / Supertraits audit
+
+Added `Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md`. Findings COH-01…COH-18 record the surviving archive-summary signals and missing closure contracts for orphan rules, overlap, blanket/negative/auto traits, impl specialization, supertraits, default methods, associated items, object upcasting, proof lifecycle and incremental invalidation. Full archive §§19–20 were not available in the inspected repository; CYR-DOC-0081/0082 remain Unverified. No source rule, owner decision, production code or gate status changed; progress remains 1/10 (10%).
