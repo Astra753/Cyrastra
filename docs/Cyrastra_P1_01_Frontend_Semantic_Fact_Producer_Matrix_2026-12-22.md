@@ -216,3 +216,15 @@ ExceptionalExitClassification is a required dimension of the source CallEffectSu
 PlaceNonApplicability and CleanupNonApplicability are distinct proofs. A proof for one cannot discharge the other. The contracts require category-specific typed outputs, exact subject/snapshot scope, dependency closure, provenance, validity states and invalidation; no generic EvidenceRecord schema or C++ API is approved.
 
 All source/Gate A, FRONT, SESSION, FPC, LOWER, VLU and applicable Gate B decisions remain Open. No producer API or implementation is authorized.
+
+
+## 16. ICP-1 Place/ownership proof applicability — 2026-12-23
+
+The focused Place/Ownership Non-Applicability Audit §14 refines the candidate producer boundary:
+
+- A profile-level proof may exclude projections, borrow/NLL, partial moves, user-defined Drop, async ownership, unsafe/raw-pointer and FFI machinery only after the owner approves the exact feature/type/operation envelope and the typed frontend rejects every out-of-profile construct.
+- Source declaration identity/provenance, exact canonical Int64 identity, parameter binding, argument/result transfer and closed direct-call resolution remain required.
+- GA-05 does not yet close binding mutability, source storage/address observability, implicit borrow, Copy/Move observability or external-call boundaries. Therefore no Place/ownership non-applicability result is currently valid.
+- CleanupNonApplicabilityProof must be scoped to source ownership/Drop cleanup only (candidate name OwnershipCleanupNonApplicabilityProof). It cannot prove normal return or absence of panic/unwind/abort/cancellation/runtime cleanup; those remain CallEffectSummary / NormalReturnProof and runtime/IR obligations.
+
+No proof producer or validator is implemented or authorized. GA-05 and applicable PLACE decisions remain Open.
