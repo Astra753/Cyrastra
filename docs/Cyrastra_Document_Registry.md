@@ -319,3 +319,8 @@ Canonical IDs remain unique and unchanged. Legacy IDs are source metadata and mu
 ### 2026-12-23 — P1-01 minimal normative change-set execution plan
 
 Added [P1-01 Minimal Normative Change-Set Execution Plan](Cyrastra_P1_01_Minimal_Normative_Change_Set_Execution_Plan_2026-12-23.md). This is a non-normative sequencing and de-duplication aid. It reuses existing Gate A/Gate B owner documents and proposes targeted amendments rather than parallel specifications. AUTH-01 remains unselected; no proposal is promoted to normative authority; Gate A/B remain Open.
+
+
+### 2026-12-23 — P1-01 clause-level normative edit checklist
+
+Added [P1-01 Clause-Level Normative Edit Checklist](Cyrastra_P1_01_Clause_Level_Normative_Edit_Checklist_2026-12-23.md). It maps Gate A GA-01…GA-16 and Gate B IR/CFG/TYPE/ABI/PLACE/SP/LOWER decisions to their existing owning documents, minimum edit/disposition, closure evidence and upstream blockers. It is an editorial navigation aid only; no normative authority or owner decision is created.
