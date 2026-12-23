@@ -435,3 +435,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Concurrency, Threads, Tasks & Synchronization Architecture Audit](Cyrastra_Concurrency_Threads_Tasks_Synchronization_Architecture_Audit_2026-12-23.md) | Cross-specification architecture/readiness audit | Non-normative; no owner decision | Records CONC-01…CONC-32. 0028/0030/0035–0041 remain Unverified or Partial/Missing; 0106 v0.2 remains Draft/Proposed with AIO-001…032 Open. Separates Task/Thread and Scheduler/Executor/ThreadPool/Event Loop; no scheduler, memory order, Send/Sync or cancellation policy approved. |
+
+
+## Runtime Lifecycle / Process ABI / Bootstrap / Executable Model audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Runtime Lifecycle, Process ABI, Bootstrap & Executable Model Audit](Cyrastra_Runtime_Lifecycle_Process_ABI_Bootstrap_Executable_Model_Audit_2026-12-23.md) | Runtime/process/executable readiness audit | Non-normative; no owner decision | Records EXE-01…EXE-28. Separates Stage 0 driver entry, platform process entry, Runtime bootstrap and Cyrastra source main. Windows x64 COFF fixtures remain object-level evidence only; no Cyrastra executable/startup/link pipeline exists. CYR-DOC-0097…0101 remain Unverified. |

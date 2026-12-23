@@ -906,3 +906,8 @@ Added `Cyrastra_Runtime_GC_Allocator_Roots_Safepoints_Architecture_Audit_2026-12
 ### 2026-12-23 — Concurrency / Threads / Tasks / Synchronization audit
 
 Added `Cyrastra_Concurrency_Threads_Tasks_Synchronization_Architecture_Audit_2026-12-23.md`. Findings CONC-01…CONC-32 consolidate gaps across Task/Thread, Scheduler/Executor/ThreadPool/Event Loop, Send/Sync, atomics, synchronization, channels, TaskGroups, cancellation, panic, TLS, FFI, runtime instances, GC roots and shutdown. No scheduler topology, memory-order rule, source semantics, owner decision or production code changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Runtime Lifecycle / Process ABI / Executable Model audit
+
+Added `Cyrastra_Runtime_Lifecycle_Process_ABI_Bootstrap_Executable_Model_Audit_2026-12-23.md`. Findings EXE-01…EXE-28 separate Stage 0 driver entry from generated-program process startup and source main, and distinguish Windows process ABI, source ABI and Runtime ABI. COFF smoke remains object-level evidence; linker/startup/runtime executable path is absent. R0/R1 lifecycle, failure rollback, cleanup, exit policy, linker, metadata and end-to-end tests remain to be specified. No owner decision or production code changed; progress remains 1/10 (10%).
