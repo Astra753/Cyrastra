@@ -1403,3 +1403,7 @@ Place/ownership можно исключить только типизирова�
 ## 2026-12-23 — GA-05 D01–D12 consistency review
 
 Added a cross-contract audit for the twelve detailed GA-05 decision cards. The review found no basis to alter the accepted ICP-1 Option A profile direction, but confirms that D05 must be reconciled with GA-06/09 expression rules; D07 depends on resolved call graph and effect/termination evidence; D08 separates logical result semantics from ABI result handling and SP-031; D09 proves only source ownership/Drop cleanup, never normal return or absence of runtime cleanup. AUTH-01 remains unselected, GA-05 and Gate A/B remain open, and frontend implementation remains gated. See [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md). Compiler progress remains 10%.
+
+## 2026-12-23 — GA-06/07/08/09/13 integrated closure audit
+
+Added an integrated dependency audit for direct calls, declaration visibility, recursion, returns and control-flow/effect boundaries. Required order is stable declaration resolution (GA-07/14), recursion policy and conditional cycle validation (GA-08), call/argument/evaluation rules (GA-06), return/fallthrough rules (GA-09), and transitive effect/exit closure (GA-13). Acyclicity alone does not prove normal return. No owner choices, normative rules or implementation permissions were added. See [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA13_Integrated_Closure_Audit_2026-12-23.md). Progress remains 10%.
