@@ -218,3 +218,10 @@ The target-specific ABI candidate is documented separately in `Cyrastra_Gate_B_W
 ## 13. Source type identity and value semantics closure follow-up
 
 See the [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md). The audit identifies unresolved owner choices around representation, formal by-value parameter/result semantics, address observability and compiler-checkable Place/ownership applicability. This proposal remains Draft / Proposed; no source type is approved and GA-05 remains Open / blocking.
+
+
+## 14. Detailed owner decision packet — 2026-12-23
+
+The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) now separates the accepted ICP-1 Option A direction from twelve unresolved detailed source-type clauses (D01–D12). It covers source Type identity/spelling, width/domain, representation, aliases, legal positions/expressions, parameter binding, argument transfer, result transfer, Drop/ownership, compatibility, identity-layer boundaries and target/Smart Passing separation.
+
+The packet does not choose AUTH-01 Path A/Path B. Its review identifiers are not canonical Gate A IDs and its engineering recommendations are not owner decisions. The accepted ICP-1 premises remain accepted; detailed GA-05 remains Open / blocking until a versioned normative authority and compiler-checkable closure evidence exist. No implementation is authorized.
