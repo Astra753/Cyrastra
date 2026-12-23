@@ -481,3 +481,8 @@ Added `.github/workflows/vcpkg-manifest-experiment.yml` to test manifest mode fo
 ### Authority-path decision and specification bootstrap — 2026-12-24
 
 Path B was selected by the project owner. Created CYR-SPEC-P1-01 v0.1.0 as the new bounded P1-01 source-language authority. This is a documentation/authority milestone only; it does not change the compiler milestone count. Gate A/B remain Open and compiler progress remains **1/10 (10%)**.
+
+
+### vcpkg manifest experiment evidence — 2026-12-24
+
+Run #51441937400 passed both isolated manifest-mode configure/build/CTest passes and package inventory equality on Windows x64. This is infrastructure evidence only. Because the run used workflow revision e965b97, it predates the stricter zlib-presence assertion in ca9172; that assertion remains pending verification. Production dependency policy unchanged. No compiler milestone credit; progress remains **1/10 (10%)**.
