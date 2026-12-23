@@ -91,3 +91,7 @@ The next owner-review package should present GA-06/07/08/09/13 as explicit indep
 ## 9. Owner-review packet completion — 2026-12-22
 
 The existing Gate A Owner Decision Consolidation Packet was expanded in §§12–16 rather than creating a duplicate packet. It now contains explicit option sets for GA-06/07/08/09/13, minimum conformance cases, Gate B consequences, conditional cross-decision logic and an owner decision-record template. The canonical Gate A register remains the sole decision authority; no options were selected and no status changed. The P1-01 Gate A Owner Decision Sheet links to the expanded packet. This fulfils the next-action recommendation in §8 without changing AUTH-01, Gate A/B or implementation authorization.
+
+## 2026-12-23 — Integrated GA-06/07/08/09/13 closure cross-check
+
+See [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA13_Integrated_Closure_Audit_2026-12-23.md). The cross-check preserves the original authority finding: CYR-DOC-0003 and 0026 remain Unverified, and archive §27/§36 plus v0.2 integration drafts do not authorize source rules. It clarifies the dependency order GA-07/14 → GA-08 → GA-06 → GA-09 → GA-13, with GA-13 requiring effect closure for every admitted callee. Acyclicity is conditional on recursion exclusion and is not a normal-return proof. No option or implementation was approved.
