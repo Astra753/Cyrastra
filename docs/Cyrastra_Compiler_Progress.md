@@ -344,3 +344,7 @@ Created `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md` afte
 ### CMake test-option consistency correction — 2026-12-23
 
 Corrected the CMake test block in commit `cd0df10`: GoogleTest FetchContent, unit-test target and GoogleTest discovery now use the same combined `CYRASTRA_BUILD_TESTS AND BUILD_TESTING` condition as the CLI CTest registrations. This prevents the project-specific switch from continuing to configure tests when standard CTest testing is disabled. A Windows CI/configuration-matrix verification is still pending; no source compiler behavior changed.
+
+## 2026-12-23 — Compilation Session & Frontend Infrastructure audit
+
+Added [Compilation Session & Frontend Infrastructure Audit](Cyrastra_Compilation_Session_Frontend_Infrastructure_Audit_2026-12-23.md). The audit confirms the current session/invocation ownership and cross-session source identity safeguards, while recording that multiple stored source files do not constitute module compilation. Invocation granularity, module/import context, immutable source snapshots, diagnostic producer/order policy, concurrency, source decoding/coordinates and reset semantics remain unimplemented or authority-dependent. The Stage 0 CLI extra-argument diagnostic newline defect was corrected in `src/driver/main.cpp`; the fix awaits Stage 0 CI. Compiler milestone progress remains 1/10 (10%). Gate A/Gate B remain Open.
