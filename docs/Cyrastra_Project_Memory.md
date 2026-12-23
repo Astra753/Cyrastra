@@ -628,3 +628,10 @@ Important scope correction from CYR-DOC-0074 §18: SP-031 concerns Smart Passing
 Gate B audit §22 proposes six domain-owned contract families: SnapshotCompatibility (0086 validation, not a semantic producer), CallGraphCompleteness, conditional CallGraphAcyclicity (only if GA-08 excludes recursion), CallEffectSummary, NormalReturnProof and CleanupNonApplicabilityProof. ExceptionalExitClassification is part of source call-effect/normal-return facts. Source CFG before lowering is distinct from CYR-DOC-0091 IR CFG. PlaceNonApplicability and CleanupNonApplicability are separate proofs.
 
 Ownership: 0085 frontend fact lifecycle; 0086 snapshot/session identity; 0087 conformance; 0088 lowering handoff; 0092 post-IR analysis lifecycle. No generic EvidenceRecord schema, parallel pass manager, new Snapshot ID, API, pass ID or implementation permission. All source and Gate B decisions remain Open; compiler progress remains 10%.
+
+
+## ICP-1 Place/ownership applicability — 2026-12-23
+
+Gate B Place/Ownership Non-Applicability Audit §14 maps the bounded Int64 profile. Aggregate projections, borrow/NLL, partial moves, user-defined Drop, async ownership, unsafe/raw-pointer and FFI machinery are potentially excludable only with owner-approved profile closure and compiler-enforced membership. Source declaration identity, exact Type identity, parameter binding, call/result transfer, call escape policy and complete direct-call resolution remain required or unresolved.
+
+GA-05 remains Open on parameter mutability, storage/address observability, implicit borrow, Copy/Move observability and external-call boundaries. Candidate no-Drop is not accepted. The cleanup proof is scoped to source ownership/Drop cleanup only; it cannot prove normal return or absence of panic/unwind/abort/cancellation/runtime cleanup. Suggested working name OwnershipCleanupNonApplicabilityProof is not an approved API. CYR-DOC-0027 remains Unverified; 0083 v0.2 remains Draft/Proposed. No PLACE decision or implementation status changed.
