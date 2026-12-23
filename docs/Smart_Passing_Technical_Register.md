@@ -1,8 +1,8 @@
 # Smart Passing — Consolidated Technical Register
 
-**Date:** 2026-12-19  
+**Date:** 2026-12-23  
 **Repository source branch audited:** `develop`  
-**Working branch:** `docs/smart-passing-internal-package-audit`  
+**Working branch:** `develop`  
 **Status:** Audit register; proposed work decomposition, not a formal language or package specification.  
 **Scope:** Consolidation of SP-XC-01…SP-XC-62 into a deduplicated dependency-aware work register.
 
@@ -24,28 +24,25 @@ No implementation is confirmed by this register.
 
 ## 2. Source verification baseline
 
-The following sources are relevant, but the full original documents are not available in the current repository snapshot or are marked incomplete in the Registry:
+The current repository contains new v0.2 editions for several Smart Passing dependencies. Their presence must be distinguished from historical source recovery and normative approval.
 
-| Document | Subject | Current evidence |
+| Document | Subject | Current evidence / authority status |
 |---|---|---|
-| CYR-DOC-0027 | Ownership & Lifetime Semantics | Registry entry; source verification required |
-| CYR-DOC-0074 | Smart Passing Formal Semantics | Original presumed lost; registry/archive summaries only |
-| CYR-DOC-0075 | Calling Convention & Function ABI | Registry entry; source verification required |
-| CYR-DOC-0076 | Type Layout & Data Representation | Registry entry; source verification required |
-| CYR-DOC-0083 | Place Model & Borrow Checking IR Contract | Partial / Missing |
-| CYR-DOC-0084 | Typed AST & Frontend IR | Partial / Missing |
-| CYR-DOC-0085 | Frontend Pass Manager & Semantic Pipeline | Partial / Missing |
-| CYR-DOC-0088 | Frontend–IR Boundary & Lowering Contract | Partial / Missing |
-| CYR-DOC-0090 | IR Memory, Addressing & Pointer Semantics | Partial / Missing |
-| CYR-DOC-0092 | IR Optimization Framework & Pass Manager | Partial / Missing |
-| CYR-DOC-0093 | IR Alias Analysis & Memory Dependence | Partial / Missing |
-| CYR-DOC-0094 | IR Type System & Layout Semantics | Partial / Missing |
-| CYR-DOC-0095 | IR Calling Convention & Function ABI | Partial / Missing |
-| CYR-DOC-0096 | IR Instruction Selection & Machine Code Generation | Partial / Missing |
+| CYR-DOC-0027 v0.1 | Source Ownership & Lifetime Semantics | Unverified; source authority still blocking |
+| CYR-DOC-0074 v0.1 | Smart Passing Formal Semantics | Lost — Owner Declared |
+| CYR-DOC-0074 v0.2 | New Smart Passing formal edition | Draft / Proposed; conceptual PPP and validation boundary, not a recovered original or approved API |
+| CYR-DOC-0075 v0.1 | Source Calling Convention & Function ABI | Unverified |
+| CYR-DOC-0076 v0.1 | Source Type Layout & Data Representation | Unverified |
+| CYR-DOC-0083–0096 v0.1 | Historical Place/frontend/IR contract editions | Lost — Owner Declared |
+| CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096 v0.2 | New Place/frontend/lowering/memory/IR type/ABI/backend editions | Draft / Proposed; review material, not owner-approved normative contracts |
+| CYR-DOC-0094 v0.2 | IR Type System & Layout | Draft / Proposed; does not replace source-level 0076 |
+| CYR-DOC-0095 v0.2 | IR Calling Convention & Function ABI | Draft / Proposed; does not replace source-level 0075 |
+| CYR-DOC-0092 v0.2 | IR Optimization Framework & Pass Manager | Draft / Proposed |
+| CYR-DOC-0093 v0.2 | IR Alias Analysis & Memory Dependence | Draft / Proposed |
 
-Additional cross-cutting sources: CYR-DOC-0014, 0015, 0025, 0026, 0043, 0077, 0078, 0079.
+Additional cross-cutting sources: CYR-DOC-0014, 0015, 0025, 0026, 0043, 0050, 0051, 0077, 0078, 0079.
 
-The consolidated archive contains useful integration invariants, including Evaluation Order, Place Consistency, Ownership Preservation and Drop Exactly Once. These are archive-level evidence and must be reconciled against full originals before being treated as complete normative specifications.
+The consolidated archive contains useful integration invariants, including Evaluation Order, Place Consistency, Ownership Preservation and Drop Exactly Once. These remain historical summary evidence until reconciled with their source-level authorities. The Registry's provenance labels must be preserved: a new v0.2 edition is not a recovered v0.1 original.
 
 ## 3. Canonical work packages
 
@@ -446,11 +443,32 @@ No legacy identifier is deleted. Canonical IDs are organizational identifiers fo
 | Item | Status |
 |---|---|
 | Internal bundled package architecture | Accepted |
-| Semantic/Physical Passing distinction | Documented in archive summary |
-| Cross-layer audit | Partially complete; source originals missing |
+| Semantic/Physical Passing distinction | Documented in archive; formalized as a proposal in 0074 v0.2 |
+| CYR-DOC-0074 v0.1 | Lost — Owner Declared |
+| CYR-DOC-0074 v0.2 | Draft / Proposed; conceptual PPP only |
+| CYR-DOC-0027 / 0075 / 0076 source authorities | Unverified |
+| CYR-DOC-0083–0096 v0.2 contract editions | Present; Draft / Proposed |
+| Cross-layer audit | Reconciled at proposal level; owner/source closure incomplete |
 | SP-XC-01…62 consolidation | Proposed in this register |
 | Canonical SP-TR-01…20 work packages | Proposed |
-| API v0.2 | Not drafted |
+| Stable package API / final PPP schema | Open |
 | Implementation | Not confirmed |
 
-**Next action:** review this register, resolve any task-scope corrections, and complete source verification for the P0 dependency set. Do not treat the canonical task grouping as accepted until reviewed.
+**Next action:** reconcile the existing v0.2 editions with source authorities, close the compiler-owned fact producer and validator interfaces, then define the package API and strategy legality matrix. Do not create a placeholder target or treat this register as implementation authorization.
+
+## 9. 2026-12-23 — v0.2 dependency and authority reconciliation
+
+The repository inventory found the new Smart Passing edition `docs/specifications/CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md` and new v0.2 editions for CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096. The Registry marks these as Draft / Proposed and their historical v0.1 predecessors as Lost — Owner Declared. CYR-DOC-0027, 0075 and 0076 remain Unverified source-level authorities.
+
+The v0.2 contract proposal establishes this conceptual chain:
+
+- semantic/type/ownership/Place analyses produce logical operation identity and semantic facts;
+- CFG/effect/alias/provenance analyses provide scoped evidence and validity dependencies;
+- layout and ABI owners constrain the physical representation;
+- Smart Passing proposes a PPP with provenance and target context;
+- the compiler-owned validator independently accepts, rejects or requests a validated fallback;
+- lowering/backend consume only current validated plans.
+
+The proposal explicitly leaves API/schema, evidence query protocol, exact pass placement, fallback policy, plan invalidation protocol, strategy ranking, package linkage and conformance details Open. Physical direct/indirect representation must not be reinterpreted as source Copy/Borrow/Move semantics. IR ABI/layout drafts do not replace source-level ABI/layout authorities.
+
+No implementation, package target, stable API or test suite is established by these documents. This update corrects the source inventory and dependency register; it does not promote Draft / Proposed clauses, close gates or change compiler milestone progress.
