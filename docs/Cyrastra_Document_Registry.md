@@ -511,3 +511,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | CYR-P1-01-DECISION-READINESS-RECONCILIATION | P1-01 Gate A / Gate B Decision Readiness Reconciliation | v0.1.0 | Audit / Proposed | 2026-12-24 | `docs/audits/Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md` | Reconciles Path B, layered GA-05 status, GA-06/07/08/09/13, grammar consistency, Place/ownership proof, ABI and SP-031 dependencies. No owner decisions or gate closures. |
 
 | CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-1 | P1-01 Gate A Owner Resolution Packet, Batch 1 | v0.1.0 | Owner review / Proposed | 2026-12-24 | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_1_v0.1.0.md` | Consolidates GA-05 D01–D12 recommendations with coupled GA-06/07/08/09/10/11/12/13 proposals, empty-list consistency, namespace questions and conformance families. No decisions approved. |
+
+
+## P1-01 Gate B owner resolution packet — 2026-12-24
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-B-OWNER-RESOLUTION-BATCH-1 | P1-01 Gate B Owner Resolution Packet, Batch 1 | 0.1.0 | Owner review / Proposed; no decision approved | `docs/specifications/Cyrastra_P1_01_Gate_B_Owner_Resolution_Packet_Batch_1_v0.1.0.md` | 2026-12-24 | Maps canonical IR/TYPE/CFG/PLACE/ABI/SP decision IDs to owner documents, status, bounded recommendations, dependencies and conformance evidence. Gate A/B remain Open. |
