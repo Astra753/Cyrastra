@@ -190,3 +190,8 @@ This audit does not approve:
 - final monomorphization and code-sharing strategy.
 
 These require source verification, explicit owner decisions and conformance evidence.
+
+
+## Follow-up integrated closure audit — 2026-12-23
+
+The subsequent full-text review of archive-derived CYR-DOC-0102/0103/0104 is recorded in [Type Inference, Generics, Traits & Monomorphization Integrated Closure Audit](Cyrastra_TypeInference_Generics_Traits_Monomorphization_Integrated_Audit_2026-12-23.md). It adds TGM-01…TGM-17 and identifies a concrete where-clause placement discrepancy: 0102 recommends placement after generic/function parameters, while 0104 examples place it after the return type. This is a draft-level discrepancy, not an accepted language conflict. The follow-up also sharpens separation of trait coherence, candidate selection, projection normalization and inference, and clarifies that 0104's “specialization” for monomorphized instances must not be confused with impl specialization as a language feature. All relevant owner/source and Gate A/B statuses remain unchanged.
