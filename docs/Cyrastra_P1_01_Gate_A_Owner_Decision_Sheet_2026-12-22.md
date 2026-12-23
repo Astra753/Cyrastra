@@ -118,3 +118,8 @@ Current individual states remain:
 - GA-13 — Proposed; no option selected.
 
 The packet's review sequence is non-binding. A continuation request does not constitute a choice. Final dispositions must be recorded in the canonical Gate A register. ICP-1 Option A remains Accepted as a profile direction only; detailed GA-05 remains Open / blocking. AUTH-01, Gate A and Gate B remain Open. No implementation is authorized.
+
+
+## 12. GA-05 detailed source Type review — 2026-12-23
+
+The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) now supplies twelve focused review cards. Read it together with canonical Gate A register §24: ICP-1 Option A direction is Accepted, but the detailed GA-05 source Type contract remains Open / blocking. The packet is a review aid only; D01–D12 are not new canonical IDs, no owner dispositions are recorded, and AUTH-01 Path A/Path B remains unselected.
