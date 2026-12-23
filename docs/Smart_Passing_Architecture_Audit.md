@@ -276,3 +276,8 @@ This is an engineering recommendation, not an owner decision. SP-031 remains Ope
 ## 2026-12-23 — GA-05 D01–D12 dependency reconciliation
 
 The [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md) confirms the Smart Passing boundary: D07's source argument transfer must be established before a PPP proposal; D08 logical result semantics do not themselves decide PPP result/return coverage; ABI result classification/extraction remains mandatory; SP-031 remains Open. D09 ownership-cleanup evidence cannot be treated as proof of no exceptional effects or normal return. PPP remains a proposal consumed by an independent compiler validator; no ABI-only fallback or package API is approved.
+
+
+## 2026-12-23 — Gate B integrated readiness cross-reference
+
+See [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audit](Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md). The audit preserves the accepted internal bundled package architecture, but does not close PPP schema/API, invocation placement, validator ownership, invalidation, ABI handoff, or SP-031 result/return scope. PPP remains a candidate producer of untrusted strategy proposals only; compiler-owned validation and independent ABI classification remain mandatory if PPP is selected. No ABI-only fallback or PPP-for-every-call route is implicitly selected.
