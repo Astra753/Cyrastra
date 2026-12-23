@@ -1473,3 +1473,8 @@ The [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordi
 ### Diagnostic subsystem readiness audit — 2026-12-23
 
 Added [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md). Current Stage 0 diagnostics are storage infrastructure, not a complete compiler diagnostic protocol: stable code registry, producer/phase/snapshot provenance, deterministic cross-producer ordering, related locations, recovery/cascade policy, emission gating and source renderer remain unimplemented. GA-16 must close these contracts before Lexer/Parser and semantic diagnostic producers are introduced. No language rule or owner decision was inferred; compiler milestone progress remains 1/10 (10%).
+
+
+### Diagnostic boundary test refinement — 2026-12-23
+
+Added tests for direct diagnostic rejection of reversed spans and acceptance of a zero-length EOF span in an empty source. Foreign-source and out-of-range rejection were already covered. This strengthens the Stage 0 session boundary without deciding language-level diagnostic policy. Awaiting Stage 0 CI; no compiler milestone change.
