@@ -386,3 +386,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Trait Implementation, Coherence & Supertrait Closure Audit](Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Reviews surviving summaries of archive §§19–20 and records COH-01…COH-18. Full original section bodies were not present in the inspected repository; CYR-DOC-0081/0082 remain Unverified. |
+
+
+## Trait Objects / Dynamic Dispatch / Object Safety audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Trait Objects, Dynamic Dispatch, Object Safety & ABI Closure Audit](Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Reviews surviving 0103 GAT/object-safety text and 0084/0088/0095 v0.2 boundaries. Records TO-01…TO-22. CYR-DOC-0080 and source ABI/lifetime authorities remain Unverified; no object representation or dispatch rule approved. |
