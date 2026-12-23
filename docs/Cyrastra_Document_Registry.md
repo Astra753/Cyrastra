@@ -400,3 +400,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Methods, Receivers & Dispatch Closure Audit](Cyrastra_Methods_Receivers_Dispatch_Closure_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Records METH-01…METH-22 from registry and surviving archive §36 pipeline/overload summaries. CYR-DOC-0079 original remains Unverified; exact receiver syntax and overload policy are not approved. |
+
+
+## Constructors / Initialization Semantics audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Constructors & Initialization Semantics Closure Audit](Cyrastra_Constructors_Initialization_Semantics_Closure_Audit_2026-12-23.md) | Source-authority / cross-specification closure audit | Non-normative; no owner decision | Records INIT-01…INIT-23 from registry and surviving ownership/Place/Smart Passing/ABI evidence. CYR-DOC-0078 original remains Unverified; no constructor syntax, field order, default initialization, partial-construction or Drop/unwind policy is approved. |

@@ -881,3 +881,8 @@ Added `Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.m
 ### 2026-12-23 — Methods / Receivers / Dispatch audit
 
 Added `Cyrastra_Methods_Receivers_Dispatch_Closure_Audit_2026-12-23.md`. Findings METH-01…METH-22 record the unavailable 0079 authority and unresolved method grammar, receiver semantics, candidate lookup, conversion/overload ranking, generic methods, defaults, constructors, visibility, async/unsafe methods, dispatch, ABI, effects, diagnostics and incremental invalidation. The archive's deterministic resolution stage is treated as architectural evidence only, not approval of concrete rules. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Constructors / Initialization Semantics audit
+
+Added `Cyrastra_Constructors_Initialization_Semantics_Closure_Audit_2026-12-23.md`. Findings INIT-01…INIT-23 record the missing 0078 source and cross-specification gaps in construction grammar, field initialization/order, defaults, partial construction, Move/Copy/reinitialization, Drop/exceptional cleanup, publication, Pin/self-reference, async, FFI, ABI and incremental invalidation. Historical ownership summaries are treated as traceability evidence only, not recovered normative clauses. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).
