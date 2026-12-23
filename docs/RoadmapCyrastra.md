@@ -1422,3 +1422,8 @@ Added [Unified Gate A GA-01…GA-16 Readiness Matrix](Cyrastra_Gate_A_Unified_GA
 ## 2026-12-23 — Integrated Gate B readiness audit
 
 Added [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audit](Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md). Gate B's minimum chain is now recorded end-to-end: approved Gate A source authority/type semantics → frontend facts and snapshot compatibility → evidence dependency closure → accepted immutable VLU → logical IR and preservation → separate structural/type/semantic verifiers → selected Smart Passing route (if any) → independent ABI classification → backend/object validation. The audit explicitly keeps Place/ownership non-applicability distinct from normal-return and runtime-cleanup proof. No owner decision was selected; Gate A/B remain Open; compiler progress remains 10%.
+
+
+## 2026-12-23 — Documentation consolidation before frontend implementation
+
+Added [P1-01 Minimal Normative Change-Set Execution Plan](Cyrastra_P1_01_Minimal_Normative_Change_Set_Execution_Plan_2026-12-23.md). The plan confirms that existing owner specifications should receive targeted amendments instead of creating parallel normative documents. The critical first gate remains an explicit AUTH-01 Path A/Path B disposition, followed by GA-05 D01–D12 and the remaining Gate A source grammar/semantic decisions. Only after those are approved can conforming frontend fixtures and Lexer/Parser work be authorized. Gate A/B remain Open; compiler progress remains 10%.
