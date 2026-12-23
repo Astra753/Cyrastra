@@ -901,3 +901,18 @@ These are proposed oracle obligations, not implemented tests or passing results.
 - CFG-004/007/011/017/021, IR-004/005/006/013/017, ABI-006/008/021/022/024 and SP-024/031 remain Open where applicable.
 
 **Disposition:** This decomposition is ready for owner/specification review as a bounded engineering proposal. It is not ready for C++ interfaces or implementation. No decision is closed and no compiler progress percentage changes.
+
+
+## 23. ICP-1 Place/ownership applicability and cleanup proof scope — 2026-12-23
+
+The focused Place/Ownership Non-Applicability Audit §14 now evaluates the actual GA-05 bounded Int64 candidate rather than treating scalar representation as a proof. The candidate excludes locals, aggregates, projections, pointer/reference/address operations, conversions and most operators; however GA-05 remains Open and parameter binding mutability, storage identity/address observability, implicit borrowing, Copy/Move observability and external-call boundaries are not all closed.
+
+The resulting distinction is:
+
+- **Potentially profile-excludable after owner approval and compiler-enforced membership:** aggregate projections, dynamic-index overlap, general borrow/NLL, partial moves, user-defined Drop, async borrow/Pin, unsafe/raw-pointer and FFI ownership machinery.
+- **Still required or unresolved:** source declaration identity/provenance, exact canonical Type identity, parameter binding semantics, call/result transfer, call escape/retention policy, closed direct-call resolution and independent validation.
+- **Not proven by a no-Drop premise:** normal return, absence of panic/unwind/abort/cancellation, absence of runtime cleanup, or omission of exceptional CFG/IR behavior.
+
+The candidate CleanupNonApplicabilityProof is too broad unless its scope is narrowed to **source ownership/Drop cleanup non-applicability**. Exceptional/runtime exit behavior remains a separate CallEffectSummary / NormalReturnProof and runtime/IR responsibility. A more precise candidate name is OwnershipCleanupNonApplicabilityProof; this is a naming/scope recommendation only, not an approved API.
+
+CYR-DOC-0027 v0.1 remains Unverified; CYR-DOC-0083 v0.2 remains a new Draft/Proposed edition with PLACE decisions Open. The audit does not establish a Place-free source language, close any PLACE item, select owner Option A, or authorize implementation.
