@@ -508,3 +508,8 @@ Created the P1-01 Gate B Minimal Normative Contract Draft v0.1.0. It is a consol
 ## Documentation readiness update — 2026-12-24
 
 Added `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md` and reconciled stale AUTH-01 status summaries in the canonical Gate A/Gate B dependency records. Path B is selected; historical originals remain Unverified. Detailed GA-05 and the remaining Gate A/Gate B dependencies remain Open. This is documentation/audit work only: compiler milestone progress remains **1/10 (10%)**; no lexer, parser, typed frontend, IR lowering or source compilation has been implemented.
+
+
+## Gate A decision package update — 2026-12-24
+
+Created `Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_1_v0.1.0.md` as a consolidated owner-review artifact for GA-05 and coupled call/return decisions. This is specification preparation only. No source compiler code or frontend implementation was added; compiler milestone progress remains **1/10 (10%)**. Gate A and Gate B remain Open.
