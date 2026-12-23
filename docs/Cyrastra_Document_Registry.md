@@ -196,9 +196,6 @@ These records were added after identifying complete Draft / Proposed sections 16
 
 **Важно:** Canonical ID в этом файле — предложенная нормализация реестра. Она не изменяет Legacy ID внутри исходных спецификаций и не утверждает архитектурные решения.
 
-
-
-
 ## Дополнительно зарегистрированные P1-01 engineering audit artifacts
 
 | Документ | Тип | Статус дизайна | Статус реализации |
@@ -296,8 +293,6 @@ The Registry records both historical review artifacts and later owner decisions.
 ### AUTH-01 archive content traceability audit — 2026-12-22
 
 Added `Cyrastra_AUTH01_Master_Archive_Content_Traceability_Audit_2026-12-22.md`, a non-normative audit mapping surviving consolidated-archive evidence for CYR-DOC-0001/0002/0003/0025/0026/0072. This does not change any Source Verification Matrix status. Archive §§27 and 30 are later Draft / Proposed resolution passes, not authenticated originals; all six historical records remain Unverified.
-
-
 ### AUTH-01 evidence refinement — CYR-DOC-0003 and CYR-DOC-0026
 
 The Source Verification Matrix now records additional archive evidence from §§36 and 38: later semantic frontend stage/invariant material for CYR-DOC-0003 and later evaluation-order/CFG/divergence/suspension integration material for CYR-DOC-0026. These sections are Draft/Proposed integration-audit content, not authenticated original specifications. Both records remain Unverified.
@@ -363,3 +358,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Document | Type | Status | Scope |
 |---|---|---|---|
 | [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative | Reviews half-open byte spans, file-bound checks, LF line indexing, EOF behavior, UTF-8/display-column boundary and diagnostic location presentation. Records COORD-01…COORD-06; no source-language authority or gate status change. |
+
+
+## Дополнительный аудит Diagnostic Subsystem — 2026-12-23
+
+| Документ | Тип | Статус | Содержание / границы |
+|---|---|---|---|
+| [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Reviews Diagnostic/DiagnosticEngine/CompilationSession reporting: owned payload, severity/error accounting, source-span validation, producer provenance, ordering, related locations, recovery, renderer and test gaps. Records DIAG-01…DIAG-08; no GA-16 or source-language policy is approved. |
