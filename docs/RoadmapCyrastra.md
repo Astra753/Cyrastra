@@ -1640,3 +1640,8 @@ Created [Cyrastra P1-01 Gate B Minimal Normative Contract Draft v0.1.0](specific
 ### 7.3.2 Decision readiness reconciliation — 2026-12-24
 
 A cross-register audit now reconciles Path B with the canonical Gate A/Gate B registers and the P1-01 Gate B minimal contract draft: `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md`. Path B is selected and establishes CYR-SPEC-P1-01 v0.1.0 as a new authority track; historical source originals remain Unverified. Detailed GA-05 remains Open / blocking. GA-06/07/08/09/13, the empty-parameter/argument grammar consistency issue, Place/ownership proof, ABI profile, PPP-vs-ABI-only and SP-031 remain unresolved. The next work is owner-decision readiness and evidence closure, not frontend implementation. Gate A/B remain Open.
+
+
+### 7.3.3 Gate A owner resolution packet — 2026-12-24
+
+Created `Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_1_v0.1.0.md`. It converts the detailed GA-05 D01–D12 worksheet and call/return audits into one coherent review package. Proposed defaults include one canonical signed-64-bit mathematical value type, no aliases/conversions, immutable by-value parameters/results, direct same-unit calls with parameter-reference arguments, whole-file declaration collection, cycle rejection, one return and a closed no-locals/no-operators/no-control-flow subset. It also exposes two unresolved contract points: empty parameter/argument lists have no terminal value producer, and acyclicity does not prove normal return without an explicit call-effect contract. All items remain Proposed/Open; no owner decision or gate status changed.
