@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `a0558d67f772fc5a23cd9db8d1a28f987e6ca78c`  
+**Source tree commit:** `3a7e92ce456742f62094166439bab3a0b80ed794`  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -249,3 +249,6 @@ undefined
 
 
 - Gate B audit §22 and related producer/authority documents now define six proposed domain-owned proof contract families and clarify the 0085/0086/0087/0088/0092 lifecycle split. No decisions or implementation status changed.
+
+
+- Gate B Place/Ownership Non-Applicability Audit §14 evaluates the bounded ICP-1 Int64 feature surface, separates potentially excludable ownership machinery from still-required source binding/call facts, and narrows the proposed cleanup proof to ownership/Drop cleanup only. Gate B audit §23, producer matrix §16, dependency register §27, roadmap/history/memory and owner packet are synchronized. No PLACE/Gate A decision or implementation status changed.
