@@ -39,6 +39,21 @@ target_link_libraries(cyrastra PRIVATE cyrastra_support)
 target_compile_features(cyrastra PRIVATE cxx_std_20)
 cyrastra_enable_warnings(cyrastra)
 
+if(BUILD_TESTING)
+    add_test(NAME cyrastra.driver.help COMMAND cyrastra --help)
+    set_tests_properties(cyrastra.driver.help PROPERTIES
+        PASS_REGULAR_EXPRESSION "Source compilation is not implemented yet"
+    )
+
+    add_test(NAME cyrastra.driver.rejects_extra_arguments
+        COMMAND cyrastra --version unexpected
+    )
+    set_tests_properties(cyrastra.driver.rejects_extra_arguments PROPERTIES
+        WILL_FAIL TRUE
+        PASS_REGULAR_EXPRESSION "unexpected extra argument"
+    )
+endif()
+
 # The user-facing compiler binary lives in build/. CMake metadata, object files,
 # fetched dependencies and test executables remain under .cyrastra/dev-build/.
 set(CYRASTRA_EXECUTABLE_DIR "${PROJECT_SOURCE_DIR}/build")
