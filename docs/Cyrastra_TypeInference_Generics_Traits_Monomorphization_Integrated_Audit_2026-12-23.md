@@ -207,3 +207,8 @@ Until the relevant authorities are accepted:
 ## 8. Changelog
 
 - **2026-12-23:** Added TGM-01…TGM-17 after re-reading the full available 0102–0104 archive-derived texts and the 2026-12-20 type/generics/traits reconciliation. No source rule, owner decision, production code or gate status changed.
+
+
+## Follow-up Trait Implementation / Coherence audit — 2026-12-23
+
+The follow-up [Trait Implementation, Coherence & Supertrait Closure Audit](Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md) adds COH-01…COH-18. It explicitly limits conclusions to surviving archive summaries: proposed package-local orphan rule, conservative overlap rejection, no impl specialization for v1.0, unresolved blanket/negative/auto traits, and supertrait/default-method/associated-item/object-upcast topics. The complete §19/§20 bodies were not present in the inspected repository, so these are not treated as recovered or accepted normative clauses. The follow-up separates coherence validation, candidate applicability, trait selection, projection normalization and proof publication. All owner/source and Gate A/B statuses remain unchanged.
