@@ -486,3 +486,8 @@ Path B was selected by the project owner. Created CYR-SPEC-P1-01 v0.1.0 as the n
 ### vcpkg manifest experiment evidence — 2026-12-24
 
 Run #51441937400 passed both isolated manifest-mode configure/build/CTest passes and package inventory equality on Windows x64. This is infrastructure evidence only. Because the run used workflow revision e965b97, it predates the stricter zlib-presence assertion in ca9172; that assertion remains pending verification. Production dependency policy unchanged. No compiler milestone credit; progress remains **1/10 (10%)**.
+
+
+### GA-05 closure worksheet and grammar audit — 2026-12-24
+
+Created two review artifacts under the Path B specification track. The GA-05 worksheet distinguishes accepted ICP-1 premises from unapproved detailed decisions and downstream Gate B proofs. The grammar audit found a zero-parameter/zero-argument consistency problem and unresolved namespace, forward-reference, effect and lexical rules. No language rule or compiler milestone was approved/completed by this documentation work. Progress remains **1/10 (10%)**.
