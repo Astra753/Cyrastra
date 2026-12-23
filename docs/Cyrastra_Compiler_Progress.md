@@ -334,3 +334,8 @@ Created `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_202
 ## 2026-12-23 — Smart Passing / ABI / Place / IR audit
 
 Created `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. The proposed authority split is coherent, but eight implementation-blocking seams remain: package API, PPP-vs-ABI-only route, validator/verifier responsibilities, carrier vs Place identity, strategy legality, argument/result scope, plan invalidation/determinism and package lifecycle. Internal bundled package architecture remains Accepted; API/PPP/validator and strategy rules remain Open. No target or placeholder added. Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Compiler Pipeline & Build Architecture audit
+
+Created `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md` after inspecting the full source tree, CMake graph, driver and Stage 0/COFF/docs workflows. Stage 0 remains infrastructure-only; no Cyrastra Lexer/Parser, semantic frontend, logical IR, verifier, Smart Passing, ABI lowering or source-to-object path exists. The audit identifies a CMake test-option consistency issue, incomplete dependency reproducibility, Windows-only host CI evidence and the gap between bootstrap output placement and the future user-facing build/cache UX. No language implementation was started. Gate A/B remain Open; progress remains 1/10 (10%).
