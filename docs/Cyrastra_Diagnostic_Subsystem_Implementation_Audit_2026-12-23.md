@@ -94,8 +94,8 @@ Current tests demonstrate:
 - clear/reset of records and error count.
 
 Missing coverage for any future contract includes:
-- session wrapper rejects foreign source IDs, reversed spans and end offsets beyond file length;
-- empty valid EOF span acceptance and empty-file diagnostics;
+- session wrapper rejects foreign source IDs and end offsets beyond file length (already covered before this follow-up);
+- reversed-span rejection at the session diagnostic boundary and empty-file EOF-span acceptance (new tests added in commit `7c927f0e33dd1ab64893488d45f17e2f02ade31e`; Stage 0 CI verification pending);
 - empty/duplicate diagnostic code policy;
 - deterministic ordering across producer phases;
 - related spans and note grouping;
@@ -143,4 +143,4 @@ These are not all immediate test requests: many require owner-approved semantics
 
 ## 9. Changelog
 
-- **2026-12-23:** Audited diagnostic storage, severity/error accounting, source-span validation boundary, ordering, provenance, presentation and test coverage. Recorded DIAG-01…DIAG-08. No C++ code, source-language authority, owner decision or gate status changed.
+- **2026-12-23:** Audited diagnostic storage, severity/error accounting, source-span validation boundary, ordering, provenance, presentation and test coverage. Recorded DIAG-01…DIAG-08. A follow-up added direct session-boundary tests for reversed diagnostic spans and a zero-length EOF span in an empty source; the tests are awaiting Stage 0 CI. No production C++ code, source-language authority, owner decision or gate status changed.
