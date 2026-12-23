@@ -1478,3 +1478,8 @@ Added [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_
 ### Diagnostic boundary test refinement — 2026-12-23
 
 Added tests for direct diagnostic rejection of reversed spans and acceptance of a zero-length EOF span in an empty source. Foreign-source and out-of-range rejection were already covered. This strengthens the Stage 0 session boundary without deciding language-level diagnostic policy. Awaiting Stage 0 CI; no compiler milestone change.
+
+
+### SourceManager readiness audit — 2026-12-23
+
+Added [SourceManager Identity & Source Registration Audit](Cyrastra_SourceManager_Identity_Registration_Audit_2026-12-23.md). Before project imports or multi-file name resolution, the source loader/project layer must define canonical path identity, duplicate physical-file handling, encoding, and source-set snapshot membership. SourceManager currently stores immutable in-memory byte strings under manager-qualified IDs; it is not a filesystem loader or module database. Concurrency remains uncontracted. No source-language policy or implementation authorization inferred.
