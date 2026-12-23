@@ -178,3 +178,18 @@ These corrections are recommendations for the next revision, not accepted owner 
 ## 11. Changelog
 
 - **2026-12-22:** Reconciled the evidence lifecycle proposal with CYR-DOC-0083/0085/0086/0088/0092. Identified separate session, frontend, semantic and IR pass-manager authorities; corrected the architecture toward domain-owned evidence lifecycles. No owner decision or implementation status changed.
+
+
+## 12. Proof-contract decomposition reconciliation — 2026-12-23
+
+Gate B audit §22's six candidate proof families are compatible with the authority split established here only when treated as domain-owned facts/results:
+
+- SnapshotCompatibility is a CYR-DOC-0086 session/snapshot validation, not a semantic producer.
+- CallGraphCompleteness/Acyclicity and CallEffectSummary/NormalReturnProof are frontend/source facts coordinated by CYR-DOC-0085 and produced under approved source semantic authorities.
+- CleanupNonApplicabilityProof requires an owner-approved producer under source type/ownership/Drop/runtime authorities; it is not a generic evidence-ledger decision.
+- CYR-DOC-0087 supplies conformance oracles, CYR-DOC-0088 validates the lowering handoff, and CYR-DOC-0092 owns post-IR analysis validity/invalidation.
+- CYR-DOC-0091's IR CFG model must not be mistaken for the source CFG producer needed before lowering.
+
+ExceptionalExitClassification is part of the source call-effect/normal-return result contract; the eventual IR edge/terminator encoding is a separate IR/runtime decision. PlaceNonApplicability does not imply CleanupNonApplicability.
+
+No common serialized EvidenceRecord, new snapshot identity, API, pass ID or implementation is approved. All relevant owner decisions remain Open.
