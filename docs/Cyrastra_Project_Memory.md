@@ -635,3 +635,10 @@ Ownership: 0085 frontend fact lifecycle; 0086 snapshot/session identity; 0087 co
 Gate B Place/Ownership Non-Applicability Audit §14 maps the bounded Int64 profile. Aggregate projections, borrow/NLL, partial moves, user-defined Drop, async ownership, unsafe/raw-pointer and FFI machinery are potentially excludable only with owner-approved profile closure and compiler-enforced membership. Source declaration identity, exact Type identity, parameter binding, call/result transfer, call escape policy and complete direct-call resolution remain required or unresolved.
 
 GA-05 remains Open on parameter mutability, storage/address observability, implicit borrow, Copy/Move observability and external-call boundaries. Candidate no-Drop is not accepted. The cleanup proof is scoped to source ownership/Drop cleanup only; it cannot prove normal return or absence of panic/unwind/abort/cancellation/runtime cleanup. Suggested working name OwnershipCleanupNonApplicabilityProof is not an approved API. CYR-DOC-0027 remains Unverified; 0083 v0.2 remains Draft/Proposed. No PLACE decision or implementation status changed.
+
+
+## GA-05 detailed source Type decision packet — 2026-12-23
+
+Created Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md with twelve review cards D01–D12. ICP-1 Option A direction remains Accepted; the packet does not reopen it. Detailed GA-05 remains Open / blocking. It separates accepted premises from unresolved Type spelling/identity, signed width/domain, representation, aliases, legal positions/expressions, binding, argument/result transfer, ownership/Drop and compatibility clauses.
+
+Owner-decidable profile restrictions are distinguished from normative clauses and compiler/Gate B proof requirements. AUTH-01 Path A/Path B remains unselected; CYR-DOC-0025 remains Unverified. D01–D12 are review labels, not canonical IDs; no owner dispositions or implementation authorization are recorded.
