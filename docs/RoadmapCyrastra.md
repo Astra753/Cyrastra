@@ -1412,3 +1412,8 @@ Added an integrated dependency audit for direct calls, declaration visibility, r
 ## 2026-12-23 — GA-14/15/16 closure audit
 
 Added the integrated [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audit](Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md). Roadmap dependencies are now explicit: GA-14 stable binding depends on declaration inventory, identifier/scope rules and GA-15 visibility; GA-15 must distinguish source visibility, compiler linkage and COFF/LLVM representation; GA-16 requires recovered/approved CYR-DOC-0008 authority plus deterministic diagnostics, coordinate and recovery policy. AUTH-01 and GA-07 remain upstream blockers. No owner option selected and no frontend implementation authorized. Gate A/B remain Open; progress remains 10%.
+
+
+## 2026-12-23 — Unified Gate A readiness matrix
+
+Added [Unified Gate A GA-01…GA-16 Readiness Matrix](Cyrastra_Gate_A_Unified_GA01_GA16_Readiness_Matrix_2026-12-23.md). This is a consolidated dependency/readiness view, not a second decision register. The recommended work order is AUTH-01 → GA-05 + lexical/grammar evidence → function/type/exclusion profile → GA-07/14/15 declaration and symbol path → GA-06/08/09/13 call/return/effects → GA-16 diagnostics → Gate B acceptance → Gate A exit review. ICP-1 Option A direction remains the only explicit owner acceptance in the GA register; detailed GA-05, AUTH-01 and the remaining GA items are not closed by this matrix. No source frontend implementation is authorized; progress remains 10%.
