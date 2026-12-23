@@ -501,3 +501,6 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 
 
 | CYR-AUDIT-STAGE0-FRONTEND-FOUNDATION | Stage 0 Frontend Foundation Code Audit | 0.1.0 | Audit; follow-up hardening recommended | `docs/audits/Cyrastra_Stage0_Frontend_Foundation_Code_Audit_v0.1.0.md` | 2026-12-24 | Reviews source manager, spans, names, generic AST substrate, diagnostics, sessions, Arena, driver, CMake and tests |
+
+
+| CYR-P1-01-GATE-B-CROSS-CONTRACT-AUDIT | P1-01 Gate B Cross-Contract Consistency Audit | 0.1.0 | Audit; recommendations only, no Gate B decision approved | `docs/audits/Cyrastra_P1_01_Gate_B_Cross_Contract_Consistency_Audit_v0.1.0.md` | 2026-12-24 | Reconciles logical IR, type/signature, call/effects, Place/ownership, ABI classifier, Smart Passing and verifier boundaries |
