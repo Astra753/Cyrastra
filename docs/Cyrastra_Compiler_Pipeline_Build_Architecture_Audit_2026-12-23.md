@@ -65,7 +65,7 @@ The project defines both CYRASTRA_BUILD_TESTS and CTest's BUILD_TESTING, but use
 - the CLI CTest registrations are controlled by both CYRASTRA_BUILD_TESTS AND BUILD_TESTING;
 - gtest_discover_tests is registered under CYRASTRA_BUILD_TESTS without the same combined condition.
 
-This can produce confusing behavior when a user sets BUILD_TESTING=OFF but leaves CYRASTRA_BUILD_TESTS=ON: unit-test dependencies/targets may still be configured and GoogleTest discovery may still register tests, while the CLI tests are omitted. The intended relationship between the two options should be made explicit in a small CMake-only correction. This is a build-system cleanup, not a compiler-language decision.
+This can produce confusing behavior when a user sets BUILD_TESTING=OFF but leaves CYRASTRA_BUILD_TESTS=ON: unit-test dependencies/targets may still be configured and GoogleTest discovery may still register tests, while the CLI tests are omitted. This seam was corrected in commit cd0df10: the GoogleTest FetchContent, unit-test target and discovery now share the combined CYRASTRA_BUILD_TESTS AND BUILD_TESTING condition. A configure-matrix run is still useful to verify both disabled/enabled combinations on CI. This is a build-system cleanup, not a compiler-language decision.
 
 ## 4. Pipeline boundary and required future graph
 
@@ -140,7 +140,7 @@ The docs workflow validates local Markdown links. It is not a C++ build, compile
 **Finding:** CYRASTRA_BUILD_TESTS and BUILD_TESTING are not applied consistently.  
 **Action:** Define one authoritative switch or make the relationship explicit; ensure tests, FetchContent and discovery are all disabled consistently when testing is disabled. Add configure-matrix checks for ON/OFF combinations.  
 **Owner:** Build system.  
-**Disposition:** Small safe CMake maintenance candidate; does not depend on source-language semantics.
+**Disposition:** Corrected in develop; CI/configuration-matrix verification remains.
 
 ### PIPE-03 — Build target boundaries should follow contracts, not placeholders
 
@@ -208,4 +208,4 @@ The CMake option consistency correction and dependency-policy decision can be ha
 
 ## 10. Changelog
 
-- **2026-12-23:** Audited actual repository tree, CMake build graph, driver, Stage 0/COFF/docs workflows and existing build/toolchain contracts. Recorded seven findings, including the CMake test-option seam and CI/platform/artifact limitations. No compiler implementation or normative decision changed.
+- **2026-12-23:** Audited actual repository tree, CMake build graph, driver, Stage 0/COFF/docs workflows and existing build/toolchain contracts. Recorded seven findings. The CMake test-option seam was corrected in develop commit cd0df10; CI/configuration-matrix verification remains. No compiler implementation or normative decision changed.
