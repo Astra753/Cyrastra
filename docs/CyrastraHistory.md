@@ -876,3 +876,8 @@ Added `Cyrastra_TraitImplementation_Coherence_Supertraits_Audit_2026-12-23.md`. 
 ### 2026-12-23 — Trait Objects / Dynamic Dispatch / Object Safety audit
 
 Added `Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.md`. Findings TO-01…TO-22 record the missing 0080/source authority, limited 0103 GAT/object-safety proposal, VTable and object representation gaps, method-level object safety, associated-type binding, ownership/lifetime/Drop, upcasting, dispatch policy, ABI, async/generic methods, FFI, devirtualization and incremental invalidation. No source rule, owner decision, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Methods / Receivers / Dispatch audit
+
+Added `Cyrastra_Methods_Receivers_Dispatch_Closure_Audit_2026-12-23.md`. Findings METH-01…METH-22 record the unavailable 0079 authority and unresolved method grammar, receiver semantics, candidate lookup, conversion/overload ranking, generic methods, defaults, constructors, visibility, async/unsafe methods, dispatch, ABI, effects, diagnostics and incremental invalidation. The archive's deterministic resolution stage is treated as architectural evidence only, not approval of concrete rules. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).

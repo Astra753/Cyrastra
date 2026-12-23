@@ -393,3 +393,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Trait Objects, Dynamic Dispatch, Object Safety & ABI Closure Audit](Cyrastra_TraitObjects_DynamicDispatch_ObjectSafety_ABI_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Reviews surviving 0103 GAT/object-safety text and 0084/0088/0095 v0.2 boundaries. Records TO-01…TO-22. CYR-DOC-0080 and source ABI/lifetime authorities remain Unverified; no object representation or dispatch rule approved. |
+
+
+## Methods / Receivers / Dispatch audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Methods, Receivers & Dispatch Closure Audit](Cyrastra_Methods_Receivers_Dispatch_Closure_Audit_2026-12-23.md) | Cross-specification closure audit | Non-normative; no owner decision | Records METH-01…METH-22 from registry and surviving archive §36 pipeline/overload summaries. CYR-DOC-0079 original remains Unverified; exact receiver syntax and overload policy are not approved. |
