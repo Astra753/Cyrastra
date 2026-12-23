@@ -295,3 +295,7 @@ The audit separates semantic ownership cleanup from call effects, normal return 
 ## 2026-12-23 — GA-05 contract audit update
 
 Completed a consistency review of GA05-D01…D12 against the canonical Gate A register and Gate B proof/ABI/Smart Passing contracts. The new audit identifies coupled blockers around expression-position allowlists, direct-call graph/effect proof, logical result versus ABI/PPP result handling, and narrowly scoped ownership-cleanup evidence. This is documentation/contract analysis only: no source compiler milestone exit criteria changed. **Overall remains 10% (1/10 verified milestones).** Lexer/parser and typed frontend remain blocked by AUTH-01 and unresolved Gate A authority.
+
+## 2026-12-23 — GA-06/07/08/09/13 integrated closure review
+
+Completed an integrated cross-register review of declaration visibility, stable function identity, recursion, call arguments/evaluation, return behavior and transitive effects. The main correction is that call-graph acyclicity (when recursion is prohibited) is not a normal-return proof; admitted callees also need current compiler-owned effect/exit and cleanup evidence, or explicit downstream effect representation. No source implementation or conformance fixtures were authorized. Overall compiler milestone progress remains **10% (1/10)**; frontend remains blocked by AUTH-01, detailed GA-05 and Gate A/B closure.
