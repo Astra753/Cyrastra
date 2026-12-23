@@ -1379,3 +1379,12 @@ The Stage 0 CLI regression test previously combined CTest `WILL_FAIL` and `PASS_
 **Smart Passing — фактическое состояние:** текущий CMake объединяет базовые компоненты в `cyrastra_support`; отдельного Smart Passing target/package в коде пока нет. Архитектура внутреннего пакета и поставки вместе с компилятором уже Accepted. Реализация должна следовать после closure API, semantic inputs, Physical Passing Plan, compiler-side validation и ABI/layout/ownership authorities. Placeholder target до определения API не добавлять.
 
 Не менять milestone progress: 1/10 (10%). Lexer/Parser и дальнейшая компиляция Cyrastra source остаются заблокированы открытыми AUTH-01 / GA-05 / Gate A/B решениями.
+
+
+### Smart Passing contract-source reconciliation — 2026-12-23
+
+The Smart Passing audit was corrected after locating the new Draft / Proposed v0.2 editions for CYR-DOC-0074 and CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096. Historical v0.1 editions for 0074 and 0083–0096 remain Lost — Owner Declared; source-level CYR-DOC-0027, 0075 and 0076 remain Unverified. The new editions are proposal-level evidence, not normative approval.
+
+The dependency chain is now explicit: semantic/ownership/Place/CFG/alias/provenance producers → target layout and ABI constraints → Smart Passing PPP proposal → compiler-owned validator → validated lowering/backend. ABI classification remains independent from Smart Passing; physical indirection does not imply source Borrow and direct passing does not imply source Copy.
+
+**Roadmap consequence:** continue source-authority reconciliation and contract closure; do not create a placeholder Smart Passing target or begin implementation. Close PPP/API, validator, strategy/fallback, invalidation, ABI/layout and conformance decisions first. No Gate A/B or frontend authorization changes; compiler progress remains 1/10 (10%).
