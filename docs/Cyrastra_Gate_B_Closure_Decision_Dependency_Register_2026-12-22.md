@@ -344,3 +344,8 @@ See [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consis
 ## 2026-12-23 — Integrated Gate A call/effect closure cross-reference
 
 See [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA13_Integrated_Closure_Audit_2026-12-23.md). The audit separates CallGraphCompleteness, conditional CallGraphAcyclicity, CallEffectSummary, NormalReturnProof and source OwnershipCleanupNonApplicabilityProof. These are conceptual evidence categories, not approved APIs or pass IDs. Snapshot compatibility, producer ownership, dependency closure and invalidation are mandatory. PlaceNonApplicability and no-Drop evidence cannot establish normal return or absence of runtime exceptional cleanup. Gate B remains Open.
+
+
+## 2026-12-23 — GA-14/15/16 dependency update
+
+The integrated GA-14/15/16 audit identifies additional Gate B prerequisites: binding evidence must carry stable SymbolId ownership and compatible snapshot/profile provenance; visibility decisions must be settled before a resolved call graph is considered complete; object-format linkage must consume an approved compiler linkage decision rather than infer source semantics; and diagnostic/recovery states must prevent invalid or stale frontend facts from entering VLU acceptance. These are dependency clarifications only. No EvidenceRecord schema, SymbolId API, pass ID or validator contract is frozen. Gate B remains Open.
