@@ -137,7 +137,7 @@ jobs:
           $root = Join-Path $env:GITHUB_WORKSPACE ".cyrastra/dev-build/manifest-experiment"
           $first = Get-PackageInventory (Join-Path $root "run-1/vcpkg_installed/vcpkg/status")
           $second = Get-PackageInventory (Join-Path $root "run-2/vcpkg_installed/vcpkg/status")
-          if (-not ($first -contains ($first | Where-Object { $_ -like "zlib|*" } | Select-Object -First 1))) { throw "zlib inventory missing" }
+          if (-not ($first | Where-Object { $_ -like "zlib|*" })) { throw "zlib inventory missing" }
           if (-not ($first | Where-Object { $_ -like "zstd|*" })) { throw "zstd inventory missing" }
           if (Compare-Object $first $second) { throw "Manifest package inventories differ between clean runs" }
           $first | ForEach-Object { Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value "- $_" }
