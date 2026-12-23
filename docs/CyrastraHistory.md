@@ -886,3 +886,8 @@ Added `Cyrastra_Methods_Receivers_Dispatch_Closure_Audit_2026-12-23.md`. Finding
 ### 2026-12-23 — Constructors / Initialization Semantics audit
 
 Added `Cyrastra_Constructors_Initialization_Semantics_Closure_Audit_2026-12-23.md`. Findings INIT-01…INIT-23 record the missing 0078 source and cross-specification gaps in construction grammar, field initialization/order, defaults, partial construction, Move/Copy/reinitialization, Drop/exceptional cleanup, publication, Pin/self-reference, async, FFI, ABI and incremental invalidation. Historical ownership summaries are treated as traceability evidence only, not recovered normative clauses. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Nominal Types / Aggregates / Layout audit
+
+Added `Cyrastra_Nominal_Types_Aggregates_Layout_Closure_Audit_2026-12-23.md`. Findings AGG-01…AGG-26 record missing source authorities 0025/0076/0077 and unresolved aggregate inventory, nominal identity, Struct/Class/Object model, fields, layout, enums, unions, sequences, ZST/DST, recursion, generic instantiation, Place/partial Move/Drop, ABI/FFI and cache invalidation. The 0094 v0.2 IR draft is not source authority and explicitly leaves these representation decisions open. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).

@@ -407,3 +407,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Constructors & Initialization Semantics Closure Audit](Cyrastra_Constructors_Initialization_Semantics_Closure_Audit_2026-12-23.md) | Source-authority / cross-specification closure audit | Non-normative; no owner decision | Records INIT-01…INIT-23 from registry and surviving ownership/Place/Smart Passing/ABI evidence. CYR-DOC-0078 original remains Unverified; no constructor syntax, field order, default initialization, partial-construction or Drop/unwind policy is approved. |
+
+
+## Nominal Types / Aggregates / Layout audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Nominal Types, Aggregates & Layout Closure Audit](Cyrastra_Nominal_Types_Aggregates_Layout_Closure_Audit_2026-12-23.md) | Source-authority / cross-specification closure audit | Non-normative; no owner decision | Records AGG-01…AGG-26. CYR-DOC-0025/0076/0077 originals remain Unverified; 0083/0084/0088/0090/0094/0096 v0.2 are Draft/Proposed IR editions, not source authorities. No aggregate inventory, nominal equality, field layout or object representation approved. |
