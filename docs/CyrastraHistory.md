@@ -730,3 +730,9 @@ GitHub Actions Stage 0 bootstrap build run #112 для source commit `81dbb71037
 ### 2026-12-23 — исправление проверки аргументов CLI
 
 Исправлен найденный дефект Stage 0: драйвер проверял только первый аргумент и молча принимал дополнительные параметры. Теперь дополнительные аргументы отклоняются с кодом возврата 2 и подсказкой по использованию. В CTest добавлены проверки вывода справки и отклонения лишних аргументов. Изменения находятся в `develop`; при проверке workflow для последнего commit ещё не отображался, поэтому CI-подтверждение пока отсутствует. Прогресс реализации компилятора остаётся 10% (1/10).
+
+### 2026-12-23 — Windows toolchain audit
+
+Reviewed Stage 0, Windows COFF and documentation workflows plus CMake/README. LLVM 23.1.7 is pinned and verified by SHA-256 and GitHub attestation; the Windows MSVC x64 build includes unit tests and LLVM link smoke, runs CTest and checks the compiler executable path. Build metadata and dependency/test artifacts remain in `.cyrastra/dev-build/`, while the user-facing executable is placed in `build/`.
+
+The Stage 0 run #121 for the CLI/CMake fix commit was still in progress at review time; success is not claimed. A reproducibility risk remains because vcpkg zlib/zstd versions are not pinned through a repository baseline/manifest. No dependency-policy change was made without an owner decision.
