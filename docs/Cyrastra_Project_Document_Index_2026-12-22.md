@@ -1,9 +1,9 @@
 # Cyrastra — Project Document Index
 
-**Snapshot:** 2026-12-22  
+**Snapshot:** 2026-12-23  
 **Branch:** `develop`  
-**Source tree commit:** `3a7e92ce456742f62094166439bab3a0b80ed794`  
-**Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
+**Source tree commit:** `2766f9911f94ca2b60f1a1e131f7890b362c4839`  
+**Scope:** all 123 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
 
@@ -53,6 +53,7 @@ This is a navigation inventory, not a normative authority list. A document's exi
 - [`Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md`](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) — owner decision selecting temporary ICP-1 Option A while preserving the full Cyrastra language vision for later profiles.
 - [`Cyrastra_GA05_Decision_Simulation_2026-12-22.md`](Cyrastra_GA05_Decision_Simulation_2026-12-22.md) — compares three GA-05 options and their Gate A/Gate B consequences.
 - [`Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md`](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) — GA-05 source Type identity, representation, value-transfer and ownership evidence audit.
+- [`Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md`](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) — twelve owner-review cards separating accepted ICP-1 premises from unresolved GA-05 details.
 - [`Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md`](Cyrastra_GA05_Bounded_Int64_Source_Type_Contract_Proposal_2026-12-22.md)
 - [`Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md`](Cyrastra_GA05_Source_Scalar_Type_and_Windows_ABI_Investigation_2026-12-22.md)
 - [`Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md`](Cyrastra_Gate_A_Closure_Dependency_Evidence_Readiness_Review_2026-12-22.md)
@@ -252,3 +253,6 @@ undefined
 
 
 - Gate B Place/Ownership Non-Applicability Audit §14 evaluates the bounded ICP-1 Int64 feature surface, separates potentially excludable ownership machinery from still-required source binding/call facts, and narrows the proposed cleanup proof to ownership/Drop cleanup only. Gate B audit §23, producer matrix §16, dependency register §27, roadmap/history/memory and owner packet are synchronized. No PLACE/Gate A decision or implementation status changed.
+
+
+- **GA-05 detailed contract:** ICP-1 Option A direction is Accepted; the new D01–D12 decision packet is a review aid only. AUTH-01 remains unselected, detailed GA-05 remains Open/blocking, and no implementation is authorized.
