@@ -238,3 +238,107 @@ These are test families, not existing tests. No source fixtures should be added 
 ## 13. Changelog
 
 - **2026-12-22:** Added focused audit defining the Place/ownership non-applicability proof obligation, identity-domain boundaries, compiler evidence requirements, owner alternatives and conformance families. No owner decision or implementation status changed.
+
+
+## 14. ICP-1-specific applicability review — 2026-12-23
+
+**Status:** Bounded engineering audit / Proposed. This section does not approve GA-05, choose owner Option A/B, close any PLACE decision, or establish a proof producer.
+
+### 14.1 Exact candidate surface reviewed
+
+The GA-05 bounded Int64 proposal currently proposes:
+- exactly one canonical signed 64-bit source type, with no aliases in P1-01;
+- use only in explicit ordinary-function parameter and result annotations;
+- expression forms limited to parameter references and direct-call results;
+- no local declarations/storage declarations;
+- no integer literals as return operands, arithmetic, comparisons, casts, conversions, globals, constants, pointers/references/address operations, or aggregate construction/extraction.
+
+The same proposal states as a candidate owner rule that Int64 has no user-visible object identity, no Drop behavior, no embedded reference and no ownership-bearing payload. It expressly leaves storage address identity, pointer exposure and mutation undefined. GA-05 remains Open / blocking, so none of these candidate restrictions is yet an accepted source rule.
+
+### 14.2 Feature-by-feature applicability matrix
+
+| Semantic concern | ICP-1 candidate evidence | Current disposition | Minimum closure needed |
+|---|---|---|---|
+| Source binding identity | Function parameters and parameter-reference expressions remain in scope | **Required** | Stable resolved declaration identity and source provenance; names/SSA IDs are not substitutes |
+| Semantic Place root for a parameter | Candidate excludes locals and address/reference operations, but does not decide whether a parameter binding is semantically a Place | **Unknown / owner decision** | GA-05 must define binding mutability, storage identity and whether parameter reads require Place semantics; if Place is not needed, approve the exact read-only operation exclusion |
+| Field/tuple/index projections | Aggregates and projections are outside the candidate type/operation surface | **Conditionally excludable** | Gate A grammar/type/profile checker must reject all aggregate/projection forms and prevent aliases or hidden aggregate payloads |
+| Initialization / Move Paths | No local storage declarations; only parameter reads and call results are proposed | **Partially excludable, not yet proven** | Define parameter initialization at call entry, immutable binding, argument/result value transfer, and whether Copy/Move distinction is observable; no local/partial initialization may enter |
+| Borrow / reborrow / NLL | Reference types and address operations are proposed excluded; implicit borrowing and all call escape behavior are not fully closed | **Conditionally excludable** | Explicitly exclude explicit and implicit borrow, reference-bearing values, escaping/retained arguments, callbacks, closure captures and indirect calls; close direct-call contract |
+| Alias / NoAlias | No address operation or reference type is proposed; storage identity is unresolved | **Not proven** | Do not emit NoAlias from absence of pointers in syntax. Close address observability and call mutation/retention rules; otherwise keep Unknown |
+| Drop / type destruction | GA-05 candidate says Int64 has no Drop, references or ownership payload | **Candidate premise only** | Owner must accept exact canonical Type identity and no-Drop/no-resource-bearing property; checker must enforce exact type/profile identity |
+| Source ownership cleanup | No locals/aggregates/Drop-bearing values are proposed | **Conditionally excludable after the above closures** | Prove every parameter/result/call value has no Drop obligation, no hidden ownership payload, no ownership transfer, and no admitted operation can create one |
+| Runtime exceptional cleanup | GA-05 does not define panic/unwind/abort/cancellation; GA-13 and runtime contracts remain open | **Not excludable by this proof** | Keep exceptional exits in CallEffectSummary / NormalReturnProof and runtime contracts. A no-Drop proof does not prove no panic/unwind/runtime cleanup path |
+| Async/suspension cleanup | Async/task/capture semantics are not admitted by the narrow candidate | **Conditionally excludable** | Gate A profile must explicitly reject async/suspension/task/capture constructs; runtime async cleanup remains a future profile dependency |
+| Unsafe / FFI / raw pointers | Pointer/address forms are proposed excluded; external-call boundary is not fully approved | **Conditionally excludable** | Explicitly reject unsafe, raw pointer, FFI, external and indirect call forms for this profile, or define independent contracts. Do not infer their absence from missing AST nodes |
+| Physical backend storage | ABI may place a logical scalar in a register or stack slot; spills may create machine storage | **Not a source Place fact** | Preserve source/IR/ABI identity separation; machine storage does not create source Place, and source Place absence does not determine ABI placement |
+
+### 14.3 What can be excluded without implementing the general ownership engine
+
+If (and only if) the owner approves the full restricted source envelope and the typed frontend enforces it, P1-01 can plausibly avoid implementing the general machinery for:
+- field/aggregate projections and dynamic index overlap;
+- borrow regions, reborrowing and NLL;
+- partial moves and field-sensitive initialization;
+- user-defined Drop and partial destruction;
+- async borrow-across-suspension and cancellation ownership;
+- raw-pointer provenance, unsafe aliasing and FFI ownership transfer.
+
+This is a profile-level exclusion, not proof that those features do not exist in Cyrastra. It does not remove source declaration identity, exact type identity, parameter binding semantics, call/result transfer semantics, source provenance, or the need to reject unsupported constructs before lowering.
+
+### 14.4 Minimum hybrid proof shape
+
+A defensible P1-01 route is a hybrid of owner-approved profile closure and compiler-checked membership, not a general Place engine and not an empty ownership table:
+
+1. **Profile closure:** exact grammar/typed-operation allowlist; exactly one canonical Int64 identity; explicit exclusion list for local storage, mutation, address/reference, borrow, aggregate, Move/Copy customization, Drop, async, unsafe, FFI, indirect/external calls and unsupported exits.
+2. **Type property:** accepted type authority states Int64 has no reference/ownership-bearing payload and no Drop/destruction obligation.
+3. **Binding and transfer property:** accepted GA-05/GA-06/GA-09 contracts define immutable parameter binding and logical by-value argument/result behavior, including the absence of observable source storage identity and implicit borrowing.
+4. **Closed call set:** every direct callee resolves to an admitted function/signature in the same approved profile; unknown/external/indirect calls are rejected or separately specified.
+5. **Compiler validation:** frontend proves every declaration, expression, call and result belongs to the exact approved profile and snapshot. Unsupported constructs cannot be erased by lowering and then treated as absent.
+6. **Independent validation:** lowering/IR/PPP validators check exact type, operation, signature, provenance and snapshot references; no consumer promotes Unknown to a positive fact.
+
+A profile proof may establish that no Place-dependent operation is admitted for a specific parameter read or value transfer. It must not claim that source binding identity itself disappears. If GA-05 instead defines parameters as Places, preserve the minimum binding-to-Place relation even if projections/borrow/Drop analyses are unnecessary.
+
+### 14.5 Separate ownership cleanup from exceptional/runtime cleanup
+
+The earlier term CleanupNonApplicabilityProof is too broad unless its subject is narrowed.
+
+For this P1-01 proposal, define its candidate scope as **source ownership/Drop cleanup non-applicability** only: no admitted value has a Drop obligation, and no admitted operation creates, transfers, or consumes such an obligation.
+
+It must not certify:
+- that calls cannot diverge or fail;
+- that panic, throw, unwind, abort or cancellation cannot occur;
+- that runtime stack unwinding or process-level cleanup is absent;
+- that the function is normal-returning;
+- that exceptional continuations may be omitted from IR.
+
+Those are CallEffectSummary / NormalReturnProof and runtime/IR exit-contract responsibilities. This audit therefore recommends renaming the candidate contract to OwnershipCleanupNonApplicabilityProof or otherwise fixing its schema scope before any API is designed. No rename is approved here.
+
+### 14.6 Authority and provenance limits
+
+- GA-05's Int64 properties are a proposal, not accepted source semantics.
+- CYR-DOC-0027 v0.1 remains Unverified; archive §§32/34 are archive-derived material, not authenticated original clauses.
+- CYR-DOC-0083 v0.2 is a new Draft / Proposed edition derived from surviving summaries and archive sections; it is not the original 0027 and its PLACE decisions remain Open.
+- CYR-DOC-0050, 0051 and 0076 remain Unverified in the checked source-recovery audit. Their full semantics cannot be inferred from 0083 or backend representation.
+- The narrow profile may exclude pointer/unsafe/FFI/aggregate features by explicit owner-approved language-profile restriction; this does not reconstruct or close those full-language authorities.
+- CYR-DOC-0088 full normative original is not established in the current evidence set; preserve its handoff role as a draft dependency, not as recovered authority.
+
+### 14.7 Revised closure matrix
+
+| Item | P1-01 disposition today | Required next closure |
+|---|---|---|
+| PLACE-001 Place root categories/identity | Unknown for parameters | GA-05 binding decision; preserve source declaration identity regardless |
+| PLACE-003 alias lattice | Defer only if no address/reference/aggregate operations are admitted | GA-05/GA-06 address and call rules; reject all unsupported forms |
+| PLACE-006 Move Path | Candidate local/partial paths excluded; parameter transfer unresolved | immutable binding + exact by-value transfer + non-observable Copy/Move distinction |
+| PLACE-007 initialization state | Locals/branch merges excluded; parameter initialization premise unresolved | call-entry parameter initialization contract |
+| PLACE-009/010 borrow facts/NLL | Excludable only with explicit no-borrow/no-reference/escape closure | source profile + direct-call/argument retention contract |
+| PLACE-012 call escape summaries | Not excludable from syntax alone | direct callee closure and no-retain/no-borrow call contract |
+| PLACE-013 Drop obligation representation | May be unnecessary for exact no-Drop Int64 profile | accepted Type no-Drop property and no ownership-bearing payload |
+| PLACE-014 panic/unwind/abort/cancellation | Not covered by ownership no-Drop proof | GA-13, runtime exit and call-effect contracts |
+| PLACE-015 async/Pin | Defer if async/task/suspension fully excluded | explicit source-profile rejection |
+| PLACE-016 raw pointer/FFI/unsafe | Defer if all such operations and calls are rejected | explicit source-profile rejection; full authority recovery remains separate |
+| PLACE-017 ownership metadata in IR | No general metadata if proof succeeds; exact proof/provenance handoff still needed | CYR-DOC-0088/0089/0092 contracts |
+| PLACE-018 verifier/invalidation | Required for any proof consumed downstream | exact evidence scope, provenance and invalidation contract |
+| PLACE-025 transformation preservation | Required for any retained proof | lowering/IR transformation preserve-or-invalidate rules |
+
+### 14.8 Disposition
+
+Option A remains a plausible engineering target for the restricted P1-01 slice, but **is not presently justified or selected**. The first unresolved owner premise is GA-05 parameter binding/address observability and the exact Int64 no-Drop/type property. GA-06/07/08/09/13 and the closed-call/normal-return proof remain necessary. No Place/ownership/cleanup proof is established, no PLACE decision is closed, no tests are implemented, and no C++ interface is authorized.
