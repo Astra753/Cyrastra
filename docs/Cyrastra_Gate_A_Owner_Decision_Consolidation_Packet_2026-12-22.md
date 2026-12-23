@@ -425,3 +425,12 @@ Gate B Place/Ownership Non-Applicability Audit §14 now evaluates the actual bou
 GA-05 still does not close parameter binding mutability, source storage/address observability, implicit borrowing, Copy/Move observability or external-call boundaries. The candidate no-Drop property is not accepted. A no-Drop proof cannot prove normal return or absence of panic/unwind/abort/cancellation/runtime cleanup.
 
 The candidate CleanupNonApplicabilityProof should be scoped to source ownership/Drop cleanup only (suggested working name OwnershipCleanupNonApplicabilityProof). This is a specification recommendation, not an approved owner decision or API. No PLACE decision closes; Option A remains unselected.
+
+
+## 18. GA-05 detailed source Type decision packet — 2026-12-23
+
+The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) now provides twelve review cards (D01–D12) for the detailed source Type contract. It explicitly treats ICP-1 Option A direction as already Accepted and does not reopen the A/B/C profile-direction choice.
+
+The packet distinguishes accepted ICP-1 premises from unresolved details: exact source spelling/identity, signed width/domain, representation model, alias set, legal positions/expressions, parameter binding, argument and result transfer, ownership/Drop, exact compatibility, identity-layer mapping and ABI/Smart Passing boundary. It separates owner-decidable profile restrictions from normative clauses and compiler/Gate B proof obligations.
+
+This is a review aid, not a second decision register. AUTH-01 Path A/Path B remains unselected; detailed GA-05 remains Open / blocking; no D01–D12 owner disposition is recorded; no implementation is authorized.
