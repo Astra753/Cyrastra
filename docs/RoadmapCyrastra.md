@@ -1399,3 +1399,7 @@ The dependency chain is now explicit: semantic/ownership/Place/CFG/alias/provena
 Place/ownership можно исключить только типизированным доказательством для точного профиля и snapshot; отсутствие синтаксиса или LLVM scalar type не доказывает неприменимость. Отказ PPP не разрешает ABI-only fallback без отдельного решения. Аргументный PPP не закрывает return/result path; SP-031 остаётся Open.
 
 Следующий порядок: закрыть AUTH-01 и подробные GA-05 решения; завершить source construct/call/effect/normal-return contract; определить proof producer и evidence lifecycle; выбрать PPP vs ABI-only и SP-031; затем закрыть ABI/validator/API/conformance. До этого не создавать CMake target и не начинать frontend/Smart Passing implementation. Прогресс остаётся 1/10 (10%).
+
+## 2026-12-23 — GA-05 D01–D12 consistency review
+
+Added a cross-contract audit for the twelve detailed GA-05 decision cards. The review found no basis to alter the accepted ICP-1 Option A profile direction, but confirms that D05 must be reconciled with GA-06/09 expression rules; D07 depends on resolved call graph and effect/termination evidence; D08 separates logical result semantics from ABI result handling and SP-031; D09 proves only source ownership/Drop cleanup, never normal return or absence of runtime cleanup. AUTH-01 remains unselected, GA-05 and Gate A/B remain open, and frontend implementation remains gated. See [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md). Compiler progress remains 10%.
