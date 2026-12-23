@@ -251,3 +251,10 @@ Section 24 is the latest owner disposition and supersedes older GA-05 recommenda
 ### 26. Current-status reminder for historical register entries — 2026-12-22
 
 Earlier sections that say “no source type selected” or “Option A not approved” describe the state before §24 and are superseded for the initial compiler profile direction. Current disposition: ICP-1 Option A direction Accepted; detailed GA-05 contract remains Open / blocking; AUTH-01 remains Open / unselected; Gate A and Gate B remain Open. No other GA item is blanket-approved by ICP-1. No conforming frontend or source-to-IR implementation is authorized.
+
+
+## 27. GA-05 detailed source Type decision packet — 2026-12-23
+
+The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) provides D01–D12 review cards. It does not replace this canonical Gate A register or record owner dispositions. Section 24 remains the accepted ICP-1 Option A direction. The detailed source Type contract remains Open / blocking, and AUTH-01 Path A/Path B remains Open / unselected.
+
+The packet's recommendations (including the candidate Int64 spelling, signed 64-bit domain, representation-independent value semantics and empty alias set) are not accepted rules. Record any owner choices here only after AUTH-01 is explicitly resolved and the corresponding normative clauses and conformance obligations are prepared. No implementation authorization follows from the packet.
