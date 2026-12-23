@@ -476,3 +476,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Document | Type | Status | Scope |
 |---|---|---|---|
 | [vcpkg Manifest / Baseline Adoption Assessment](Cyrastra_vcpkg_Manifest_Baseline_Adoption_Assessment_2026-12-24.md) | Dependency reproducibility assessment | Non-normative; no dependency policy approved | Compares current classic-mode zlib/zstd installation with manifest mode and pinned baseline. Recommends a separate CI experiment; no manifest, baseline or version pin is adopted. |
+
+
+## Isolated vcpkg Manifest-Mode CI Experiment — 2026-12-24
+
+| Artifact | Type | Status | Scope |
+|---|---|---|---|
+| [vcpkg manifest-mode experiment workflow](../.github/workflows/vcpkg-manifest-experiment.yml) | Non-production CI experiment | Added; first run pending | Tests zlib/zstd manifest resolution, runner-derived baseline, LLVM 23.1.7 CMake integration, two clean configure/build/CTest runs and package inventory equality. Does not alter production dependency installation or approve a pinned baseline. |
