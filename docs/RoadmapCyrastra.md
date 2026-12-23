@@ -1596,3 +1596,8 @@ The latest `develop` commit `b6b0f8d2baacddc69e6691d3c987ad4559412e79` passed St
 ## 2026-12-24 — Isolated vcpkg manifest-mode CI experiment
 
 Added `.github/workflows/vcpkg-manifest-experiment.yml` on `develop`. It is separate from the production Stage 0 workflow and tests manifest-mode resolution for only the existing direct dependencies `zlib` and `zstd`, while retaining the current classic-mode path unchanged. The experiment derives a baseline from the actual runner vcpkg checkout, verifies LLVM 23.1.7 by SHA-256 and GitHub attestation, configures two independent build/install directories under `.cyrastra/dev-build/manifest-experiment/`, runs the build and CTest in both, and compares resolved package inventories. This is a compatibility/repeatability experiment, not a pinned dependency policy or an accepted migration. CI run #1 was queued/in progress at documentation time; no result is claimed.
+
+
+## 2026-12-24 — New P1-01 source authority (Path B)
+
+The project owner selected Path B. Created CYR-SPEC-P1-01 v0.1.0 as a new versioned bounded source-language authority. It establishes provenance, status vocabulary, the proposed P1-01 scope, grammar/type/call/diagnostic blockers and Gate A exit criteria. This is not a recovery of historical source documents. GA-01…GA-16 remain individually Proposed/Open except previously accepted decisions; detailed GA-05 remains Open/blocking. Gate A/B remain Open. No Lexer/Parser implementation begins from assumed syntax. Compiler progress remains 1/10 (10%).
