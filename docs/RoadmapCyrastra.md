@@ -1621,3 +1621,12 @@ Added a GA-05 closure worksheet and a grammar consistency audit. The worksheet s
 ### Stage 0 frontend foundation code audit — 2026-12-24
 
 Completed a code-level review of SourceFile/SourceManager, SourceSpan/SourceId, NameTable, generic AstContext/IDs, CompilationSession/FrontendInvocation, DiagnosticEngine, Arena, CLI, CMake and their unit tests. No release-blocking defect was identified in the intended Stage 0 usage paths. Follow-up findings: low-level DiagnosticEngine span reporting is unvalidated; direct AstContext construction does not validate source membership/range (the FrontendInvocation path does); generic AST verification allows shared DAG children and is not language-specific; byte-coordinate/Unicode policy remains open; thread confinement should be documented for all mutable session components. No code change or compiler milestone credit. Gate A/B remain Open; progress 1/10 (10%).
+
+
+### Gate B cross-contract consistency audit — 2026-12-24
+
+Added [P1-01 Gate B Cross-Contract Consistency Audit](audits/Cyrastra_P1_01_Gate_B_Cross_Contract_Consistency_Audit_v0.1.0.md). It finds the high-level separation between source semantics, logical IR, ABI classification, optional Smart Passing and LLVM lowering coherent, but identifies unresolved blockers: exact GA-05 Type contract; call effects/normal-return semantics; SP-031 result coverage; compiler-checkable Place/ownership/Drop non-applicability; ABI profile/toolchain fingerprinting; and ordered verifier responsibilities. It records that ABI classification is mandatory for physical calls while PPP remains optional/unselected. No Gate B decision or implementation is approved; Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+### Progress record authority-path correction — 2026-12-24
+
+Corrected the milestone-2 wording: Path B is selected and CYR-SPEC-P1-01 v0.1.0 is the new authority track. Historical source originals remain Unverified; this is distinct from the now-resolved authority-path choice. Detailed GA-05, grammar, call/effect, ownership proof and Gate B contracts remain open. No milestone credit.
