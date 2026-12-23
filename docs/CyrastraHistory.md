@@ -969,3 +969,8 @@ The latest `develop` commit before this documentation update, `b6b0f8d2baacddc69
 ## 2026-12-24 — Isolated vcpkg manifest-mode experiment
 
 Added a separate CI workflow for a non-production manifest-mode compatibility test. It uses only zlib/zstd, derives the registry baseline from the runner's checked-out vcpkg source, verifies the existing official LLVM 23.1.7 archive and provenance, and performs two independent configure/build/CTest runs with separate private install roots. The production classic-mode workflow and dependency policy remain unchanged. The first experiment run was in progress; outcome pending.
+
+
+### Path B — new P1-01 authority created — 2026-12-24
+
+Owner selected Path B. Added CYR-SPEC-P1-01 v0.1.0 as a new versioned authority under `docs/specifications/`. The document explicitly separates the accepted Path B provenance decision from still-unapproved language rules. Historical authorities remain Unverified; Gate A/B remain Open; compiler progress remains 1/10 (10%).
