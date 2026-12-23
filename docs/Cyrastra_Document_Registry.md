@@ -483,3 +483,6 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Artifact | Type | Status | Scope |
 |---|---|---|---|
 | [vcpkg manifest-mode experiment workflow](../.github/workflows/vcpkg-manifest-experiment.yml) | Non-production CI experiment | Added; first run pending | Tests zlib/zstd manifest resolution, runner-derived baseline, LLVM 23.1.7 CMake integration, two clean configure/build/CTest runs and package inventory equality. Does not alter production dependency installation or approve a pinned baseline. |
+
+
+| CYR-SPEC-P1-01 | P1-01 Bounded Source Language Specification | 0.1.0 | New authority, owner-authorized track; clauses pending individual approval | `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md` | 2026-12-24 | Path B; not a recovered historical document |
