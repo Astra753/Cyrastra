@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-23  
 **Branch:** `develop`  
-**Source tree commit:** `2766f9911f94ca2b60f1a1e131f7890b362c4839`  
+**Source tree commit:** `accf5e7df1af93ae9d41a4a53d7fde216c2e5c97`  
 **Scope:** all 123 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -256,3 +256,10 @@ undefined
 
 
 - **GA-05 detailed contract:** ICP-1 Option A direction is Accepted; the new D01–D12 decision packet is a review aid only. AUTH-01 remains unselected, detailed GA-05 remains Open/blocking, and no implementation is authorized.
+
+
+## Current execution status — 2026-12-23
+
+- Roadmap §7.3.5 and Compiler Progress now reflect the accepted ICP-1 Option A direction, the still-open detailed GA-05 contract, unselected AUTH-01 path and GA-06/07/08/09/13 owner decisions, and the Gate B edit sequence.
+- Gate B Minimal Normative Change-Set Audit §§17–22 remains the existing cross-contract edit ledger; no duplicate audit or normative authority was created.
+- Compiler implementation progress remains 1/10 (10%). No source compiler implementation is claimed or authorized.
