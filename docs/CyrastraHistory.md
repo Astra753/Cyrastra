@@ -1017,3 +1017,8 @@ Created `docs/specifications/Cyrastra_P1_01_Gate_B_Minimal_Normative_Contract_Dr
 ### Roadmap authority-path clarification — 2026-12-24
 
 The historical roadmap entries that say Path B is not selected or still requires owner approval describe the pre-decision state and are superseded. Path B was selected on 2026-12-24. Historical source originals remain Unverified; the new P1-01 authority track is active. The authority-path choice itself is no longer a blocker.
+
+
+## P1-01 decision readiness reconciliation — 24 December 2026
+
+The owner-selected Path B authority track is reconciled across Gate A and Gate B records. CYR-SPEC-P1-01 v0.1.0 is a new bounded source authority, not recovered historical text; original source records remain Unverified. ICP-1 Option A direction remains Accepted while detailed GA-05 remains Open / blocking. The reconciliation audit records outstanding GA-06/07/08/09/13, empty-list grammar consistency, Place/ownership proof, ABI and Smart Passing/SP-031 dependencies. No Gate A/B closure or source compiler implementation authorization resulted.
