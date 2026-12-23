@@ -507,3 +507,5 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 
 
 | CYR-P1-01-GATE-B-MINIMAL-CONTRACT | P1-01 Gate B Minimal Normative Contract Draft | 0.1.0 | Draft / Proposed; no owner decision approved | `docs/specifications/Cyrastra_P1_01_Gate_B_Minimal_Normative_Contract_Draft_v0.1.0.md` | 2026-12-24 | Consolidates proposed logical IR, SSA, type/signature, calls/effects, termination, Place/ownership, ABI, Smart Passing, verifier and conformance boundaries |
+
+| CYR-P1-01-DECISION-READINESS-RECONCILIATION | P1-01 Gate A / Gate B Decision Readiness Reconciliation | v0.1.0 | Audit / Proposed | 2026-12-24 | `docs/audits/Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md` | Reconciles Path B, layered GA-05 status, GA-06/07/08/09/13, grammar consistency, Place/ownership proof, ABI and SP-031 dependencies. No owner decisions or gate closures. |
