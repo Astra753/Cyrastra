@@ -1582,3 +1582,7 @@ Corrected the resolved CMake configuration capture script after the first run ex
 ## 2026-12-24 — vcpkg reproducibility assessment
 
 Assessed manifest mode with a pinned registry baseline as the preferred candidate for project-owned dependency declaration and version resolution. Next: prove the candidate in isolated CI while retaining the current classic-mode path. Tool executable, baseline, triplet, MSVC, SDK, CMake and LLVM remain distinct identities; no pins or manifest were adopted.
+
+## 2026-12-24 — Visual Studio generator metadata inventory correction
+
+Stage 0 CI passed 59/59 tests on commit `bcb3c9ce`. Follow-up log review found that the CMake inventory script was looking for compiler metadata in flat paths that the Visual Studio generator does not use. Updated the script to search nested CMakeFiles metadata and generated project XML for SDK/toolset settings. This is diagnostic-only; a fresh Stage 0 run must verify it.

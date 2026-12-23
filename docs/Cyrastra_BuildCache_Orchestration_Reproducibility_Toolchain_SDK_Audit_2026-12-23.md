@@ -202,3 +202,7 @@ The first run of the resolved-configuration capture followed a successful CMake 
 ## 13. vcpkg manifest/baseline assessment — 2026-12-24
 
 Added `Cyrastra_vcpkg_Manifest_Baseline_Adoption_Assessment_2026-12-24.md`. Based on current Microsoft vcpkg documentation, manifest mode is the stronger candidate for repository-owned dependency declaration and version resolution, but it does not pin the vcpkg executable, runner image, MSVC, SDK, CMake or target triplet. Proposed next step is an isolated CI experiment for the existing zlib/zstd set, keeping LLVM on its independently verified official archive. Current classic-mode workflow remains unchanged pending proof and owner acceptance.
+
+## 14. Visual Studio generator metadata location correction — 2026-12-24
+
+The successful Stage 0 run proved that the revised CMake inventory step no longer blocks configuration, but its log showed that Visual Studio generator did not place compiler metadata at the assumed flat `CMakeFiles/CMakeCXXCompiler.cmake` paths. It also left several compiler/SDK fields absent from `CMakeCache.txt`. The script is now changed to search recursively under `CMakeFiles/` for compiler/system metadata and inspect generated `.vcxproj` files for `WindowsTargetPlatformVersion` and `PlatformToolset`. This corrects the observation paths; it does not change build configuration or select a deployment SDK. Verification is pending.

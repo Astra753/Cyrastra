@@ -467,3 +467,7 @@ Corrected CMake cache parsing and removed a stale native exit-code check after t
 ### vcpkg manifest/baseline assessment — 2026-12-24
 
 Completed a non-normative comparison of classic-mode installation with manifest mode and a pinned registry baseline. Recommendation: test manifest mode on a separate CI experiment; retain current workflow until package resolution, CMake targets, LLVM link smoke, CTest and repeat-run stability are proven. No dependency policy or versions were adopted.
+
+### Visual Studio generator metadata inventory correction — 2026-12-24
+
+Stage 0 run `51438747366` passed all 59/59 CTest cases, including LLVM C++ link smoke. Its CMake inventory step completed but exposed that the Visual Studio generator stores compiler metadata in versioned nested directories and project files, not at the previously assumed flat paths. Updated the inventory script to search recursively and parse generated `.vcxproj` SDK/toolset settings. The corrected observation step is awaiting a fresh Stage 0 run.

@@ -955,3 +955,7 @@ Reworked CMakeCache parsing and generated metadata inspection; removed stale `$L
 ## 2026-12-24 — vcpkg manifest/baseline assessment
 
 Added a non-normative assessment recommending an isolated manifest-mode CI experiment for zlib/zstd. No production dependency change, baseline or package version pin was made.
+
+## 2026-12-24 — Visual Studio generator metadata inventory correction
+
+After Stage 0 passed 59/59 tests, reviewed the actual configure log and found compiler metadata was stored in nested CMakeFiles paths and SDK/toolset details in generated project files. Updated the diagnostic script to inspect those locations. No CMake build settings or toolchain pins changed; verification is pending.
