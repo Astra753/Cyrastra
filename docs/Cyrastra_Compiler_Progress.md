@@ -1,6 +1,6 @@
 # Cyrastra — compiler implementation progress
 
-**Snapshot:** 2026-12-23  
+**Snapshot:** 2026-12-24  
 **Branch:** `develop`  
 **North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
 
@@ -471,3 +471,8 @@ Completed a non-normative comparison of classic-mode installation with manifest 
 ### Visual Studio generator metadata inventory correction — 2026-12-24
 
 Stage 0 run `51438747366` passed all 59/59 CTest cases, including LLVM C++ link smoke. Its CMake inventory step completed but exposed that the Visual Studio generator stores compiler metadata in versioned nested directories and project files, not at the previously assumed flat paths. Updated the inventory script to search recursively and parse generated `.vcxproj` SDK/toolset settings. The corrected observation step is awaiting a fresh Stage 0 run.
+
+
+## 2026-12-24 — Toolchain reproducibility experiment (parallel, non-milestone)
+
+Added `.github/workflows/vcpkg-manifest-experiment.yml` to test manifest mode for the existing zlib/zstd dependency set in isolated build/install directories. It runs two independent Windows x64 configure/build/CTest passes and compares package inventory using a baseline derived from the runner's current vcpkg checkout. This does not change the compiler milestone count (still 1/10), does not modify the production classic-mode dependency path, and does not approve any dependency baseline or version policy. First CI result pending.
