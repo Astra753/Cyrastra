@@ -357,3 +357,9 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
 | [Source Lifecycle & Diagnostics Revalidation Audit](Cyrastra_SourceLifecycle_Diagnostics_Revalidation_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Revalidates SourceManager/SourceFile/CompilationSession/FrontendInvocation/DiagnosticEngine lifetime, mutation visibility, source provenance and test coverage. Records SLD-01…SLD-06; no source-language or gate status changes. |
+
+## SourceSpan / Byte-Coordinate Boundary Audit — 2026-12-23
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative | Reviews half-open byte spans, file-bound checks, LF line indexing, EOF behavior, UTF-8/display-column boundary and diagnostic location presentation. Records COORD-01…COORD-06; no source-language authority or gate status change. |
