@@ -248,3 +248,7 @@ Added `tests/cmake/verify-test-options.ps1` and wired it into Stage 0 CI. It con
 ## 15. Windows toolchain inventory follow-up — 2026-12-23
 
 Added `tests/cmake/record-windows-toolchain.ps1` to capture the actual Visual Studio installation/version, MSVC toolset version, compiler/linker banners, installed Windows SDK versions/roots, CMake/CTest, vcpkg version and package inventory in Stage 0 logs. This improves evidence and drift diagnosis without pinning a proposed version or changing the accepted toolchain profile. Verification is pending on the new CI run.
+
+## 16. Resolved CMake configuration identity — 2026-12-23
+
+Added `tests/cmake/record-cmake-configure-identity.ps1` and a Stage 0 step immediately after CMake configure. It reads the generated CMake cache and reports the actual generator instance/platform/toolset, selected Windows SDK cache entry when present, system version, compiler identity/version, toolchain file, vcpkg triplets/manifest mode and LLVM_DIR. This closes the evidence gap between enumerating installed SDKs and observing the SDK selected by CMake. It does not enforce a particular version. Verification is pending.

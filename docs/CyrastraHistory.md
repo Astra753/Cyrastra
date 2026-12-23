@@ -943,3 +943,7 @@ Added a PowerShell inventory step to Stage 0 CI for Visual Studio/MSVC, Windows 
 ## 2026-12-23 — Windows toolchain inventory correction
 
 Corrected the Windows inventory script to read compiler and linker version metadata directly from the selected MSVC toolset instead of invoking `cl.exe /Bv` through a nested batch shell. The first attempt failed in the inventory step before CMake configuration; this correction is awaiting Stage 0 CI verification.
+
+### 2026-12-23 — Resolved CMake configuration capture
+
+Added a PowerShell step that records resolved generator/SDK/compiler/vcpkg/LLVM configuration from CMakeCache. It distinguishes available SDK installations from the SDK selected for the build. No toolchain version is newly mandated.

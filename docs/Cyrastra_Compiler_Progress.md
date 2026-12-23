@@ -455,3 +455,7 @@ Added `tests/cmake/verify-test-options.ps1` and a Stage 0 CI step to exercise th
 ### Windows toolchain inventory — 2026-12-23
 
 Added a Stage 0 CI inventory script to record actual Visual Studio, MSVC, Windows SDK, CMake/CTest and vcpkg package identities. This is observational only; proposed exact toolchain versions remain unapproved. CI verification is pending.
+
+### Resolved CMake configuration capture — 2026-12-23
+
+Stage 0 CI now reads the generated CMake cache after configuration and reports resolved generator, SDK, compiler, vcpkg triplet/manifest and LLVM package identity fields. This distinguishes installed SDKs from the SDK actually selected by CMake. Values are observational only; verification is pending.

@@ -1570,3 +1570,7 @@ Stage 0 CI now records actual Visual Studio/MSVC compiler and linker versions, i
 ### Windows toolchain inventory correction — 2026-12-23
 
 The first inventory CI attempt discovered Visual Studio/MSVC versions but failed in the `cl.exe /Bv` nested shell invocation before CMake configuration. Replaced that query with direct executable path resolution and PE version metadata for `cl.exe` and `link.exe`. This fixes the diagnostic mechanism; Stage 0 verification is pending.
+
+## 2026-12-23 — Resolved CMake configuration capture
+
+Added a CI step to record resolved CMake generator, Windows SDK selection, compiler identity, vcpkg triplets/manifest mode and LLVM package path from CMakeCache. This supplements the installed-toolchain inventory without pinning versions.
