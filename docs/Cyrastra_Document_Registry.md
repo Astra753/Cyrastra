@@ -345,3 +345,9 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
 | [Compilation Session & Frontend Infrastructure Audit](Cyrastra_Compilation_Session_Frontend_Infrastructure_Audit_2026-12-23.md) | Stage 0 implementation/readiness audit | Non-normative; no owner decision | Reviews CompilationSession, FrontendInvocation, SourceManager, diagnostics, multi-file/parallel boundaries and driver behavior. Records CSI-01…CSI-08; no language authority or Gate A/Gate B status changes. |
+
+## Дополнительный аудит AST / NameTable / Arena — 2026-12-23
+
+| Документ | Тип | Статус | Содержание / границы |
+|---|---|---|---|
+| [AST, NameTable & Arena Infrastructure Audit](Cyrastra_AST_NameTable_Arena_Infrastructure_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Generic AST graph, qualified IDs, Arena lifetime, exact-byte name interning, test coverage and language-authority boundaries. Records AST-01…AST-05 and NAME-01…NAME-05. |
