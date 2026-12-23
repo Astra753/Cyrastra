@@ -1346,3 +1346,9 @@ The connected Library was re-enumerated and the consolidated archive's §14, §2
 ### Stage 0 implementation evidence — 2026-12-23
 
 A source-tree review confirms the implemented layer is infrastructure only: source storage/spans, manager-qualified IDs, diagnostics, compilation session, frontend invocation ownership, name interning and generic AST graph storage. The driver still exposes only help/version and explicitly states source compilation is not implemented. No Lexer, Parser, language-specific AST schema, semantic resolver/type checker, Cyrastra IR or source-to-object path exists yet. Stage 0 bootstrap CI run #112 on source commit `81dbb71037d8af5569e20f728950f4886aac13c7` succeeded, covering the configured MSVC x64/C++20 build, tests and LLVM C++ link smoke. This is infrastructure verification, not compiler frontend completion. Progress remains 10%; Gate A/B implementation gates remain unchanged.
+
+### 2026-12-23 — проверка Windows toolchain и CI
+
+Проверены Stage 0 workflow, Windows COFF smoke workflow, docs-check, README и CMake. Stage 0 закрепляет LLVM 23.1.7, проверяет SHA-256 архива и GitHub attestation, собирает MSVC x64/C++20, unit-тесты и LLVM link smoke, запускает CTest и проверяет исполняемый файл `build/cyrastra.exe`. Каталог пользовательского бинарника отделён от CMake metadata, зависимостей и тестовых артефактов в `.cyrastra/dev-build/`.
+
+Исправление CLI и CTest-проверки включены в commit `25eb1647b2a7f30fcfc6b05213f7701f3019d570`. Запуск Stage 0 #121 был в состоянии in progress; выполнялась загрузка и проверка происхождения LLVM, поэтому успешный результат пока не заявляется. Зафиксирован риск воспроизводимости: zlib/zstd устанавливаются из vcpkg, предоставленного runner, без закреплённого в репозитории vcpkg baseline/manifest. Автоматически менять политику версий зависимостей не стал.
