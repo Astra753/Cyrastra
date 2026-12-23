@@ -319,3 +319,8 @@ Created `Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_
 ## 2026-12-23 — Minimal normative change-set execution plan
 
 Created `Cyrastra_P1_01_Minimal_Normative_Change_Set_Execution_Plan_2026-12-23.md` after confirming the existing 2026-12-22 Gate B Minimal Normative Change-Set Audit already contains detailed clause-level coverage. The new plan avoids duplicating that work: one source authority route (AUTH-01 Path A or explicit Path B), owner-approved GA-05 and remaining Gate A decisions, then targeted amendments to existing frontend/snapshot/lowering/IR/CFG/Place/Type/ABI/Smart Passing specifications. No new normative rules or implementation permissions were introduced. Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Clause-level normative edit checklist
+
+Created `Cyrastra_P1_01_Clause_Level_Normative_Edit_Checklist_2026-12-23.md`. The checklist maps the Gate A and Gate B decision IDs to existing document owners and closure evidence, with explicit reuse/amend/add/defer distinctions. It consolidates the previous audits into an actionable edit sequence and flags contradictions to check before approval (source/logical/ABI identity separation, call effects vs normal return, Place/Drop proof scope, VLU freshness, verifier phase separation, PPP vs ABI ownership). No owner decisions or implementation permissions changed. Gate A/B remain Open; progress remains 1/10 (10%).
