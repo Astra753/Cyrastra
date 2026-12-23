@@ -1630,3 +1630,8 @@ Added [P1-01 Gate B Cross-Contract Consistency Audit](audits/Cyrastra_P1_01_Gate
 ### Progress record authority-path correction — 2026-12-24
 
 Corrected the milestone-2 wording: Path B is selected and CYR-SPEC-P1-01 v0.1.0 is the new authority track. Historical source originals remain Unverified; this is distinct from the now-resolved authority-path choice. Detailed GA-05, grammar, call/effect, ownership proof and Gate B contracts remain open. No milestone credit.
+
+
+### Gate B Minimal Contract Draft — 2026-12-24
+
+Created [Cyrastra P1-01 Gate B Minimal Normative Contract Draft v0.1.0](specifications/Cyrastra_P1_01_Gate_B_Minimal_Normative_Contract_Draft_v0.1.0.md). It consolidates proposed responsibility boundaries for logical IR/SSA, types and signatures, direct calls/effects, termination, Place/ownership proof, mandatory ABI classification, optional Smart Passing, verifier phases and conformance evidence. It does not approve any decision ID, close Gate A/B, or authorize conforming frontend/IR implementation. Path B has already been selected; remaining work is to resolve detailed Gate A source semantics and owner decisions, not to choose the authority path again. Compiler progress remains 1/10 (10%).
