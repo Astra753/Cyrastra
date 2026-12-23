@@ -8,6 +8,7 @@ on:
       - "include/**"
       - "src/**"
       - "tests/unit/**"
+      - "tests/cmake/**"
       - "tests/toolchain/llvm-cpp/**"
       - ".github/workflows/stage0-build.yml"
       - "docs/ADR_Stage_0_Implementation_Language_and_Build_System_Proposal_2026-12-22.md"
