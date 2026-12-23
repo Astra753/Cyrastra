@@ -670,3 +670,10 @@ Prior Cyrastra conversations were searched for the CYR-DOC-0002 “user-edited e
 В §21 Gate B Minimal Normative Change-Set Audit проверены первичные тексты CYR-DOC-0089/0091/0092/0095/0074 и связанные P1-01 аудиты. Сформирована точная карта IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024, SP-024/031. Подтверждено: один блок и один синтаксический return не доказывают normal return. Кандидатное доказательство требует утверждённого ограниченного профиля, полного call graph, acyclicity при запрете recursion, актуальных compiler-owned effect/exit summaries и fail-closed обработки неизвестных фактов.
 
 Уточнена граница SP-031 по CYR-DOC-0074 §18: это решение о Smart Passing на non-call transfer boundaries (returns, aggregates, closure/task captures), а не владелец call-effect inference или всей физической обработки call result. Logical call-result creation принадлежит IR; caller extraction/callee result placement — ABI-008/CYR-DOC-0095; source return semantics — Gate A. SP-024 отдельно отвечает за panic/unwind/abort cleanup. Все решения остаются Open; нормативные спецификации и реализация не менялись.
+
+
+## Минимальные compiler-owned semantic proof contracts — 23 декабря 2026
+
+В §22 Gate B Minimal Normative Change-Set Audit определены шесть кандидатных контрактных семейств: SnapshotCompatibility, CallGraphCompleteness, условный CallGraphAcyclicity, CallEffectSummary, NormalReturnProof и CleanupNonApplicabilityProof. Уточнено, что ExceptionalExitClassification входит в source call-effect/normal-return facts; source CFG до lowering не тождественен IR CFG из CYR-DOC-0091; PlaceNonApplicability не доказывает CleanupNonApplicability.
+
+Синхронизированы Semantic Fact Producer Matrix, Semantic Producer Closure Package, Gate B Dependency Register, Frontend Dependency Graph, Evidence Pipeline Authority Reconciliation и Roadmap. Сохранены границы CYR-DOC-0085/0086/0087/0088/0092. Это инженерная декомпозиция, а не утверждение семантики, API, pass ID или разрешение реализации. AUTH-01, GA-05, GA-06/07/08/09/13 и связанные Gate B решения остаются Open; прогресс компилятора не изменён.
