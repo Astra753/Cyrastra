@@ -271,3 +271,10 @@ The [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA
 ## 2026-12-23 — GA-14/15/16 integrated closure audit
 
 See [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audit](Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md). GA-14 remains Proposed pending source lookup/namespace/scope/identifier-equality and SymbolId lifecycle rules. GA-15 remains Proposed; source visibility, compiler linkage and LLVM/COFF symbol representation must be specified separately. GA-16 remains Proposed pending CYR-DOC-0008 reconciliation, coordinate/code/severity/order/recovery policy. GA-07 is coupled to GA-14; no owner option was selected and no status changed.
+
+
+## 17. Owner decision — Path B selected (2026-12-24)
+
+The project owner explicitly selected **Path B**: create a new, versioned bounded P1-01 source-language authority rather than treating inaccessible historical originals as recovered. The new authority is `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md` (CYR-SPEC-P1-01 v0.1.0).
+
+This decision authorizes the new specification track only. It does not approve GA-01…GA-16, does not close detailed GA-05, and does not automatically promote the existing recommendations to Accepted. ICP-1 Option A direction remains Accepted as previously recorded. Gate A and Gate B remain Open; conforming Lexer/Parser implementation remains blocked until the relevant clauses and fixtures are approved.
