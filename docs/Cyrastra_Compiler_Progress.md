@@ -503,3 +503,8 @@ Code review of the current Stage 0 foundation completed and recorded in `docs/au
 Created the P1-01 Gate B Minimal Normative Contract Draft v0.1.0. It is a consolidation draft only: no IR/TYPE/CFG/PLACE/ABI/SP decision was approved, and no compiler implementation credit is added. Path B is selected; do not list authority-path selection as pending. Historical source originals remain Unverified. Gate A and Gate B remain Open, and the implementation progress remains **1/10 (10%)**.
 
 **Next contract action:** reconcile the owner decision sheet and canonical Gate A/Gate B registers against this draft; obtain explicit dispositions for detailed GA-05 and call/effect/termination semantics, then the minimal IR/type/verifier/Place/ABI/Smart Passing decisions. Do not start a conforming Lexer/Parser or source-to-IR pipeline before the required gates close.
+
+
+## Documentation readiness update — 2026-12-24
+
+Added `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md` and reconciled stale AUTH-01 status summaries in the canonical Gate A/Gate B dependency records. Path B is selected; historical originals remain Unverified. Detailed GA-05 and the remaining Gate A/Gate B dependencies remain Open. This is documentation/audit work only: compiler milestone progress remains **1/10 (10%)**; no lexer, parser, typed frontend, IR lowering or source compilation has been implemented.
