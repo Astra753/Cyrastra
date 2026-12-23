@@ -254,3 +254,16 @@ The [GA-05 Decision Simulation](Cyrastra_GA05_Decision_Simulation_2026-12-22.md)
 ## 14. ICP-1 reconciliation — 2026-12-22
 
 The audit's original recommendations are historical where superseded by `Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md`. Current status: ICP-1 Option A direction Accepted; AUTH-01 unselected; detailed GA-05 Open / blocking. No claim is made that the recovered historical authority has been found or that the exact source Type contract, Place/ownership proof, IR mapping or ABI classifier is closed.
+
+
+## 15. Detailed owner decision packet reconciliation — 2026-12-23
+
+The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md) converts the remaining GA-05 details into twelve review cards (D01–D12). This resolves a presentation gap in the earlier checklist: ICP-1 Option A direction is already Accepted, while individual source Type clauses remain unapproved.
+
+The packet keeps the following separate:
+- accepted profile premises (immutable logical by-value parameter/result semantics; no observable source address identity; no borrowing/references, ownership-bearing payload, Drop or hidden ownership cleanup, subject to normative wording/proof);
+- detailed owner choices (spelling/canonical identity, domain, representation, aliases, legal positions/expressions, binding/argument/result details, exact compatibility);
+- normative specification requirements (grammar linkage, type equality, transfer/escape/ownership clauses);
+- compiler/Gate B proof requirements (profile membership, source-to-IR preservation, verifier/provenance/invalidation, ABI and SP-031).
+
+AUTH-01 Path A/Path B remains unselected; CYR-DOC-0025 remains Unverified; GA-05 detailed contract remains Open / blocking. The packet does not create normative authority or authorize implementation.
