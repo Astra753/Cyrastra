@@ -151,3 +151,8 @@ This packet predates the accepted ICP-1 owner decision and must be read historic
 ## 12. GA-05 detailed source Type contract follow-up — 2026-12-23
 
 See [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md). It distinguishes accepted ICP-1 Option A premises from twelve unresolved detailed clauses, maps owner restrictions to normative wording and compiler/Gate B proof obligations, and preserves the AUTH-01 and SP-031 blockers. No canonical Gate A or Gate B status changes.
+
+
+## 2026-12-23 — Minimal normative change-set execution reference
+
+See [P1-01 Minimal Normative Change-Set Execution Plan](Cyrastra_P1_01_Minimal_Normative_Change_Set_Execution_Plan_2026-12-23.md). It is a non-normative navigation aid that maps the existing Gate A and Gate B owner documents to the smallest targeted amendment set. It does not choose AUTH-01 Path A/Path B, approve GA-05 D01–D12, or authorize frontend/IR implementation.
