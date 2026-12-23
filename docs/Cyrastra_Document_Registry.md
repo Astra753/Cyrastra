@@ -414,3 +414,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Nominal Types, Aggregates & Layout Closure Audit](Cyrastra_Nominal_Types_Aggregates_Layout_Closure_Audit_2026-12-23.md) | Source-authority / cross-specification closure audit | Non-normative; no owner decision | Records AGG-01…AGG-26. CYR-DOC-0025/0076/0077 originals remain Unverified; 0083/0084/0088/0090/0094/0096 v0.2 are Draft/Proposed IR editions, not source authorities. No aggregate inventory, nominal equality, field layout or object representation approved. |
+
+
+## Ownership / Borrowing / Lifetime / Memory integration audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Ownership, Borrowing, Lifetime & Memory Integration Closure Audit](Cyrastra_Ownership_Borrowing_Lifetime_Memory_Integration_Closure_Audit_2026-12-23.md) | Source-authority / cross-specification closure audit | Non-normative; no owner decision | Records MEM-01…MEM-26. CYR-DOC-0027/0050/0051/0076 and related runtime/concurrency authorities remain Unverified or Partial/Missing; 0074/0083/0090 v0.2 are Draft/Proposed, not accepted source authorities. No ownership, borrow, GC, Pin or unsafe rule approved. |

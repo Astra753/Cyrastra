@@ -891,3 +891,8 @@ Added `Cyrastra_Constructors_Initialization_Semantics_Closure_Audit_2026-12-23.m
 ### 2026-12-23 — Nominal Types / Aggregates / Layout audit
 
 Added `Cyrastra_Nominal_Types_Aggregates_Layout_Closure_Audit_2026-12-23.md`. Findings AGG-01…AGG-26 record missing source authorities 0025/0076/0077 and unresolved aggregate inventory, nominal identity, Struct/Class/Object model, fields, layout, enums, unions, sequences, ZST/DST, recursion, generic instantiation, Place/partial Move/Drop, ABI/FFI and cache invalidation. The 0094 v0.2 IR draft is not source authority and explicitly leaves these representation decisions open. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Ownership / Borrowing / Lifetime / Memory integration audit
+
+Added `Cyrastra_Ownership_Borrowing_Lifetime_Memory_Integration_Closure_Audit_2026-12-23.md`. Findings MEM-01…MEM-26 record source-authority gaps and cross-layer dependencies across ownership, borrow/lifetime, Move/Copy, Place, Drop, provenance, unsafe, GC roots/reclamation, Pin, async/Task, Send/Sync, FFI and Smart Passing/ABI. Archive §§32/34 are traceability evidence, not recovered 0027 clauses; 0074/0083/0090 v0.2 remain Draft/Proposed. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).
