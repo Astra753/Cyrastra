@@ -304,3 +304,8 @@ Completed an integrated cross-register review of declaration visibility, stable 
 ## 2026-12-23 — GA-14/15/16 identity, linkage and diagnostics audit
 
 Completed an integrated audit of stable name binding, source visibility/compiler linkage/object-format linkage, and frontend diagnostics. GA-14 requires stable declaration identity after approved lookup and visibility rules; textual re-lookup by downstream consumers is prohibited. GA-15 must keep source visibility, compiler linkage and LLVM/COFF representation distinct. GA-16 requires phase-owned diagnostics with deterministic ordering, provenance, explicit recovery/failure states and stale-evidence rejection. AUTH-01, GA-07, GA-14, GA-15, GA-16, GA-05 details and Gate B evidence contracts remain open. No source implementation, fixture, normative decision or gate closure was authorized. Progress remains 1/10 (10%). See `Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md`.
+
+
+## 2026-12-23 — Unified Gate A GA-01…GA-16 readiness matrix
+
+Created `Cyrastra_Gate_A_Unified_GA01_GA16_Readiness_Matrix_2026-12-23.md` as the integrated readiness view. It preserves the canonical owner-decision register and distinguishes owner-decidable restrictions from coupled contract decisions, the detailed GA-05 type/ABI blocker and AUTH-01 authority-path blocker. It records the dependency sequence from authority and type/grammar closure through declaration/binding/linkage, calls/return/effects, diagnostics and Gate B. No owner option was selected and no frontend implementation was authorized. ICP-1 Option A direction remains accepted; detailed GA-05 remains Open / blocking. Gate A/B remain Open. Progress remains 1/10 (10%).
