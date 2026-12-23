@@ -1611,3 +1611,8 @@ Workflow run [#51441937400](https://github.com/Astra753/Cyrastra/actions/runs/51
 ### P1-01 grammar candidate — 2026-12-24
 
 Created [CYR-P1-01 Grammar Candidate v0.1.0](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.0.md), a bounded EBNF and lexical/semantic proposal for review. It proposes ordinary functions, typed parameters, one return, parameter-reference arguments and direct calls. Every grammar/semantic clause remains Proposed; GA decisions remain individually open/proposed. This is a new Path B candidate, not recovered grammar. No lexer/parser implementation is authorized; compiler progress remains 1/10 (10%).
+
+
+### GA-05 and grammar consistency work — 2026-12-24
+
+Added a GA-05 closure worksheet and a grammar consistency audit. The worksheet separates already accepted ICP-1 premises from D01–D12 owner choices and Gate B proof obligations. The grammar audit found that optional empty parameter/argument lists conflict with the proposed return-expression-only, acyclic-call subset; it recommends non-empty lists unless a terminal value expression is approved. Namespace, forward-reference, lexical and call-effect rules also remain unresolved. These findings are proposals, not owner approvals. Gate A/B remain Open; compiler progress remains 1/10 (10%).
