@@ -169,3 +169,8 @@ The [P1-01 Bounded Source Grammar Approval Draft](Cyrastra_P1_01_Bounded_Source_
 The blocker is now precisely identified: the repository has a syntax overview and a set of new downstream representation proposals, but not verified source grammar and semantic authorities for the bounded slice. The next valid milestone is **authority recovery or explicit owner approval of a new bounded contract**, not speculative parser code.
 
 **Status:** Gate A Open; Gate B Open; no change to the compiler progress percentage.
+
+
+## 9.3 Path B owner decision — 2026-12-24
+
+The project owner selected Path B. A new authority was created: [CYR-SPEC-P1-01 v0.1.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md). This is a new versioned document, not a reconstruction or replacement of historical CYR-DOC-0001/0002/0003/0025/0026/0072. Those six records remain Unverified. The new document records the bounded P1-01 candidate, accepted Path B provenance decision, and all unresolved grammar/type/call/diagnostic contracts. GA-01…GA-16 have not been blanket-approved. Gate A/B remain Open; no conforming source frontend is authorized.
