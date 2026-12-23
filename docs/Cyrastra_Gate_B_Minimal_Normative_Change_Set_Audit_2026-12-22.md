@@ -784,3 +784,120 @@ These are future conformance requirements, not tests currently implemented or pa
 - SP-031 is narrowed to its stated non-call transfer-boundary question; it does not own the call-effect proof or the full physical ABI result boundary.
 - The one-block normal-return proof is a candidate closure route only, conditional on owner-approved premises and compiler-owned evidence.
 - No normative specification, owner decision, producer API, verifier implementation or source-to-object implementation is authorized.
+
+
+## 22. Minimal compiler-owned proof contracts: ownership, scope and lifecycle — 2026-12-23
+
+**Status:** Engineering decomposition / Proposed. This section does not approve a producer API, evidence schema, source semantic rule, pass ID, VLU design, or implementation.
+
+**Primary-text basis:** CYR-DOC-0085 §§4, 6–10, 12–13, 16; CYR-DOC-0086 §§3–6, 9–12, 15–16; CYR-DOC-0087 §§4–10, 13–14; CYR-DOC-0088 §§4–8; CYR-DOC-0091 §§9–13, 16–17; CYR-DOC-0092 §§7–8, 11, 16–18; the P1-01 Semantic Fact Producer Matrix, Semantic Minimum Set Audit, Dependency Graph/Stage Barriers Proposal, Semantic Producer Closure Package, and Evidence Pipeline Authority Reconciliation Audit.
+
+### 22.1 Governing ownership boundaries
+
+The candidate proof set is not one global ledger and must not create a second owner for any existing domain:
+
+| Concern | Owner | Permitted role of the proof contract |
+|---|---|---|
+| Source meaning of declarations, calls, evaluation, control flow, divergence and exits | Gate A and approved source authorities; CYR-DOC-0026 original remains Unverified | Define what must be established after the source rules are approved; do not invent the rules |
+| Frontend fact production, dependency scheduling, freshness and invalidation | CYR-DOC-0085 plus the semantic producer that owns each fact | Coordinate source-level facts and barriers; do not become an alternative semantic authority |
+| Snapshot/session/source/configuration identity and compatibility | CYR-DOC-0086 | Reference its canonical identities and compatibility decision; do not introduce a parallel Snapshot ID |
+| Conformance oracle and regression evidence | CYR-DOC-0087 | Test producer outputs and rejection behavior against owner contracts; fixtures do not create semantics |
+| Lowering handoff and per-fact preservation | CYR-DOC-0088 | Require valid source facts and record their preserve/recompute/invalidate disposition; do not re-resolve or manufacture them |
+| Logical IR CFG, IR analysis lifecycle and post-IR invalidation | CYR-DOC-0089/0091/0092 and their owning contracts | Verify the lowered representation and post-IR analyses; do not retroactively replace source-level control-flow facts |
+| Place, ownership, borrow, initialization, Move and Drop meaning | CYR-DOC-0027 / CYR-DOC-0083 and applicable source authorities | Produce actual facts or an expressly approved typed non-applicability proof; no inference from syntax alone |
+| Logical call-result and physical ABI result transfer | CYR-DOC-0089/0094 and CYR-DOC-0095; SP-031 only for its separately scoped non-call transfer question | Preserve distinct logical result, ABI extraction/placement and optional non-call Smart Passing responsibilities |
+
+The P1-01 call/effect proofs are **frontend/source facts before lowering**. CYR-DOC-0091 is the owner of the IR CFG model after logical IR exists; it is not, by itself, the producer of the source CFG needed to decide whether source lowering is valid.
+
+### 22.2 Candidate minimum contract set
+
+The following six names are proposed typed contract families, not approved public C++ types or serialized record names. Implementations may fuse producers; the authority, completeness, scope and validator responsibilities must remain explicit.
+
+| Candidate contract | Producer / authority boundary | Subject and scope | Required dependencies | Fail-closed outcome |
+|---|---|---|---|---|
+| **SnapshotCompatibility** | CYR-DOC-0086 session/snapshot coordinator; validation is not a semantic producer | All inputs and facts consumed by one compilation/VLU/lowering operation | Canonical Snapshot ID, source revisions, project/unit, dependency graph revision, compiler/language/profile/configuration/target identities and referenced artifact snapshot identities | Reject mixed, unknown, stale, incompatible or incomplete snapshot/dependency closure |
+| **CallGraphCompleteness** | Frontend call/declaration analysis under CYR-DOC-0003/0026 source rules; orchestration/invalidation by CYR-DOC-0085 | Whole approved module/unit graph, all admitted declarations and every call site in scope | Complete declaration inventory, scope/visibility rules, resolved Symbol/declaration identities, approved call syntax and external/intrinsic boundary policy | Reject unresolved, ambiguous, unsupported, omitted or stale call edges; unknown external/indirect calls cannot be silently treated as leaves |
+| **CallGraphAcyclicity** | Graph analysis over the complete resolved call graph; source policy is Gate A GA-08 | Exact module graph revision and snapshot | CallGraphCompleteness, declaration/call identities, approved recursion policy | Required only if the owner selects recursion prohibition; reject self or mutual cycles. If recursion is permitted, this proof is inapplicable and an explicit fixed-point/effect-summary protocol is required instead |
+| **CallEffectSummary** | Source operation/call effect analysis under approved source effect/control-flow authority; orchestration by CYR-DOC-0085 | Per function and call site, including transitive callee dependencies | Resolved call graph, admitted operation set, source CFG/control-flow facts, callee summaries, external/intrinsic contracts and approved runtime behavior | Unknown/missing/stale/unsupported effect or exit facts remain Unknown and block a profile that requires a positive guarantee |
+| **NormalReturnProof** | Derived frontend proof validator over source body/CFG and effect summaries; it is not a syntax counter | Exact function plus transitive reachable callee closure under one profile and snapshot | Approved body/control-flow envelope, complete call graph, recursion policy, local-operation guarantees, current CallEffectSummary for every reachable callee | Reject if any path may diverge, throw, panic, unwind, cancel, abort or require unrepresented cleanup; one syntactic return is not sufficient |
+| **CleanupNonApplicabilityProof** | Producer must be selected by the owner-approved source/ownership contract; likely coordination across CYR-DOC-0027/0083 and runtime cleanup authority | Exact admitted SourceType IDs, operations, parameter/result transfer boundaries, calls and profile version | Closed GA-05 type/value/address-observability rules, ownership/Drop applicability rules, Place/ownership facts or an approved exclusion rule, call/return effects and runtime cleanup contract | Unknown unless every covered type/operation and transitive call boundary is accounted for; no inference from scalar spelling, absence of reference syntax, or absence of a Drop declaration |
+
+**ExceptionalExitClassification is a required output dimension of CallEffectSummary / NormalReturnProof, not a seventh independent semantic authority.** Its source-level categories and meaning must be approved by Gate A / CYR-DOC-0026 and applicable runtime/async authorities. The later IR encoding is separately governed by CYR-DOC-0089/0091/0095. Do not equate source exit classification with a particular CFG edge or terminator before those contracts are reconciled.
+
+**PlaceNonApplicability is not CleanupNonApplicability.** A proof that a source operation does not require a Place/borrow analysis does not prove that no Drop, panic, unwind, cancellation or other cleanup obligation exists. Both proof routes remain unavailable until their source/type/ownership authorities are closed.
+
+### 22.3 Typed result requirements without a premature universal schema
+
+Each contract family must eventually define its own typed result payload and validator. At minimum, the contract must expose:
+
+- contract kind and schema/version;
+- authoritative producer identity and implementation version;
+- exact subject identity and scope (call site, function, module, type/operation set or compilation);
+- canonical Snapshot ID and relevant source/artifact/graph revision references from CYR-DOC-0086;
+- prerequisite result references and the transitive dependency closure;
+- provenance and the source/rule/profile version used;
+- a result state distinguishing at least proven/valid, rejected/invalid, unknown/unavailable, stale, and producer/validator failure where applicable;
+- deterministic completeness rules, invalidation triggers and consumer validation obligations.
+
+This is a checklist for category-specific contracts, not an endorsement of the generic EvidenceRecord as a frozen schema. A VLU acceptance verdict is not a semantic producer result. Absence of a record is not NotApplicable. A consumer's successful structural check is not permission to upgrade Unknown into a positive proof.
+
+### 22.4 Lifecycle and handoff
+
+The candidate lifecycle is constrained by existing owners:
+
+1. CYR-DOC-0086 binds one canonical source/configuration/target snapshot and session context.
+2. CYR-DOC-0085 schedules frontend producers and coordinates fact freshness/invalidation; semantic producers compute only facts owned by their approved source/type/ownership authority.
+3. CallGraphCompleteness precedes any acyclicity or transitive effect/termination conclusion. If recursion is allowed, the source contract must specify an explicit iterative/fixed-point protocol, convergence and failure behavior before summaries can be accepted.
+4. CallEffectSummary and NormalReturnProof consume source-level control-flow and resolved call facts. The proof must be bound to the exact module graph and snapshot, not only to one function's syntax node.
+5. CleanupNonApplicabilityProof remains Unknown until the owner selects an approved producer and closes the relevant type/ownership/runtime rules.
+6. A VLU validator, if approved, validates completeness and compatibility of the entire required dependency closure. It does not create semantic facts.
+7. CYR-DOC-0088 accepts only valid lowering inputs and records per-fact preservation/recomputation/invalidation. It must not recreate missing source facts.
+8. After logical IR exists, CYR-DOC-0091/0092 own IR CFG and post-IR analysis validity/invalidation. A source proof can be consumed only through an explicit, verified mapping to the IR revision; it is not automatically an IR analysis result.
+
+No second session/snapshot identity, frontend manager, IR manager, or generic cross-domain semantic authority is introduced.
+
+### 22.5 Invalidation matrix
+
+| Changed premise | Minimum affected contracts/results |
+|---|---|
+| Source bytes, source-unit set, language edition, approved source profile or relevant compiler rules | SnapshotCompatibility and every source-derived fact/proof in the affected dependency closure |
+| Declaration set, scope, visibility, import/interface or selected callee | CallGraphCompleteness; then Acyclicity (if applicable), CallEffectSummary, NormalReturnProof, VLU and dependent lowering |
+| Call argument/operation form or admitted intrinsic/external target contract | CallGraphCompleteness where target/edge changes; CallEffectSummary; NormalReturnProof; dependent VLU/lowering |
+| Body operation, evaluation order, source CFG, return or exit semantics | CallEffectSummary and NormalReturnProof; relevant ownership/cleanup facts; VLU |
+| Recursion policy or call graph revision | Acyclicity applicability/result and all transitive summaries/proofs that depend on the graph |
+| Source Type identity, parameter/result transfer or address observability | CleanupNonApplicabilityProof and Place/ownership applicability; typing, call/result transfer, VLU and dependent ABI/PPP evidence |
+| Runtime panic/unwind/cancellation/cleanup contract | CallEffectSummary, exceptional-exit classification, NormalReturnProof and CleanupNonApplicabilityProof |
+| Lowered IR instructions, terminators, CFG edges or IR revision | CYR-DOC-0091/0092 IR analyses and any explicitly mapped IR evidence; source facts are not silently rewritten |
+| Target ABI/layout/toolchain context | Target-dependent ABI/PPP classification and snapshot compatibility; source-only call graph facts need not be recomputed unless their declared dependencies include the changed input |
+
+Default disposition is invalidation or recomputation. Preservation requires the relevant owning contract's proof; a stable Symbol ID, Node ID, Function ID or unchanged syntax span alone is insufficient.
+
+### 22.6 Minimum conformance oracle
+
+Future CYR-DOC-0087 fixtures should include:
+
+- compatible and incompatible snapshot/dependency sets, including two sessions with same paths but different source revisions;
+- complete direct-call graph versus unresolved, omitted, indirect, external or stale call edges;
+- acyclic graph, self-cycle and mutual cycle when recursion is excluded;
+- recursion-permitted configuration rejected from using an acyclicity result as if recursion were forbidden;
+- known pure/normal-return facts only where the approved source authority defines them, plus Unknown/stale/missing callee summaries;
+- one syntactic return whose callee diverges or has an exceptional/cleanup exit, proving that syntax alone cannot yield NormalReturnProof;
+- source-level exceptional exit classification separated from its later IR CFG encoding;
+- Place non-applicability without cleanup non-applicability, and the converse, to ensure the proofs are not conflated;
+- mutation of a callee, declaration, source profile, runtime cleanup contract or snapshot invalidating every dependent proof;
+- VLU rejection of missing, unknown, stale, conflicting or cross-snapshot evidence and lowering rejection of invalid handoff.
+
+These are proposed oracle obligations, not implemented tests or passing results.
+
+### 22.7 Unresolved closure gates and disposition
+
+- AUTH-01 remains unresolved; no Path A/Path B is inferred.
+- GA-05 remains blocking; the accepted ICP-1 direction does not close source Type identity, address observability, exact parameter/result transfer or ownership applicability.
+- GA-06/07/08/09/13 remain Open/Proposed; call syntax, declaration visibility, recursion, body/return and effect/control-flow policy are not selected.
+- CYR-DOC-0026 original authority remains Unverified; its v0.2 replacement status and source provenance must not be overstated.
+- FRONT-001…025 and SESSION-001…028 remain Open. The exact pass descriptors, fact query schema, invalidation protocol, snapshot identity encoding and cache reuse policy are not closed.
+- FPC-001…025 remain Open; CYR-DOC-0087 does not yet provide an approved fixture manifest or conformance exit criteria.
+- LOWER-001… and VLU-OD decisions remain Open; no lowering-ready schema or VLU capability is approved.
+- CFG-004/007/011/017/021, IR-004/005/006/013/017, ABI-006/008/021/022/024 and SP-024/031 remain Open where applicable.
+
+**Disposition:** This decomposition is ready for owner/specification review as a bounded engineering proposal. It is not ready for C++ interfaces or implementation. No decision is closed and no compiler progress percentage changes.
