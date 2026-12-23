@@ -245,3 +245,9 @@ No reproducible implementation defect was identified in this bounded review, so 
 ### Driver argument validation — 2026-12-23
 
 A concrete Stage 0 CLI defect was fixed: the driver previously inspected only argv[1], silently accepting extra arguments (for example, `cyrastra --version unexpected`). It now rejects additional arguments with exit code 2 and a usage hint. CTest coverage was added for help output and extra-argument rejection. The change is committed on `develop`; a workflow run for the latest commit was not yet visible when checked, so this fix is implemented but not yet CI-verified. Overall compiler milestone progress remains 10% (1/10); this is a Stage 0 hardening correction, not Cyrastra source compilation.
+
+### Windows toolchain and CI review — 2026-12-23
+
+Reviewed the current Stage 0 workflow, Windows COFF smoke workflow, documentation workflow, README baseline and CMake configuration. The Stage 0 job pins LLVM 23.1.7, verifies the archive SHA-256 and GitHub attestation, uses the Windows x64 MSVC generator, builds the compiler/tests/LLVM link smoke, runs CTest, and checks the emitted `build/cyrastra.exe`. The user-facing executable is separated from CMake/dependency/test artifacts under `.cyrastra/dev-build/`, matching the low-artifact-output requirement.
+
+The CLI argument-validation fix and CTest coverage are included in commit `25eb1647b2a7f30fcfc6b05213f7701f3019d570`. Its Stage 0 workflow run #121 was observed in progress; LLVM download/provenance verification was still running, so no success is claimed yet. Remaining reproducibility concern: zlib/zstd are installed from the runner-provided vcpkg registry without a repository-pinned vcpkg baseline/manifest. This is recorded as a toolchain reproducibility risk, not changed automatically because pinning dependency versions requires a deliberate maintenance policy. No other CMake/workflow change was made during this review.
