@@ -1278,3 +1278,12 @@ Added §21 to the Gate B Minimal Normative Change-Set Audit. It maps the exact P
 Key clarification: a one-block function with one syntactic return is not proof of normal return. A candidate normal-return-only proof needs an owner-approved restricted body/operation profile, complete direct-call graph, acyclicity if recursion is excluded, current compiler-owned effect/exit summaries for every reachable callee, and fail-closed handling of unknown/stale facts. Otherwise exceptional/diverging/cleanup behavior must be represented or the call rejected.
 
 SP-031 is specifically the Smart Passing decision for non-call transfer boundaries (returns, aggregates, closure/task captures). It does not own call-effect inference or all physical call-result extraction. Logical call-result creation is IR-owned; physical caller extraction/callee result placement is ABI-008/CYR-DOC-0095-owned; source return semantics remain Gate A-owned. SP-024 remains the separate panic/unwind/abort cleanup dependency. No decision closed and no implementation authorized.
+
+
+### Minimal compiler-owned semantic proof contracts — 2026-12-23
+
+Added §22 to the Gate B Minimal Normative Change-Set Audit and synchronized the producer matrix, producer closure package, dependency register, dependency graph and evidence-pipeline authority reconciliation.
+
+The proposed minimum is six domain-owned contract families: SnapshotCompatibility (0086 validation, not a semantic producer), CallGraphCompleteness, conditional CallGraphAcyclicity (only if GA-08 bans recursion), CallEffectSummary, NormalReturnProof and CleanupNonApplicabilityProof. ExceptionalExitClassification is a dimension of source call-effect/normal-return facts. Source CFG before lowering is distinct from CYR-DOC-0091's IR CFG. PlaceNonApplicability does not prove CleanupNonApplicability.
+
+This is contract decomposition only. It does not create a universal evidence ledger, pass manager, snapshot identity, C++ API or pass IDs. AUTH-01, GA-05, GA-06/07/08/09/13, FRONT, SESSION, FPC, LOWER, VLU and applicable Gate B decisions remain Open. No implementation authorized; compiler progress remains 10%.
