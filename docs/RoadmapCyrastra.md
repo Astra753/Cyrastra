@@ -1616,3 +1616,8 @@ Created [CYR-P1-01 Grammar Candidate v0.1.0](specifications/Cyrastra_P1_01_Gramm
 ### GA-05 and grammar consistency work — 2026-12-24
 
 Added a GA-05 closure worksheet and a grammar consistency audit. The worksheet separates already accepted ICP-1 premises from D01–D12 owner choices and Gate B proof obligations. The grammar audit found that optional empty parameter/argument lists conflict with the proposed return-expression-only, acyclic-call subset; it recommends non-empty lists unless a terminal value expression is approved. Namespace, forward-reference, lexical and call-effect rules also remain unresolved. These findings are proposals, not owner approvals. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+### Stage 0 frontend foundation code audit — 2026-12-24
+
+Completed a code-level review of SourceFile/SourceManager, SourceSpan/SourceId, NameTable, generic AstContext/IDs, CompilationSession/FrontendInvocation, DiagnosticEngine, Arena, CLI, CMake and their unit tests. No release-blocking defect was identified in the intended Stage 0 usage paths. Follow-up findings: low-level DiagnosticEngine span reporting is unvalidated; direct AstContext construction does not validate source membership/range (the FrontendInvocation path does); generic AST verification allows shared DAG children and is not language-specific; byte-coordinate/Unicode policy remains open; thread confinement should be documented for all mutable session components. No code change or compiler milestone credit. Gate A/B remain Open; progress 1/10 (10%).
