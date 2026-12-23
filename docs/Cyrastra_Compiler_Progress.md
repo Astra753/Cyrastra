@@ -299,3 +299,8 @@ Completed a consistency review of GA05-D01…D12 against the canonical Gate A re
 ## 2026-12-23 — GA-06/07/08/09/13 integrated closure review
 
 Completed an integrated cross-register review of declaration visibility, stable function identity, recursion, call arguments/evaluation, return behavior and transitive effects. The main correction is that call-graph acyclicity (when recursion is prohibited) is not a normal-return proof; admitted callees also need current compiler-owned effect/exit and cleanup evidence, or explicit downstream effect representation. No source implementation or conformance fixtures were authorized. Overall compiler milestone progress remains **10% (1/10)**; frontend remains blocked by AUTH-01, detailed GA-05 and Gate A/B closure.
+
+
+## 2026-12-23 — GA-14/15/16 identity, linkage and diagnostics audit
+
+Completed an integrated audit of stable name binding, source visibility/compiler linkage/object-format linkage, and frontend diagnostics. GA-14 requires stable declaration identity after approved lookup and visibility rules; textual re-lookup by downstream consumers is prohibited. GA-15 must keep source visibility, compiler linkage and LLVM/COFF representation distinct. GA-16 requires phase-owned diagnostics with deterministic ordering, provenance, explicit recovery/failure states and stale-evidence rejection. AUTH-01, GA-07, GA-14, GA-15, GA-16, GA-05 details and Gate B evidence contracts remain open. No source implementation, fixture, normative decision or gate closure was authorized. Progress remains 1/10 (10%). See `Cyrastra_GA14_GA15_GA16_Identity_Linkage_Diagnostics_Closure_Audit_2026-12-23.md`.
