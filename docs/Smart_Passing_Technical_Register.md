@@ -472,3 +472,28 @@ The v0.2 contract proposal establishes this conceptual chain:
 The proposal explicitly leaves API/schema, evidence query protocol, exact pass placement, fallback policy, plan invalidation protocol, strategy ranking, package linkage and conformance details Open. Physical direct/indirect representation must not be reinterpreted as source Copy/Borrow/Move semantics. IR ABI/layout drafts do not replace source-level ABI/layout authorities.
 
 No implementation, package target, stable API or test suite is established by these documents. This update corrects the source inventory and dependency register; it does not promote Draft / Proposed clauses, close gates or change compiler milestone progress.
+
+
+## 10. 2026-12-23 — ICP-1 strategy legality and owner-boundary crosswalk
+
+The detailed strategy matrix is maintained in [Smart Passing Architecture Audit §11](Smart_Passing_Architecture_Audit.md#11-2026-12-23--icp-1-smart-passing-strategy-legality-matrix). This register records the resulting work disposition without promoting it to an approved specification.
+
+| Work package | Current ICP-1 disposition | Closure dependency |
+|---|---|---|
+| SP-TR-06 — Representation and target facts | ABI/layout are independent constraints; Smart Passing cannot assign registers/stack slots | Source Type → logical IR Type mapping; versioned ABI profile; layout environment; backend capability |
+| SP-TR-11 — Target provider | Required independently of PPP | ABI classifier contract, target/profile identity and deterministic inputs |
+| SP-TR-12 — PPP schema and validation | Candidate only: in-memory `DirectValueIdentity` proposal for direct-call arguments | SP-008/009/010/011/014 and compiler-owned validator |
+| SP-TR-13 — Strategy legality/fallback | Only identity mapping is a bounded candidate; direct register/stack/indirect/split/coercion remain ABI/backend classification or future contracts | SP-013/020, ABI-025, backend capability and explicit fallback decision |
+| SP-TR-14 — Plan preservation/invalidation | Fail closed; invalidate on any relevant source/IR/evidence/target/profile/backend change | SP-015, CYR-DOC-0092 and evidence lifecycle contract |
+| SP-TR-16 — Conformance | Candidate positive/negative matrix exists in the minimal Int64 proposal; no tests implemented | Owner closure, reference oracle, exact ABI profile and verifier contract |
+| SP-TR-19 — Package lifecycle | Internal bundled package boundary remains Accepted; concrete build/link boundary open | Stable API, ownership/lifetime/threading and CMake integration decision |
+
+Critical non-equivalences retained:
+- DirectValueIdentity is not a promise of physical register passing.
+- Physical stack or indirect transport does not imply source Borrow.
+- Physical direct transport does not imply source Copy.
+- ABI classification is mandatory even if PPP is omitted.
+- Argument-only PPP does not establish call-result or function-return correctness.
+- Rejection of PPP does not authorize an ABI-only fallback.
+
+The accepted ICP-1 Option A direction is not a completed GA-05 source type contract. The exact `Int64` spelling/domain, source-to-IR mapping, Place/ownership proof, call/effect envelope, PPP-vs-ABI-only route and SP-031 remain open. No implementation is authorized by this crosswalk.
