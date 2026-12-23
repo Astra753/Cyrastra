@@ -736,3 +736,7 @@ GitHub Actions Stage 0 bootstrap build run #112 для source commit `81dbb71037
 Reviewed Stage 0, Windows COFF and documentation workflows plus CMake/README. LLVM 23.1.7 is pinned and verified by SHA-256 and GitHub attestation; the Windows MSVC x64 build includes unit tests and LLVM link smoke, runs CTest and checks the compiler executable path. Build metadata and dependency/test artifacts remain in `.cyrastra/dev-build/`, while the user-facing executable is placed in `build/`.
 
 The Stage 0 run #121 for the CLI/CMake fix commit was still in progress at review time; success is not claimed. A reproducibility risk remains because vcpkg zlib/zstd versions are not pinned through a repository baseline/manifest. No dependency-policy change was made without an owner decision.
+
+### 2026-12-23 — исправлена проверка CLI в CTest
+
+Локальный эксперимент с CTest 3.31.6 выявил дефект тестового harness: совместное использование `WILL_FAIL TRUE` и `PASS_REGULAR_EXPRESSION` приводило к Failed даже при наличии ожидаемого сообщения. Вместо этого добавлен `tests/cmake/expect_cli_failure.cmake`, отдельно проверяющий ненулевой exit code и текст диагностики. Скрипт проверен локально на контролируемой тестовой программе. В Stage 0 workflow добавлены path-фильтры `tests/cmake/**` для push и pull request. Успех Windows CI для последних commits пока не подтверждён.
