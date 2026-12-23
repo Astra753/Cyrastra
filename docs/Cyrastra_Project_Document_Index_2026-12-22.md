@@ -2,7 +2,7 @@
 
 **Snapshot:** 2026-12-22  
 **Branch:** `develop`  
-**Source tree commit:** `fee239b7fa7616ea7ca1d24ec40b8d14496c99fe`  
+**Source tree commit:** `a0558d67f772fc5a23cd9db8d1a28f987e6ca78c`  
 **Scope:** all 122 tracked Markdown files under `docs/` at this snapshot.
 
 This is a navigation inventory, not a normative authority list. A document's existence, listing here, or presence in the repository does not make its contents Accepted or Implemented. Use the [Document Registry](Cyrastra_Document_Registry.md) for the 106 Canonical IDs and the [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) for source provenance/completeness. Use the document's own status and latest explicit owner decision for design authority.
@@ -246,3 +246,6 @@ undefined
 
 
 - Gate B audit §21 reviews call effects, normal-return proof, exceptional/cleanup exits, ABI result ownership and exact SP-031 scope. It clarifies that SP-031 concerns non-call transfer boundaries; logical call-result creation is IR-owned and physical caller extraction/callee placement are ABI-008/CYR-DOC-0095-owned. Gate B register §25 and related audits/roadmap/history/project memory reflect this boundary; all decisions remain Open.
+
+
+- Gate B audit §22 and related producer/authority documents now define six proposed domain-owned proof contract families and clarify the 0085/0086/0087/0088/0092 lifecycle split. No decisions or implementation status changed.
