@@ -421,3 +421,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Ownership, Borrowing, Lifetime & Memory Integration Closure Audit](Cyrastra_Ownership_Borrowing_Lifetime_Memory_Integration_Closure_Audit_2026-12-23.md) | Source-authority / cross-specification closure audit | Non-normative; no owner decision | Records MEM-01…MEM-26. CYR-DOC-0027/0050/0051/0076 and related runtime/concurrency authorities remain Unverified or Partial/Missing; 0074/0083/0090 v0.2 are Draft/Proposed, not accepted source authorities. No ownership, borrow, GC, Pin or unsafe rule approved. |
+
+
+## Runtime / GC / Allocator / Roots / Safepoints audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Runtime, GC, Allocator, Roots & Safepoints Architecture Audit](Cyrastra_Runtime_GC_Allocator_Roots_Safepoints_Architecture_Audit_2026-12-23.md) | Runtime/GC architecture and readiness audit | Non-normative; no owner decision | Records RTGC-01…RTGC-32. Runtime/GC source authorities remain Unverified or Partial/Missing; Managed Root Model and Safepoint/Root Map are Proposed. Separates compiler-internal Arena from future runtime allocators and R0/R1 first executable from conditional Managed GC. No GC algorithm or runtime API approved. |

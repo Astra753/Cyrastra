@@ -896,3 +896,8 @@ Added `Cyrastra_Nominal_Types_Aggregates_Layout_Closure_Audit_2026-12-23.md`. Fi
 ### 2026-12-23 — Ownership / Borrowing / Lifetime / Memory integration audit
 
 Added `Cyrastra_Ownership_Borrowing_Lifetime_Memory_Integration_Closure_Audit_2026-12-23.md`. Findings MEM-01…MEM-26 record source-authority gaps and cross-layer dependencies across ownership, borrow/lifetime, Move/Copy, Place, Drop, provenance, unsafe, GC roots/reclamation, Pin, async/Task, Send/Sync, FFI and Smart Passing/ABI. Archive §§32/34 are traceability evidence, not recovered 0027 clauses; 0074/0083/0090 v0.2 remain Draft/Proposed. No owner decision, source rule, production code or gate status changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Runtime / GC / Allocator / Roots / Safepoints audit
+
+Added `Cyrastra_Runtime_GC_Allocator_Roots_Safepoints_Architecture_Audit_2026-12-23.md`. Findings RTGC-01…RTGC-32 separate the implemented compiler Arena from future application allocators, and distinguish R0/R1 first executable from conditional Managed GC (R2), concurrency, async and FFI. Consolidates open root/safepoint, metadata, initialization, reclamation, finalization, relocation, Task/TLS/FFI, runtime-domain, allocator and conformance requirements. No GC strategy, source rule, owner decision or production code changed; progress remains 1/10 (10%).
