@@ -351,3 +351,9 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Содержание / границы |
 |---|---|---|---|
 | [AST, NameTable & Arena Infrastructure Audit](Cyrastra_AST_NameTable_Arena_Infrastructure_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Generic AST graph, qualified IDs, Arena lifetime, exact-byte name interning, test coverage and language-authority boundaries. Records AST-01…AST-05 and NAME-01…NAME-05. |
+
+## Дополнительный аудит Source Lifecycle / Diagnostics — 2026-12-23
+
+| Документ | Тип | Статус | Содержание / границы |
+|---|---|---|---|
+| [Source Lifecycle & Diagnostics Revalidation Audit](Cyrastra_SourceLifecycle_Diagnostics_Revalidation_Audit_2026-12-23.md) | Stage 0 implementation audit | Non-normative; no owner decision | Revalidates SourceManager/SourceFile/CompilationSession/FrontendInvocation/DiagnosticEngine lifetime, mutation visibility, source provenance and test coverage. Records SLD-01…SLD-06; no source-language or gate status changes. |
