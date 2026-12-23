@@ -46,11 +46,11 @@ if(CYRASTRA_BUILD_TESTS AND BUILD_TESTING)
     )
 
     add_test(NAME cyrastra.driver.rejects_extra_arguments
-        COMMAND cyrastra --version unexpected
-    )
-    set_tests_properties(cyrastra.driver.rejects_extra_arguments PROPERTIES
-        WILL_FAIL TRUE
-        PASS_REGULAR_EXPRESSION "unexpected extra argument"
+        COMMAND ${CMAKE_COMMAND}
+            "-DPROGRAM=$<TARGET_FILE:cyrastra>"
+            "-DARG1=--version"
+            "-DARG2=unexpected"
+            -P "${PROJECT_SOURCE_DIR}/tests/cmake/expect_cli_failure.cmake"
     )
 endif()
 
