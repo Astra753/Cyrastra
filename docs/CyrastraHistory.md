@@ -984,3 +984,8 @@ Workflow run #51441937400 completed successfully on Windows x64. Two clean manif
 ### P1-01 grammar candidate added — 2026-12-24
 
 Added CYR-P1-01 Grammar Candidate v0.1.0 as a review-only EBNF and lexical/semantic candidate beneath the new Path B authority. It is intentionally bounded to ordinary functions, typed parameters, direct calls and a single return. The candidate explicitly marks every clause Proposed and maps decisions to GA-01…GA-16. No grammar rule was approved, Gate A/B remain Open, and no Lexer/Parser implementation has begun. Compiler progress remains 1/10 (10%).
+
+
+### GA-05 closure and grammar audit added — 2026-12-24
+
+Added CYR-P1-01 GA-05 Closure Worksheet v0.1.0 and Grammar Consistency Audit v0.1.0. The worksheet maps accepted ICP-1 premises to remaining detailed source-type choices and compiler-checkable proof. The grammar audit found a candidate inconsistency involving empty parameter/argument lists and records unresolved name-resolution, forward-call, effects and lexical rules. Suggested corrections remain Proposed. Path B is selected, but no detailed GA-05 or grammar clause is blanket-approved. Gate A/B remain Open; compiler progress remains 1/10 (10%).
