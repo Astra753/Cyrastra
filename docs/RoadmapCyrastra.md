@@ -1298,3 +1298,10 @@ The proof cannot remove source declaration identity, exact Type identity, parame
 Critical correction: candidate CleanupNonApplicabilityProof covers at most source ownership/Drop cleanup. It cannot certify normal return or absence of panic/unwind/abort/cancellation/runtime cleanup; those remain CallEffectSummary / NormalReturnProof and runtime/IR responsibilities. Suggested working name OwnershipCleanupNonApplicabilityProof is not an approved API.
 
 CYR-DOC-0027 remains Unverified; 0083 v0.2 is a new Draft/Proposed edition, not recovered original. No PLACE decisions closed, no owner Option selected, no implementation authorized; compiler progress remains 10%.
+
+
+### GA-05 detailed source Type contract decision packet — 2026-12-23
+
+Created Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md with twelve review cards (D01–D12). The packet does not reopen the accepted ICP-1 Option A direction. It separates accepted premises from open detailed clauses covering canonical source Type identity, signed width/domain, representation, aliases, legal positions/expressions, parameter binding, argument/result transfer, ownership/Drop, exact compatibility and source/IR/LLVM/ABI boundaries.
+
+The packet distinguishes owner-approved profile restrictions from normative specification work and compiler/Gate B proof obligations. AUTH-01 Path A/Path B remains unselected; CYR-DOC-0025 remains Unverified; detailed GA-05 remains Open / blocking. No owner dispositions or implementation authorization were added. Compiler progress remains 10%.
