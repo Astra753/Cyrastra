@@ -146,3 +146,8 @@ This packet is a navigation and consistency aid. It does not replace the canonic
 ## 11. Current-state reconciliation — 2026-12-22
 
 This packet predates the accepted ICP-1 owner decision and must be read historically wherever it says the source scalar/profile is wholly unselected or no owner decision exists. Current disposition: ICP-1 Option A direction Accepted for the first compiler only; AUTH-01 Path A/Path B remains unselected; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. The exact source Type identity/value/alias/transfer contract, grammar, lexical policy, call effects/termination, Place/ownership proof, IR verifier, ABI and Smart Passing decisions remain to be closed. This reconciliation does not authorize Lexer/Parser, typed frontend, VLU, IR, ABI or source-to-object implementation.
+
+
+## 12. GA-05 detailed source Type contract follow-up — 2026-12-23
+
+See [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md). It distinguishes accepted ICP-1 Option A premises from twelve unresolved detailed clauses, maps owner restrictions to normative wording and compiler/Gate B proof obligations, and preserves the AUTH-01 and SP-031 blockers. No canonical Gate A or Gate B status changes.
