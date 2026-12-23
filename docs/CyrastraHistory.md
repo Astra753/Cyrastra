@@ -959,3 +959,8 @@ Added a non-normative assessment recommending an isolated manifest-mode CI exper
 ## 2026-12-24 — Visual Studio generator metadata inventory correction
 
 After Stage 0 passed 59/59 tests, reviewed the actual configure log and found compiler metadata was stored in nested CMakeFiles paths and SDK/toolset details in generated project files. Updated the diagnostic script to inspect those locations. No CMake build settings or toolchain pins changed; verification is pending.
+
+
+## 2026-12-24 — Latest Stage 0 CI revalidation
+
+The latest `develop` commit before this documentation update, `b6b0f8d2baacddc69e6691d3c987ad4559412e79`, passed Stage 0 push workflow run #134 (`51439869590`). CMake configuration capture, Visual Studio/MSVC/SDK inventory, test-option matrix, bootstrap build, CTest suite and driver smoke test all completed successfully. Documentation checks passed in run `51439869556`. This validates Stage 0 infrastructure only; no Cyrastra source compilation, language rule, Gate A/B closure or compiler milestone beyond 1/10 is claimed. Roadmap evidence was updated in commit `263caa773af84a9bf2f961c2fb45cde26a3d4bf0`.
