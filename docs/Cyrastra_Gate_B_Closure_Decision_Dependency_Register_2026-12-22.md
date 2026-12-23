@@ -269,3 +269,27 @@ A primary-text review of CYR-DOC-0074 §18, CYR-DOC-0089 §11, CYR-DOC-0091 §§
 - A one-block/one-return profile still requires an owner-approved normal-return/effect restriction plus compiler-checkable call-graph/effect evidence, or explicit CFG/IR representation of unsupported exits.
 
 This is a clarification of ownership and scope only. No Gate B decision status changes; IR-006, CFG-004/007/011/017/021, ABI-008 and SP-031 remain Open.
+
+
+## 26. Minimal P1-01 proof contract dependency map — 2026-12-23
+
+Gate B audit §22 proposes six proof/fact contract families and their ownership boundaries. This register entry is a traceability map only; it does not create or close a Gate B decision.
+
+| Candidate contract | Primary dependencies | Decision/authority blockers |
+|---|---|---|
+| SnapshotCompatibility | CYR-DOC-0086 identity/session/dependency/cache contracts; FRONT/SESSION | SESSION-001…028; FRONT-008/009/018/019; exact snapshot and compatibility schema |
+| CallGraphCompleteness | declaration inventory, binding, visibility, call syntax, complete source unit/module scope | AUTH-01; GA-03/04/06/07/14/15; CYR-DOC-0003 and source authority |
+| CallGraphAcyclicity | complete resolved call graph and recursion policy | GA-08; if recursion permitted, fixed-point/convergence/failure protocol under CYR-DOC-0085 §7.3 |
+| CallEffectSummary | resolved calls, source operations, source CFG, transitive callee summaries, external/runtime contracts | GA-06/08/09/13; CYR-DOC-0026 source semantics; IR-006 after lowering; CFG-021 for IR exit analysis |
+| NormalReturnProof | CallGraphCompleteness, applicable recursion proof/protocol, local body/CFG facts, every transitive CallEffectSummary | GA-09/13; IR-004/017 and CFG-007/021 for later IR validation; ABI-021/022 where exceptional ABI/runtime paths apply |
+| CleanupNonApplicabilityProof | exact source Type and parameter/result transfer rules, Place/ownership/Drop applicability, call effects and runtime cleanup rules | GA-05; CYR-DOC-0027/0083; PLACE-001…019; SP-024/runtime cleanup; source authority recovery |
+
+Authority clarifications:
+- SnapshotCompatibility is a CYR-DOC-0086 compatibility decision, not a new semantic producer.
+- Source call graph/effect/normal-return facts must exist before lowering and are frontend facts coordinated by CYR-DOC-0085. CYR-DOC-0091 owns the later IR CFG model and cannot replace source CFG facts.
+- CYR-DOC-0087 tests conformance; fixtures do not produce semantic truth.
+- CYR-DOC-0088 validates handoff and preservation; it does not re-resolve or manufacture source facts.
+- CYR-DOC-0092 owns post-IR analysis validity/invalidation.
+- PlaceNonApplicability and CleanupNonApplicability are independent proof obligations.
+
+All listed dependencies remain Open where previously marked Open. This mapping is not a decision, closure proof or implementation authorization.
