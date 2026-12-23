@@ -842,3 +842,7 @@ Added `Cyrastra_AST_NameTable_Arena_Infrastructure_Audit_2026-12-23.md`. Reviewe
 ### 2026-12-23 — Source Lifecycle & Diagnostics revalidation
 
 Added `Cyrastra_SourceLifecycle_Diagnostics_Revalidation_Audit_2026-12-23.md`. Rechecked SourceManager, SourceFile, CompilationSession, FrontendInvocation, DiagnosticEngine and their tests. Recorded SLD-01…SLD-06: live mutable source-set visibility, session-coupled diagnostic spans, absent reset/reuse semantics, late-source/repeated-pass test gaps, the distinction between session-validated and low-level diagnostic reporting, and the absence of an immediate synchronous lifetime defect. No C++ code, language authority, owner decision or gate status changed; compiler progress remains 1/10 (10%).
+
+### 2026-12-23 — SourceSpan / Byte-Coordinate Boundary Audit
+
+Added `Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md`. Reviewed SourceSpan, SourceFile, SourceManager, session validation and diagnostics. Recorded COORD-01…COORD-06: byte-based coordinates, LF-only line indexing, EOF/trailing-LF behavior, empty-slice ambiguity, distinction between structural and file-bounds validity, and absence of diagnostic coordinate presentation. No C++ code or authority decision changed; compiler progress remains 1/10 (10%).
