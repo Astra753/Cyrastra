@@ -1427,3 +1427,8 @@ Added [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Au
 ## 2026-12-23 — Documentation consolidation before frontend implementation
 
 Added [P1-01 Minimal Normative Change-Set Execution Plan](Cyrastra_P1_01_Minimal_Normative_Change_Set_Execution_Plan_2026-12-23.md). The plan confirms that existing owner specifications should receive targeted amendments instead of creating parallel normative documents. The critical first gate remains an explicit AUTH-01 Path A/Path B disposition, followed by GA-05 D01–D12 and the remaining Gate A source grammar/semantic decisions. Only after those are approved can conforming frontend fixtures and Lexer/Parser work be authorized. Gate A/B remain Open; compiler progress remains 10%.
+
+
+## 2026-12-23 — Clause-level edit checklist
+
+Added [P1-01 Clause-Level Normative Edit Checklist](Cyrastra_P1_01_Clause_Level_Normative_Edit_Checklist_2026-12-23.md). This is the current editorial execution map from Gate A/Gate B decision IDs to existing specification owners and closure tests. The plan avoids duplicate specifications and makes AUTH-01 and detailed GA-05 explicit upstream blockers. Next work is to reconcile contradictions and owner dispositions, not to start Lexer/Parser from unapproved syntax. Gate A/B remain Open; progress remains 10%.
