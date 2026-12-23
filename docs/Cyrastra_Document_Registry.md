@@ -442,3 +442,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Runtime Lifecycle, Process ABI, Bootstrap & Executable Model Audit](Cyrastra_Runtime_Lifecycle_Process_ABI_Bootstrap_Executable_Model_Audit_2026-12-23.md) | Runtime/process/executable readiness audit | Non-normative; no owner decision | Records EXE-01…EXE-28. Separates Stage 0 driver entry, platform process entry, Runtime bootstrap and Cyrastra source main. Windows x64 COFF fixtures remain object-level evidence only; no Cyrastra executable/startup/link pipeline exists. CYR-DOC-0097…0101 remain Unverified. |
+
+
+## Linker / Object Model / Artifact Metadata audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Linker, Object Model & Artifact Metadata Architecture Audit](Cyrastra_Linker_ObjectModel_ArtifactMetadata_Architecture_Audit_2026-12-23.md) | Linker/object/artifact readiness audit | Non-normative; no owner decision | Records LINK-01…LINK-34. Separates hand-authored LLVM IR COFF fixture evidence from Cyrastra source symbols, compiler-generated objects and executable linking. CYR-DOC-0097/0099, 0059, 0065–0067 remain Unverified; linker choice and artifact schema remain open. |

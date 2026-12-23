@@ -911,3 +911,8 @@ Added `Cyrastra_Concurrency_Threads_Tasks_Synchronization_Architecture_Audit_202
 ### 2026-12-23 — Runtime Lifecycle / Process ABI / Executable Model audit
 
 Added `Cyrastra_Runtime_Lifecycle_Process_ABI_Bootstrap_Executable_Model_Audit_2026-12-23.md`. Findings EXE-01…EXE-28 separate Stage 0 driver entry from generated-program process startup and source main, and distinguish Windows process ABI, source ABI and Runtime ABI. COFF smoke remains object-level evidence; linker/startup/runtime executable path is absent. R0/R1 lifecycle, failure rollback, cleanup, exit policy, linker, metadata and end-to-end tests remain to be specified. No owner decision or production code changed; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Linker / Object Model / Artifact Metadata audit
+
+Added `Cyrastra_Linker_ObjectModel_ArtifactMetadata_Architecture_Audit_2026-12-23.md`. Findings LINK-01…LINK-34 distinguish existing LLVM COFF object smoke evidence from missing Cyrastra source symbol production, compiler-generated objects, linker invocation, executable output and metadata validation. Consolidates mangling/linkage, relocation, object compatibility, target/toolchain/build/artifact identity, cache/reproducibility, trust and atomic publication gaps. No linker, metadata schema, owner decision or production code changed; progress remains 1/10 (10%).
