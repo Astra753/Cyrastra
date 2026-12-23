@@ -203,3 +203,21 @@ This is a candidate work order, not a promise that all producers are separate pa
 ## 13. GA-05 evidence closure follow-up
 
 The [GA-05 Source Type Identity and Value Semantics Closure Audit](Cyrastra_GA05_Source_Type_Identity_and_Value_Semantics_Closure_Audit_2026-12-22.md) now separates the source-type identity, value/representation, parameter/result transfer, address-observability and ownership/Drop decisions that must precede typing and Place applicability producers. The producer sequence in this package is unchanged: AUTH-01 and GA-05 remain first blockers; no producer API is authorized.
+
+
+## 14. Minimal compiler-owned proof contract decomposition — 2026-12-23
+
+Gate B Minimal Normative Change-Set Audit §22 defines a bounded engineering decomposition for the P1-01 proof obligations:
+
+1. SnapshotCompatibility — CYR-DOC-0086 session-owned compatibility check, not a semantic producer.
+2. CallGraphCompleteness — frontend call/declaration analysis under approved source rules.
+3. CallGraphAcyclicity — conditional derived graph proof only if GA-08 prohibits recursion; otherwise recursion requires an explicit fixed-point/effect-summary protocol.
+4. CallEffectSummary — source operation/call effect analysis under approved source/control-flow authority.
+5. NormalReturnProof — derived proof over the source body/CFG and all transitive callee summaries; not a syntactic return counter.
+6. CleanupNonApplicabilityProof — not established; requires closed GA-05 and source ownership/Drop/runtime rules plus an owner-approved producer.
+
+ExceptionalExitClassification is a dimension of source CallEffectSummary/NormalReturnProof and must be distinguished from its later IR CFG encoding. CYR-DOC-0091 owns IR CFG after lowering; it does not replace the source CFG facts needed before lowering. CYR-DOC-0085 owns frontend lifecycle/invalidation, CYR-DOC-0086 snapshot identity, CYR-DOC-0087 conformance, CYR-DOC-0088 lowering handoff and CYR-DOC-0092 post-IR analyses.
+
+PlaceNonApplicability does not imply CleanupNonApplicability. Unknown or absent evidence cannot be promoted to a positive proof. Category-specific schemas, subject scope, dependency closure, provenance, validity and invalidation must be specified before APIs; no universal evidence ledger, pass IDs or C++ interfaces are approved.
+
+This section refines the closure work order only. AUTH-01, GA-05, GA-06/07/08/09/13, FRONT, SESSION, FPC, LOWER, VLU and applicable Gate B decisions remain Open. No implementation authorization changes.
