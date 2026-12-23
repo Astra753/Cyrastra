@@ -1417,3 +1417,8 @@ Added the integrated [GA-14/15/16 Identity, Linkage and Diagnostics Closure Audi
 ## 2026-12-23 — Unified Gate A readiness matrix
 
 Added [Unified Gate A GA-01…GA-16 Readiness Matrix](Cyrastra_Gate_A_Unified_GA01_GA16_Readiness_Matrix_2026-12-23.md). This is a consolidated dependency/readiness view, not a second decision register. The recommended work order is AUTH-01 → GA-05 + lexical/grammar evidence → function/type/exclusion profile → GA-07/14/15 declaration and symbol path → GA-06/08/09/13 call/return/effects → GA-16 diagnostics → Gate B acceptance → Gate A exit review. ICP-1 Option A direction remains the only explicit owner acceptance in the GA register; detailed GA-05, AUTH-01 and the remaining GA items are not closed by this matrix. No source frontend implementation is authorized; progress remains 10%.
+
+
+## 2026-12-23 — Integrated Gate B readiness audit
+
+Added [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audit](Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md). Gate B's minimum chain is now recorded end-to-end: approved Gate A source authority/type semantics → frontend facts and snapshot compatibility → evidence dependency closure → accepted immutable VLU → logical IR and preservation → separate structural/type/semantic verifiers → selected Smart Passing route (if any) → independent ABI classification → backend/object validation. The audit explicitly keeps Place/ownership non-applicability distinct from normal-return and runtime-cleanup proof. No owner decision was selected; Gate A/B remain Open; compiler progress remains 10%.
