@@ -1,6 +1,6 @@
 # Cyrastra — compiler implementation progress
 
-**Snapshot:** 2026-12-22  
+**Snapshot:** 2026-12-23  
 **Branch:** `develop`  
 **North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
 
@@ -54,7 +54,7 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 ### A. Close the first-slice contracts (Gate A / Gate B)
 
 1. Reconcile authoritative grammar evidence for ordinary function declarations, parameters, blocks, calls and return statements. Do not invent source syntax.
-2. Select the initial scalar type set and define literal typing, widths, signedness, conversions and overflow behavior.
+2. Close the detailed ICP-1 GA-05 source Type contract: canonical identity/spelling, signed width/value domain, representation, aliases, legal positions/expressions, parameter binding, argument/result transfer, exact compatibility and no-Drop/ownership proof. The Option A direction is already Accepted; its details are not.
 3. Define function signature, parameter passing, return, direct-call and symbol/linkage semantics.
 4. Define expression and argument evaluation order.
 5. Define scope/name-resolution rules and whether local bindings are in the first subset.
@@ -202,3 +202,24 @@ The owner-selected ICP-1 / Option A direction is Accepted for the first compiler
 ### Current-state reconciliation — 2026-12-22
 
 Some older entries above were written before the ICP-1 owner decision and are retained as historical progress notes. Current state: ICP-1 Option A direction Accepted for the first working compiler only; AUTH-01 Path A/Path B unselected; historical source authorities Unverified; detailed GA-05 Open / blocking; Gate A and Gate B Open. Milestone 2 remains Open and overall implementation progress remains 1/10 (10%). No Lexer/Parser, typed frontend, VLU, IR, ABI classifier, Smart Passing integration or source-to-object implementation is authorized by the profile decision.
+
+
+## Current execution checkpoint — 2026-12-23
+
+**Accepted:** ICP-1 Option A direction for the first working compiler only.
+
+**Still blocking:**
+- AUTH-01 Path A/Path B is unselected; six historical source authorities remain Unverified.
+- Detailed GA-05 remains Open / blocking. The D01–D12 packet is an owner-review aid, not normative authority.
+- GA-06/07/08/09/13 options remain unselected.
+- Source grammar/lexical rules, source coordinates/encoding/diagnostics and call/evaluation/effect/termination semantics remain incomplete.
+- Gate B IR/type/signature/CFG/ABI/lowering/verifier contracts remain Draft / Proposed; Place/ownership and Smart Passing are conditional but cannot be assumed absent.
+- No positive source conformance corpus is authorized until the source authority and exact grammar are approved.
+
+**Next execution order:** AUTH-01 evidence/path → GA-05 detailed owner clauses → GA-06/07/08/09/13 owner dispositions → bounded source authority/grammar/effects/coordinates → targeted amendments in existing CYR-DOC-0084/0085/0086/0087/0088/0089/0091/0092/0094/0095 and conditional 0083/0074 → executable conformance → Gate A/B closure → implementation authorization.
+
+The [Gate B Minimal Normative Change-Set Audit](Cyrastra_Gate_B_Minimal_Normative_Change_Set_Audit_2026-12-22.md) is the existing contract-edit ledger. Continue editing its owning specifications; do not create duplicate audits or parallel authorities for already-covered topics.
+
+**Planning estimate:** approximately 12–18 normative document revisions/closure edits remain as a working budget, not 12–18 guaranteed new files. The actual exit criterion is complete owner-approved contracts and passing conformance evidence, not a document count.
+
+**Progress remains 1/10 (10%).** Stage 0 infrastructure is verified; no Cyrastra source Lexer, Parser, typed frontend, Cyrastra IR, ABI classifier, source-to-COFF lowering or linked executable is implemented. No implementation gate is being bypassed.
