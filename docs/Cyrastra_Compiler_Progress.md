@@ -476,3 +476,8 @@ Stage 0 run `51438747366` passed all 59/59 CTest cases, including LLVM C++ link 
 ## 2026-12-24 — Toolchain reproducibility experiment (parallel, non-milestone)
 
 Added `.github/workflows/vcpkg-manifest-experiment.yml` to test manifest mode for the existing zlib/zstd dependency set in isolated build/install directories. It runs two independent Windows x64 configure/build/CTest passes and compares package inventory using a baseline derived from the runner's current vcpkg checkout. This does not change the compiler milestone count (still 1/10), does not modify the production classic-mode dependency path, and does not approve any dependency baseline or version policy. First CI result pending.
+
+
+### Authority-path decision and specification bootstrap — 2026-12-24
+
+Path B was selected by the project owner. Created CYR-SPEC-P1-01 v0.1.0 as the new bounded P1-01 source-language authority. This is a documentation/authority milestone only; it does not change the compiler milestone count. Gate A/B remain Open and compiler progress remains **1/10 (10%)**.
