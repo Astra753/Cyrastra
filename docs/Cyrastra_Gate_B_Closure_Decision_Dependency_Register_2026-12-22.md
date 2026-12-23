@@ -349,3 +349,8 @@ See [Integrated GA-06/07/08/09/13 Closure Audit](Cyrastra_GA06_GA07_GA08_GA09_GA
 ## 2026-12-23 — GA-14/15/16 dependency update
 
 The integrated GA-14/15/16 audit identifies additional Gate B prerequisites: binding evidence must carry stable SymbolId ownership and compatible snapshot/profile provenance; visibility decisions must be settled before a resolved call graph is considered complete; object-format linkage must consume an approved compiler linkage decision rather than infer source semantics; and diagnostic/recovery states must prevent invalid or stale frontend facts from entering VLU acceptance. These are dependency clarifications only. No EvidenceRecord schema, SymbolId API, pass ID or validator contract is frozen. Gate B remains Open.
+
+
+## 2026-12-23 — Integrated Gate B readiness cross-reference
+
+See [Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence Readiness Audit](Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md). This cross-reference consolidates the dependency chain without changing any IR/TYPE/CFG/PLACE/ABI/SP/VLU decision status. The key distinction is retained: approved source semantics and compiler-produced semantic evidence precede VLU and logical IR; verifier phases remain separate; Smart Passing proposals are untrusted until compiler validation; ABI classification is independently required; and source ownership/Drop non-applicability does not establish normal return or absence of runtime cleanup. All Gate B decisions remain as previously recorded.
