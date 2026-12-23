@@ -356,3 +356,7 @@ Added [AST, NameTable & Arena Infrastructure Audit](Cyrastra_AST_NameTable_Arena
 ## 2026-12-23 — Source Lifecycle & Diagnostics revalidation
 
 Added [Source Lifecycle & Diagnostics Revalidation Audit](Cyrastra_SourceLifecycle_Diagnostics_Revalidation_Audit_2026-12-23.md). Confirmed stable SourceFile/invocation allocations and safe synchronous destruction order; identified that FrontendInvocation observes a live, mutable SourceManager rather than a frozen source set, diagnostics retain non-owning SourceSpan identity tied to session storage, and reset/reuse/incremental invalidation remain undefined. Existing tests do not establish late-source or repeated-pass semantics. No immediate C++ defect or correction was identified. AUTH-01 and Gate A/B remain Open; compiler milestone progress remains 1/10 (10%).
+
+## 2026-12-23 — SourceSpan / Byte-Coordinate audit
+
+Added [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md). Confirmed half-open byte-range arithmetic and file-bound checks are consistent in inspected paths. Current line indexing is LF-based; UTF-8 validation, character/display columns and diagnostic rendering are not implemented. `slice()` returns an empty view for both valid-empty and invalid spans, so callers must use `contains()` when validity matters. No code change; AUTH-01 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
