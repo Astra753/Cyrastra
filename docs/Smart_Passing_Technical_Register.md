@@ -497,3 +497,7 @@ Critical non-equivalences retained:
 - Rejection of PPP does not authorize an ABI-only fallback.
 
 The accepted ICP-1 Option A direction is not a completed GA-05 source type contract. The exact `Int64` spelling/domain, source-to-IR mapping, Place/ownership proof, call/effect envelope, PPP-vs-ABI-only route and SP-031 remain open. No implementation is authorized by this crosswalk.
+
+## 2026-12-23 — GA-05 dependency audit cross-reference
+
+The [GA-05 D01–D12 Consistency and Closure Audit](Cyrastra_GA05_D01_D12_Consistency_and_Closure_Audit_2026-12-23.md) adds a cross-contract dependency view. It does not change Smart Passing task status: source transfer/type facts remain upstream authorities; Place/ownership non-applicability requires compiler-owned evidence; call effects and normal-return evidence are independent; PPP remains untrusted until compiler validation; ABI classification is mandatory; SP-031 and PPP-vs-ABI-only remain Open. No Smart Passing implementation/API is authorized.
