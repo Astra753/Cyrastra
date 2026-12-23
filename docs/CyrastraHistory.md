@@ -921,3 +921,8 @@ Added `Cyrastra_Linker_ObjectModel_ArtifactMetadata_Architecture_Audit_2026-12-2
 ### 2026-12-23 — FFI / ABI / Ownership / Callback / Bridge cross-specification audit
 
 Added `Cyrastra_FFI_ABI_Ownership_Callback_Bridge_CrossSpec_Audit_2026-12-23.md`. Findings FFI-X-01…FFI-X-34 integrate the earlier FFI/platform audit with IR ABI, Place/Borrow/Drop, allocator/GC roots, concurrency, runtime lifecycle and linker evidence. Proposed F0–F6 staging separates the first executable from public FFI, direct calls, retained handles, callbacks, foreign threads, language bridges and plugins. No C/C++ ABI profile, FFI syntax or implementation was approved; progress remains 1/10 (10%).
+
+
+### 2026-12-23 — Standard Library / Core Library / Runtime API audit
+
+Added `Cyrastra_StandardLibrary_Core_Runtime_API_Architecture_Audit_2026-12-23.md`. Findings STD-01…STD-38 integrate source type/generic/error semantics, String/UTF-8, bytes, collections, allocator/ownership, filesystem/path, process/environment, time/math, formatting/logging, JSON/CSV, networking/async, Runtime, modules and bootstrap. Proposed L0–L6 layers separate pure Core Library from platform/runtime-bound APIs. First EXE capability scope is intentionally minimal; broad Standard Library is not a prerequisite. No API or implementation was approved; progress remains 1/10 (10%).

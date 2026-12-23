@@ -456,3 +456,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [FFI ABI, Ownership, Callback & Bridge Cross-Specification Audit](Cyrastra_FFI_ABI_Ownership_Callback_Bridge_CrossSpec_Audit_2026-12-23.md) | Integrated FFI readiness audit | Non-normative; no owner decision | Records FFI-X-01…FFI-X-34. Separates source FFI, internal Runtime ABI, foreign ABI, platform ABI and bridge adapters; proposes F0–F6 staging. FFI authorities remain Unverified/Partial; no C/C++ ABI or FFI syntax is approved. |
+
+
+## Standard Library / Core Library / Runtime API architecture audit — 2026-12-23
+
+| Документ | Тип | Статус | Scope |
+|---|---|---|---|
+| [Standard Library, Core Library & Runtime API Architecture Audit](Cyrastra_StandardLibrary_Core_Runtime_API_Architecture_Audit_2026-12-23.md) | Standard Library/runtime readiness audit | Non-normative; no owner decision | Records STD-01…STD-38. Original Standard Library and Runtime/System API authorities remain Unverified. Separates language primitives, pure Core Library, memory/ownership support, platform APIs, data formats, async/concurrency and interop. Defines no public API or implementation permission. |
