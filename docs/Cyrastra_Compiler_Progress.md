@@ -339,3 +339,8 @@ Created `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. The
 ## 2026-12-23 — Compiler Pipeline & Build Architecture audit
 
 Created `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md` after inspecting the full source tree, CMake graph, driver and Stage 0/COFF/docs workflows. Stage 0 remains infrastructure-only; no Cyrastra Lexer/Parser, semantic frontend, logical IR, verifier, Smart Passing, ABI lowering or source-to-object path exists. The audit identifies a CMake test-option consistency issue, incomplete dependency reproducibility, Windows-only host CI evidence and the gap between bootstrap output placement and the future user-facing build/cache UX. No language implementation was started. Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+### CMake test-option consistency correction — 2026-12-23
+
+Corrected the CMake test block in commit `cd0df10`: GoogleTest FetchContent, unit-test target and GoogleTest discovery now use the same combined `CYRASTRA_BUILD_TESTS AND BUILD_TESTING` condition as the CLI CTest registrations. This prevents the project-specific switch from continuing to configure tests when standard CTest testing is disabled. A Windows CI/configuration-matrix verification is still pending; no source compiler behavior changed.
