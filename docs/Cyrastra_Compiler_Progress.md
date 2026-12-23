@@ -329,3 +329,8 @@ Created `Cyrastra_P1_01_Clause_Level_Normative_Edit_Checklist_2026-12-23.md`. Th
 ## 2026-12-23 — Identity / snapshot / VLU cross-spec audit
 
 Created `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-12-23.md`. Reviewed 0084/0085/0086/0088/0089/0094/0095 and VLU closure. No unconditional direct contradiction was established, but seven cross-document seams require owner clarification before closure: target/snapshot identity, source-to-IR function/signature identity, module context, type mapping, dependency freshness/atomic acceptance, verifier-stage claims, and conditional Place/Drop applicability. Gate A/B remain Open; AUTH-01 and detailed GA-05 remain blockers; progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Smart Passing / ABI / Place / IR audit
+
+Created `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. The proposed authority split is coherent, but eight implementation-blocking seams remain: package API, PPP-vs-ABI-only route, validator/verifier responsibilities, carrier vs Place identity, strategy legality, argument/result scope, plan invalidation/determinism and package lifecycle. Internal bundled package architecture remains Accepted; API/PPP/validator and strategy rules remain Open. No target or placeholder added. Gate A/B remain Open; progress remains 1/10 (10%).
