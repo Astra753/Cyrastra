@@ -1356,3 +1356,12 @@ A source-tree review confirms the implemented layer is infrastructure only: sour
 ### CTest regression-test harness correction — 2026-12-23
 
 The Stage 0 CLI regression test previously combined CTest `WILL_FAIL` and `PASS_REGULAR_EXPRESSION`. A local CTest 3.31.6 probe showed that this combination fails even when the expected text is emitted. The test now uses a small CMake script that explicitly checks both nonzero exit status and diagnostic text; the script was locally exercised with a controlled fixture. Stage 0 workflow path filters now include `tests/cmake/**` for pushes and pull requests. Windows CI for the latest commits remains unverified. This does not change the compiler milestone or authorize frontend work.
+
+## 2026-12-23 — уточнение требований к артефактам и внутреннему пакету
+
+Требование пользователя разделяется на две независимые архитектурные границы:
+
+1. **Build/artifact layout (P1-04/P1-05):** в обычном сценарии в `build/` находится один основной исполняемый файл; временные объектные файлы, метаданные, тестовые бинарники и промежуточные результаты не должны появляться в корне проекта. Служебное состояние и повторно используемые данные сборки хранятся в `.cyrastra/`. Текущий `.cyrastra/dev-build/` — только каталог CMake bootstrap-разработки; это ещё не реализация пользовательского incremental cache.
+2. **Smart Passing internal package (P0-06A):** граница и модель поставки уже Accepted (2026-12-19): отдельный внутренний пакет/компонент, встроенный в состав Cyrastra Compiler, а не отдельная пользовательская зависимость. Его API, semantic inputs/outputs, место в pipeline, разрешённость физических стратегий, compiler-side validator и conformance ещё требуется определить. Пакетная изоляция сама по себе не гарантирует ускорение; эффективность подтверждается корректностью и benchmarks.
+
+Не смешивать внутренний Smart Passing package с каталогом `.cyrastra/`: первое — архитектурная граница кода компилятора, второе — файловое пространство служебных артефактов. Ни одна из этих будущих возможностей пока не реализована как готовая функция пользовательского компилятора. Прогресс остаётся 1/10 (10%).
