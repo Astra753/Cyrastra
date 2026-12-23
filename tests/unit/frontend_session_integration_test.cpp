@@ -84,6 +84,24 @@ TEST(FrontendSessionIntegrationTest, RejectsForeignAndOutOfRangeDiagnosticSpans)
         cyrastra::diagnostics::Severity::error, "E-FOREIGN", "foreign", {foreign, 0, 1}));
     EXPECT_FALSE(second.report_diagnostic(
         cyrastra::diagnostics::Severity::error, "E-RANGE", "range", {local, 0, 4}));
+    EXPECT_FALSE(second.report_diagnostic(
+        cyrastra::diagnostics::Severity::error, "E-REVERSED", "reversed", {local, 2, 1}));
     EXPECT_TRUE(second.diagnostics().diagnostics().empty());
     EXPECT_FALSE(second.diagnostics().has_errors());
+}
+
+
+TEST(FrontendSessionIntegrationTest, AcceptsEmptyDiagnosticSpanAtEndOfEmptySource) {
+    cyrastra::compiler::CompilationSession session;
+    const auto source = session.sources().add_source("empty.cy", "");
+
+    ASSERT_TRUE(session.report_diagnostic(
+        cyrastra::diagnostics::Severity::error, "E-EMPTY", "empty source diagnostic",
+        {source, 0, 0}));
+
+    const auto& diagnostics = session.diagnostics().diagnostics();
+    ASSERT_EQ(diagnostics.size(), 1U);
+    ASSERT_TRUE(diagnostics.front().primary_span.has_value());
+    EXPECT_EQ(diagnostics.front().primary_span->begin, 0U);
+    EXPECT_EQ(diagnostics.front().primary_span->end, 0U);
 }
