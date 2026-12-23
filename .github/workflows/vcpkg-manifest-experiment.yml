@@ -1,0 +1,144 @@
+name: vcpkg manifest-mode experiment
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - develop
+    paths:
+      - .github/workflows/vcpkg-manifest-experiment.yml
+
+permissions:
+  contents: read
+  attestations: read
+
+jobs:
+  manifest-mode:
+    name: Windows x64 manifest-mode reproducibility experiment
+    runs-on: windows-2025
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Record host tool versions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          cmake --version
+          ctest --version
+          if (-not $env:VCPKG_INSTALLATION_ROOT) { throw "VCPKG_INSTALLATION_ROOT is unavailable" }
+          $vcpkg = Join-Path $env:VCPKG_INSTALLATION_ROOT "vcpkg.exe"
+          if (-not (Test-Path -LiteralPath $vcpkg -PathType Leaf)) { throw "vcpkg.exe is unavailable" }
+          & $vcpkg version
+          if ($LASTEXITCODE -ne 0) { throw "Unable to query vcpkg version" }
+          $baseline = git -C $env:VCPKG_INSTALLATION_ROOT rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $baseline -notmatch '^[0-9a-f]{40}$') {
+            throw "The runner vcpkg checkout does not expose a valid Git baseline"
+          }
+          "VCPKG_BASELINE=$baseline" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "Observed vcpkg baseline: $baseline" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Download and verify official LLVM release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = "23.1.7"
+          $assetName = "clang+llvm-$version-x86_64-pc-windows-msvc.tar.zst"
+          $baseUrl = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version"
+          $work = Join-Path $env:RUNNER_TEMP "cyrastra-llvm-$version"
+          New-Item -ItemType Directory -Force -Path $work | Out-Null
+          $archive = Join-Path $work $assetName
+          $bundle = "$archive.jsonl"
+          $tarFile = Join-Path $work "llvm.tar"
+          $extractRoot = Join-Path $work "extracted"
+          New-Item -ItemType Directory -Force -Path $extractRoot | Out-Null
+          Invoke-WebRequest -Uri "$baseUrl/$assetName" -OutFile $archive
+          Invoke-WebRequest -Uri "$baseUrl/$assetName.jsonl" -OutFile $bundle
+          $expected = "525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322"
+          $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw "LLVM archive SHA-256 mismatch: $actual" }
+          gh attestation verify --repo llvm/llvm-project $archive --bundle $bundle --format json | Out-File -FilePath (Join-Path $work "attestation-verification.json") -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw "LLVM release provenance verification failed" }
+          zstd --long=30 -d $archive -o $tarFile
+          if ($LASTEXITCODE -ne 0) { throw "Failed to decompress LLVM archive" }
+          tar -xf $tarFile -C $extractRoot
+          if ($LASTEXITCODE -ne 0) { throw "Failed to extract LLVM archive" }
+          $llvmRoot = Get-ChildItem -LiteralPath $extractRoot -Directory | Select-Object -First 1
+          if (-not $llvmRoot) { throw "LLVM archive root directory is missing" }
+          $llvmConfig = Join-Path $llvmRoot.FullName "lib/cmake/llvm/LLVMConfig.cmake"
+          if (-not (Test-Path -LiteralPath $llvmConfig -PathType Leaf)) { throw "LLVMConfig.cmake is missing" }
+          "LLVM_DIR=$(Split-Path -Parent $llvmConfig)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "LLVM_BIN=$(Join-Path $llvmRoot.FullName 'bin')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "LLVM SHA-256 and GitHub attestation verified: $actual" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Generate isolated manifest using observed registry baseline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $manifestDir = Join-Path $env:GITHUB_WORKSPACE ".cyrastra/dev-build/manifest-experiment/manifest"
+          New-Item -ItemType Directory -Force -Path $manifestDir | Out-Null
+          $manifest = [ordered]@{
+            name = "cyrastra-manifest-experiment"
+            "version-string" = "0.0.0"
+            "builtin-baseline" = $env:VCPKG_BASELINE
+            dependencies = @("zlib", "zstd")
+          }
+          $manifest | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $manifestDir "vcpkg.json") -Encoding utf8
+          "VCPKG_MANIFEST_DIR=$manifestDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "Manifest baseline: $env:VCPKG_BASELINE" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Configure, build and test manifest run 1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $buildDir = Join-Path $env:GITHUB_WORKSPACE ".cyrastra/dev-build/manifest-experiment/run-1"
+          $installedDir = Join-Path $buildDir "vcpkg_installed"
+          cmake -S . -B $buildDir -G "Visual Studio 18 2026" -A x64 -DCYRASTRA_BUILD_TESTS=ON -DCYRASTRA_ENABLE_LLVM_LINK_SMOKE=ON -DLLVM_DIR="$env:LLVM_DIR" -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_MANIFEST_MODE=ON -DVCPKG_MANIFEST_DIR="$env:VCPKG_MANIFEST_DIR" -DVCPKG_INSTALLED_DIR="$installedDir" -DVCPKG_TARGET_TRIPLET=x64-windows
+          if ($LASTEXITCODE -ne 0) { throw "Manifest-mode CMake configure run 1 failed" }
+          cmake --build $buildDir --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { throw "Manifest-mode build run 1 failed" }
+          ctest --test-dir $buildDir -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { throw "Manifest-mode CTest run 1 failed" }
+
+      - name: Configure, build and test manifest run 2
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $buildDir = Join-Path $env:GITHUB_WORKSPACE ".cyrastra/dev-build/manifest-experiment/run-2"
+          $installedDir = Join-Path $buildDir "vcpkg_installed"
+          cmake -S . -B $buildDir -G "Visual Studio 18 2026" -A x64 -DCYRASTRA_BUILD_TESTS=ON -DCYRASTRA_ENABLE_LLVM_LINK_SMOKE=ON -DLLVM_DIR="$env:LLVM_DIR" -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_MANIFEST_MODE=ON -DVCPKG_MANIFEST_DIR="$env:VCPKG_MANIFEST_DIR" -DVCPKG_INSTALLED_DIR="$installedDir" -DVCPKG_TARGET_TRIPLET=x64-windows
+          if ($LASTEXITCODE -ne 0) { throw "Manifest-mode CMake configure run 2 failed" }
+          cmake --build $buildDir --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { throw "Manifest-mode build run 2 failed" }
+          ctest --test-dir $buildDir -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { throw "Manifest-mode CTest run 2 failed" }
+
+      - name: Compare resolved package inventories
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          function Get-PackageInventory([string]$statusPath) {
+            if (-not (Test-Path -LiteralPath $statusPath -PathType Leaf)) { throw "vcpkg status file missing: $statusPath" }
+            $raw = Get-Content -LiteralPath $statusPath -Raw
+            $items = @()
+            foreach ($block in ($raw -split '(?:\r?\n){2,}')) {
+              $name = [regex]::Match($block, '(?m)^Package: ([^\r\n]+)').Groups[1].Value
+              if ($name -in @("zlib", "zstd", "vcpkg-cmake", "vcpkg-cmake-config")) {
+                $version = [regex]::Match($block, '(?m)^Version: ([^\r\n]+)').Groups[1].Value
+                $arch = [regex]::Match($block, '(?m)^Architecture: ([^\r\n]+)').Groups[1].Value
+                if (-not $version -or -not $arch) { throw "Incomplete package record for $name" }
+                $items += "$name|$version|$arch"
+              }
+            }
+            return @($items | Sort-Object -Unique)
+          }
+          $root = Join-Path $env:GITHUB_WORKSPACE ".cyrastra/dev-build/manifest-experiment"
+          $first = Get-PackageInventory (Join-Path $root "run-1/vcpkg_installed/vcpkg/status")
+          $second = Get-PackageInventory (Join-Path $root "run-2/vcpkg_installed/vcpkg/status")
+          if (-not ($first -contains ($first | Where-Object { $_ -like "zlib|*" } | Select-Object -First 1))) { throw "zlib inventory missing" }
+          if (-not ($first | Where-Object { $_ -like "zstd|*" })) { throw "zstd inventory missing" }
+          if (Compare-Object $first $second) { throw "Manifest package inventories differ between clean runs" }
+          $first | ForEach-Object { Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value "- $_" }
+          "Both clean manifest-mode runs resolved identical package versions and architectures." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
