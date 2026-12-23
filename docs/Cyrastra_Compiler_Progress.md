@@ -367,3 +367,8 @@ Added [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_
 ### Diagnostic span boundary tests — 2026-12-23
 
 Follow-up to the diagnostic audit: added integration coverage for rejecting a reversed span through `CompilationSession::report_diagnostic` and accepting a zero-length `[0,0)` diagnostic span for an empty source. Existing tests already covered foreign SourceId and end offsets beyond the file. Production code and source semantics are unchanged. Stage 0 CI verification for commit `7c927f0e33dd1ab64893488d45f17e2f02ade31e` is pending; progress remains 1/10 (10%).
+
+
+### SourceManager identity and registration audit — 2026-12-23
+
+Added [SourceManager Identity & Source Registration Audit](Cyrastra_SourceManager_Identity_Registration_Audit_2026-12-23.md). Confirmed manager-qualified IDs, append-only in-memory registration, immutable SourceFile storage and stable file addresses across manager growth. Recorded SRCM-01…SRCM-08: source names are opaque (not canonical paths), duplicate registrations create distinct IDs, source-set snapshots/revisions are absent, manager mutation is not thread-safe, and encoding/filesystem loading are outside this layer. No production code change. AUTH-01 and Gate A/B remain open; progress remains 1/10 (10%).
