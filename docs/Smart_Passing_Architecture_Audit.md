@@ -18,20 +18,22 @@ Smart Passing is an **internal Cyrastra system package** with a separate codebas
 
 The accepted decision concerns the package architecture and delivery model. It does not mean that the package API, algorithms, or implementation are complete.
 
-## 2. Existing documentation evidence
+## 2. Current documentation evidence and source status
 
-The current consolidated archive contains the following relevant material:
+The repository now contains new v0.2 editions for Smart Passing and several IR/frontend contracts. These editions are useful engineering evidence, but the Registry explicitly marks them **Draft / Proposed** and identifies their v0.1 predecessors as lost. They are not recovered originals and do not close owner approval.
 
-| Source | Existing evidence | Audit status |
+| Source | Current repository evidence | Authority status |
 |---|---|---|
-| Section 5, Ownership, Lifetime and Smart Passing | Semantic Passing / Physical Passing split; registers, stack/indirect passing, temporary materialization, direct construction, copy/move elision; preservation of ownership, copy semantics, value and lifetime | Summary-level evidence |
-| Section 32.10, Ownership & Lifetime Resolution — Phase 1 | Physical strategy must preserve ownership, aliasing, lifetime and Drop behavior; prohibits changing borrow into ownership transfer, extending references, removing observable Drop, or introducing observable copies | Documented in consolidated archive; original source still requires verification |
-| Section 36.2, Core Semantics Integration Audit | Smart Passing receives checked semantic operations and produces a Physical Passing Plan; it must not change ownership, aliasing, lifetime or observable Drop; Cyrastra IR lowering consumes checked AST plus plans | Documented integration contract in archive |
-| Registry entry CYR-DOC-0074 | Smart Passing Formal Semantics Specification v0.1; Semantic/Physical Passing, ABI strategies, ownership/lifetime preservation, escape analysis | Registry entry only; full original not located in the available repository/archive material |
-| Registry entry CYR-DOC-0075 | Calling Convention & Function ABI Specification v0.1 | Source verification required |
-| Registry entry CYR-DOC-0076 | Type Layout & Data Representation Specification v0.1 | Source verification required |
+| Master archive v1.2, §§5, 32.10, 36.2 | Semantic/Physical Passing split and preservation constraints | Summary-level historical evidence; not a substitute for source authorities |
+| CYR-DOC-0074 v0.1 | Original Smart Passing specification | Lost — Owner Declared |
+| CYR-DOC-0074 v0.2 | New formal Smart Passing edition; conceptual PPP, evidence requirements, validator boundary, invalidation and conformance obligations | Draft / Proposed; useful contract proposal, not approved normative authority |
+| CYR-DOC-0027 v0.1 | Source Ownership & Lifetime Semantics | Unverified; source-level authority remains a blocker |
+| CYR-DOC-0075 v0.1 | Source Calling Convention & Function ABI | Unverified; no replacement source-level ABI authority verified |
+| CYR-DOC-0076 v0.1 | Source Type Layout & Data Representation | Unverified; no replacement source-level layout authority verified |
+| CYR-DOC-0083–0096 v0.2 | New Place, frontend, lowering, memory, IR type/ABI and backend contract editions | Draft / Proposed; not owner-approved normative rules |
+| CYR-DOC-0094/0095 v0.2 | IR-level type/layout and calling-convention boundaries | Draft / Proposed; do not replace source-level CYR-DOC-0076/0075 |
 
-The consolidated archive is a working snapshot, not proof that the original WritingBlock texts are present or complete. The repository's code search did not surface standalone Smart Passing source files. The archive itself states that some original specification texts are unavailable as separate files.
+The v0.2 Smart Passing edition makes an important distinction: it proposes the package's conceptual input/evidence/output boundary, but explicitly does not approve a serialized PPP schema, stable package API, concrete strategy ranking, or exact pipeline placement. Its validator remains compiler-owned.
 
 ## 3. Architectural boundary
 
@@ -96,8 +98,8 @@ These are dependency candidates based on registry descriptions and archive summa
 
 | Finding | Severity | Observation | Required action |
 |---|---|---|---|
-| SP-AUD-01 | Blocker | Full original of CYR-DOC-0074 was not found in the accessible repository/archive material | Recover original or record it as unavailable; do not reconstruct it as verbatim source |
-| SP-AUD-02 | Blocker | ABI and Type Layout originals are not source-verified | Verify CYR-DOC-0075 and CYR-DOC-0076 before fixing strategy selection rules |
+| SP-AUD-01 | Blocker | CYR-DOC-0074 v0.1 is explicitly Lost — Owner Declared; v0.2 exists as a new Draft / Proposed edition | Preserve the loss/provenance record; review and close v0.2 through owner approval rather than treating it as recovered original |
+| SP-AUD-02 | Blocker | CYR-DOC-0075 and CYR-DOC-0076 remain Unverified source-level authorities; IR-level 0094/0095 v0.2 are Draft / Proposed | Verify source-level ABI/layout authorities and reconcile them with the proposed IR-level editions before fixing strategy legality |
 | SP-AUD-03 | High | Concrete package API is not documented | Define inputs, outputs, ownership of validation, error model and version contract; package boundary/delivery model is Accepted |
 | SP-AUD-04 | High | Exact compiler pipeline placement is only summarized | Reconcile frontend pass ordering, ownership analysis, ABI classification and IR lowering |
 | SP-AUD-05 | High | Physical strategy legality is not fully formalized | Define strategy constraints by type category, semantic mode, target and ABI |
@@ -111,9 +113,9 @@ These are dependency candidates based on registry descriptions and archive summa
 
 | Task | Dependencies | Definition of done |
 |---|---|---|
-| SP-01 — Recover and verify CYR-DOC-0074 | Original WritingBlock or source file | Full text, version, provenance and completeness recorded; otherwise marked unavailable without reconstruction |
+| SP-01 — Close CYR-DOC-0074 authority | Lost v0.1 record; new v0.2 edition | Preserve v0.1 as Lost; review v0.2 clauses, dependencies and owner decisions; record approval or required revisions without claiming historical recovery |
 | SP-02 — Verify ownership, ABI and layout sources | CYR-DOC-0027/0075/0076 | Full originals compared with archive summaries; contradictions and open decisions logged |
-| SP-03 — Verify frontend and IR contracts | CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096 | Inputs, outputs and pipeline ordering are grounded in verified sources |
+| SP-03 — Reconcile proposed frontend and IR contracts | CYR-DOC-0083/0084/0085/0088/0090/0094/0095/0096 v0.2 | Reconcile their Draft / Proposed inputs, outputs and pipeline boundaries against source-level authorities; obtain owner closure before implementation |
 | SP-04 — Define package responsibility boundary | SP-01–SP-03 | Compiler-owned semantics, package analysis and compiler validation are separated without duplicate authority |
 | SP-05 — Define package API contract | SP-04 | Typed inputs, physical-plan outputs, diagnostics/errors, target constraints and compatibility guarantees are specified |
 | SP-06 — Define strategy legality matrix | SP-02/03 | Each strategy is constrained by semantic passing mode, type/layout category, ABI and target |
@@ -145,16 +147,16 @@ Implementation must not begin before P0 contract closure.
 
 | Item | Status |
 |---|---|
-| Semantic Passing / Physical Passing distinction | Documented in archive summary |
+| Semantic Passing / Physical Passing distinction | Documented in archive and formalized as a proposal in 0074 v0.2 |
 | Semantic preservation constraints | Documented in Ownership and Frontend integration summaries |
 | Internal package architecture and bundled delivery | **Accepted by project owner on 2026-12-19** |
 | Exact package API and pipeline boundary | Open |
-| Full source verification of CYR-DOC-0074/0075/0076 | Open |
+| CYR-DOC-0074 v0.1 / v0.2 | v0.1 Lost — Owner Declared; v0.2 Draft / Proposed |
 | Strategy legality matrix | Open |
 | Conformance suite | Open |
 | Implementation | Not confirmed |
 
-**Next action:** continue SP-01–SP-03 source verification while defining the accepted package architecture's concrete API, semantic inputs/outputs, pipeline placement, strategy legality matrix, compiler validation and conformance. The package boundary itself is already Accepted; no claim of implementation is made.
+**Next action:** review and reconcile the existing v0.2 contract editions, verify the still-Unverified source authorities CYR-DOC-0027/0075/0076, then close the API/PPP and validation decisions. The package boundary itself is already Accepted; no claim of implementation is made.
 
 ## 9. 2026-12-23 implementation boundary recheck
 
@@ -163,3 +165,40 @@ A fresh inspection of `CMakeLists.txt` confirms that the current implementation 
 This is an implementation gap relative to the Accepted architecture in Section 1. It is not evidence that the architecture was rejected or changed. Do not add a placeholder target merely to make the build graph look complete: first close the authoritative inputs (ownership/lifetime, type layout, ABI, typed frontend/IR boundary), define the package API and Physical Passing Plan, then implement a separately testable internal target bundled into the compiler distribution.
 
 Stage 0 Windows CI run #124 (`51326837184`) passed, including CMake configure/build, unit tests, LLVM C++ link smoke and driver smoke. That verifies the current bootstrap toolchain, not Smart Passing behavior.
+
+
+## 10. 2026-12-23 — v0.2 source-contract reconciliation
+
+A repository-level recheck corrected the previous audit's source inventory. The following new editions are present under `docs/specifications/`:
+
+- `CYR-DOC-0074_Smart_Passing_Formal_Semantics_v0.2.md`
+- `CYR-DOC-0083_Place_Model_Borrow_Checking_IR_Contract_v0.2.md`
+- `CYR-DOC-0084_Typed_AST_Frontend_IR_v0.2.md`
+- `CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md`
+- `CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.2.md`
+- `CYR-DOC-0090_IR_Memory_Addressing_Pointer_Semantics_v0.2.md`
+- `CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.2.md`
+- `CYR-DOC-0095_IR_Calling_Convention_Function_ABI_v0.2.md`
+
+The Registry identifies the historical v0.1 originals for 0074 and 0083–0096 as Lost — Owner Declared, and the new editions as Draft / Proposed. The source-level authorities CYR-DOC-0027, 0075 and 0076 remain Unverified. In particular, IR-level 0094/0095 do not replace source-level Type Layout / Calling Convention authorities.
+
+### Reconciled responsibility chain
+
+1. Source type/ownership/Place analyses establish logical type, Semantic Passing mode, ownership, borrow, initialization, lifetime and Drop facts.
+2. CFG/effect/alias/provenance analyses provide scoped evidence with explicit validity and invalidation dependencies.
+3. Layout and ABI authorities provide target-contextual representation and call-boundary legality; logical signature and physical ABI signature remain distinct.
+4. Smart Passing proposes a Physical Passing Plan (PPP) and records semantic-operation identity, strategy, carriers, temporaries, evidence provenance, target/ABI/layout context and dependency revision.
+5. The compiler-owned validator independently checks semantic invariants, evidence freshness, ABI/layout legality, backend support, cleanup and snapshot compatibility.
+6. Lowering/backend consume only a validated, current plan; they must reject or recompute stale/incompatible plans.
+
+### Confirmed gaps and constraints
+
+- 0074 v0.2 defines a conceptual PPP only; it explicitly does not define the final schema, serialization, package API or exact pass placement.
+- Smart Passing is a proposer, not an authority for ownership, provenance, NoAlias, lifetime, ABI or backend legality.
+- ABI classification is an independent constraint; indirect physical passing does not imply source Borrow, and direct physical passing does not imply source Copy.
+- 0083 v0.2 provides a proposed Place/ownership-to-IR contract, but source ownership authority CYR-DOC-0027 remains Unverified.
+- 0094/0095 v0.2 define proposed IR type/layout and ABI boundaries; source-level CYR-DOC-0076/0075 remain Unverified.
+- The package API, evidence query protocol, validator interface, strategy legality matrix, fallback policy, invalidation protocol, linkage choice and conformance matrix remain Open.
+- No Smart Passing CMake target, package implementation, stable API or behavior tests were found in the implementation audit. Do not add a placeholder target before contracts are closed.
+
+This audit corrects document discovery and dependency mapping only. It does not approve the Draft / Proposed editions, close Gate A/B, authorize frontend implementation, or change compiler progress from 1/10 (10%).
