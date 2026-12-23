@@ -470,3 +470,9 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | Документ | Тип | Статус | Scope |
 |---|---|---|---|
 | [Stage 0 Testing, CI, Fuzzing, Sanitizer & Conformance Evidence Audit](Cyrastra_Stage0_Testing_CI_Fuzzing_Sanitizer_Conformance_Audit_2026-12-23.md) | Testing/CI implementation and evidence audit | Non-normative; no owner decision | Counts 56 GoogleTest unit cases + 2 CLI + 1 LLVM C++ link-smoke = 59 CTest cases. Separates hand-authored LLVM IR/COFF smoke from Cyrastra compiler evidence. Records QA-CI-01…16, QA-LANG-01…08, QA-HARD-01…06, QA-PERF-01…03 and QA-REL-01…04. No source compiler, conformance corpus, fuzz/sanitizer/static-analysis, benchmark or release pipeline is implemented. |
+
+## vcpkg Manifest / Baseline Adoption Assessment — 2026-12-24
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [vcpkg Manifest / Baseline Adoption Assessment](Cyrastra_vcpkg_Manifest_Baseline_Adoption_Assessment_2026-12-24.md) | Dependency reproducibility assessment | Non-normative; no dependency policy approved | Compares current classic-mode zlib/zstd installation with manifest mode and pinned baseline. Recommends a separate CI experiment; no manifest, baseline or version pin is adopted. |

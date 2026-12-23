@@ -198,3 +198,7 @@ The first CI execution of the inventory step successfully discovered Visual Stud
 ## 12. CMake cache parser and exit-state correction — 2026-12-24
 
 The first run of the resolved-configuration capture followed a successful CMake configure, but the PowerShell parser reported ordinary CMake cache fields as absent and the workflow then failed on a stale `$LASTEXITCODE` check. The failure occurred in the evidence-collection step, before build/test execution. Reworked cache parsing to split each cache record at its first `:` and `=`, added generated compiler/system metadata-file inspection, and removed the unrelated native-process exit-code check after invoking the PowerShell script. Required-file and parsing failures remain terminating errors. The script reports missing optional fields honestly; it does not infer a selected SDK from the installed SDK list. Stage 0 verification is pending.
+
+## 13. vcpkg manifest/baseline assessment — 2026-12-24
+
+Added `Cyrastra_vcpkg_Manifest_Baseline_Adoption_Assessment_2026-12-24.md`. Based on current Microsoft vcpkg documentation, manifest mode is the stronger candidate for repository-owned dependency declaration and version resolution, but it does not pin the vcpkg executable, runner image, MSVC, SDK, CMake or target triplet. Proposed next step is an isolated CI experiment for the existing zlib/zstd set, keeping LLVM on its independently verified official archive. Current classic-mode workflow remains unchanged pending proof and owner acceptance.

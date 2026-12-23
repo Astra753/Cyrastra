@@ -951,3 +951,7 @@ Added a PowerShell step that records resolved generator/SDK/compiler/vcpkg/LLVM 
 ### 2026-12-24 — CMake inventory correction
 
 Reworked CMakeCache parsing and generated metadata inspection; removed stale `$LASTEXITCODE` coupling after PowerShell script invocation. The previous CI run failed after successful configure and before compilation. Verification is pending.
+
+## 2026-12-24 — vcpkg manifest/baseline assessment
+
+Added a non-normative assessment recommending an isolated manifest-mode CI experiment for zlib/zstd. No production dependency change, baseline or package version pin was made.

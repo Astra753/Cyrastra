@@ -1578,3 +1578,7 @@ Added a CI step to record resolved CMake generator, Windows SDK selection, compi
 ## 2026-12-24 — CMake configuration inventory correction
 
 Corrected the resolved CMake configuration capture script after the first run exposed a PowerShell cache parsing/exit-state defect. This was an evidence collection failure after successful configure, not a C++ build failure. Verification is pending.
+
+## 2026-12-24 — vcpkg reproducibility assessment
+
+Assessed manifest mode with a pinned registry baseline as the preferred candidate for project-owned dependency declaration and version resolution. Next: prove the candidate in isolated CI while retaining the current classic-mode path. Tool executable, baseline, triplet, MSVC, SDK, CMake and LLVM remain distinct identities; no pins or manifest were adopted.

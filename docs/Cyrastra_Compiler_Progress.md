@@ -463,3 +463,7 @@ Stage 0 CI now reads the generated CMake cache after configuration and reports r
 ### CMake configuration inventory correction — 2026-12-24
 
 Corrected CMake cache parsing and removed a stale native exit-code check after the PowerShell inventory script. The previous run configured successfully but failed before compilation in the reporting step. Generated compiler/system metadata is now also inspected. CI verification is pending.
+
+### vcpkg manifest/baseline assessment — 2026-12-24
+
+Completed a non-normative comparison of classic-mode installation with manifest mode and a pinned registry baseline. Recommendation: test manifest mode on a separate CI experiment; retain current workflow until package resolution, CMake targets, LLVM link smoke, CTest and repeat-run stability are proven. No dependency policy or versions were adopted.
