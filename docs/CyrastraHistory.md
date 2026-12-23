@@ -1,7 +1,7 @@
 # CyrastraHistory.md
 
 **Назначение:** переносимый журнал контекста проекта Cyrastra для продолжения работы в другом чате, Codex или репозитории.  
-**Срез состояния:** 21 декабря 2026 (с историческими записями за 19–20 декабря).  
+**Срез состояния:** 23 декабря 2026 (с историческими записями за 19–20 декабря).  
 **Источник:** контекст предыдущего чата «Cyrastra», сохранённые проектные заметки и проверка доступной библиотеки файлов.
 
 ## 1. Идентичность проекта
@@ -693,3 +693,18 @@ GA-05 не закрывает mutability параметров, storage/address o
 Создан Cyrastra_GA05_Detailed_Source_Type_Contract_Decision_Packet_2026-12-23.md с двенадцатью review cards D01–D12. Он не переоткрывает уже принятое направление ICP-1 Option A, а отделяет его принятые premises от незакрытых деталей source Type: canonical identity/spelling, signed width/domain, representation, aliases, legal positions/expressions, parameter binding, argument/result transfer, ownership/Drop, exact compatibility и границы source/IR/LLVM/ABI.
 
 Пакет разделяет owner-approved profile restrictions, нормативные clauses и compiler/Gate B proof obligations. AUTH-01 Path A/Path B остаётся невыбранным, CYR-DOC-0025 — Unverified, детальный GA-05 — Open / blocking. Новые owner decisions и разрешение реализации не создавались.
+
+
+## Актуализация execution queue компилятора — 23 декабря 2026
+
+Roadmap §7.3.5 и Compiler Progress обновлены после принятия ICP-1 Option A direction и завершения GA-05/Gate B аудитов. Устранены устаревшие формулировки, где Int64 ещё обозначался как невыбранный кандидат.
+
+Текущее разграничение:
+- ICP-1 Option A direction — Accepted для первого компилятора.
+- Детальный GA-05 — Open / blocking; пакет D01–D12 является review aid, а не нормативной спецификацией.
+- AUTH-01 Path A/Path B не выбран; шесть исторических source authorities остаются Unverified.
+- GA-06/07/08/09/13 не имеют owner-selected options.
+- Gate A/B остаются Open; Gate B v0.2 спецификации Draft / Proposed.
+- Реализация Lexer/Parser/typed frontend/IR/ABI/source-to-COFF не разрешена до закрытия соответствующих контрактов.
+
+Существующие аудиты Gate B, включая Minimal Normative Change-Set Audit §§17–22, назначены execution ledger: дальнейшая работа должна вносить точечные согласованные изменения в owning specifications, а не создавать дублирующие аудиты. Оценка 12–18 относится к планируемым нормативным редакциям/закрытиям, а не к обязательному числу новых файлов. Реализационный прогресс остаётся 1/10 (10%).
