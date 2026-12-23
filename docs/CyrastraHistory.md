@@ -825,3 +825,8 @@ Added a cross-specification audit of Smart Passing, Place/ownership, memory/prov
 ## 2026-12-23 — Compiler Pipeline & Build Architecture audit
 
 Audited the actual source tree, CMake build graph, driver, Stage 0 and Windows COFF workflows. Confirmed Stage 0 is foundational infrastructure and LLVM toolchain smoke only; no Cyrastra source-to-object pipeline exists. Recorded seven findings, including the CMake test-option seam, dependency reproducibility, host CI coverage and future build/cache UX. No compiler implementation, language rule or owner decision changed. See `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`.
+
+
+### 2026-12-23 — CMake test-option correction
+
+Applied the independent Stage 0 build-system cleanup in commit `cd0df10`: GoogleTest dependency setup, unit-test target and discovery now share the combined project/CTest testing condition. CI verification remains pending; no language or compiler pipeline implementation changed.
