@@ -309,3 +309,8 @@ Completed an integrated audit of stable name binding, source visibility/compiler
 ## 2026-12-23 — Unified Gate A GA-01…GA-16 readiness matrix
 
 Created `Cyrastra_Gate_A_Unified_GA01_GA16_Readiness_Matrix_2026-12-23.md` as the integrated readiness view. It preserves the canonical owner-decision register and distinguishes owner-decidable restrictions from coupled contract decisions, the detailed GA-05 type/ABI blocker and AUTH-01 authority-path blocker. It records the dependency sequence from authority and type/grammar closure through declaration/binding/linkage, calls/return/effects, diagnostics and Gate B. No owner option was selected and no frontend implementation was authorized. ICP-1 Option A direction remains accepted; detailed GA-05 remains Open / blocking. Gate A/B remain Open. Progress remains 1/10 (10%).
+
+
+## 2026-12-23 — Integrated Gate B TYPE / IR / ABI / Smart Passing / Evidence audit
+
+Created `Cyrastra_Gate_B_Integrated_TYPE_IR_ABI_SmartPassing_Evidence_Readiness_Audit_2026-12-23.md`. The audit consolidates the required chain from approved source profile and semantic facts through snapshot compatibility, VLU acceptance, logical IR, independent verifier phases, optional PPP validation, ABI classification and backend/object evidence. It confirms that proposals are not an approved implementation baseline: detailed GA-05, source call/effect/return semantics, evidence producers/lifecycle, VLU, IR/type mapping, ABI profile and PPP-vs-ABI-only remain open. No source compiler implementation or positive fixture is authorized. Gate A/B remain Open; progress remains 1/10 (10%).
