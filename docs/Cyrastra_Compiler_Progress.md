@@ -197,8 +197,6 @@ Owner decision recorded: Option A is selected for the first working compiler onl
 
 The owner-selected ICP-1 / Option A direction is Accepted for the first compiler only. Milestone 2 remains Open because the detailed source contract and Gate A/Gate B closure conditions are not complete. This does not authorize Lexer/Parser, typed frontend, VLU, IR, ABI classifier or source-to-COFF implementation. The overall compiler progress remains 1/10 (10%).
 
-
-
 ### Current-state reconciliation — 2026-12-22
 
 Some older entries above were written before the ICP-1 owner decision and are retained as historical progress notes. Current state: ICP-1 Option A direction Accepted for the first working compiler only; AUTH-01 Path A/Path B unselected; historical source authorities Unverified; detailed GA-05 Open / blocking; Gate A and Gate B Open. Milestone 2 remains Open and overall implementation progress remains 1/10 (10%). No Lexer/Parser, typed frontend, VLU, IR, ABI classifier, Smart Passing integration or source-to-object implementation is authorized by the profile decision.
@@ -297,7 +295,6 @@ The audit separates semantic ownership cleanup from call effects, normal return 
 Completed a consistency review of GA05-D01…D12 against the canonical Gate A register and Gate B proof/ABI/Smart Passing contracts. The new audit identifies coupled blockers around expression-position allowlists, direct-call graph/effect proof, logical result versus ABI/PPP result handling, and narrowly scoped ownership-cleanup evidence. This is documentation/contract analysis only: no source compiler milestone exit criteria changed. **Overall remains 10% (1/10 verified milestones).** Lexer/parser and typed frontend remain blocked by AUTH-01 and unresolved Gate A authority.
 
 ## 2026-12-23 — GA-06/07/08/09/13 integrated closure review
-
 Completed an integrated cross-register review of declaration visibility, stable function identity, recursion, call arguments/evaluation, return behavior and transitive effects. The main correction is that call-graph acyclicity (when recursion is prohibited) is not a normal-return proof; admitted callees also need current compiler-owned effect/exit and cleanup evidence, or explicit downstream effect representation. No source implementation or conformance fixtures were authorized. Overall compiler milestone progress remains **10% (1/10)**; frontend remains blocked by AUTH-01, detailed GA-05 and Gate A/B closure.
 
 
@@ -360,3 +357,8 @@ Added [Source Lifecycle & Diagnostics Revalidation Audit](Cyrastra_SourceLifecyc
 ## 2026-12-23 — SourceSpan / Byte-Coordinate audit
 
 Added [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md). Confirmed half-open byte-range arithmetic and file-bound checks are consistent in inspected paths. Current line indexing is LF-based; UTF-8 validation, character/display columns and diagnostic rendering are not implemented. `slice()` returns an empty view for both valid-empty and invalid spans, so callers must use `contains()` when validity matters. No code change; AUTH-01 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+### Diagnostic subsystem audit — 2026-12-23
+
+Added [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md). The Stage 0 store owns code/message strings, preserves local report order, supports one optional primary byte span, and counts `error`/`fatal`; the session wrapper validates source ownership and range. The audit records DIAG-01…DIAG-08: severity is not a recovery policy; code strings have no registry; producer/phase/snapshot provenance is absent; related spans/fix-its are unsupported; insertion order is not a global determinism guarantee; recovery/emission policy and rendering are absent. No C++ correction was justified. GA-16, AUTH-01 and Gate A/B remain Open. No Lexer/Parser implementation authorized. **Progress remains 1/10 (10%).**
