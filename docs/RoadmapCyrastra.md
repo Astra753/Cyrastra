@@ -1606,3 +1606,8 @@ The project owner selected Path B. Created CYR-SPEC-P1-01 v0.1.0 as a new versio
 ## 2026-12-24 — vcpkg manifest-mode experiment result
 
 Workflow run [#51441937400](https://github.com/Astra753/Cyrastra/actions/runs/51441937400) completed successfully on Windows x64. Both isolated manifest-mode configure/build/CTest runs passed; package inventory comparison passed and reported identical resolved package versions/architectures. The workflow run used commit `e965b971d06ea0945dc2912e24d2e43b905eee71`, before the subsequent assertion-hardening commit `ca9172048862edf32eab56071346b9e6bab1da66`. Therefore the experiment demonstrates successful repeated manifest resolution/build/test on the tested runner, while the tightened zlib-presence assertion itself still lacks a run on the corrected workflow revision. This remains an isolated experiment: production classic-mode dependency setup is unchanged, and no manifest/baseline policy is adopted.
+
+
+### P1-01 grammar candidate — 2026-12-24
+
+Created [CYR-P1-01 Grammar Candidate v0.1.0](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.0.md), a bounded EBNF and lexical/semantic proposal for review. It proposes ordinary functions, typed parameters, one return, parameter-reference arguments and direct calls. Every grammar/semantic clause remains Proposed; GA decisions remain individually open/proposed. This is a new Path B candidate, not recovered grammar. No lexer/parser implementation is authorized; compiler progress remains 1/10 (10%).
