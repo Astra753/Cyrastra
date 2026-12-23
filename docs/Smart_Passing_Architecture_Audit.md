@@ -202,3 +202,73 @@ The Registry identifies the historical v0.1 originals for 0074 and 0083–0096 a
 - No Smart Passing CMake target, package implementation, stable API or behavior tests were found in the implementation audit. Do not add a placeholder target before contracts are closed.
 
 This audit corrects document discovery and dependency mapping only. It does not approve the Draft / Proposed editions, close Gate A/B, authorize frontend implementation, or change compiler progress from 1/10 (10%).
+
+
+## 11. 2026-12-23 — ICP-1 Smart Passing strategy-legality matrix
+
+**Status:** Engineering cross-contract analysis / Proposed. This section does not approve GA-05, select PPP versus ABI-only, close SP-031, or authorize implementation.
+
+### 11.1 Scope and evidence boundary
+
+The matrix is limited to the accepted *direction* of ICP-1 Option A: immutable logical by-value parameter/result semantics and no source-observable address/storage identity, with borrowing/references, ownership-bearing payload, Drop and hidden ownership cleanup excluded subject to exact normative wording and compiler-checkable proof.
+
+The direction does **not** yet approve the source spelling or complete identity/domain of `Int64`, its representation, exact admitted syntax, argument transfer details, result transfer details, or the Smart Passing route. AUTH-01 remains unselected; GA-05 remains detailed/Open. The bounded Int64 source, IR, ABI and Smart Passing documents are Draft / Proposed.
+
+### 11.2 Strategy and responsibility matrix
+
+| Candidate mechanism | ICP-1 disposition today | Responsible boundary | Preconditions / rejection rule |
+|---|---|---|---|
+| `DirectValueIdentity` for a resolved direct-call argument | **Conditional candidate only** | Smart Passing proposes; compiler validator accepts/rejects | Exact approved source Type/mode, direct callee/signature, ordered operands, current snapshot, approved Place/ownership non-applicability or actual facts, call/effect evidence, ABI classification and backend support. No Smart Passing-created address, temp, copy, move, borrow, split, coercion or storage reuse. |
+| Direct physical register transport | Not a Smart Passing register-allocation choice | Target ABI classifier + backend/register allocator | Determined from logical signature and exact target ABI profile. PPP must not assign register names or physical locations. |
+| Physical stack transport | Not a Smart Passing stack-slot choice | Target ABI classifier + backend | ABI may place later arguments or spills in stack storage. Physical stack storage is not source Place identity and does not imply Borrow. |
+| Indirect/address-based physical carrier | Not authorized as an ICP-1 Smart Passing transformation | ABI classifier + backend, subject to semantic-preservation validation | Requires a separately justified ABI classification and valid storage/lifetime/provenance/cleanup contract. Unknown evidence cannot authorize address creation. |
+| Split/coerced aggregate representation | Outside current ICP-1 candidate | ABI classifier/backend under future type/layout contracts | Aggregates and coercions are outside the bounded source profile. No split/coercion may be introduced by the identity plan. |
+| Temporary materialization | Not authorized by `DirectValueIdentity` | ABI/lowering/IR contract, as applicable | Requires explicit lifetime, initialization, alignment, cleanup and ABI obligations. No implicit temporary in identity plan. |
+| Direct construction into destination storage | Outside current ICP-1 candidate | Language construction + IR/lowering + ABI authorities | Requires construction and destination identity/lifetime semantics not currently closed for this profile. |
+| Copy/Move elision | No candidate operation in the current identity plan | Source semantics + optimizer/lowering verifier | Cannot be inferred from physical direct passing. Requires explicit Copy/Move operation and observable-behavior rules; SP-002/003 remain Open. |
+| Call-result extraction and function-return placement | Outside argument-only identity proposal unless SP-031 is explicitly closed otherwise | Logical IR + ABI lowering + verifier | ABI owns physical result classification/extraction/placement. An argument PPP must not claim result coverage. SP-031 remains Open. |
+| ABI-only bypass of Smart Passing | Not selected | Compiler-owned applicability validator + ABI classifier | Requires an explicit owner-approved route and its own exact profile proof, fail-closed behavior and conformance. No implicit fallback is authorized. |
+
+### 11.3 Minimum candidate predicate for DirectValueIdentity
+
+The proposal is eligible only when **all** conditions are established for the same immutable compilation snapshot and target context:
+
+1. The source authority path and detailed GA-05 contract approve the exact source Type identity, value domain, parameter position and plain by-value mode.
+2. The source profile is closed and the frontend rejects every unlisted construct before lowering; no alias, local storage, operator, conversion, pointer/reference/address operation, aggregate, FFI, external, indirect or out-of-profile call can enter the candidate.
+3. The exact callee declaration, direct-call identity, ordered arguments, logical signature, Type IDs and source provenance are resolved and verified.
+4. The accepted source rules and compiler evidence establish immutable binding, no observable source storage/address identity, no implicit borrow/retention/escape, and the required parameter initialization/transfer semantics.
+5. A compiler-owned producer supplies either exact Place/ownership/initialization/Move/Borrow/Drop facts or an approved typed profile-scoped non-applicability proof. An empty table, missing AST node, LLVM scalar type or the word “scalar” is not proof.
+6. Source call/effect/termination rules and the complete admitted callee set are closed. The identity plan does not infer purity, normal return, non-divergence, absence of panic/unwind, or runtime cleanup.
+7. The ABI classifier independently classifies the logical signature under the exact versioned target ABI and layout environment; the backend independently reports support.
+8. The compiler-owned validator verifies every evidence subject, producer, revision, dependency and snapshot. Smart Passing cannot self-approve its proposal.
+
+If any condition is missing, unknown, conditional, failed or stale, reject the PPP proposal. Recompute only from authoritative producers. Compilation may proceed without PPP only if a separate ABI-only path has been explicitly approved and independently validated; that path is not currently selected.
+
+### 11.4 Physical transport is a separate decision layer
+
+The candidate `DirectValueIdentity` means that Smart Passing adds no semantic-to-carrier transformation before the ABI classifier. It does **not** mean that the backend must use a register, that an SSA value is physically identical to a machine value, or that no ABI lowering is needed.
+
+For the accepted Windows x86-64 / Microsoft x64 target direction, the ABI profile proposal discusses integer argument register positions and stack argument positions, plus integer result transport. Those are conditional ABI-profile details, not Smart Passing decisions. The classifier must derive them from the logical signature and versioned target profile; Smart Passing must not hard-code RCX/RDX/R8/R9, stack offsets, shadow space or RAX.
+
+### 11.5 Result/return boundary
+
+The narrowest proposed Smart Passing scope is **argument-only PPP**. Under that option:
+- Smart Passing validates only the logical argument-to-carrier identity mapping it claims;
+- logical call-result SSA identity/type remains owned by logical IR;
+- physical result extraction and callee return placement remain owned by ABI lowering and its verifier;
+- function return semantics remain source/IR authority, not PPP semantics.
+
+This is an engineering recommendation, not an owner decision. SP-031 remains Open. No argument-only evidence may be reused as proof of return transfer.
+
+### 11.6 Exact unresolved decisions
+
+- Source authority route AUTH-01 and detailed GA-05 clauses, including exact Int64 identity/domain, representation, syntax and transfer semantics.
+- GA-06/07/08/09/13 call set, binding, effects, recursion, normal-return and exceptional-exit contracts.
+- Typed Place/ownership and source ownership-cleanup non-applicability proof; runtime exceptional cleanup remains separate.
+- PPP versus an explicitly approved ABI-only path.
+- SP-008/009/010/011/013/014/015: in-memory plan schema, package API, placement, evidence protocol, unknown/fallback behavior, compiler validator and invalidation.
+- SP-020 and ABI-025: versioned target ABI/classifier and PPP handoff.
+- SP-031: argument-only versus result-inclusive PPP.
+- Conformance oracles and performance measurements after semantic correctness is established.
+
+**Disposition:** the matrix narrows the candidate design but does not close any owner decision. No Smart Passing CMake target, API, validator, tests or implementation is added. Compiler progress remains 1/10 (10%).
