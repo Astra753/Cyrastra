@@ -1388,3 +1388,14 @@ The Smart Passing audit was corrected after locating the new Draft / Proposed v0
 The dependency chain is now explicit: semantic/ownership/Place/CFG/alias/provenance producers → target layout and ABI constraints → Smart Passing PPP proposal → compiler-owned validator → validated lowering/backend. ABI classification remains independent from Smart Passing; physical indirection does not imply source Borrow and direct passing does not imply source Copy.
 
 **Roadmap consequence:** continue source-authority reconciliation and contract closure; do not create a placeholder Smart Passing target or begin implementation. Close PPP/API, validator, strategy/fallback, invalidation, ABI/layout and conformance decisions first. No Gate A/B or frontend authorization changes; compiler progress remains 1/10 (10%).
+
+
+### 2026-12-23 — матрица допустимости Smart Passing для ICP-1
+
+Проведена сверка минимального Int64 PPP proposal, GA-05 decision packet, Place/ownership proof audit, compiler-owned evidence pipeline, ABI profile boundary и SP-031 result/return audit. В Smart Passing Architecture Audit §11 добавлена матрица ответственности и допустимости.
+
+Текущий единственный кандидат PPP — `DirectValueIdentity` для аргументов разрешённого direct call, строго после закрытия источника типа/семантики и получения compiler-owned доказательств. Это identity mapping до ABI classifier, а не выбор регистров или stack slots. Физические register/stack/indirect/split/result формы принадлежат ABI classifier/backend и должны быть независимо проверены.
+
+Place/ownership можно исключить только типизированным доказательством для точного профиля и snapshot; отсутствие синтаксиса или LLVM scalar type не доказывает неприменимость. Отказ PPP не разрешает ABI-only fallback без отдельного решения. Аргументный PPP не закрывает return/result path; SP-031 остаётся Open.
+
+Следующий порядок: закрыть AUTH-01 и подробные GA-05 решения; завершить source construct/call/effect/normal-return contract; определить proof producer и evidence lifecycle; выбрать PPP vs ABI-only и SP-031; затем закрыть ABI/validator/API/conformance. До этого не создавать CMake target и не начинать frontend/Smart Passing implementation. Прогресс остаётся 1/10 (10%).
