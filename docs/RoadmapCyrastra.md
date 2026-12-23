@@ -1468,3 +1468,8 @@ The [Source Lifecycle & Diagnostics Revalidation Audit](Cyrastra_SourceLifecycle
 ## 2026-12-23 — Source coordinate checkpoint
 
 The [SourceSpan & Byte-Coordinate Boundary Audit](Cyrastra_SourceSpan_ByteCoordinates_Boundary_Audit_2026-12-23.md) found no span arithmetic defect. Stage 0 uses byte offsets and LF-based line indexing; source encoding, accepted newline forms, display columns and diagnostic rendering remain authority-level work. Keep storage coordinates separate from editor/terminal presentation. The checked-slice API ambiguity is documented; no speculative API change was made. Gate A/B remain Open; compiler progress remains 10%.
+
+
+### Diagnostic subsystem readiness audit — 2026-12-23
+
+Added [Diagnostic Subsystem Implementation Audit](Cyrastra_Diagnostic_Subsystem_Implementation_Audit_2026-12-23.md). Current Stage 0 diagnostics are storage infrastructure, not a complete compiler diagnostic protocol: stable code registry, producer/phase/snapshot provenance, deterministic cross-producer ordering, related locations, recovery/cascade policy, emission gating and source renderer remain unimplemented. GA-16 must close these contracts before Lexer/Parser and semantic diagnostic producers are introduced. No language rule or owner decision was inferred; compiler milestone progress remains 1/10 (10%).
