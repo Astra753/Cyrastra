@@ -409,3 +409,10 @@ The §19 heading and scope statement now explicitly include CYR-DOC-0088 between
 Gate B audit §21 now maps IR-004/005/006/013/017, CFG-004/007/011/017/021, ABI-006/008/021/022/024 and SP-024/031 to their required P1-01 evidence. A one-block body with one return does not prove normal return; a candidate bounded proof requires a complete acyclic direct-call graph (if recursion is excluded), restricted local operations, current compiler-owned callee effect/exit summaries and fail-closed handling of unknown evidence.
 
 A primary-text clarification also narrows SP-031: CYR-DOC-0074 §18 defines it as Smart Passing over non-call transfer boundaries (returns, aggregates, closure/task captures). Logical call-result creation remains IR-owned; physical call-result extraction and callee placement remain ABI-008/CYR-DOC-0095-owned; source return semantics remain Gate A-owned. No source rule or Gate B decision has been approved by this audit.
+
+
+### Minimal compiler-owned proof contract decomposition — 2026-12-23
+
+Gate B audit §22 now defines a bounded, non-normative decomposition: SnapshotCompatibility (0086), CallGraphCompleteness, conditional CallGraphAcyclicity, CallEffectSummary, NormalReturnProof and CleanupNonApplicabilityProof. ExceptionalExitClassification is a dimension of source call-effect/normal-return facts, not a separate semantic authority. Source CFG facts before lowering are distinct from CYR-DOC-0091's IR CFG. PlaceNonApplicability does not imply CleanupNonApplicability.
+
+The decomposition preserves the owners: 0085 frontend fact lifecycle; 0086 snapshot/session identity; 0087 conformance; 0088 lowering handoff; 0092 post-IR analysis lifecycle. It creates no API, pass ID, universal EvidenceRecord schema or implementation permission. AUTH-01, GA-05 and GA-06/07/08/09/13 remain Open.
