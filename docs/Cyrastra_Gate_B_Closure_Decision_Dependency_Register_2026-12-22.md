@@ -321,3 +321,18 @@ The [GA-05 Detailed Source Type Contract Decision Packet](Cyrastra_GA05_Detailed
 - D11/D12: logical signature and type identity remain distinct from LLVM carrier, ABI-lowered signature and Smart Passing implementation.
 
 This is a dependency crosswalk, not closure. AUTH-01 remains unselected; detailed GA-05 and all listed Gate B decisions remain Open unless their canonical register states otherwise. No implementation is authorized.
+
+
+## 29. ICP-1 Smart Passing strategy-legality crosswalk — 2026-12-23
+
+The [Smart Passing Architecture Audit §11](Smart_Passing_Architecture_Audit.md#11-2026-12-23--icp-1-smart-passing-strategy-legality-matrix) consolidates the candidate strategy legality boundary for ICP-1. This entry is a dependency crosswalk, not a Gate B decision.
+
+- The only bounded PPP candidate currently described is `DirectValueIdentity` for resolved direct-call arguments, conditional on the complete precondition set in the minimal Int64 proposal.
+- The identity plan introduces no address, temporary, copy, move, borrow, split, coercion or storage reuse. It does not assign physical registers, stack slots, shadow space, return registers or LLVM attributes.
+- Direct register, stack, indirect, split/coerced and result transport are physical ABI/backend concerns. ABI classification remains mandatory independently of PPP.
+- Place/ownership facts may be omitted only after a compiler-checkable, profile- and snapshot-bound proof; source syntax omission or LLVM scalar representation is not proof.
+- Unknown/stale evidence rejects the identity plan. No ABI-only fallback is implied or approved.
+- The conservative proposed scope is argument-only PPP; SP-031 remains Open and ABI lowering must own result extraction/return placement if that option is selected.
+- CallGraphCompleteness, CallEffectSummary, NormalReturnProof and source ownership-cleanup proof are distinct obligations. A no-Drop proof does not establish normal return or absence of runtime exceptional cleanup.
+
+No status changes: AUTH-01 remains unselected; detailed GA-05 and Gate A/B remain Open; SP-008/009/010/011/013/014/015/020/031 and ABI-025 remain Open. This crosswalk does not authorize implementation.
