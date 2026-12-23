@@ -416,3 +416,12 @@ A primary-text clarification also narrows SP-031: CYR-DOC-0074 §18 defines it a
 Gate B audit §22 now defines a bounded, non-normative decomposition: SnapshotCompatibility (0086), CallGraphCompleteness, conditional CallGraphAcyclicity, CallEffectSummary, NormalReturnProof and CleanupNonApplicabilityProof. ExceptionalExitClassification is a dimension of source call-effect/normal-return facts, not a separate semantic authority. Source CFG facts before lowering are distinct from CYR-DOC-0091's IR CFG. PlaceNonApplicability does not imply CleanupNonApplicability.
 
 The decomposition preserves the owners: 0085 frontend fact lifecycle; 0086 snapshot/session identity; 0087 conformance; 0088 lowering handoff; 0092 post-IR analysis lifecycle. It creates no API, pass ID, universal EvidenceRecord schema or implementation permission. AUTH-01, GA-05 and GA-06/07/08/09/13 remain Open.
+
+
+### ICP-1 Place/ownership and cleanup applicability review — 2026-12-23
+
+Gate B Place/Ownership Non-Applicability Audit §14 now evaluates the actual bounded Int64 candidate. Aggregate projections, borrow/NLL, partial moves, user-defined Drop, async ownership, unsafe/raw-pointer and FFI machinery are potentially profile-excludable only after owner approval and compiler-enforced membership. Source binding identity, exact Type identity, parameter semantics, call/result transfer, call escape policy and closed direct-call resolution remain required or unresolved.
+
+GA-05 still does not close parameter binding mutability, source storage/address observability, implicit borrowing, Copy/Move observability or external-call boundaries. The candidate no-Drop property is not accepted. A no-Drop proof cannot prove normal return or absence of panic/unwind/abort/cancellation/runtime cleanup.
+
+The candidate CleanupNonApplicabilityProof should be scoped to source ownership/Drop cleanup only (suggested working name OwnershipCleanupNonApplicabilityProof). This is a specification recommendation, not an approved owner decision or API. No PLACE decision closes; Option A remains unselected.
