@@ -1027,3 +1027,8 @@ The owner-selected Path B authority track is reconciled across Gate A and Gate B
 ## Gate A owner resolution packet — 24 December 2026
 
 Added the first consolidated owner-review batch for P1-01. It maps GA-05 D01–D12 and the coupled GA-06/07/08/09/10/11/12/13 decisions to recommended defaults, normative clauses and conformance evidence. It also records the empty-parameter/argument consistency issue, the need for an explicit normal-return/effect contract, and unresolved namespace collision rules. The packet is non-binding: no owner decisions changed and Gate A/B remain Open.
+
+
+## Gate B owner resolution packet — 24 December 2026
+
+Added the first Gate B owner-resolution batch. It maps decision IDs to the canonical v0.2 owner specifications and distinguishes current Open status from proposed bounded recommendations. The packet does not promote the new editions to recovered originals and does not approve any decision. It records cross-contract invariants for type identity, call effects/termination, CFG exits, Place/ownership proof, mandatory ABI classification and optional Smart Passing. Gate A/B remain Open.
