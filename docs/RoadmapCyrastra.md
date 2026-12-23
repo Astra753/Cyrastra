@@ -1452,3 +1452,7 @@ The new `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md` reco
 ### 2026-12-23 — Stage 0 CMake maintenance
 
 The CMake test-option seam identified in the Pipeline & Build Architecture audit was corrected in develop commit `cd0df10`. The unit-test dependency/target/discovery block now follows both `CYRASTRA_BUILD_TESTS` and CTest `BUILD_TESTING`. Await CI verification; this does not change the compiler milestone or source implementation gates.
+
+## 2026-12-23 — Stage 0 session infrastructure follow-up
+
+The [Compilation Session & Frontend Infrastructure Audit](Cyrastra_Compilation_Session_Frontend_Infrastructure_Audit_2026-12-23.md) records current ownership strengths and the next infrastructure boundaries. Preserve the non-movable session/invocation lifetime model and manager-qualified SourceIds. Do not equate FrontendInvocation with a module or infer multi-file compilation from SourceManager storage. Before parallel/incremental frontend work, close source snapshot/revision and evidence freshness contracts; before diagnostic expansion, close GA-16 producer/provenance/order/recovery policy. Treat session mutation as single-owner/single-threaded until a concurrency contract exists. The Stage 0 driver newline correction is committed and awaits CI. No lexer/parser/semantic implementation is authorized by this audit; Gate A/B remain Open.
