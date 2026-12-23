@@ -451,3 +451,7 @@ Added explicit CTest labels in CMake: `unit` for GoogleTest-discovered cases, `c
 ### CMake test-option matrix — 2026-12-23
 
 Added `tests/cmake/verify-test-options.ps1` and a Stage 0 CI step to exercise the three disabled combinations of `CYRASTRA_BUILD_TESTS` and `BUILD_TESTING`. Each must register zero CTest tests and must not fetch GoogleTest. Verification is pending; no language/compiler semantics changed.
+
+### Windows toolchain inventory — 2026-12-23
+
+Added a Stage 0 CI inventory script to record actual Visual Studio, MSVC, Windows SDK, CMake/CTest and vcpkg package identities. This is observational only; proposed exact toolchain versions remain unapproved. CI verification is pending.

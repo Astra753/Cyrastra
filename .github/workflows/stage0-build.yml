@@ -125,6 +125,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Failed to install zlib/zstd for LLVM CMake package" }
           & $vcpkg list | Select-String "zlib|zstd"
 
+      - name: Record MSVC, Windows SDK and vcpkg inventory
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          & tests/cmake/record-windows-toolchain.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Windows toolchain inventory failed" }
+
       - name: Configure C++20 bootstrap project
         shell: pwsh
         run: |

@@ -244,3 +244,7 @@ This is a low-risk Stage 0 harness improvement. It does not create missing compi
 ## 14. CMake test-option matrix implementation — 2026-12-23
 
 Added `tests/cmake/verify-test-options.ps1` and wired it into Stage 0 CI. It configures all three disabled combinations of `CYRASTRA_BUILD_TESTS` and `BUILD_TESTING`, verifies that CTest enumerates zero tests, and verifies GoogleTest is not fetched. The main Stage 0 configuration exercises both options enabled and LLVM link smoke enabled. This closes the previous QA-CI-07 configure-matrix gap for test registration and unnecessary dependency fetching. The new workflow run is the required verification; no compiler language behavior changed.
+
+## 15. Windows toolchain inventory follow-up — 2026-12-23
+
+Added `tests/cmake/record-windows-toolchain.ps1` to capture the actual Visual Studio installation/version, MSVC toolset version, compiler/linker banners, installed Windows SDK versions/roots, CMake/CTest, vcpkg version and package inventory in Stage 0 logs. This improves evidence and drift diagnosis without pinning a proposed version or changing the accepted toolchain profile. Verification is pending on the new CI run.

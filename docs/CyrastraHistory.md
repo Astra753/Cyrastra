@@ -935,3 +935,7 @@ Added CTest labels for unit tests, CLI checks and LLVM C++ link smoke. The label
 ### 2026-12-23 — CMake test-option matrix
 
 Added a PowerShell configure-only matrix to Stage 0 CI covering all disabled combinations of the project test option and CTest. The checks assert no tests are registered and GoogleTest is not fetched. The ordinary CI configuration covers the enabled case. Verification is pending.
+
+### 2026-12-23 — Windows toolchain inventory
+
+Added a PowerShell inventory step to Stage 0 CI for Visual Studio/MSVC, Windows SDK, CMake/CTest and vcpkg packages. This records observed environment identity without converting Draft/Proposed toolchain candidates into approved constraints. Verification is pending.

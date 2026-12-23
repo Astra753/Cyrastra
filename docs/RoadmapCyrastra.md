@@ -1562,3 +1562,7 @@ Added CTest labels for the existing test layers: `unit`, `cli`, and `toolchain;l
 ## 2026-12-23 — CMake test-option matrix
 
 Added a configure-only CI matrix for the three disabled combinations of `CYRASTRA_BUILD_TESTS` and `BUILD_TESTING`. The script verifies zero CTest registrations and no GoogleTest fetch in each configuration. This improves Stage 0 build-system regression coverage without changing compiler behavior.
+
+## 2026-12-23 — Windows toolchain inventory
+
+Stage 0 CI now records actual Visual Studio/MSVC compiler and linker versions, installed Windows SDK versions, CMake/CTest and vcpkg package state. This improves build reproducibility evidence without selecting or enforcing proposed toolchain pins.

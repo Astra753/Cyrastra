@@ -183,6 +183,10 @@ Until the owners close these contracts:
 - AUTH-01 and Gate A/B remain Open.
 - Compiler milestone progress remains 1/10 (10%).
 
+## 9. CI observation improvement — 2026-12-23
+
+Added `tests/cmake/record-windows-toolchain.ps1` and a Stage 0 workflow step after vcpkg installation. The script records the selected Visual Studio installation/version, MSVC toolset version, `cl.exe /Bv`, `link.exe` banner, all discovered Windows SDK 10.0.* include versions and roots, CMake/CTest versions, vcpkg version and installed package inventory. It validates that the expected toolchain components are discoverable but does not enforce the proposed MSVC 14.52 or SDK 10.0.26100 servicing candidate. These are observations only; WTP-02/WTP-03 and deployment baseline remain owner decisions.
+
 ## 9. Changelog
 
 - **2026-12-23:** Added BCRT-01…BCRT-12 after inspecting registry/recovery ownership, current CMake/CI and toolchain/artifact evidence. No owner decision, production code, cache API or gate status changed.
