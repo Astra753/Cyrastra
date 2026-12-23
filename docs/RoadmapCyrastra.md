@@ -1442,3 +1442,8 @@ Completed the first identity/snapshot/VLU contradiction audit across 0084/0085/0
 ## 2026-12-23 — Smart Passing cross-specification audit
 
 Audited 0074/0083/0089/0090/0094/0095 and the Smart Passing registers. The authority split is consistent, but eight closure seams remain documented in `Cyrastra_SmartPassing_ABI_Place_IR_Cross_Spec_Audit_2026-12-23.md`. Next work is to close upstream source authorities and owner choices before defining the package API or adding a CMake target. The accepted internal bundled package architecture is unchanged. Progress remains 10%.
+
+
+## 2026-12-23 — Compiler pipeline and build architecture audit
+
+The new `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md` reconciles the actual repository with the planned compiler stages. Keep Stage 0 infrastructure distinct from source compilation. Preserve the gated sequence: approved source authority → frontend → typed logical IR/verifiers → ABI/LLVM lowering → object/link path → user-facing build UX → incremental cache. Add a small independent CMake test-option cleanup; resolve vcpkg dependency reproducibility and host CI policy deliberately. The existing build/ and .cyrastra/dev-build/ arrangement is bootstrap evidence only, not completion of the future project artifact/cache contract. Progress remains 10%.
