@@ -815,3 +815,8 @@ Created [P1-01 Clause-Level Normative Edit Checklist](Cyrastra_P1_01_Clause_Leve
 ## 2026-12-23 — Identity/snapshot/VLU contradiction audit
 
 Added a cross-specification audit of CYR-DOC-0084/0085/0086/0088/0089/0094/0095 and the VLU closure review. It found no unconditional direct contradiction but documented seven underspecified ownership/handoff seams requiring explicit owner decisions or targeted amendments. No authority status or implementation permission changed.
+
+
+## 2026-12-23 — Smart Passing / ABI / Place / IR audit
+
+Added a cross-specification audit of Smart Passing, Place/ownership, memory/provenance, IR, type/layout and ABI boundaries. It records eight unresolved handoffs and confirms the existing authority split without promoting proposals or authorizing implementation.
