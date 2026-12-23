@@ -155,3 +155,11 @@ Implementation must not begin before P0 contract closure.
 | Implementation | Not confirmed |
 
 **Next action:** continue SP-01–SP-03 source verification while defining the accepted package architecture's concrete API, semantic inputs/outputs, pipeline placement, strategy legality matrix, compiler validation and conformance. The package boundary itself is already Accepted; no claim of implementation is made.
+
+## 9. 2026-12-23 implementation boundary recheck
+
+A fresh inspection of `CMakeLists.txt` confirms that the current implementation has one `cyrastra_support` static library containing foundational source, diagnostics, session, frontend-invocation and name-table components. There is no separate Smart Passing CMake target/package or package API in the current implementation.
+
+This is an implementation gap relative to the Accepted architecture in Section 1. It is not evidence that the architecture was rejected or changed. Do not add a placeholder target merely to make the build graph look complete: first close the authoritative inputs (ownership/lifetime, type layout, ABI, typed frontend/IR boundary), define the package API and Physical Passing Plan, then implement a separately testable internal target bundled into the compiler distribution.
+
+Stage 0 Windows CI run #124 (`51326837184`) passed, including CMake configure/build, unit tests, LLVM C++ link smoke and driver smoke. That verifies the current bootstrap toolchain, not Smart Passing behavior.
