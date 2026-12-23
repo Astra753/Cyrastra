@@ -719,3 +719,10 @@ Roadmap §7.3.5 и Compiler Progress обновлены после принят�
 Проведена bounded-проверка CMake, driver, SourceFile/SourceManager, DiagnosticEngine, CompilationSession, FrontendInvocation, NameTable, AstContext и ключевых unit/integration tests. Подтверждена инфраструктура хранения исходников и byte spans, manager-qualified SourceId, diagnostics, compilation sessions, изолированных frontend invocations, name interning и generic AST graph storage. Не обнаружены Lexer, Parser, language-specific AST schema, name/scope resolver, type checker, Cyrastra IR builder/verifier или source-to-object path. `src/driver/main.cpp` поддерживает только `--help` и `--version` и прямо сообщает, что source compilation пока не реализована.
 
 GitHub Actions Stage 0 bootstrap build run #112 для source commit `81dbb71037d8af5569e20f728950f4886aac13c7` завершился `success`; workflow включает MSVC x64/C++20 bootstrap build, unit tests, LLVM 23.1.7 C++ link smoke, CTest и driver smoke. Это подтверждает инфраструктурный Stage 0 на проверенном commit, но не компиляцию исходников Cyrastra. Реализационный прогресс остаётся 1/10 (10%); Gate A/B и запреты на frontend implementation не изменены.
+
+
+### 2026-12-23 — аудит контрактов Stage 0
+
+Проведена углублённая проверка исходников и unit/integration-тестов SourceManager, SourceFile, SourceSpan, AstContext, AstNodeId, Arena, NameTable, DiagnosticEngine, CompilationSession и FrontendInvocation. Проверены домены идентичности, диапазоны исходного текста, стабильность хранения, графовые связи AST, обнаружение циклов, обход без рекурсии, ограничения мутаций во время обхода, диагностическая provenance и владение invocation со стороны сессии.
+
+В рамках этой проверки воспроизводимый дефект не найден; изменения кода не вносились. Это не заменяет полного прогона сборки и тестов. Stage 0 остаётся единственным подтверждённым этапом; Lexer/Parser и компиляция исходников Cyrastra ещё не реализованы. Прогресс реализации — 10% (1/10).
