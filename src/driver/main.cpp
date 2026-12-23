@@ -25,6 +25,12 @@ int main(int argc, char** argv) {
         return 0;
     }
 
+    if (argc > 2) {
+        std::cerr << "error: unexpected extra argument '" << argv[2] << "'\\n"
+                  << "Run 'cyrastra --help' for usage.\\n";
+        return 2;
+    }
+
     const std::string_view argument{argv[1]};
 
     if (argument == "--help" || argument == "-h") {
