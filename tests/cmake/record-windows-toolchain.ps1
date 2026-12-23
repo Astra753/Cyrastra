@@ -23,14 +23,19 @@ $toolsetFile = Join-Path $vsPath "VC/Auxiliary/Build/Microsoft.VCToolsVersion.de
 if (-not (Test-Path -LiteralPath $toolsetFile -PathType Leaf)) { throw "MSVC toolset version file is missing: $toolsetFile" }
 $toolsetVersion = (Get-Content -LiteralPath $toolsetFile -Raw).Trim()
 Write-Host "MSVC toolset version: $toolsetVersion"
-$vcvarsall = Join-Path $vsPath "VC/Auxiliary/Build/vcvarsall.bat"
-if (-not (Test-Path -LiteralPath $vcvarsall -PathType Leaf)) { throw "vcvarsall.bat is missing" }
-$clOutput = & cmd.exe /d /s /c "`"$vcvarsall`" x64 >nul && cl.exe /Bv 2>&1"
-if ($LASTEXITCODE -ne 0) { throw "MSVC compiler version query failed" }
-$clOutput | ForEach-Object { Write-Host $_ }
-$linkOutput = & cmd.exe /d /s /c "`"$vcvarsall`" x64 >nul && link.exe /? 2>&1"
-if ($LASTEXITCODE -ne 0) { throw "MSVC linker version query failed" }
-$linkOutput | Select-Object -First 8 | ForEach-Object { Write-Host $_ }
+$toolBin = Join-Path $vsPath "VC/Tools/MSVC/$toolsetVersion/bin/Hostx64/x64"
+$clPath = Join-Path $toolBin "cl.exe"
+$linkPath = Join-Path $toolBin "link.exe"
+if (-not (Test-Path -LiteralPath $clPath -PathType Leaf)) { throw "MSVC x64 compiler binary is missing: $clPath" }
+if (-not (Test-Path -LiteralPath $linkPath -PathType Leaf)) { throw "MSVC x64 linker binary is missing: $linkPath" }
+$clVersion = (Get-Item -LiteralPath $clPath).VersionInfo
+$linkVersion = (Get-Item -LiteralPath $linkPath).VersionInfo
+Write-Host "MSVC compiler path: $clPath"
+Write-Host "MSVC compiler file version: $($clVersion.FileVersion)"
+Write-Host "MSVC compiler product version: $($clVersion.ProductVersion)"
+Write-Host "MSVC linker path: $linkPath"
+Write-Host "MSVC linker file version: $($linkVersion.FileVersion)"
+Write-Host "MSVC linker product version: $($linkVersion.ProductVersion)"
 
 Write-Host "`n--- Windows SDK installations ---"
 $sdkRoots = @()

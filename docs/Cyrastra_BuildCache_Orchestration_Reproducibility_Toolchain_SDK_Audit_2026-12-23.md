@@ -190,3 +190,7 @@ Added `tests/cmake/record-windows-toolchain.ps1` and a Stage 0 workflow step aft
 ## 9. Changelog
 
 - **2026-12-23:** Added BCRT-01…BCRT-12 after inspecting registry/recovery ownership, current CMake/CI and toolchain/artifact evidence. No owner decision, production code, cache API or gate status changed.
+
+## 10. Inventory script correction — 2026-12-23
+
+The first CI execution of the inventory step successfully discovered Visual Studio 18.13.12503.80 and MSVC toolset 14.52.37025, but failed when invoking `cl.exe /Bv` through a nested `cmd.exe`/`vcvarsall.bat` command. The failure occurred before CMake configuration and does not indicate a compiler or project build failure. The script now resolves `cl.exe` and `link.exe` directly under the selected MSVC toolset and reads their PE file/product version metadata, avoiding shell activation and compiler exit-code ambiguity. This is a diagnostic-only correction; the next Stage 0 run must verify it.

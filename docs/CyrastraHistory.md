@@ -939,3 +939,7 @@ Added a PowerShell configure-only matrix to Stage 0 CI covering all disabled com
 ### 2026-12-23 — Windows toolchain inventory
 
 Added a PowerShell inventory step to Stage 0 CI for Visual Studio/MSVC, Windows SDK, CMake/CTest and vcpkg packages. This records observed environment identity without converting Draft/Proposed toolchain candidates into approved constraints. Verification is pending.
+
+## 2026-12-23 — Windows toolchain inventory correction
+
+Corrected the Windows inventory script to read compiler and linker version metadata directly from the selected MSVC toolset instead of invoking `cl.exe /Bv` through a nested batch shell. The first attempt failed in the inventory step before CMake configuration; this correction is awaiting Stage 0 CI verification.

@@ -1566,3 +1566,7 @@ Added a configure-only CI matrix for the three disabled combinations of `CYRASTR
 ## 2026-12-23 — Windows toolchain inventory
 
 Stage 0 CI now records actual Visual Studio/MSVC compiler and linker versions, installed Windows SDK versions, CMake/CTest and vcpkg package state. This improves build reproducibility evidence without selecting or enforcing proposed toolchain pins.
+
+### Windows toolchain inventory correction — 2026-12-23
+
+The first inventory CI attempt discovered Visual Studio/MSVC versions but failed in the `cl.exe /Bv` nested shell invocation before CMake configuration. Replaced that query with direct executable path resolution and PE version metadata for `cl.exe` and `link.exe`. This fixes the diagnostic mechanism; Stage 0 verification is pending.
