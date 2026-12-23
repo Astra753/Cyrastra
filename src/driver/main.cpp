@@ -26,8 +26,8 @@ int main(int argc, char** argv) {
     }
 
     if (argc > 2) {
-        std::cerr << "error: unexpected extra argument '" << argv[2] << "'\\n"
-                  << "Run 'cyrastra --help' for usage.\\n";
+        std::cerr << "error: unexpected extra argument '" << argv[2] << "'\n"
+                  << "Run 'cyrastra --help' for usage.\n";
         return 2;
     }
 
