@@ -255,3 +255,13 @@ The CLI argument-validation fix and CTest coverage are included in commit `25eb1
 ### CTest failure-assertion correction — 2026-12-23
 
 A local CTest 3.31.6 probe reproduced a test-definition defect: combining `WILL_FAIL TRUE` with `PASS_REGULAR_EXPRESSION` marks the test failed even when the expected diagnostic is present. Replaced that ambiguous property combination with `tests/cmake/expect_cli_failure.cmake`, which independently requires a nonzero process exit and the expected diagnostic text. The wrapper was exercised locally with a controlled failing CLI fixture and returned success only when both conditions held. Added `tests/cmake/**` to Stage 0 workflow path filters for push and pull-request events. Commits: `3cf3067`, `ed2bf37`, `392f3bb`, `2d37c38`. Remote Stage 0 CI for these latest commits has not yet been confirmed; this is a locally validated test-harness correction, not a claim of Windows CI success.
+
+## Artifact layout and internal package boundary — 2026-12-23
+
+The user's build UX requirement is twofold and must not be conflated:
+
+- **User-visible artifacts:** the ordinary executable workflow should leave one primary executable in `build/`; temporary objects, dependency/build metadata, test binaries and compiler intermediates must not be scattered through the project root.
+- **Private compiler state:** internal build state and reusable incremental data belong under `.cyrastra/`. The current Stage 0 development build uses `.cyrastra/dev-build/`; this is a CMake development tree, not yet the future per-project compilation cache contract.
+- **Smart Passing internal package:** this is a separate architectural requirement. Its package boundary and delivery model were accepted on 2026-12-19: it is an internal package/component bundled with the compiler, not a separately installed user dependency or standalone executable. Its API, semantic inputs/outputs, pipeline placement, legal physical strategies, compiler-side validation and conformance remain unfinished (P0-06A). It must preserve language semantics; performance gains must be demonstrated by later benchmarks and tests, not assumed from package separation alone.
+
+Current implementation evidence: `.gitignore` excludes `/build/` and `/.cyrastra/`; `CMakeLists.txt` emits the compiler binary to `build/` and the Stage 0 workflow configures CMake under `.cyrastra/dev-build/`. There is no user-facing Cyrastra build/cache pipeline yet. Do not mark the artifact-layout or incremental-cache milestones complete on this basis.
