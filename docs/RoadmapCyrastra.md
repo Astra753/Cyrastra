@@ -1447,3 +1447,8 @@ Audited 0074/0083/0089/0090/0094/0095 and the Smart Passing registers. The autho
 ## 2026-12-23 — Compiler pipeline and build architecture audit
 
 The new `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md` reconciles the actual repository with the planned compiler stages. Keep Stage 0 infrastructure distinct from source compilation. Preserve the gated sequence: approved source authority → frontend → typed logical IR/verifiers → ABI/LLVM lowering → object/link path → user-facing build UX → incremental cache. Add a small independent CMake test-option cleanup; resolve vcpkg dependency reproducibility and host CI policy deliberately. The existing build/ and .cyrastra/dev-build/ arrangement is bootstrap evidence only, not completion of the future project artifact/cache contract. Progress remains 10%.
+
+
+### 2026-12-23 — Stage 0 CMake maintenance
+
+The CMake test-option seam identified in the Pipeline & Build Architecture audit was corrected in develop commit `cd0df10`. The unit-test dependency/target/discovery block now follows both `CYRASTRA_BUILD_TESTS` and CTest `BUILD_TESTING`. Await CI verification; this does not change the compiler milestone or source implementation gates.
