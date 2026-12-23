@@ -39,7 +39,7 @@ target_link_libraries(cyrastra PRIVATE cyrastra_support)
 target_compile_features(cyrastra PRIVATE cxx_std_20)
 cyrastra_enable_warnings(cyrastra)
 
-if(BUILD_TESTING)
+if(CYRASTRA_BUILD_TESTS AND BUILD_TESTING)
     add_test(NAME cyrastra.driver.help COMMAND cyrastra --help)
     set_tests_properties(cyrastra.driver.help PROPERTIES
         PASS_REGULAR_EXPRESSION "Source compilation is not implemented yet"
