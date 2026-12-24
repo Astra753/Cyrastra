@@ -606,3 +606,12 @@ Published a non-normative reconciliation of GA-05 D01–D05 and D10–D12 across
 Cross-specification review confirms that CYR-DOC-0084 leaves canonical source identity open, CYR-DOC-0094 leaves IR type equality/primitive semantics open, CYR-DOC-0088 delegates exact source-to-IR mapping to CYR-DOC-0094, and CYR-DOC-0095 owns physical ABI classification. These identities and authorities must not be collapsed. A scalar LLVM carrier is not evidence that Place/ownership/Drop is inapplicable.
 
 Conformance Fixture Matrix v0.1.5 contains 110 proposed scenarios (104 retained + six additions); all remain Blocked. No type-checker, SourceTypeId schema or lowering implementation was authorized. GA-05 remains Open/blocking; Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## GA-05 D06–D09 transfer and ownership boundary audit — 2026-12-25
+
+Published a non-normative audit of parameter binding, argument transfer, result provenance and ownership/Drop/cleanup. It establishes the required conceptual separation: logical by-value semantics do not require a physical byte copy; ParameterId is declaration identity rather than storage location; call transfer facts do not prove call effects or normal return; result provenance is distinct from ABI result placement; PlaceNonApplicability and CleanupNonApplicability are independent proof families.
+
+The exact D06–D09 clauses remain Open. GA-06/07/08 call eligibility/mapping and GA-09/13 result/exit semantics remain coupled. PlaceNonApplicability producer choice and CleanupNonApplicability authority/coverage remain unresolved. No producer API, proof schema, pass ID, borrow checker or Drop analysis was implemented or authorized.
+
+Conformance Fixture Matrix v0.1.6 contains 116 proposed scenarios (110 retained + six additions); all remain Blocked. Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
