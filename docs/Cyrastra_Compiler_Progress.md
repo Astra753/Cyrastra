@@ -576,3 +576,10 @@ This is specification/audit work only. No compiler producer, VLU validator, sema
 ## Evidence producer authority / conformance fixture reconciliation — 2026-12-25
 
 Conformance Fixture Matrix v0.1.1 now contains 94 proposed scenarios (84 retained + 10 added). All remain Blocked; none is executable, implemented or passing. A separate coverage audit maps 18 authority families and records eight residual coverage gaps. No compiler code, test harness or proof infrastructure was implemented. Gate A/B remain Open; GA-05 remains Open/blocking. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## Snapshot identity and frontend dependency invalidation audit — 2026-12-25
+
+Published a non-normative cross-specification audit separating canonical CompilationSnapshot identity (0086), frontend fact lifecycle/invalidation (0085), VLU/lowering acceptance and preservation (0088), and post-IR analysis lifecycle (0092). The audit distinguishes source-unit identity from content revision, semantic subject IDs from evidence-result IDs, and semantic snapshot inputs from target/configuration context. It defines candidate invalidation coverage for source/profile, module/declaration/binding, type, call/CFG/effect, Place/ownership, provenance, producer/schema and target-only mutations. Unknown dependency impact defaults to conservative invalidation; mixed-snapshot VLU closure must fail closed; target-only changes must not invalidate target-independent source facts without a declared dependency.
+
+Conformance Fixture Matrix v0.1.2 now has 95 proposed scenarios (94 retained + P1-VER-011). All remain Blocked; none is implemented or passing. This is documentation and test-design work only. No compiler pass, snapshot engine, dependency graph, VLU validator or invalidation mechanism was implemented. Gate A/B remain Open; GA-05 remains Open/blocking. **Compiler implementation progress remains 1/10 (10%).**
