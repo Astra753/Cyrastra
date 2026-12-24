@@ -589,3 +589,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.1 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.1.md` | 2026-12-25 | Retains original 84 fixture IDs and adds 10 evidence producer/VLU/lowering/IR lifecycle/PPP/ABI invalidation scenarios. Total 94; none implemented or passing. |
 | CYR-P1-01-EVIDENCE-FIXTURE-COVERAGE-AUDIT | P1-01 Evidence Producer Authority / Conformance Fixture Coverage Audit | 0.1.0 | Engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Evidence_Producer_Authority_Conformance_Fixture_Coverage_Audit_2026-12-25.md` | 2026-12-25 | Maps all 18 authority families to fixture IDs, records partial/insufficient coverage and eight residual gaps. No implementation authorization. |
+
+
+## Compilation snapshot identity and frontend dependency invalidation — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-SNAPSHOT-FRONTEND-INVALIDATION-AUDIT | P1-01 Compilation Snapshot Identity & Frontend Dependency Invalidation Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Compilation_Snapshot_Identity_Frontend_Dependency_Invalidation_Audit_2026-12-25.md` | 2026-12-25 | Separates snapshot, source-unit/revision, semantic-subject, evidence-result and target-context identity; maps candidate invalidation dependencies and preserves CYR-DOC-0085/0086/0088/0092 authority boundaries. No owner decision or implementation authorization. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.2 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.2.md` | 2026-12-25 | Retains all 94 prior fixture IDs and adds P1-VER-011 for frontend dependency invalidation, mixed-snapshot VLU rejection and target-independent fact preservation. Total 95; none implemented or passing. |
