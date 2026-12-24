@@ -532,3 +532,10 @@ Added `Cyrastra_Compiler_Pipeline_Build_Architecture_Audit_2026-12-23.md`. The a
 | CYR-P1-01-IMPLEMENTATION-READINESS-AUDIT | [P1-01 Implementation Readiness Audit](audits/Cyrastra_P1_01_Implementation_Readiness_Audit_v0.1.0.md) | 0.1.0 | Engineering audit; Proposed findings, not a normative specification | Not applicable; audit only |
 
 The audit inspects the current C++20 build graph, Stage 0 driver, source/session/diagnostic/name/AST/arena foundations and selected unit/integration tests. It confirms reusable frontend-support infrastructure but no Cyrastra source compilation pipeline. Gate A and Gate B remain Open; this audit grants no implementation authorization and no compiler milestone credit.
+## Canonical decision register reconciliation — 2026-12-24
+
+| Document ID | Document | Version | Status |
+|---|---|---|---|
+| CYR-P1-01-CANONICAL-REGISTER-RECONCILIATION | [Canonical Decision Register Reconciliation](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md) | 0.1.0 | Cross-document audit / Proposed; not a decision or approval |
+
+The audit identifies two superseded AUTH-01 “unselected” statements in historical Gate B crosswalk entries and confirms the current status: Path B selected; historical originals Unverified; ICP-1 Option A direction Accepted; detailed GA-05 Open / blocking; Gate A and Gate B Open. No owner decision changes.
