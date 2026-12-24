@@ -1120,3 +1120,12 @@ Added the non-normative [GA-05 Source Type Identity & Value-Preservation Boundar
 The audit records that CYR-DOC-0084 requires resolved type references but leaves canonical identity open; CYR-DOC-0094 separates logical type from layout but leaves type equality and primitive rules open; CYR-DOC-0088 requires type preservation but delegates exact mapping to CYR-DOC-0094; CYR-DOC-0095 owns physical ABI classification. LLVM carrier equality and ABI compatibility cannot establish source Type equality. A scalar carrier cannot prove Place/ownership/Drop non-applicability.
 
 Conformance Fixture Matrix v0.1.5 retains 104 prior IDs and adds six blocked scenarios: P1-SEM-023/024, P1-IR-017/018, P1-ABI-010 and P1-PLC-010. Total 110; none implemented or passing. GA-05 and Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
+
+
+## 25. GA-05 D06–D09 transfer and ownership boundary — 25 December 2026
+
+Added the non-normative [GA-05 D06–D09 Parameter, Argument, Result & Ownership Boundary Audit](Cyrastra_P1_01_GA05_D06_D09_Parameter_Argument_Result_Ownership_Boundary_Audit_2026-12-25.md). It records the distinction between source-level immutable parameter binding and physical storage, logical by-value argument semantics and ABI transport, logical result provenance and physical ABI result placement, and ownership/Drop proof versus unrelated runtime cleanup.
+
+The audit preserves all open boundaries: call eligibility and argument mapping remain coupled to GA-06/07/08; result and exit semantics remain coupled to GA-09/13; PlaceNonApplicability producer selection remains unresolved; CleanupNonApplicability requires a separate proof authority and exit-coverage contract. ParameterId is not a physical location. Backend storage sharing/materialization is not a source-visible alias contract. SP-031 does not own ordinary ABI call-result extraction/placement.
+
+Conformance Fixture Matrix v0.1.6 retains 110 prior IDs and adds six blocked scenarios: P1-SEM-025, P1-IR-019/020, P1-PLC-011/012 and P1-VER-015. Total 116; none implemented or passing. D06–D09, Gate A and Gate B remain Open. Compiler implementation progress remains 1/10 (10%).
