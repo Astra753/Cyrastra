@@ -1768,3 +1768,12 @@ Published the [GA-05 Source Type Identity & Value-Preservation Boundary Audit](C
 The audit finds directional consistency but no closed normative mapping or value-preservation relation. SourceTypeId allocation scope, exact Int64 domain, conversion/alias policy, and logical IR mapping remain open. CYR-DOC-0084 requires resolved types but leaves canonical identity open; CYR-DOC-0094 separates logical type/layout but leaves equality and primitive rules open; CYR-DOC-0088 requires type preservation but delegates exact mapping to CYR-DOC-0094; CYR-DOC-0095 owns physical ABI classification. No carrier or ABI class can define source semantics.
 
 Conformance Fixture Matrix v0.1.5 retains 104 prior IDs and adds six scenarios. Total 110 proposed scenarios, all Blocked. GA-05 D01–D12, Gate A and Gate B remain Open. No SourceTypeId schema, type-checker API or lowering implementation authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.17 GA-05 D06–D09 transfer and ownership boundary — 2026-12-25
+
+Published the [GA-05 D06–D09 Parameter, Argument, Result & Ownership Boundary Audit](Cyrastra_P1_01_GA05_D06_D09_Parameter_Argument_Result_Ownership_Boundary_Audit_2026-12-25.md). It distinguishes immutable logical parameter bindings from physical storage, logical by-value argument semantics from ABI transport, logical result provenance from physical ABI result extraction, and ownership/Drop absence from unrelated runtime cleanup.
+
+The audit records that ParameterId is declaration identity rather than a register/stack location; exact call eligibility and ordered argument mapping remain coupled to GA-06/07/08; result provenance and normal-return/effect semantics remain coupled to GA-09/13; PlaceNonApplicability and CleanupNonApplicability are separate proof families with unresolved producer authority. No scalar LLVM carrier, ABI class, no-Drop claim or profile-conformance result can substitute for the required independent proofs.
+
+Conformance Fixture Matrix v0.1.6 retains 110 IDs and adds six scenarios. Total 116 proposed scenarios, all Blocked. D06–D09 detailed wording/proof remains Open; Gate A/B remain Open. No call/type/ownership API or implementation authorized. Compiler implementation progress remains 1/10 (10%).
