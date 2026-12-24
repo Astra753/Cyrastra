@@ -1102,3 +1102,12 @@ Added the non-normative [P1-01 Frontend Transactional Publication & Cyclic Analy
 It proposes a producer-result lifecycle separating private running/candidate results, validated candidates and atomically published immutable evidence. It defines candidate concurrency invariants: no partial visibility, one compatible generation, validate-before-visible, stale-writer rejection, failure/cancellation as non-publication, atomic invalidation visibility, coherent consumer reads and snapshot-bound VLU acceptance. These are invariants for owner review, not a selected transaction or locking mechanism.
 
 Conformance Fixture Matrix v0.1.3 retains all 95 prior fixture IDs and adds P1-VER-012/013 and P1-CFG-011/012. Total 99 proposed scenarios; all Blocked. No SCC algorithm, fixed-point protocol, scheduler, API or owner decision approved. Gate A/B remain Open; GA-05 remains Open/blocking; compiler implementation progress remains 1/10 (10%).
+
+
+## 23. Semantic producer contract closure audit — 25 December 2026
+
+Added the non-normative [P1-01 Semantic Producer Contract Closure Audit](Cyrastra_P1_01_Semantic_Producer_Contract_Closure_Audit_2026-12-25.md). It reviews six frontend producer families: declaration/name binding; source typing and selected-operation resolution; call graph/effects/normal-return; source CFG; Place/ownership; and source-profile conformance.
+
+The audit separates semantic authority, fact producer, representation owner, lifecycle coordinator and boundary validator. It records per-family inputs, outputs, completeness requirements, identity/freshness boundaries, failure semantics and unresolved owner decisions. It explicitly prevents profile-conformance success from being treated as PlaceNonApplicability or CleanupNonApplicability proof, and distinguishes call graph completeness, effect summary and normal-return proof.
+
+Conformance Fixture Matrix v0.1.4 retains 99 prior IDs and adds five blocked scenarios: P1-SEM-021/022, P1-CFG-013, P1-PLC-009 and P1-VER-014. Total 104; none implemented or passing. GA-05 remains Open/blocking; Gate A/B remain Open; no producer API or implementation authorization. Compiler implementation progress remains 1/10 (10%).
