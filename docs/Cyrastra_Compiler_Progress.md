@@ -597,3 +597,12 @@ Conformance Fixture Matrix v0.1.3 contains 99 proposed scenarios (95 retained + 
 Published a non-normative audit of six frontend producer families: declaration/name binding; source typing/selected operations; call graph/effects/normal return; source CFG; Place/ownership; and source-profile conformance. It defines candidate per-family authority, inputs, outputs, completeness, validation, freshness and consumer constraints while keeping producer, representation, lifecycle and VLU validator roles separate.
 
 Key closure boundaries: GA-05 blocks source type identity and source-to-IR mapping; call graph, effects and normal-return are distinct facts; source CFG is distinct from IR CFG; profile conformance cannot create semantic or ownership facts; PlaceNonApplicability and CleanupNonApplicability remain separate unresolved proof families. Conformance Fixture Matrix v0.1.4 contains 104 proposed scenarios (99 retained + five additions); all remain Blocked. No producer API, pass ID, schema or implementation was created. Gate A/B remain Open; GA-05 remains Open/blocking. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## GA-05 source type identity and value-preservation audit — 2026-12-25
+
+Published a non-normative reconciliation of GA-05 D01–D05 and D10–D12 across source Type identity, Typed AST, logical IR Type identity, LLVM carrier, layout and target ABI. The audit identifies the missing normative links: SourceTypeId scope/equality, exact signed-64 value domain, representation observability, alias/conversion policy, legal source positions, explicit source-to-logical-IR mapping and a verifiable value-preservation relation.
+
+Cross-specification review confirms that CYR-DOC-0084 leaves canonical source identity open, CYR-DOC-0094 leaves IR type equality/primitive semantics open, CYR-DOC-0088 delegates exact source-to-IR mapping to CYR-DOC-0094, and CYR-DOC-0095 owns physical ABI classification. These identities and authorities must not be collapsed. A scalar LLVM carrier is not evidence that Place/ownership/Drop is inapplicable.
+
+Conformance Fixture Matrix v0.1.5 contains 110 proposed scenarios (104 retained + six additions); all remain Blocked. No type-checker, SourceTypeId schema or lowering implementation was authorized. GA-05 remains Open/blocking; Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
