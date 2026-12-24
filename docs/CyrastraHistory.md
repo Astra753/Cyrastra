@@ -1093,3 +1093,12 @@ Added the non-normative [P1-01 Compilation Snapshot Identity & Frontend Dependen
 The audit separates compiler context, session, immutable compilation snapshot, configuration/target context, source-unit/content revision, semantic subject identities and producer-result identities. It proposes mutation-to-invalidation coverage for source edits, module/declaration/binding changes, types, call graph/CFG/effects, Place/ownership, provenance, producer/schema versions and target-only changes. It requires transitive freshness, mixed-snapshot rejection, conservative invalidation for unknown dependencies, explicit preservation proof and atomic publication, while keeping semantic fact production separate from lifecycle coordination.
 
 Conformance Fixture Matrix v0.1.2 retains all 94 prior IDs and adds P1-VER-011; total 95 scenarios, all Blocked. No owner decision, hash/ID/dependency schema, API or implementation was approved. Gate A/B remain Open; GA-05 remains Open/blocking; compiler implementation progress remains 1/10 (10%).
+
+
+## 22. Frontend transactional publication and cyclic analysis safety — 25 December 2026
+
+Added the non-normative [P1-01 Frontend Transactional Publication & Cyclic Analysis Safety Audit](Cyrastra_P1_01_Frontend_Transactional_Publication_Cyclic_Analysis_Safety_Audit_2026-12-25.md). The audit distinguishes dependency cycles from execution order and identifies owner-required convergence contracts for type/trait inference, call/effect summaries, CFG/ownership, normalization/fact mapping and incremental invalidation/cache reuse.
+
+It proposes a producer-result lifecycle separating private running/candidate results, validated candidates and atomically published immutable evidence. It defines candidate concurrency invariants: no partial visibility, one compatible generation, validate-before-visible, stale-writer rejection, failure/cancellation as non-publication, atomic invalidation visibility, coherent consumer reads and snapshot-bound VLU acceptance. These are invariants for owner review, not a selected transaction or locking mechanism.
+
+Conformance Fixture Matrix v0.1.3 retains all 95 prior fixture IDs and adds P1-VER-012/013 and P1-CFG-011/012. Total 99 proposed scenarios; all Blocked. No SCC algorithm, fixed-point protocol, scheduler, API or owner decision approved. Gate A/B remain Open; GA-05 remains Open/blocking; compiler implementation progress remains 1/10 (10%).
