@@ -1668,3 +1668,8 @@ It also confirms that these components are not a Cyrastra frontend. The driver s
 4. Define the entry/caller contract before claiming a standalone executable slice; the current bounded source proposal does not yet settle process entry semantics.
 
 This is an implementation-readiness assessment, not an authorization to implement conforming language behavior. Gate A/B remain Open. Compiler progress remains 1/10 (10%); documentation and audit work do not count as implementation milestones.
+## 7.5 Canonical decision register reconciliation — 2026-12-24
+
+Added [Canonical Decision Register Reconciliation v0.1.0](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md). It found two historical Gate B crosswalk entries that still describe AUTH-01 as unselected. The later Gate B §8 and Gate A §17 already supersede those statements; a targeted note now makes that precedence explicit without rewriting historical chronology.
+
+Current status is unchanged: Path B selected; historical source originals remain Unverified; ICP-1 Option A direction Accepted; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. No Lexer/Parser or source-to-IR implementation is authorized. Next work remains decision closure, not parser coding.
