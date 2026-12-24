@@ -1723,3 +1723,12 @@ Added [Gate B Evidence Producer Authority Matrix](Cyrastra_Gate_B_Evidence_Produ
 The reconciliation preserves the existing ownership split: CYR-DOC-0086 owns snapshot/session identity; CYR-DOC-0085 coordinates frontend facts; source semantic analyses produce binding/type/call/CFG/effect/Place facts; CYR-DOC-0088 validates the frontend-to-IR handoff and lowering preservation; CYR-DOC-0092 owns post-IR analysis validity and preservation; CYR-DOC-0074 governs PPP validation; CYR-DOC-0095 owns ABI classification and ordinary physical call/result transport.
 
 PlaceNonApplicability remains an explicit owner choice between profile-conformance analysis and Place/ownership analysis. CleanupNonApplicability is a separate unresolved proof family and cannot be inferred from PlaceNonApplicability. No owner decision or Gate A/B status changed. No producer API, VLU validator or compiler implementation is claimed. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## 7.12 Evidence producer authority — conformance coverage reconciliation — 2026-12-25
+
+Reconciled the Gate B Evidence Producer Authority Matrix against the P1-01 Conformance Fixture Matrix. Published Conformance Fixture Matrix v0.1.1: retained the original 84 IDs and added ten blocked cases for source-profile completeness, canonical SourceTypeId, effect-summary provenance, PlaceNonApplicability, independent CleanupNonApplicability, atomic VLU rejection, lowering dispositions, post-IR invalidation, PPP evidence validation and target ABI profile invalidation. Total: 94 proposed scenarios; zero executable/pass claims.
+
+Published the [Evidence Producer Authority / Conformance Fixture Coverage Audit](Cyrastra_P1_01_Evidence_Producer_Authority_Conformance_Fixture_Coverage_Audit_2026-12-25.md), mapping all 18 authority families and recording eight residual gaps: provenance completeness, source-CFG producer completeness, frontend dependency invalidation, diagnostic provenance, atomic publication/concurrency, evidence status distinctions, independent validator trust boundary and cleanup across exit kinds.
+
+All added fixtures remain Blocked. Gate A/B and GA-05 statuses are unchanged. Compiler implementation progress remains 1/10 (10%).

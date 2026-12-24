@@ -1079,3 +1079,8 @@ Published GA-05 Closure Proof Obligations Matrix v0.1.1, superseding v0.1.0. Cro
 Added [Gate B Evidence Producer Authority Matrix v0.1.0](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_2026-12-25.md). The matrix reconciles semantic fact production with session/snapshot identity, frontend orchestration, VLU acceptance, source-to-IR preservation, post-IR analysis validity, Smart Passing validation and target ABI classification.
 
 It explicitly separates source facts from boundary verdicts and lifecycle coordination. CYR-DOC-0085/0086/0088/0092 retain their distinct frontend, session, lowering and post-IR responsibilities. PlaceNonApplicability remains unresolved between the two candidate producers; CleanupNonApplicability remains a separate unresolved proof family. No owner decisions, normative clauses, gate closures or implementation capabilities were added. Compiler implementation progress remains 1/10 (10%).
+
+
+## 20. Evidence producer authority — conformance coverage reconciliation — 25 December 2026
+
+Compared all 18 evidence authority families with the original 84 P1-01 fixture scenarios. Updated the fixture matrix to v0.1.1, retaining every original ID and adding ten blocked cases. Published a coverage audit mapping the authority families to fixtures and identifying eight residual gaps. This is test-design and traceability work only: no fixture was implemented or run, no owner decision was approved, and no Gate A/B status changed. Compiler implementation progress remains 1/10 (10%).

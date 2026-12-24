@@ -571,3 +571,8 @@ Matrix v0.1.1 supersedes v0.1.0 after reconciling source type proof obligations 
 Added the non-normative Gate B Evidence Producer Authority Matrix. It clarifies domain ownership for snapshot compatibility, frontend semantic facts, VLU acceptance, source-to-IR preservation, post-IR analysis lifecycle, PPP validation and ABI classification. PlaceNonApplicability and CleanupNonApplicability producer routes remain unresolved; all relevant owner decisions remain Open.
 
 This is specification/audit work only. No compiler producer, VLU validator, semantic preservation validator, PPP validator, ABI lowering or executable conformance fixture was implemented. Gate A/B remain Open; GA-05 remains Open/blocking. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## Evidence producer authority / conformance fixture reconciliation — 2026-12-25
+
+Conformance Fixture Matrix v0.1.1 now contains 94 proposed scenarios (84 retained + 10 added). All remain Blocked; none is executable, implemented or passing. A separate coverage audit maps 18 authority families and records eight residual coverage gaps. No compiler code, test harness or proof infrastructure was implemented. Gate A/B remain Open; GA-05 remains Open/blocking. **Compiler implementation progress remains 1/10 (10%).**
