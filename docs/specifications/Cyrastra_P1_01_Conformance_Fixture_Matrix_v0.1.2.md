@@ -237,5 +237,5 @@ A layer is conformant only after its implemented suite is executed and the run e
 ## 12. Changelog
 
 - **0.1.2 — 2026-12-25:** Added P1-VER-011 for frontend dependency invalidation, mixed-snapshot rejection and preservation of target-independent semantic facts. Retained all 94 prior IDs; total 95 scenarios. All remain Blocked; no implementation or owner decision added.
-- **0.1.1 — 2026-12-25:** Added eleven blocked scenarios for profile/type fact completeness, effect proof provenance, independent Place/Cleanup non-applicability, atomic VLU rejection, lowering dispositions, post-IR invalidation, PPP input validation and ABI-profile invalidation. Original fixture IDs retained. No test code or normative decisions added.
+- **0.1.1 — 2026-12-25:** Added ten blocked scenarios for profile/type fact completeness, effect proof provenance, independent Place/Cleanup non-applicability, atomic VLU rejection, lowering dispositions, post-IR invalidation, PPP input validation and ABI-profile invalidation. Original fixture IDs retained. No test code or normative decisions added.
 - **0.1.0 — 2026-12-24:** Initial traceable fixture plan for P1-01 source, IR, CFG, Place, ABI, Smart Passing and cross-layer contracts. No test code or normative decisions added.
