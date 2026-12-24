@@ -540,3 +540,10 @@ Compiler implementation progress remains **1/10 (10%)**. No compiler code, execu
 P1-01 Grammar Candidate v0.1.1 now explicitly distinguishes candidate semantic proposals from approved language rules. GA-06/07/08/09/13 remain Proposed/Open; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. This is specification hygiene only.
 
 Compiler implementation progress remains **1/10 (10%)**. No lexer, parser, source type checker, IR lowering or executable compiler capability was implemented.
+
+
+## Gate A dependency sequencing update — 2026-12-24
+
+Added [P1-01 Gate A Decision Dependency and Sequencing Matrix v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md). It classifies independent policy choices, coupled callable-function and expression/control-flow packages, lexical dependencies and Gate B proof obligations. The next closure order begins with GA-14 identity prerequisites, then detailed GA-05, then the coupled call/return/effect contract. Potentially deferred features (locals, operators/literals, branches/loops, external linkage and multi-file modules) must be explicit P1-01 exclusions rather than accidental parser omissions.
+
+This is decision sequencing only. No owner decision was approved, no Gate A/B closure occurred, and no Lexer/Parser or source-to-IR implementation was added. **Compiler implementation progress remains 1/10 (10%).**
