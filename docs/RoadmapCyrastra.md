@@ -1650,3 +1650,8 @@ Created `Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_1_v0.1.0.md`. It co
 ### 7.3.4 Gate B owner resolution packet — 2026-12-24
 
 Created [Cyrastra P1-01 Gate B Owner Resolution Packet, Batch 1](specifications/Cyrastra_P1_01_Gate_B_Owner_Resolution_Packet_Batch_1_v0.1.0.md). The packet maps exact decision groups to their canonical owners across IR, TYPE, CFG, PLACE, ABI and Smart Passing. It preserves unresolved states and records bounded recommendations plus closure evidence. Critical invariants include distinct source/IR/LLVM/ABI identity domains, separate call/effect/normal-return facts, explicit exit kinds, evidence-based Place/ownership applicability, mandatory ABI classification, and unresolved PPP-vs-ABI-only/SP-031 scope. No owner decision was approved; Gate A/B remain Open. Compiler progress remains 1/10 (10%).
+
+
+### 7.3.5 P1-01 conformance fixture matrix — 2026-12-24
+
+Created [Cyrastra P1-01 Conformance Fixture Matrix v0.1.0](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.0.md). It maps lexical/parser, semantic, IR/SSA, CFG/effects, Place/ownership, ABI, Smart Passing and cross-layer scenarios to exact decision dependencies and expected outcomes. Fixture lifecycle explicitly separates Proposed, Blocked, Ready-for-implementation, Implemented and Passing. All current entries remain Blocked pending owner decisions; this is a test-design document, not a test suite. Stage 0 CI remains infrastructure-only. Gate A/B remain Open and compiler progress remains 1/10 (10%).
