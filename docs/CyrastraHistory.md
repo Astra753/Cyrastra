@@ -1052,3 +1052,8 @@ The audit found two dated 2026-12-23 Gate B crosswalk passages that still say AU
 ## 14. Grammar candidate status clarification — 2026-12-24
 
 Added [P1-01 Grammar Candidate v0.1.1](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md), superseding v0.1.0. The prior candidate stated several semantic proposals declaratively while also listing them as unresolved. The new version explicitly marks GA-06/07/08/09/13 behavior as Proposed/Open, makes rejection cases conditional on owner approval, and records the unresolved empty-list inconsistency. No owner decision, grammar clause, Gate A/B status or implementation authorization changed.
+
+
+## 15. Gate A decision dependency and sequencing matrix — 2026-12-24
+
+Added [P1-01 Gate A Decision Dependency and Sequencing Matrix v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md). It avoids duplicating the Batch 1 recommendations and instead classifies GA-01…GA-16 by dependency, separates callable-function semantics from expression/control-flow and source/object policy, sequences lexical decisions, and distinguishes closure-critical items from features that may be explicitly excluded from P1-01. It preserves all canonical statuses: detailed GA-05 remains Open/blocking; Gate A/B remain Open; no owner decisions or implementation authorization changed.
