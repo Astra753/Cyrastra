@@ -1062,3 +1062,8 @@ Added [P1-01 Gate A Decision Dependency and Sequencing Matrix v0.1.0](specificat
 ## 16. Gate A Owner Resolution Packet — Batch 2 — 2026-12-24
 
 Added [P1-01 Gate A Owner Resolution Packet, Batch 2 v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md). Unlike Batch 1, which concentrates on GA-05 and coupled call/return semantics, Batch 2 makes the source/object milestone, one-file scope, callable category, annotation policy, local exclusion, name/namespace identity, linkage and minimum diagnostic boundary reviewable through explicit alternatives and consequences. The recommended bounded set remains Proposed; no owner decision or canonical status changed. Gate A/B remain Open; no source compiler implementation was authorized.
+
+
+## 17. GA-05 closure proof obligations matrix — 2026-12-24
+
+Added [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md). The matrix maps each detailed GA-05 review item D01–D12 to required normative wording, compiler-owned proof, conformance evidence and downstream Gate B ownership. It reinforces the separation of SourceTypeId, logical IR TypeId, LLVM carrier and target ABI class; requires snapshot-bound fail-closed proof/invalidation; and prevents no-Drop evidence from being mistaken for normal-return or effects proof. This is engineering analysis only: no owner decision or normative clause was approved, Gate A/B remain Open, and compiler implementation progress remains 1/10 (10%).
