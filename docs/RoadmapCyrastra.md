@@ -1750,3 +1750,12 @@ Published the [Frontend Transactional Publication & Cyclic Analysis Safety Audit
 The audit maps type/trait inference, call/effect, CFG/ownership, normalization/fact and incremental-cache cycles without selecting a universal fixed-point algorithm. It requires each admitted cycle to have an owner-defined domain, producer set, convergence/completion criterion, resource boundary, failure semantics and publication condition. Four fixtures were added in matrix v0.1.3: P1-VER-012/013 and P1-CFG-011/012. Total 99 proposed scenarios, all Blocked.
 
 No transaction mechanism, lock, scheduler, SCC implementation, worklist, fixed-point domain, iteration bound, API or storage schema was selected. FRONT/SESSION/VLU/LOWER/OPT decisions remain Open; Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.15 Semantic producer contract closure audit — 2026-12-25
+
+Published the [P1-01 Semantic Producer Contract Closure Audit](Cyrastra_P1_01_Semantic_Producer_Contract_Closure_Audit_2026-12-25.md), reviewing six producer families and their authority, inputs, outputs, completeness, failure states, freshness and consumer boundaries.
+
+The audit separates declaration/binding, source typing/selected operations, call graph/effects/normal-return, source CFG, Place/ownership and source-profile conformance. It emphasizes that call graph completeness, effect summaries and normal-return proofs are distinct; source CFG is not IR CFG; Profile Conformance is not a Place/ownership or cleanup proof; PlaceNonApplicability and CleanupNonApplicability remain separate. GA-05 remains the hard source-type blocker, while GA-06/07/08/09/13 and PLACE decisions remain open.
+
+Conformance Fixture Matrix v0.1.4 retains all 99 prior IDs and adds five producer-contract scenarios. Total 104 proposed scenarios, all Blocked. No producer API, pass ID, schema or implementation authorization was created. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
