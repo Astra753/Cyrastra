@@ -1084,3 +1084,12 @@ It explicitly separates source facts from boundary verdicts and lifecycle coordi
 ## 20. Evidence producer authority — conformance coverage reconciliation — 25 December 2026
 
 Compared all 18 evidence authority families with the original 84 P1-01 fixture scenarios. Updated the fixture matrix to v0.1.1, retaining every original ID and adding ten blocked cases. Published a coverage audit mapping the authority families to fixtures and identifying eight residual gaps. This is test-design and traceability work only: no fixture was implemented or run, no owner decision was approved, and no Gate A/B status changed. Compiler implementation progress remains 1/10 (10%).
+
+
+## 21. Compilation snapshot identity and frontend dependency invalidation — 25 December 2026
+
+Added the non-normative [P1-01 Compilation Snapshot Identity & Frontend Dependency Invalidation Audit](Cyrastra_P1_01_Compilation_Snapshot_Identity_Frontend_Dependency_Invalidation_Audit_2026-12-25.md). It reconciles CYR-DOC-0085/0086/0088/0092 with the evidence authority matrix and VLU review.
+
+The audit separates compiler context, session, immutable compilation snapshot, configuration/target context, source-unit/content revision, semantic subject identities and producer-result identities. It proposes mutation-to-invalidation coverage for source edits, module/declaration/binding changes, types, call graph/CFG/effects, Place/ownership, provenance, producer/schema versions and target-only changes. It requires transitive freshness, mixed-snapshot rejection, conservative invalidation for unknown dependencies, explicit preservation proof and atomic publication, while keeping semantic fact production separate from lifecycle coordination.
+
+Conformance Fixture Matrix v0.1.2 retains all 94 prior IDs and adds P1-VER-011; total 95 scenarios, all Blocked. No owner decision, hash/ID/dependency schema, API or implementation was approved. Gate A/B remain Open; GA-05 remains Open/blocking; compiler implementation progress remains 1/10 (10%).
