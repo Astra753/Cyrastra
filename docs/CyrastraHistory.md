@@ -1067,3 +1067,8 @@ Added [P1-01 Gate A Owner Resolution Packet, Batch 2 v0.1.0](specifications/Cyra
 ## 17. GA-05 closure proof obligations matrix — 2026-12-24
 
 Added [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md). The matrix maps each detailed GA-05 review item D01–D12 to required normative wording, compiler-owned proof, conformance evidence and downstream Gate B ownership. It reinforces the separation of SourceTypeId, logical IR TypeId, LLVM carrier and target ABI class; requires snapshot-bound fail-closed proof/invalidation; and prevents no-Drop evidence from being mistaken for normal-return or effects proof. This is engineering analysis only: no owner decision or normative clause was approved, Gate A/B remain Open, and compiler implementation progress remains 1/10 (10%).
+
+
+## 18. GA-05 cross-contract reconciliation — 2026-12-24
+
+Published GA-05 Closure Proof Obligations Matrix v0.1.1, superseding v0.1.0. Cross-checking the result/return transfer, Place non-applicability, integrated TYPE/IR/ABI/Smart Passing readiness, evidence lifecycle and Smart Passing/ABI/Place/IR audits produced three explicit clarifications: ordinary call-result extraction and callee ABI return placement belong to ABI lowering independently of SP-031; SP-031 concerns Smart Passing on non-call transfer boundaries; and the sole PlaceNonApplicability evidence producer remains an open Gate B owner choice. The PPP-required vs approved ABI-only vs no-call route also remains unresolved, with no implicit fallback. No owner decisions or implementation status changed; GA-05 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
