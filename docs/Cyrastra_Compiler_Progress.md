@@ -535,3 +535,8 @@ The [P1-01 Implementation Readiness Audit](audits/Cyrastra_P1_01_Implementation_
 The [Canonical Decision Register Reconciliation](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md) identified and clarified two superseded AUTH-01 status statements in historical Gate B crosswalk entries. This is documentation maintenance only.
 
 Compiler implementation progress remains **1/10 (10%)**. No compiler code, executable conformance fixture or source compilation capability was added. Gate A and Gate B remain Open.
+## Grammar candidate status clarification — 2026-12-24
+
+P1-01 Grammar Candidate v0.1.1 now explicitly distinguishes candidate semantic proposals from approved language rules. GA-06/07/08/09/13 remain Proposed/Open; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. This is specification hygiene only.
+
+Compiler implementation progress remains **1/10 (10%)**. No lexer, parser, source type checker, IR lowering or executable compiler capability was implemented.
