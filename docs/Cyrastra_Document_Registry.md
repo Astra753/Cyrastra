@@ -539,3 +539,10 @@ The audit inspects the current C++20 build graph, Stage 0 driver, source/session
 | CYR-P1-01-CANONICAL-REGISTER-RECONCILIATION | [Canonical Decision Register Reconciliation](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md) | 0.1.0 | Cross-document audit / Proposed; not a decision or approval |
 
 The audit identifies two superseded AUTH-01 “unselected” statements in historical Gate B crosswalk entries and confirms the current status: Path B selected; historical originals Unverified; ICP-1 Option A direction Accepted; detailed GA-05 Open / blocking; Gate A and Gate B Open. No owner decision changes.
+## Grammar candidate clarification — 2026-12-24
+
+| Document ID | Document | Version | Status |
+|---|---|---|---|
+| CYR-P1-01-GRAMMAR-CANDIDATE | [P1-01 Grammar Candidate](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md) | 0.1.1 | Proposed; non-normative; supersedes v0.1.0 |
+
+Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejection cases are proposals conditional on owner approval. It explicitly preserves GA-07 Open, GA-08 Proposed/Open, GA-06 Proposed/Open, GA-09/GA-13 Proposed/Open, GA-05 Open/blocking, and the empty-parameter/argument grammar tension. No grammar clause is approved.
