@@ -1700,3 +1700,10 @@ This is a proposed dependency order, not owner approval. Any feature deferred fr
 Added [P1-01 Gate A Owner Resolution Packet, Batch 2](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md). It presents alternatives and consequences for GA-01/02/03/04/11/14/15 and the minimum GA-16 diagnostic boundary. The bounded recommendation is COFF-object-only, one source file, ordinary free functions, explicit annotations/exact Type identity, no locals, deterministic separate function/parameter namespaces with stable declaration IDs, and internal-only linkage. These remain recommendations, not approvals.
 
 Next: reconcile owner dispositions only when explicitly supplied; meanwhile close evidence gaps for GA-05 and the coupled GA-06/07/08/09/10/13 package, then align Gate B contracts and exact lexical/grammar clauses. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.9 GA-05 closure proof obligations — 2026-12-24
+
+Added [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md). It decomposes D01–D12 into exact normative clause requirements, compiler-owned verification obligations, positive/negative conformance evidence and Gate B ownership. It makes explicit that no-Drop evidence is not a termination/effects proof; source Type identity, logical IR Type identity, LLVM carrier and ABI class are distinct; proof records must be snapshot-bound and invalidated when dependencies change; ABI classification precedes optional Smart Passing validation.
+
+Next: reconcile the matrix against canonical Gate A/Gate B owner registers and close only the explicitly approved decisions. GA-05 remains Open/blocking; Gate A/B remain Open. No Lexer/Parser or source-to-IR implementation is authorized. Compiler implementation progress remains 1/10 (10%).
