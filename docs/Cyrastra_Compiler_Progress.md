@@ -523,3 +523,10 @@ Created `docs/specifications/Cyrastra_P1_01_Gate_B_Owner_Resolution_Packet_Batch
 ### P1-01 conformance fixture matrix — 2026-12-24
 
 Created `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.0.md`. The matrix defines stable fixture IDs and proposed scenarios for lexical/parser, semantic, IR, CFG/effects, Place/ownership, ABI, Smart Passing and cross-layer validation. It records prerequisites and expected outcomes while marking every fixture Blocked until its canonical owner decisions and grammar are approved. This is a plan only: no test implementation, execution or passing conformance evidence is claimed. Stage 0 bootstrap CI remains separate. Compiler implementation progress remains **1/10 (10%)**; Gate A/B remain Open.
+## Readiness audit update — 2026-12-24
+
+The [P1-01 Implementation Readiness Audit](audits/Cyrastra_P1_01_Implementation_Readiness_Audit_v0.1.0.md) inspected the actual CMake target graph, Stage 0 CLI, source/session/diagnostic/name/AST/arena foundations and representative tests.
+
+**Readiness result:** reusable support infrastructure exists, but source compilation remains absent. No Lexer, Parser, language-specific AST, declaration/type analysis, Cyrastra IR producer/verifier, or source-to-LLVM/object/executable path is implemented. The LLVM C++ link smoke test and hand-authored LLVM IR fixtures are toolchain-only evidence.
+
+**Milestone score unchanged:** 1/10 (10%). Audit/documentation work earns no implementation credit. Gate A and Gate B remain Open; no conforming frontend implementation is authorized by this audit.
