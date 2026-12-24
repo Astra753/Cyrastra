@@ -1741,3 +1741,12 @@ Published the [Compilation Snapshot Identity & Frontend Dependency Invalidation 
 The proposed mutation matrix distinguishes source/profile, declaration/binding, type, call/CFG/effect, Place/ownership, provenance, producer-schema and target-only changes. It requires transitive dependency freshness, rejection of mixed-snapshot VLU closure, conservative invalidation when impact is unknown, and explicit proof for preservation. Target-only changes invalidate target-dependent PPP/ABI/physical-lowering results without gratuitously invalidating target-independent source semantic facts.
 
 Updated the conformance matrix to v0.1.2, preserving all 94 previous fixture IDs and adding P1-VER-011. Total: 95 proposed scenarios; all remain Blocked. No hash algorithm, cache key, dependency schema, ID encoding, API or invalidation implementation was selected. SESSION/FRONT/VLU/LOWER/OPT decisions remain Open; Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.14 Frontend transactional publication and cyclic analysis safety — 2026-12-25
+
+Published the [Frontend Transactional Publication & Cyclic Analysis Safety Audit](Cyrastra_P1_01_Frontend_Transactional_Publication_Cyclic_Analysis_Safety_Audit_2026-12-25.md). It distinguishes an acyclic dependency DAG from admitted/unresolved SCCs, and producer-private candidates from validated and atomically published evidence. It sets candidate invariants for no partial visibility, generation-consistent dependency closure, stale-writer rejection, fail-closed cancellation/failure, immutable publication, consistent invalidation visibility and snapshot-pinned VLU reads.
+
+The audit maps type/trait inference, call/effect, CFG/ownership, normalization/fact and incremental-cache cycles without selecting a universal fixed-point algorithm. It requires each admitted cycle to have an owner-defined domain, producer set, convergence/completion criterion, resource boundary, failure semantics and publication condition. Four fixtures were added in matrix v0.1.3: P1-VER-012/013 and P1-CFG-011/012. Total 99 proposed scenarios, all Blocked.
+
+No transaction mechanism, lock, scheduler, SCC implementation, worklist, fixed-point domain, iteration bound, API or storage schema was selected. FRONT/SESSION/VLU/LOWER/OPT decisions remain Open; Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
