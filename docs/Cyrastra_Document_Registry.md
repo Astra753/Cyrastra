@@ -560,3 +560,10 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | Document ID | Document | Version | Status | Path | Date | Notes |
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-2 | P1-01 Gate A Owner Resolution Packet, Batch 2 | 0.1.0 | Owner review / Proposed; no decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md` | 2026-12-24 | Decision alternatives and bounded recommendations for GA-01…04, GA-11, GA-14 identity subchoices, GA-15 and GA-16 minimum diagnostic boundary. Canonical statuses unchanged; Gate A/B remain Open.
+
+
+## P1-01 GA-05 closure proof obligations matrix — 2026-12-24
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GA05-PROOF-MATRIX | P1-01 GA-05 Closure Proof Obligations Matrix | 0.1.0 | Engineering analysis / Proposed; non-normative; no owner decisions approved | `docs/specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md` | 2026-12-24 | Converts D01–D12 into normative clause requirements, compiler-owned proof obligations, conformance evidence and downstream owners. Preserves GA-05 Open/blocking and Gate A/B Open; no implementation authorization.
