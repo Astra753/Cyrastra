@@ -1759,3 +1759,12 @@ Published the [P1-01 Semantic Producer Contract Closure Audit](Cyrastra_P1_01_Se
 The audit separates declaration/binding, source typing/selected operations, call graph/effects/normal-return, source CFG, Place/ownership and source-profile conformance. It emphasizes that call graph completeness, effect summaries and normal-return proofs are distinct; source CFG is not IR CFG; Profile Conformance is not a Place/ownership or cleanup proof; PlaceNonApplicability and CleanupNonApplicability remain separate. GA-05 remains the hard source-type blocker, while GA-06/07/08/09/13 and PLACE decisions remain open.
 
 Conformance Fixture Matrix v0.1.4 retains all 99 prior IDs and adds five producer-contract scenarios. Total 104 proposed scenarios, all Blocked. No producer API, pass ID, schema or implementation authorization was created. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.16 GA-05 source type identity and value-preservation boundary — 2026-12-25
+
+Published the [GA-05 Source Type Identity & Value-Preservation Boundary Audit](Cyrastra_P1_01_GA05_Source_Type_Identity_Value_Preservation_Boundary_Audit_2026-12-25.md). It reconciles source Type identity, logical IR Type identity, LLVM carrier representation and target ABI classification as distinct domains. It reviews D01–D05 and D10–D12, including identity scope/equality, signed-64 domain, representation observability, alias policy, legal positions, conversion rules, source-to-IR mapping and preservation obligations.
+
+The audit finds directional consistency but no closed normative mapping or value-preservation relation. SourceTypeId allocation scope, exact Int64 domain, conversion/alias policy, and logical IR mapping remain open. CYR-DOC-0084 requires resolved types but leaves canonical identity open; CYR-DOC-0094 separates logical type/layout but leaves equality and primitive rules open; CYR-DOC-0088 requires type preservation but delegates exact mapping to CYR-DOC-0094; CYR-DOC-0095 owns physical ABI classification. No carrier or ABI class can define source semantics.
+
+Conformance Fixture Matrix v0.1.5 retains 104 prior IDs and adds six scenarios. Total 110 proposed scenarios, all Blocked. GA-05 D01–D12, Gate A and Gate B remain Open. No SourceTypeId schema, type-checker API or lowering implementation authorized. Compiler implementation progress remains 1/10 (10%).
