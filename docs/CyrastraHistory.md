@@ -1111,3 +1111,12 @@ Added the non-normative [P1-01 Semantic Producer Contract Closure Audit](Cyrastr
 The audit separates semantic authority, fact producer, representation owner, lifecycle coordinator and boundary validator. It records per-family inputs, outputs, completeness requirements, identity/freshness boundaries, failure semantics and unresolved owner decisions. It explicitly prevents profile-conformance success from being treated as PlaceNonApplicability or CleanupNonApplicability proof, and distinguishes call graph completeness, effect summary and normal-return proof.
 
 Conformance Fixture Matrix v0.1.4 retains 99 prior IDs and adds five blocked scenarios: P1-SEM-021/022, P1-CFG-013, P1-PLC-009 and P1-VER-014. Total 104; none implemented or passing. GA-05 remains Open/blocking; Gate A/B remain Open; no producer API or implementation authorization. Compiler implementation progress remains 1/10 (10%).
+
+
+## 24. GA-05 source type identity and value-preservation boundary — 25 December 2026
+
+Added the non-normative [GA-05 Source Type Identity & Value-Preservation Boundary Audit](Cyrastra_P1_01_GA05_Source_Type_Identity_Value_Preservation_Boundary_Audit_2026-12-25.md). It reconciles source Type identity, logical IR Type identity, LLVM carrier representation and target ABI classification. D01–D05 and D10–D12 remain open in the canonical register; the audit does not approve the candidate `Int64` spelling/domain, empty alias policy, conversion rules, identity scope or source-to-IR mapping.
+
+The audit records that CYR-DOC-0084 requires resolved type references but leaves canonical identity open; CYR-DOC-0094 separates logical type from layout but leaves type equality and primitive rules open; CYR-DOC-0088 requires type preservation but delegates exact mapping to CYR-DOC-0094; CYR-DOC-0095 owns physical ABI classification. LLVM carrier equality and ABI compatibility cannot establish source Type equality. A scalar carrier cannot prove Place/ownership/Drop non-applicability.
+
+Conformance Fixture Matrix v0.1.5 retains 104 prior IDs and adds six blocked scenarios: P1-SEM-023/024, P1-IR-017/018, P1-ABI-010 and P1-PLC-010. Total 110; none implemented or passing. GA-05 and Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
