@@ -1057,3 +1057,8 @@ Added [P1-01 Grammar Candidate v0.1.1](specifications/Cyrastra_P1_01_Grammar_Can
 ## 15. Gate A decision dependency and sequencing matrix — 2026-12-24
 
 Added [P1-01 Gate A Decision Dependency and Sequencing Matrix v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md). It avoids duplicating the Batch 1 recommendations and instead classifies GA-01…GA-16 by dependency, separates callable-function semantics from expression/control-flow and source/object policy, sequences lexical decisions, and distinguishes closure-critical items from features that may be explicitly excluded from P1-01. It preserves all canonical statuses: detailed GA-05 remains Open/blocking; Gate A/B remain Open; no owner decisions or implementation authorization changed.
+
+
+## 16. Gate A Owner Resolution Packet — Batch 2 — 2026-12-24
+
+Added [P1-01 Gate A Owner Resolution Packet, Batch 2 v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md). Unlike Batch 1, which concentrates on GA-05 and coupled call/return semantics, Batch 2 makes the source/object milestone, one-file scope, callable category, annotation policy, local exclusion, name/namespace identity, linkage and minimum diagnostic boundary reviewable through explicit alternatives and consequences. The recommended bounded set remains Proposed; no owner decision or canonical status changed. Gate A/B remain Open; no source compiler implementation was authorized.
