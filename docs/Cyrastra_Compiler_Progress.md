@@ -547,3 +547,10 @@ Compiler implementation progress remains **1/10 (10%)**. No lexer, parser, sourc
 Added [P1-01 Gate A Decision Dependency and Sequencing Matrix v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md). It classifies independent policy choices, coupled callable-function and expression/control-flow packages, lexical dependencies and Gate B proof obligations. The next closure order begins with GA-14 identity prerequisites, then detailed GA-05, then the coupled call/return/effect contract. Potentially deferred features (locals, operators/literals, branches/loops, external linkage and multi-file modules) must be explicit P1-01 exclusions rather than accidental parser omissions.
 
 This is decision sequencing only. No owner decision was approved, no Gate A/B closure occurred, and no Lexer/Parser or source-to-IR implementation was added. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## Gate A Owner Resolution Batch 2 — 2026-12-24
+
+Created [P1-01 Gate A Owner Resolution Packet, Batch 2 v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md). It gives concrete alternatives, consequences and bounded recommendations for GA-01/02/03/04/11/14/15 and the minimum GA-16 diagnostic boundary. This makes the object milestone, source-unit scope, function category, annotation policy, local exclusion, symbol identity and linkage independently reviewable without duplicating Batch 1's GA-05/call semantics work.
+
+All recommendations remain Proposed/Open. No canonical decision changed; Gate A and Gate B remain Open. No Lexer, Parser, typed frontend, IR lowering or source-to-object implementation was added. **Compiler implementation progress remains 1/10 (10%).**
