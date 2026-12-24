@@ -1032,3 +1032,8 @@ Added the first consolidated owner-review batch for P1-01. It maps GA-05 D01–D
 ## Gate B owner resolution packet — 24 December 2026
 
 Added the first Gate B owner-resolution batch. It maps decision IDs to the canonical v0.2 owner specifications and distinguishes current Open status from proposed bounded recommendations. The packet does not promote the new editions to recovered originals and does not approve any decision. It records cross-contract invariants for type identity, call effects/termination, CFG exits, Place/ownership proof, mandatory ABI classification and optional Smart Passing. Gate A/B remain Open.
+
+
+## P1-01 conformance fixture matrix — 24 December 2026
+
+Added a versioned test-design matrix covering source syntax and semantics, logical IR/SSA, CFG/termination, Place/ownership evidence, target ABI, Smart Passing and cross-layer invariants. Each proposed fixture has a stable ID, expected result, decision dependency and lifecycle status. The matrix explicitly distinguishes test design from implemented/passing tests. No source compiler code or conformance suite was added. Gate A/B remain Open; compiler progress remains 1/10 (10%).
