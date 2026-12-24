@@ -546,3 +546,10 @@ The audit identifies two superseded AUTH-01 “unselected” statements in histo
 | CYR-P1-01-GRAMMAR-CANDIDATE | [P1-01 Grammar Candidate](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md) | 0.1.1 | Proposed; non-normative; supersedes v0.1.0 |
 
 Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejection cases are proposals conditional on owner approval. It explicitly preserves GA-07 Open, GA-08 Proposed/Open, GA-06 Proposed/Open, GA-09/GA-13 Proposed/Open, GA-05 Open/blocking, and the empty-parameter/argument grammar tension. No grammar clause is approved.
+
+
+## Gate A decision dependency matrix — 2026-12-24
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-A-DECISION-SEQUENCING-MATRIX | P1-01 Gate A Decision Dependency and Sequencing Matrix | 0.1.0 | Engineering analysis / Proposed; no owner decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md` | 2026-12-24 | Classifies GA-01…GA-16 by independent policy choices, coupled packages, closure-critical dependencies and explicit deferrals; sequences LEX-01…LEX-11 and separates Gate B obligations. Does not change canonical statuses or authorize implementation.
