@@ -613,3 +613,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-SEMANTIC-PRODUCER-CLOSURE-AUDIT | P1-01 Semantic Producer Contract Closure Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Semantic_Producer_Contract_Closure_Audit_2026-12-25.md` | 2026-12-25 | Audits six producer families: binding, source typing/operation selection, call graph/effects, source CFG, Place/ownership and profile conformance. Separates semantic facts from profile and non-applicability proofs. No owner decision or API authorization. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.4 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.4.md` | 2026-12-25 | Retains all 99 prior fixture IDs and adds P1-SEM-021/022, P1-CFG-013, P1-PLC-009 and P1-VER-014. Total 104; none implemented or passing. |
+
+
+## GA-05 source type identity and value-preservation boundary audit — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GA05-SOURCE-TYPE-IDENTITY-BOUNDARY-AUDIT | P1-01 GA-05 Source Type Identity & Value-Preservation Boundary Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_GA05_Source_Type_Identity_Value_Preservation_Boundary_Audit_2026-12-25.md` | 2026-12-25 | Reconciles GA-05 D01–D05/D10–D12 across source Type, logical IR Type, LLVM carrier, ABI, Typed AST and lowering. No detailed owner decision or implementation authorized. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.5 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.5.md` | 2026-12-25 | Retains all 104 prior IDs and adds P1-SEM-023/024, P1-IR-017/018, P1-ABI-010 and P1-PLC-010. Total 110; none implemented or passing. |
