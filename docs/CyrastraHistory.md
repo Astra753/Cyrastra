@@ -1044,3 +1044,8 @@ Added [CYR-P1-01 Implementation Readiness Audit v0.1.0](audits/Cyrastra_P1_01_Im
 Key result: the repository now contains reusable C++20 frontend-support infrastructure; it is not an empty skeleton. However, the CLI still does not compile source, and no conforming Lexer/Parser, language AST, resolver/type checker, Cyrastra IR producer/verifier or source-to-executable path exists. Byte-based spans and exact-byte name interning are implementation properties, not final language/editor contracts. Generic AST storage is not a language AST schema; the arena currently accepts only trivially destructible types.
 
 Gate A and Gate B remain Open. The audit is non-normative and does not authorize implementation or increase compiler progress. Recommended next step: close the minimal owner decisions for one bounded source slice, then implement the frontend in contract-ordered stages.
+## 13. Canonical decision register reconciliation — 2026-12-24
+
+Added [CYR-P1-01 Canonical Decision Register Reconciliation v0.1.0](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md). It inspected the canonical Gate A and Gate B registers, owner-resolution packets, grammar consistency audit and conformance fixture matrix.
+
+The audit found two dated 2026-12-23 Gate B crosswalk passages that still say AUTH-01 is unselected. Gate A §17 and Gate B §8 already supersede them; a targeted §9 note now points to those passages and states the current status without rewriting historical records. Path B remains selected; historical originals remain Unverified; detailed GA-05 and Gate A/Gate B remain Open. No owner decision or implementation authorization changed.
