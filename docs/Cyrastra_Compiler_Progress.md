@@ -554,3 +554,8 @@ This is decision sequencing only. No owner decision was approved, no Gate A/B cl
 Created [P1-01 Gate A Owner Resolution Packet, Batch 2 v0.1.0](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md). It gives concrete alternatives, consequences and bounded recommendations for GA-01/02/03/04/11/14/15 and the minimum GA-16 diagnostic boundary. This makes the object milestone, source-unit scope, function category, annotation policy, local exclusion, symbol identity and linkage independently reviewable without duplicating Batch 1's GA-05/call semantics work.
 
 All recommendations remain Proposed/Open. No canonical decision changed; Gate A and Gate B remain Open. No Lexer, Parser, typed frontend, IR lowering or source-to-object implementation was added. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## GA-05 closure proof obligations matrix — 2026-12-24
+
+Created [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md). This is a decision/evidence planning artifact: it defines what exact source clauses, compiler-owned proofs and conformance fixtures are required for D01–D12. It does not approve any choice, implement proof infrastructure, or authorize source frontend work. GA-05 remains Open/blocking; Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
