@@ -1673,3 +1673,8 @@ This is an implementation-readiness assessment, not an authorization to implemen
 Added [Canonical Decision Register Reconciliation v0.1.0](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md). It found two historical Gate B crosswalk entries that still describe AUTH-01 as unselected. The later Gate B §8 and Gate A §17 already supersede those statements; a targeted note now makes that precedence explicit without rewriting historical chronology.
 
 Current status is unchanged: Path B selected; historical source originals remain Unverified; ICP-1 Option A direction Accepted; detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open. No Lexer/Parser or source-to-IR implementation is authorized. Next work remains decision closure, not parser coding.
+## 7.6 Grammar candidate status reconciliation — 2026-12-24
+
+Published [P1-01 Grammar Candidate v0.1.1](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md), superseding v0.1.0. The earlier candidate's semantic section was declarative while its unresolved section still listed the same decisions as open. Version 0.1.1 makes the status explicit: whole-file collection/forward calls (GA-07), cycle rejection (GA-08), parameter-only call arguments (GA-06), and one-return semantics (GA-09/GA-13) are proposals only, not implementation requirements.
+
+It also clarifies that rejection families become normative only after owner approval and Gate A closure, and preserves the empty parameter/argument inconsistency recorded by GR-AUD-001. The corrected candidate does not approve syntax or authorize Lexer/Parser implementation.
