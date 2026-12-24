@@ -530,3 +530,8 @@ The [P1-01 Implementation Readiness Audit](audits/Cyrastra_P1_01_Implementation_
 **Readiness result:** reusable support infrastructure exists, but source compilation remains absent. No Lexer, Parser, language-specific AST, declaration/type analysis, Cyrastra IR producer/verifier, or source-to-LLVM/object/executable path is implemented. The LLVM C++ link smoke test and hand-authored LLVM IR fixtures are toolchain-only evidence.
 
 **Milestone score unchanged:** 1/10 (10%). Audit/documentation work earns no implementation credit. Gate A and Gate B remain Open; no conforming frontend implementation is authorized by this audit.
+## Canonical decision register reconciliation — 2026-12-24
+
+The [Canonical Decision Register Reconciliation](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md) identified and clarified two superseded AUTH-01 status statements in historical Gate B crosswalk entries. This is documentation maintenance only.
+
+Compiler implementation progress remains **1/10 (10%)**. No compiler code, executable conformance fixture or source compilation capability was added. Gate A and Gate B remain Open.
