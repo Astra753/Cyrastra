@@ -1049,3 +1049,6 @@ Gate A and Gate B remain Open. The audit is non-normative and does not authorize
 Added [CYR-P1-01 Canonical Decision Register Reconciliation v0.1.0](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md). It inspected the canonical Gate A and Gate B registers, owner-resolution packets, grammar consistency audit and conformance fixture matrix.
 
 The audit found two dated 2026-12-23 Gate B crosswalk passages that still say AUTH-01 is unselected. Gate A §17 and Gate B §8 already supersede them; a targeted §9 note now points to those passages and states the current status without rewriting historical records. Path B remains selected; historical originals remain Unverified; detailed GA-05 and Gate A/Gate B remain Open. No owner decision or implementation authorization changed.
+## 14. Grammar candidate status clarification — 2026-12-24
+
+Added [P1-01 Grammar Candidate v0.1.1](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md), superseding v0.1.0. The prior candidate stated several semantic proposals declaratively while also listing them as unresolved. The new version explicitly marks GA-06/07/08/09/13 behavior as Proposed/Open, makes rejection cases conditional on owner approval, and records the unresolved empty-list inconsistency. No owner decision, grammar clause, Gate A/B status or implementation authorization changed.
