@@ -1693,3 +1693,10 @@ Added the [P1-01 Gate A Decision Dependency and Sequencing Matrix](specification
 7. Minimum Gate B logical IR/type, calls/effects/CFG, Place/ownership proof, ABI, Smart Passing and verifier closure.
 
 This is a proposed dependency order, not owner approval. Any feature deferred from P1-01 must be explicitly excluded in the bounded authority and remain part of the wider Cyrastra roadmap where applicable. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.8 Gate A owner review — Batch 2 — 2026-12-24
+
+Added [P1-01 Gate A Owner Resolution Packet, Batch 2](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md). It presents alternatives and consequences for GA-01/02/03/04/11/14/15 and the minimum GA-16 diagnostic boundary. The bounded recommendation is COFF-object-only, one source file, ordinary free functions, explicit annotations/exact Type identity, no locals, deterministic separate function/parameter namespaces with stable declaration IDs, and internal-only linkage. These remain recommendations, not approvals.
+
+Next: reconcile owner dispositions only when explicitly supplied; meanwhile close evidence gaps for GA-05 and the coupled GA-06/07/08/09/10/13 package, then align Gate B contracts and exact lexical/grammar clauses. Gate A/B remain Open; compiler progress remains 1/10 (10%).
