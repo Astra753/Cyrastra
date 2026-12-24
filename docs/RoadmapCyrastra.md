@@ -1678,3 +1678,18 @@ Current status is unchanged: Path B selected; historical source originals remain
 Published [P1-01 Grammar Candidate v0.1.1](specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md), superseding v0.1.0. The earlier candidate's semantic section was declarative while its unresolved section still listed the same decisions as open. Version 0.1.1 makes the status explicit: whole-file collection/forward calls (GA-07), cycle rejection (GA-08), parameter-only call arguments (GA-06), and one-return semantics (GA-09/GA-13) are proposals only, not implementation requirements.
 
 It also clarifies that rejection families become normative only after owner approval and Gate A closure, and preserves the empty parameter/argument inconsistency recorded by GR-AUD-001. The corrected candidate does not approve syntax or authorize Lexer/Parser implementation.
+
+
+## 7.7 Gate A decision dependency sequencing — 2026-12-24
+
+Added the [P1-01 Gate A Decision Dependency and Sequencing Matrix](specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md). It establishes the next review order without repeating Batch 1's option recommendations:
+
+1. GA-14 stable symbol identity prerequisites.
+2. Detailed GA-05 source Type and compiler-owned proof obligations.
+3. Coupled GA-06/07/08 call target, argument domain, declaration order and recursion policy.
+4. GA-09/10/13 result, return, effect, normal-return and CFG contract.
+5. GA-11/12 explicit exclusion or expanded local/expression semantics.
+6. GA-01…04 and GA-15 source/object policy clauses, followed by GA-16 and the full lexical contract.
+7. Minimum Gate B logical IR/type, calls/effects/CFG, Place/ownership proof, ABI, Smart Passing and verifier closure.
+
+This is a proposed dependency order, not owner approval. Any feature deferred from P1-01 must be explicitly excluded in the bounded authority and remain part of the wider Cyrastra roadmap where applicable. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
