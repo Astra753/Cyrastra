@@ -559,3 +559,8 @@ All recommendations remain Proposed/Open. No canonical decision changed; Gate A 
 ## GA-05 closure proof obligations matrix — 2026-12-24
 
 Created [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md). This is a decision/evidence planning artifact: it defines what exact source clauses, compiler-owned proofs and conformance fixtures are required for D01–D12. It does not approve any choice, implement proof infrastructure, or authorize source frontend work. GA-05 remains Open/blocking; Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## GA-05 cross-contract reconciliation — 2026-12-24
+
+Matrix v0.1.1 supersedes v0.1.0 after reconciling source type proof obligations with Gate B ABI result transfer, Place non-applicability and Smart Passing boundaries. The correction prevents SP-031 from being used to assign ordinary call-result ABI extraction/return placement; records PlaceNonApplicability producer authority as unresolved; and preserves the requirement for an explicitly approved PPP-required, ABI-only or no-call route with no implicit fallback. This is documentation/decision analysis only. No compiler code or proof infrastructure was implemented. GA-05 remains Open/blocking; Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
