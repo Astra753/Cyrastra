@@ -553,3 +553,10 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | Document ID | Document | Version | Status | Path | Date | Notes |
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GATE-A-DECISION-SEQUENCING-MATRIX | P1-01 Gate A Decision Dependency and Sequencing Matrix | 0.1.0 | Engineering analysis / Proposed; no owner decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Decision_Dependency_and_Sequencing_Matrix_v0.1.0.md` | 2026-12-24 | Classifies GA-01…GA-16 by independent policy choices, coupled packages, closure-critical dependencies and explicit deferrals; sequences LEX-01…LEX-11 and separates Gate B obligations. Does not change canonical statuses or authorize implementation.
+
+
+## P1-01 Gate A owner resolution packet — Batch 2 — 2026-12-24
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-2 | P1-01 Gate A Owner Resolution Packet, Batch 2 | 0.1.0 | Owner review / Proposed; no decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.0.md` | 2026-12-24 | Decision alternatives and bounded recommendations for GA-01…04, GA-11, GA-14 identity subchoices, GA-15 and GA-16 minimum diagnostic boundary. Canonical statuses unchanged; Gate A/B remain Open.
