@@ -605,3 +605,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-FRONTEND-PUBLICATION-CYCLE-AUDIT | P1-01 Frontend Transactional Publication & Cyclic Analysis Safety Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Frontend_Transactional_Publication_Cyclic_Analysis_Safety_Audit_2026-12-25.md` | 2026-12-25 | Separates dependency SCC admission from pass order; defines candidate/validated/published lifecycle boundaries and atomic publication/concurrency invariants. No scheduler, transaction primitive, fixed-point protocol or owner decision selected. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.3 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.3.md` | 2026-12-25 | Retains all 95 prior IDs and adds P1-VER-012/013 and P1-CFG-011/012. Total 99 proposed scenarios; none implemented or passing. |
+
+
+## Semantic producer contract closure audit — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-SEMANTIC-PRODUCER-CLOSURE-AUDIT | P1-01 Semantic Producer Contract Closure Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Semantic_Producer_Contract_Closure_Audit_2026-12-25.md` | 2026-12-25 | Audits six producer families: binding, source typing/operation selection, call graph/effects, source CFG, Place/ownership and profile conformance. Separates semantic facts from profile and non-applicability proofs. No owner decision or API authorization. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.4 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.4.md` | 2026-12-25 | Retains all 99 prior fixture IDs and adds P1-SEM-021/022, P1-CFG-013, P1-PLC-009 and P1-VER-014. Total 104; none implemented or passing. |
