@@ -597,3 +597,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-SNAPSHOT-FRONTEND-INVALIDATION-AUDIT | P1-01 Compilation Snapshot Identity & Frontend Dependency Invalidation Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Compilation_Snapshot_Identity_Frontend_Dependency_Invalidation_Audit_2026-12-25.md` | 2026-12-25 | Separates snapshot, source-unit/revision, semantic-subject, evidence-result and target-context identity; maps candidate invalidation dependencies and preserves CYR-DOC-0085/0086/0088/0092 authority boundaries. No owner decision or implementation authorization. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.2 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.2.md` | 2026-12-25 | Retains all 94 prior fixture IDs and adds P1-VER-011 for frontend dependency invalidation, mixed-snapshot VLU rejection and target-independent fact preservation. Total 95; none implemented or passing. |
+
+
+## Frontend transactional publication and cyclic analysis safety — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-FRONTEND-PUBLICATION-CYCLE-AUDIT | P1-01 Frontend Transactional Publication & Cyclic Analysis Safety Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_Frontend_Transactional_Publication_Cyclic_Analysis_Safety_Audit_2026-12-25.md` | 2026-12-25 | Separates dependency SCC admission from pass order; defines candidate/validated/published lifecycle boundaries and atomic publication/concurrency invariants. No scheduler, transaction primitive, fixed-point protocol or owner decision selected. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.3 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.3.md` | 2026-12-25 | Retains all 95 prior IDs and adds P1-VER-012/013 and P1-CFG-011/012. Total 99 proposed scenarios; none implemented or passing. |
