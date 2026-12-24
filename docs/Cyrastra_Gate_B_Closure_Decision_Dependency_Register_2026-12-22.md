@@ -364,3 +364,13 @@ See `Cyrastra_P1_01_Identity_Snapshot_VLU_Cross_Spec_Contradiction_Audit_2026-12
 ## 8. Authority-path reconciliation — 2026-12-24
 
 Historical sections of this register that describe AUTH-01 Path A/Path B as unselected predate the owner decision in the canonical Gate A register §17. **Path B is now selected**: the project is creating a new versioned bounded P1-01 source authority, CYR-SPEC-P1-01 v0.1.0. The historical source records remain Unverified and are not recovered. This changes only the authority-path status; it does not close Gate A, detailed GA-05, any GA-06…GA-16 decision, or any Gate B decision. All dependent Gate B IDs remain Open unless their owning specification explicitly records closure. See `Cyrastra_P1_01_Gate_A_Gate_B_Decision_Readiness_Reconciliation_v0.1.0.md`.
+## 9. Targeted historical crosswalk reconciliation — 2026-12-24
+
+Section 8 establishes the current authority-path status and takes precedence over earlier dated crosswalk entries. For avoidance of doubt, the following two passages in this register are historical and their AUTH-01 wording is superseded:
+
+- The 2026-12-23 GA-05 D01–D12 cross-contract reconciliation near the former §28 entry says “AUTH-01 remains unselected”.
+- The 2026-12-23 ICP-1 Smart Passing strategy-legality crosswalk near the former §29 entry says “AUTH-01 remains unselected”.
+
+Both statements described the state when written. **Current status: Path B selected; CYR-SPEC-P1-01 v0.1.0 is the new bounded authority track; historical source records remain Unverified and are not recovered.** The substantive dependency findings in those two crosswalks remain applicable. This targeted note changes no GA, IR, TYPE, CFG, PLACE, ABI, SP or VLU decision status. Detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open; no conforming implementation is authorized.
+
+See [CYR-P1-01 Canonical Decision Register Reconciliation](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md).
