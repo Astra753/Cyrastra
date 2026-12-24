@@ -147,3 +147,8 @@ This revision removes empty parameter and argument lists. It does not solve the 
 ## 5. Changelog
 
 - **0.1.0 — 2026-12-24:** Initial consistency audit of the proposed P1-01 EBNF. Identifies an empty-parameter/acyclic-call inconsistency and unresolved name, declaration, effect and lexical rules. No clause approved.
+## 6. Follow-up — candidate status reconciliation, 2026-12-24
+
+The initial audit finding GR-AUD-003 identified a mismatch between the candidate's declarative whole-file collection/forward-call statement and its unresolved list. [Grammar Candidate v0.1.1](Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md) now explicitly marks GA-07 as Open and the forward-call behavior as a proposal only. The same clarification covers GA-06/08/09/13 and makes rejection families conditional on owner approval.
+
+This resolves the document-status ambiguity, not the underlying owner decisions. GR-AUD-001 (empty parameter/argument lists), GR-AUD-002 (namespace/lookup), GR-AUD-004 (effects/normal return), GR-AUD-005 (lexical completeness), GR-AUD-006 (comment rejection), and GR-AUD-007 (empty source file) remain open. No grammar clause is approved and no Lexer/Parser implementation is authorized.
