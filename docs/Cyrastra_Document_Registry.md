@@ -567,3 +567,10 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | Document ID | Document | Version | Status | Path | Date | Notes |
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GA05-PROOF-MATRIX | P1-01 GA-05 Closure Proof Obligations Matrix | 0.1.0 | Engineering analysis / Proposed; non-normative; no owner decisions approved | `docs/specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md` | 2026-12-24 | Converts D01–D12 into normative clause requirements, compiler-owned proof obligations, conformance evidence and downstream owners. Preserves GA-05 Open/blocking and Gate A/B Open; no implementation authorization.
+
+
+## P1-01 GA-05 closure proof obligations matrix — reconciled v0.1.1 — 2026-12-24
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GA05-PROOF-MATRIX | P1-01 GA-05 Closure Proof Obligations Matrix | 0.1.1 | Engineering analysis / Proposed; non-normative; supersedes v0.1.0 | `docs/specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.1.md` | 2026-12-24 | Reconciles D08/D09/D12 with Gate B result/return, Place non-applicability, ABI, Smart Passing and evidence lifecycle contracts. Ordinary call-result extraction/placement stays with ABI lowering; SP-031 is non-call Smart Passing scope; PlaceNonApplicability producer and PPP-vs-ABI-only/no-call route remain open. No owner decision or implementation authorization.
