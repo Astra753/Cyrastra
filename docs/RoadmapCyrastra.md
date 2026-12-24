@@ -1732,3 +1732,12 @@ Reconciled the Gate B Evidence Producer Authority Matrix against the P1-01 Confo
 Published the [Evidence Producer Authority / Conformance Fixture Coverage Audit](Cyrastra_P1_01_Evidence_Producer_Authority_Conformance_Fixture_Coverage_Audit_2026-12-25.md), mapping all 18 authority families and recording eight residual gaps: provenance completeness, source-CFG producer completeness, frontend dependency invalidation, diagnostic provenance, atomic publication/concurrency, evidence status distinctions, independent validator trust boundary and cleanup across exit kinds.
 
 All added fixtures remain Blocked. Gate A/B and GA-05 statuses are unchanged. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.13 Compilation snapshot identity and frontend dependency invalidation — 2026-12-25
+
+Published the [Compilation Snapshot Identity & Frontend Dependency Invalidation Audit](Cyrastra_P1_01_Compilation_Snapshot_Identity_Frontend_Dependency_Invalidation_Audit_2026-12-25.md). It reconciles CYR-DOC-0085/0086/0088/0092 and separates canonical snapshot identity, source-unit/content revision, semantic-subject IDs, immutable producer-result identity and target-context identity.
+
+The proposed mutation matrix distinguishes source/profile, declaration/binding, type, call/CFG/effect, Place/ownership, provenance, producer-schema and target-only changes. It requires transitive dependency freshness, rejection of mixed-snapshot VLU closure, conservative invalidation when impact is unknown, and explicit proof for preservation. Target-only changes invalidate target-dependent PPP/ABI/physical-lowering results without gratuitously invalidating target-independent source semantic facts.
+
+Updated the conformance matrix to v0.1.2, preserving all 94 previous fixture IDs and adding P1-VER-011. Total: 95 proposed scenarios; all remain Blocked. No hash algorithm, cache key, dependency schema, ID encoding, API or invalidation implementation was selected. SESSION/FRONT/VLU/LOWER/OPT decisions remain Open; Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
