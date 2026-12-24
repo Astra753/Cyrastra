@@ -1707,3 +1707,10 @@ Next: reconcile owner dispositions only when explicitly supplied; meanwhile clos
 Added [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.0.md). It decomposes D01–D12 into exact normative clause requirements, compiler-owned verification obligations, positive/negative conformance evidence and Gate B ownership. It makes explicit that no-Drop evidence is not a termination/effects proof; source Type identity, logical IR Type identity, LLVM carrier and ABI class are distinct; proof records must be snapshot-bound and invalidated when dependencies change; ABI classification precedes optional Smart Passing validation.
 
 Next: reconcile the matrix against canonical Gate A/Gate B owner registers and close only the explicitly approved decisions. GA-05 remains Open/blocking; Gate A/B remain Open. No Lexer/Parser or source-to-IR implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.10 GA-05 cross-contract reconciliation — 2026-12-24
+
+Published [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.1](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.1.md), superseding v0.1.0. The reconciliation separates ordinary call-result extraction/callee ABI return placement (ABI lowering) from SP-031 (Smart Passing at non-call transfer boundaries). It also records the unresolved sole producer for PlaceNonApplicability (profile-conformance analysis vs Place/ownership analysis) and prohibits implicit ABI-only fallback when PPP is unavailable or invalid.
+
+Next: owner resolution of GA-05 proof criteria and the coupled Gate B evidence producer/PPP route decisions, followed by source/IR/ABI/Place/CFG contract alignment. No decision was approved by this audit. GA-05 remains Open/blocking; Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
