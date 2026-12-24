@@ -1714,3 +1714,12 @@ Next: reconcile the matrix against canonical Gate A/Gate B owner registers and c
 Published [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.1](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.1.md), superseding v0.1.0. The reconciliation separates ordinary call-result extraction/callee ABI return placement (ABI lowering) from SP-031 (Smart Passing at non-call transfer boundaries). It also records the unresolved sole producer for PlaceNonApplicability (profile-conformance analysis vs Place/ownership analysis) and prohibits implicit ABI-only fallback when PPP is unavailable or invalid.
 
 Next: owner resolution of GA-05 proof criteria and the coupled Gate B evidence producer/PPP route decisions, followed by source/IR/ABI/Place/CFG contract alignment. No decision was approved by this audit. GA-05 remains Open/blocking; Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.11 Gate B evidence producer authority reconciliation — 2026-12-25
+
+Added [Gate B Evidence Producer Authority Matrix](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_2026-12-25.md). It distinguishes semantic authority, fact producer, representation owner, lifecycle coordinator, boundary validator, preservation validator and consumer across the frontend/VLU/logical-IR/Smart-Passing/ABI pipeline.
+
+The reconciliation preserves the existing ownership split: CYR-DOC-0086 owns snapshot/session identity; CYR-DOC-0085 coordinates frontend facts; source semantic analyses produce binding/type/call/CFG/effect/Place facts; CYR-DOC-0088 validates the frontend-to-IR handoff and lowering preservation; CYR-DOC-0092 owns post-IR analysis validity and preservation; CYR-DOC-0074 governs PPP validation; CYR-DOC-0095 owns ABI classification and ordinary physical call/result transport.
+
+PlaceNonApplicability remains an explicit owner choice between profile-conformance analysis and Place/ownership analysis. CleanupNonApplicability is a separate unresolved proof family and cannot be inferred from PlaceNonApplicability. No owner decision or Gate A/B status changed. No producer API, VLU validator or compiler implementation is claimed. **Compiler implementation progress remains 1/10 (10%).**

@@ -1072,3 +1072,10 @@ Added [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyras
 ## 18. GA-05 cross-contract reconciliation — 2026-12-24
 
 Published GA-05 Closure Proof Obligations Matrix v0.1.1, superseding v0.1.0. Cross-checking the result/return transfer, Place non-applicability, integrated TYPE/IR/ABI/Smart Passing readiness, evidence lifecycle and Smart Passing/ABI/Place/IR audits produced three explicit clarifications: ordinary call-result extraction and callee ABI return placement belong to ABI lowering independently of SP-031; SP-031 concerns Smart Passing on non-call transfer boundaries; and the sole PlaceNonApplicability evidence producer remains an open Gate B owner choice. The PPP-required vs approved ABI-only vs no-call route also remains unresolved, with no implicit fallback. No owner decisions or implementation status changed; GA-05 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 19. Gate B evidence producer authority matrix — 25 December 2026
+
+Added [Gate B Evidence Producer Authority Matrix v0.1.0](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_2026-12-25.md). The matrix reconciles semantic fact production with session/snapshot identity, frontend orchestration, VLU acceptance, source-to-IR preservation, post-IR analysis validity, Smart Passing validation and target ABI classification.
+
+It explicitly separates source facts from boundary verdicts and lifecycle coordination. CYR-DOC-0085/0086/0088/0092 retain their distinct frontend, session, lowering and post-IR responsibilities. PlaceNonApplicability remains unresolved between the two candidate producers; CleanupNonApplicability remains a separate unresolved proof family. No owner decisions, normative clauses, gate closures or implementation capabilities were added. Compiler implementation progress remains 1/10 (10%).

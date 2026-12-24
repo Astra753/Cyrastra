@@ -1,6 +1,6 @@
 # Cyrastra — compiler implementation progress
 
-**Snapshot:** 2026-12-24 (Gate B cross-contract audit update)  
+**Snapshot:** 2026-12-25 (evidence producer authority matrix update)  
 **Branch:** `develop`  
 **North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
 
@@ -564,3 +564,10 @@ Created [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.0](specifications/Cyr
 ## GA-05 cross-contract reconciliation — 2026-12-24
 
 Matrix v0.1.1 supersedes v0.1.0 after reconciling source type proof obligations with Gate B ABI result transfer, Place non-applicability and Smart Passing boundaries. The correction prevents SP-031 from being used to assign ordinary call-result ABI extraction/return placement; records PlaceNonApplicability producer authority as unresolved; and preserves the requirement for an explicitly approved PPP-required, ABI-only or no-call route with no implicit fallback. This is documentation/decision analysis only. No compiler code or proof infrastructure was implemented. GA-05 remains Open/blocking; Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
+
+
+### Evidence producer authority reconciliation — 2026-12-25
+
+Added the non-normative Gate B Evidence Producer Authority Matrix. It clarifies domain ownership for snapshot compatibility, frontend semantic facts, VLU acceptance, source-to-IR preservation, post-IR analysis lifecycle, PPP validation and ABI classification. PlaceNonApplicability and CleanupNonApplicability producer routes remain unresolved; all relevant owner decisions remain Open.
+
+This is specification/audit work only. No compiler producer, VLU validator, semantic preservation validator, PPP validator, ABI lowering or executable conformance fixture was implemented. Gate A/B remain Open; GA-05 remains Open/blocking. **Compiler implementation progress remains 1/10 (10%).**
