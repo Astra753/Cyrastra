@@ -2095,3 +2095,10 @@ Published source spec v0.21.0, D09 schema v0.1.4, Conformance Matrix v0.2.26 (29
 A further line-by-line pass found that D09 v0.1.4 still assumed the field names `CompilationSnapshotId`, `EvidenceId` and `issued_at_revision`, although the canonical 0086/0085 schemas remain open. The 0086 draft names a Snapshot ID; its owner packet's CompilationSnapshotId is only Proposed. The 0085 lifecycle packet proposes ProducerResultId but FRONT-005/018 remain Open. D09 v0.1.5 now uses opaque owner-resolved references for snapshot identity (0086), producer-result identity (0085) and publication generation (0085 bound to 0086). Source revision, snapshot identity, producer result and publication generation are distinct. No new ID domain or encoding is approved.
 
 Published source spec v0.22.0, D09 schema v0.1.5, Conformance Matrix v0.2.27 (298 unique scenarios, all Blocked), GA-05 Matrix v0.1.14, Evidence Producer Authority Matrix v0.2.6 and Agenda v0.3.1. Reconciled VLU review, snapshot identity audit and CYR-DOC-0088. SESSION-001 and FRONT-005/018 remain Open; D09 proof issuance and compiler implementation remain blocked. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.52 D09 final canonical identity-reference reconciliation — 2026-12-25
+
+A final pass identified residual active prose in D09 v0.1.5 that still assumed the canonical names CompilationSnapshotId and a finalized 0086 unit-identity mapping. D09 v0.1.6 now uses only opaque references resolved by the owning specifications: snapshot/unit identity through CYR-DOC-0086; producer-result identity and publication generation through CYR-DOC-0085 bound to 0086 context. It creates no ID domain, canonical spelling, encoding, allocator, hash or cache key. SESSION-001 and FRONT-005/018 remain Open.
+
+Published source spec v0.23.0, D09 schema v0.1.6, Conformance Matrix v0.2.28 (298 unique scenarios, all Blocked), GA-05 Matrix v0.1.15, Evidence Producer Authority Matrix v0.2.7 and Agenda v0.3.2. Updated VLU review, snapshot audit and CYR-DOC-0088 references. Gate A/B remain Open; compiler progress remains 1/10 (10%).
