@@ -142,3 +142,12 @@ Gate B remains Open. Gate A remains Open. All reviewed specifications remain Dra
 ## 11. Changelog
 
 - **2026-12-22:** Initial CFG / Place / Smart Passing reconciliation review for Gate B.
+
+
+## 12. Current Gate A call/effect dependency reconciliation — 2026-12-25
+
+CYR-DEC-GA-CALL-RETURN-001 now accepts the bounded ICP-1 source call/return/effect profile: same-unit direct calls, exact ordered ParameterReference arguments, whole-unit declaration collection, complete call-graph acyclicity, one-return bodies, non-empty parameter lists, empty source effects and compositional snapshot-bound normal-return evidence.
+
+This closes the Gate A semantic selection dependency for GA-06/07/08/09/13, but it does not close the Gate B producer/consumer contracts. The CFG/effect/normal-return producer must still define its fact subjects, complete dependency closure, snapshot compatibility, invalidation, publication and validator behavior. VLU must consume immutable evidence fail-closed. PlaceNonApplicability and OwnershipCleanupNonApplicability remain independent required proofs; neither is implied by empty effects or acyclicity.
+
+Logical call/result entities, CFG/effect summary schemas, IR verification, VLU acceptance, ABI classification and PPP-vs-ABI-only remain Open. Gate B remains Open. No Gate B analysis, verifier, VLU, ABI or Smart Passing implementation is claimed.
