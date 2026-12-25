@@ -2,7 +2,7 @@
 
 **Document ID:** CYR-SPEC-P1-01  
 **Version:** 0.15.0  
-**Status:** Owner-authorized bounded authority; ICP-1 GA-01…GA-16 semantic/profile decisions accepted within bounded scope, except explicitly open subcontracts and GA-05 D09/D11/D12 closure obligations; D09 applicability and proof-subject scope accepted; evidence schemas, validators and proof issuance remain open; concrete D11/D12 entries/routes and GA-16 presentation subcontracts remain open  
+**Status:** Owner-authorized bounded authority; ICP-1 GA-01…GA-16 semantic/profile decisions accepted within bounded scope, except explicitly open subcontracts and GA-05 D09/D11/D12 closure obligations; D09 applicability and proof-subject scope accepted; evidence schemas, validators and proof issuance remain open; D11 concrete identity schemas and the Int64 mapping entry are accepted; D12 physical ABI/Smart Passing route and GA-16 presentation subcontracts remain open  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
 **Branch:** `develop`  
@@ -307,7 +307,7 @@ CYR-DEC-GA14-GA15-GA16-001 accepts the minimum GA-16 contract within ICP-1:
 - P1-01 diagnostics use Error severity; standalone warning/note severities are excluded. Related-location labels are metadata.
 - Internal compiler failures remain distinct from user source diagnostics.
 
-The following GA-16 subcontracts remain Open: final public code allocation/compatibility, message catalogue/localization/renderer, invalid-encoding/BOM/newline/tab and external coordinate conversion, grammar-dependent parser recovery synchronization/budgets, cycle diagnostic grouping/primary-edge policy, independent-error precedence/cascade rules, and recovery/replacement of historical CYR-DOC-0008. Concrete grammar and lexical rules are accepted within ICP-1; the remaining GA-16 parser/diagnostic presentation subcontracts remain Open.
+The following GA-16 subcontracts remain Open: final public code allocation/compatibility, message catalogue/localization/renderer, invalid-encoding/BOM/newline/tab and external coordinate conversion, the ICP-1 no-recovery parser boundary (already fixed by the grammar decision) requires no recovery mechanism; cycle diagnostic grouping/primary-edge policy and independent-error precedence/cascade rules, and recovery/replacement of historical CYR-DOC-0008. Concrete grammar and lexical rules are accepted within ICP-1; the remaining GA-16 parser/diagnostic presentation subcontracts remain Open.
 
 ### 5.5 Accepted ICP-1 milestone, source-unit, function and annotation boundaries
 
@@ -389,7 +389,7 @@ Independent Stage 0 infrastructure, CI, toolchain reproducibility, LLVM/COFF mec
 | 2026-12-24 | Project owner selected Path B: establish a new versioned bounded P1-01 authority instead of treating inaccessible historical originals as recovered | Accepted | Authorizes this new specification track; does not approve GA-01…GA-16 or detailed GA-05 |
 | 2026-12-24 | ICP-1 Option A profile direction | Accepted (prior owner decision) | One canonical signed 64-bit source type direction; detailed type contract remains Open |
 | 2026-12-25 | ICP-1 GA-05 D01/D02/D03/D04/D10 | Accepted — CYR-DEC-GA05-TYPE-CORE-001 | Canonical Int64 spelling/identity, signed mathematical domain, representation opacity, empty ICP-1 alias set and exact-identity/no-conversion policy; D09 function proofs and D11 concrete identity schemas and the Int64 mapping entry are accepted; D12 physical ABI/Smart Passing route remains open |
-| 2026-12-25 | ICP-1 GA-05 D06/D07/D08 | Accepted — CYR-DEC-GA05-TRANSFER-001 | Immutable logical parameter binding, logical by-value argument transfer and logical by-value result/provenance; concrete grammar remains open, while bounded call/return eligibility is accepted separately |
+| 2026-12-25 | ICP-1 GA-05 D06/D07/D08 | Accepted — CYR-DEC-GA05-TRANSFER-001 | Immutable logical parameter binding, logical by-value argument transfer and logical by-value result/provenance; concrete grammar and bounded call/return eligibility are accepted separately |
 | 2026-12-25 | ICP-1 GA-05 D09 Int64 type property | Accepted — CYR-DEC-GA05-DROP-001 | Exact built-in Int64 has no ownership-bearing payload, embedded reference or user Drop; function-level Place/Cleanup proof remains Open |
 | 2026-12-25 | Gate B D09 producer authority | Accepted — CYR-DEC-GATEB-PLACE-NA-001 / CYR-DEC-GATEB-CLEANUP-NA-001 | Profile Conformance produces profile-scoped PlaceNonApplicability; Source Ownership/Drop Cleanup Analysis produces independent OwnershipCleanupNonApplicability; proof contracts remain Open |
 
@@ -398,7 +398,7 @@ Independent Stage 0 infrastructure, CI, toolchain reproducibility, LLVM/COFF mec
 | 2026-12-25 | ICP-1 GA-14/15 and minimum GA-16 identity/linkage/diagnostics profile | Accepted — CYR-DEC-GA14-GA15-GA16-001 | Snapshot-local function/parameter namespaces and exact binding; internal-only source visibility; structured deterministic snapshot-bound diagnostics, byte spans and fail-closed object gating. GA-16 code catalogue, localization, parser recovery and cycle grouping remain Open |
 | 2026-12-25 | ICP-1 GA-01/02/03/04 milestone, source-unit, function and annotation boundary | Accepted — CYR-DEC-GA01-GA04-001 | One Windows x86-64 MSVC/COFF object output only; one physical source file per compilation unit; ordinary free functions only; explicit parameter/result annotations and exact canonical type identity; no executable/runtime, modules/imports, advanced callable forms, inference or conversions |
 
-| 2026-12-25 | ICP-1 GA-05 D05 type positions and value-expression inventory | Accepted — CYR-DEC-GA05-D05-001 | Only parameter/result annotation positions and ParameterReference/DirectCallResult node kinds are admitted; call argument contexts and return placement are fixed by CYR-DEC-GA-CALL-RETURN-001; concrete grammar remains open |
+| 2026-12-25 | ICP-1 GA-05 D05 type positions and value-expression inventory | Accepted — CYR-DEC-GA05-D05-001 | Only parameter/result annotation positions and ParameterReference/DirectCallResult node kinds are admitted; call argument contexts and return placement are fixed by CYR-DEC-GA-CALL-RETURN-001 and concrete grammar is accepted |
 
 ## 11. Change control
 
@@ -459,3 +459,6 @@ CYR-DEC-P1-01-D09-PROOF-SCOPE-001 closes the ICP-1 applicability inventory and e
 ## 17. D11 concrete type identity and mapping entry — 2026-12-25
 
 Accepted CYR-DEC-P1-01-D11-TYPE-IDENTITY-001. ICP-1 now has concrete, distinct SourceTypeId and LogicalIRTypeId tuple schemas and one explicit versioned mapping from the exact canonical Int64 source identity to a backend-independent signed-64 logical IR type. Identity generations are separate from CompilationSnapshotId; mapping results and consuming facts remain snapshot-bound. Collision, canonicalization, compatibility and fail-closed rules are defined. Serialized encoding, registry implementation, LLVM carrier and D12 ABI/Smart Passing route remain open. GA-05 and Gate A remain open; no implementation authorized.
+
+
+| 2026-12-25 | ICP-1 GA-05 D11 concrete identity and mapping entry | Accepted — CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 | Exact SourceTypeId and LogicalIRTypeId tuple schemas, generation/snapshot separation, collision rules and the sole Int64-to-signed-64 logical IR mapping; serialization and implementation remain open |
