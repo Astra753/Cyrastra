@@ -1471,3 +1471,10 @@ Published source authority v0.30.0, Conformance Matrix v0.2.36 (334 unique block
 Refined the D09 evidence schema proposal to v0.2.0 after identifying ambiguity between immutable proof issuing snapshots and SESSION-008 target-only compatibility. Proof records retain their original complete snapshot identity; VLU binds to its current consuming snapshot; CYR-DOC-0086 independently validates source-semantic snapshot and complete dependency compatibility. Place/Cleanup proofs must cover the same typed source unit and source-semantic snapshot. Differing complete snapshot references are accepted only under explicit validated compatibility; proof records are never mutated or reissued.
 
 Published source authority v0.32.0, Conformance Matrix v0.2.38 (336 unique blocked scenarios), agenda v0.4.2 and registry. D09 proof issuance remains Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 69. D09 / frontend / snapshot / VLU integration audit — 25 December 2026
+
+Audited D09 evidence schema v0.2.0 against CYR-DOC-0085/0086/0088 and accepted VLU-OD-01…11. No direct contradiction remains after clarifying immutable D09 issuing snapshots versus the current VLU consuming snapshot, with 0086 independently validating source-semantic and complete dependency compatibility. Identified remaining open producer-result/publication/dependency schemas in 0085, identity/dependency/cache schemas in 0086, and VLU handle/atomic acceptance/lifetime/preservation schemas in 0088. SESSION-009 default-deny input rules apply to D09 producers and validators.
+
+Published non-normative integration audit and registry update. D09 schema remains Proposed; proof issuance and validators remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
