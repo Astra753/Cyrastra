@@ -391,3 +391,10 @@ Accepted [CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001](decisions/CYR-DEC-P1-01-D
 The explicit ABI-only route is selected for ICP-1 direct calls/results; no PPP is required for this trivial scalar boundary, and the no-call route is rejected because direct calls are accepted. ABI classification and compiler validation remain mandatory; unsupported or failed classification rejects emission. Smart Passing remains a separate shipped package for future nontrivial strategy choices; SP-031 remains Open globally.
 
 The profile/route design is accepted only. ABI classifier/backend implementation, COFF frame/unwind emission, caller/callee conformance, source-generated COFF tests and GA-05 closure remain Open. No implementation authorized.
+
+
+## 33. D09 evidence schema and validation proposal — 2026-12-25
+
+Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
+
+The proposal does not alter accepted D09 applicability/subject decisions or producer authorities. It does not close proof issuance, CYR-DOC-0085/0086/0088 hosting contracts, validator implementation, serialization, identity encoding or cache/API decisions. GA-05 remains Open; Gate A/B remain Open. No proof instance or implementation is claimed.
