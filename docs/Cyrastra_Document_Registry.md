@@ -918,9 +918,21 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 
 | Document | Type | Status | Scope |
 |---|---|---|---|
-| [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) | Gate B evidence schema/validation proposal | Proposed / non-normative; proof issuance and hosting contracts Open | Separates immutable producer outcomes, independent validator verdicts and external freshness; keeps Place/cleanup validators distinct. |
+| [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.2](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) | Gate B evidence schema/validation proposal | Proposed / non-normative; proof issuance and hosting contracts Open | Separates immutable producer outcomes, independent validator verdicts and external freshness; keeps Place/cleanup validators distinct. |
 | [P1-01 Bounded Source Language Specification v0.18.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.18.0.md) | Bounded normative source authority | Owner-authorized; D09 proof subjects accepted; schema proposal referenced; proof issuance Open | References the refined Gate B proposal without treating it as normative. |
 | [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.10](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.10.md) | Engineering proof-obligation matrix | Proposed / non-normative | Reconciles D09 producer/validator/freshness state separation. |
 | [P1-01 Conformance Fixture Matrix v0.2.23](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.23.md) | Test-design proposal | Proposed / non-executable; 291 unique scenarios, all Blocked | Adds explicit immutable proof versus external freshness-state coverage. |
 | [Gate B Evidence Producer Authority Matrix v0.2.2](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.2.md) | Cross-specification engineering matrix | Proposed / non-normative | Records distinct Place/cleanup validator contracts and external freshness ownership. |
 | [Consolidated Gate A Owner Decision Agenda v0.2.7](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.7.md) | Decision-preparation aid | Proposed / non-authoritative | Records D09 schema refinement without changing accepted owner decisions. |
+
+
+## Current ICP-1 D09 VLU source-unit scope refinement — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.2](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.2.md) | Gate B evidence schema/validation proposal | Proposed / non-normative; proof issuance and VLU hosting contracts Open | Clarifies complete source-unit proof scope even if VLU later uses function-level lowering units. |
+| [P1-01 Bounded Source Language Specification v0.19.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.19.0.md) | Bounded normative source authority | Owner-authorized; D09 proof subjects accepted; schema proposal referenced; proof issuance Open | References D09 source-unit/VLU granularity clarification. |
+| [P1-01 Conformance Fixture Matrix v0.2.24](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.24.md) | Test-design proposal | Proposed / non-executable; 292 scenarios, all Blocked | Adds D09 function-VLU/source-unit proof-scope fixture. |
+| [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.11](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.11.md) | Engineering proof-obligation matrix | Proposed / non-normative | Reconciles D09 source-unit proof scope with open VLU-01. |
+| [Gate B Evidence Producer Authority Matrix v0.2.3](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.3.md) | Cross-specification engineering matrix | Proposed / non-normative | Reconciles D09 source-unit scope and VLU context. |
+| [Consolidated Gate A Owner Decision Agenda v0.2.8](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.8.md) | Decision-preparation aid | Proposed / non-authoritative | Records D09 source-unit proof scope clarification. |
