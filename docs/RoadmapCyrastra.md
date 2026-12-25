@@ -1999,3 +1999,14 @@ The ICP-1 lexical contract now defines:
 Updated CYR-SPEC-P1-01 to v0.12.0, Grammar Candidate v0.1.5, canonical Gate A register, Owner Decision Agenda v0.2.1, Conformance Matrix v0.2.17, sequencing matrix, seven-production audit, SourceSpan audit, Registry and History. Added P1-LEX-010…020; matrix now contains 227 unique scenarios, all Blocked.
 
 The lexical decision does not approve the seven parser productions. Empty-source validity, parser recovery, display/editor coordinates, tab expansion, public diagnostic code/localization policy, GA-05 D09/D11/D12 and Gate B remain open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.42 ICP-1 concrete parser grammar accepted — 2026-12-25
+
+Accepted [CYR-DEC-P1-01-GRAMMAR-001](decisions/CYR-DEC-P1-01-GRAMMAR-001_ICP1_Concrete_Grammar_and_Parse_Boundary_v0.1.0.md). The seven parser production areas are now closed within ICP-1/P1-01. The normative EBNF is in CYR-SPEC-P1-01 v0.13.0 §§3.4–3.5 and [CYR-P1-01-CONCRETE-GRAMMAR v0.1.0](specifications/Cyrastra_P1_01_Concrete_Grammar_v0.1.0.md).
+
+The grammar requires one or more ordinary free functions, non-empty parameter/argument lists, explicit Int64 annotations, one return per function and bare same-unit direct calls only in return position. Empty source is rejected. No trailing commas, semicolons, comments, literals, operators, modifiers, attributes, generics or other excluded forms are admitted. Parser must consume EOF and is fail-fast: first syntax error stops parsing, with no recovery or partial AST publication.
+
+Updated P1-01 to v0.13.0, added the separate concrete grammar authority, marked Grammar Candidate v0.1.6 superseded, updated the canonical Gate A register, Owner Decision Agenda v0.2.2, Conformance Matrix v0.2.18 and Registry/History. Added P1-PAR-010…018; matrix now contains 236 unique scenarios, all Blocked as executable tests.
+
+This closes grammar design within ICP-1, not Gate A. GA-05 D09 function-level proofs and D11/D12 concrete mapping/ABI route remain open; GA-16 public codes/localization/display coordinates remain open; Gate B remains open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
