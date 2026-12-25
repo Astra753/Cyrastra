@@ -1,0 +1,631 @@
+# Cyrastra P1-01 — Conformance Fixture Matrix
+
+**Document ID:** CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX  
+**Version:** 0.2.19  
+**Status:** Test-design proposal / Proposed — not an executable conformance suite  
+**Created:** 2026-12-24; reconciled and extended 2026-12-25  
+**Branch:** `develop`  
+**Authority:** CYR-SPEC-P1-01 v0.13.0 and canonical Gate A/Gate B owner registers  
+**Gate state:** Gate A Open; Gate B Open
+
+## 1. Purpose
+
+This matrix translates unresolved P1-01 language and compiler contracts into traceable positive, negative, boundary and cross-layer test scenarios. It is a test-design artifact, not a normative source grammar, IR schema, ABI specification or implementation report.
+
+The matrix deliberately separates:
+- **expected semantic outcome** — what a future approved contract should require;
+- **decision dependency** — which owner decision must first establish that outcome;
+- **execution status** — whether a real compiler/test harness exists.
+
+No fixture in this document is currently an implemented or passing Cyrastra conformance test. The current Stage 0 CI validates bootstrap infrastructure only.
+
+## 2. Status and fixture conventions
+
+### 2.1 Fixture lifecycle
+
+| Status | Meaning |
+|---|---|
+| Proposed | Scenario and expected outcome are clear enough to review, but its normative contract is not approved. |
+| Blocked | Scenario depends on an Open owner decision or unresolved grammar/semantic rule. |
+| Ready-for-implementation | Owner-approved contract and stable fixture format exist; implementation may be scheduled after gate authorization. |
+| Implemented | Test exists in the repository and is wired into the intended test target. |
+| Passing | The named test ran against the identified commit/configuration and passed. |
+| Retired | Superseded with a replacement fixture and retained for traceability. |
+
+A document row marked Proposed or Blocked must never be reported as a passing test.
+
+### 2.2 Stable IDs and files
+
+Use stable IDs with the form `P1-{LAYER}-{NNN}`:
+- `LEX`: lexical analysis;
+- `PAR`: grammar/parser;
+- `SEM`: name/type/call semantics;
+- `IR`: logical IR and SSA;
+- `CFG`: control-flow and termination;
+- `PLC`: Place/ownership/Drop;
+- `ABI`: target ABI;
+- `SP`: Smart Passing;
+- `VER`: verifier and cross-layer consistency.
+
+Recommended future source fixture path: `tests/conformance/p1_01/<layer>/<fixture-id>/`, with a source input, expected result manifest and optional expected diagnostic. This path is a proposal, not a claim that the directory or harness currently exists.
+
+Each manifest should identify: fixture ID, spec version, decision IDs, expected accept/reject, diagnostic category (when approved), target/profile, compiler build ID, and any IR/ABI snapshot needed for the test. Avoid brittle full diagnostic-string comparisons unless the diagnostics specification requires them.
+
+## 3. Source-language fixtures
+
+All source examples below are conceptual test shapes. They must be rewritten to the final approved grammar before they become executable source fixtures.
+
+### 3.1 Lexical and parser boundary
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-LEX-001 | Minimal valid function declaration with one parameter and parameter-reference return | Accept after grammar approval | GA-01…GA-05, GA-09, GA-13 | Blocked |
+| P1-LEX-002 | Canonical keyword spellings and punctuation in approved positions | Tokenize deterministically | GA-01, GA-16 | Blocked |
+| P1-LEX-003 | Keyword case variation | Accept/reject according to approved keyword case rule; never silently normalize without authority | GA-16 | Blocked |
+| P1-LEX-004 | Identifier boundary: underscore, ASCII letters/digits, leading digit | Match approved identifier production | GA-16 | Blocked |
+| P1-LEX-005 | Unknown character and unsupported punctuation | Deterministic lexical rejection | GA-16 | Blocked |
+| P1-LEX-006 | Empty source file | Deterministic empty-unit outcome | GA-01, GA-16 | Blocked |
+| P1-LEX-007 | CRLF, LF and isolated CR input | Apply approved newline/coordinate policy consistently | GA-16 | Blocked |
+| P1-LEX-008 | Non-ASCII identifier bytes and malformed UTF-8 | Apply approved Unicode/invalid-encoding policy; no accidental byte/codepoint ambiguity | GA-16 | Blocked |
+| P1-PAR-001 | Missing function name, delimiter, type annotation or body delimiter | Reject malformed declaration | GA-01…GA-04, GA-16 | Blocked |
+| P1-PAR-002 | Missing return or extra statement in a function body | Reject if single-return profile is approved | GA-09, GA-13 | Blocked |
+| P1-PAR-003 | Duplicate/trailing commas and malformed parameter/argument lists | Reject or accept only as explicitly specified | GA-06, GA-16 | Blocked |
+| P1-PAR-004 | Zero-parameter function and zero-argument call | Reject within ICP-1; non-empty function parameter lists and exact non-empty call arity are required | GA-09/13; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-PAR-005 | Comment introducers and comment body | Reject if comments remain excluded; otherwise parse according to approved comment grammar | GA-16 | Blocked |
+| P1-PAR-006 | Nested calls, literals, operators, locals, branches and loops | Reject within ICP-1 under the accepted D05 and call/return profile | D05; GA-06/09/13; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+
+### 3.2 Names, types and direct calls
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-001 | Unique function and parameter names | Accept | GA-14 | Blocked |
+| P1-SEM-002 | Duplicate function name in one source unit | Reject with stable duplicate-declaration category | GA-07, GA-14, GA-16 | Blocked |
+| P1-SEM-003 | Duplicate parameter name within one function | Reject | GA-14, GA-16 | Blocked |
+| P1-SEM-004 | Parameter name and function name collide | Follow approved namespace/lookup rule | GA-14 | Blocked |
+| P1-SEM-005 | Unknown parameter reference | Reject unresolved name | GA-09, GA-14 | Blocked |
+| P1-SEM-006 | Unknown direct-call target | Reject unresolved callee | GA-06, GA-07, GA-14 | Blocked |
+| P1-SEM-007 | Forward direct call to a later declaration | Accept after complete same-unit declaration collection and exact target resolution | GA-07/14; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-008 | Direct self-recursion | Reject as a cycle in the complete resolved graph | GA-08; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-009 | Mutual recursion and longer call-graph cycle | Reject every cycle in the complete graph, including unreachable cycles | GA-07/08; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-010 | Acyclic chain of direct calls | Accept only with complete ordered argument mappings and compositional current normal-return evidence | GA-06…GA-09/13; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-011 | Wrong call arity | Reject; exact arity is required | GA-06; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-012 | Argument type differs from parameter type | Reject exact source Type identity mismatch; no conversion or carrier-based equivalence | GA-05/06; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-013 | Argument is a parameter reference | Accept when it resolves to a caller parameter and matches the exact positional formal type | GA-05/06/14; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-014 | Argument is a nested direct call | Reject as outside the accepted ParameterReference-only argument domain | GA-06; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-015 | Return parameter type differs from declared result | Reject exact source Type identity mismatch | GA-05/09; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-016 | Return direct-call result type differs from declared result | Reject exact source Type identity mismatch; do not infer from ABI return carrier | GA-05/06/09; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-017 | Alias spelling, unsupported primitive, Unit/Void/Never | Reject according to approved closed type inventory | GA-05, GA-10 | Blocked |
+| P1-SEM-018 | Implicit conversion, cast or reinterpretation attempt | Reject if exact identity/no-conversion contract is approved | GA-05 | Blocked |
+
+## 4. Logical IR and verifier fixtures
+
+These are abstract IR fixtures. They must use the final CYR-DOC-0089/0094 schema and canonical IDs once those decisions are accepted; do not invent a textual IR syntax now.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-IR-001 | Minimal function with ordered parameter definitions and one normal return | Verify | IR-001/002/004/005; TYPE-001/003; GA-05/09 | Blocked |
+| P1-IR-002 | Duplicate FunctionId, BlockId, OperationId or ValueId within its identity scope | Reject | IR-001/002 | Blocked |
+| P1-IR-003 | Use of undefined SSA value | Reject | IR-002, IR-009 | Blocked |
+| P1-IR-004 | Cross-function SSA value reference | Reject | IR-002, IR-009 | Blocked |
+| P1-IR-005 | Duplicate SSA definition | Reject | IR-002, IR-009 | Blocked |
+| P1-IR-006 | Use-before-definition in the one-block profile | Reject | IR-002, IR-009 | Blocked |
+| P1-IR-007 | Call with valid direct callee, ordered arguments and matching logical signature | Verify | IR-013; ABI-001/006; TYPE-022 | Blocked |
+| P1-IR-008 | Call target missing or identity belongs to another unit | Reject | IR-013; ABI-002/006 | Blocked |
+| P1-IR-009 | Call arity or argument logical Type mismatch | Reject | IR-005/013; TYPE-001/022; ABI-006 | Blocked |
+| P1-IR-010 | Unsupported operation or terminator in the bounded profile | Reject | IR-004/005 | Blocked |
+| P1-IR-011 | Operation after terminator, missing terminator or multiple terminators | Reject | IR-004/009 | Blocked |
+| P1-IR-012 | Unknown effect summary | Preserve as unknown; prohibit unsafe purity-based rewrite | IR-006 | Blocked |
+| P1-IR-013 | Stale or foreign TypeId | Reject | TYPE-001/006/029 | Blocked |
+| P1-IR-014 | Source Type, logical IR Type and LLVM carrier accidentally treated as same identity | Reject invalid mapping/metadata | GA-05 D11; TYPE-001/028 | Blocked |
+| P1-IR-015 | Source provenance lost during an IR transformation | Reject if provenance is required for the affected entity | IR-012; TYPE-028 | Blocked |
+
+## 5. CFG, effects and termination fixtures
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-CFG-001 | One entry block with one normal return | Verify under minimal graph model | CFG-001/002/017 | Blocked |
+| P1-CFG-002 | Missing entry block or invalid block identity | Reject | CFG-001/002 | Blocked |
+| P1-CFG-003 | Multiple blocks or edge kinds outside approved P1-01 subset | Reject or defer according to approved profile | CFG-001/003/004 | Blocked |
+| P1-CFG-004 | Direct call with proven normal return | Permit continuation only with explicit proof/contract | GA-06/08/09/13; IR-006; CFG-021 | Blocked |
+| P1-CFG-005 | Direct call may diverge | Do not assert normal continuation | GA-08/09/13; IR-006; CFG-021 | Blocked |
+| P1-CFG-006 | A call target may panic/throw/unwind or expose a non-normal source exit | Reject from ICP-1; no such source operation/target is admitted and the accepted profile requires validated normal-return evidence | GA-06/09/13; CYR-DEC-GA-CALL-RETURN-001; IR/CFG effect contracts | Blocked |
+| P1-CFG-007 | Call graph is acyclic but callee has no normal-return guarantee | Must not infer normal return from acyclicity | GA-08/09/13; IR-006; CFG-021 | Blocked |
+| P1-CFG-008 | Unreachable operation/block | Distinguish unreachable from malformed; follow verifier policy | CFG-005/017 | Blocked |
+| P1-CFG-009 | Cleanup/Drop required on an exit path | Verify cleanup obligation is represented and discharged | CFG-011; PLACE-013/014 | Blocked |
+
+## 6. Place, ownership and Drop fixtures
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-PLC-001 | Compiler proof says Place/ownership/Drop are non-applicable for exact closed P1-01 inventory | Accept proof only after independent validation | GA-05 D06–D09; PLACE-001/017/018/025 | Blocked |
+| P1-PLC-002 | Proof omits a source construct, type or operation in the compilation snapshot | Reject proof as incomplete | PLACE-017/018/025 | Blocked |
+| P1-PLC-003 | Proof references stale IR/source snapshot | Reject stale proof | PLACE-018/020/025 | Blocked |
+| P1-PLC-004 | Backend scalar carrier is offered as sole proof of no Place/ownership | Reject insufficient evidence | GA-05 D09/D11; PLACE-017/025 | Blocked |
+| P1-PLC-005 | Move/borrow/Drop obligation appears despite claimed non-applicability | Reject contradictory proof or route through full Place analysis | PLACE-006/009/013/017/025 | Blocked |
+| P1-PLC-006 | Normal exit and non-normal exit cleanup obligations differ | Preserve and verify each exit class | PLACE-013/014; CFG-007/011/021 | Blocked |
+
+## 7. ABI and Smart Passing fixtures
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-ABI-001 | Logical signature is identical under two target profiles | Logical signature identity remains target-independent | ABI-001/002; TYPE-022 | Blocked |
+| P1-ABI-002 | Same logical signature classified under selected Windows x64 project profile | Produce versioned physical parameter/result classifications | ABI-003/004/007/008 | Blocked |
+| P1-ABI-003 | Unsupported or unknown target ABI profile | Reject physical call emission | ABI-004/007/008 | Blocked |
+| P1-ABI-004 | Caller and callee use inconsistent parameter classification | Reject call lowering | ABI-006/007 | Blocked |
+| P1-ABI-005 | Return classification disagrees with logical result type | Reject call/return lowering | ABI-001/008; TYPE-022 | Blocked |
+| P1-ABI-006 | Classification artifact has stale target/profile/toolchain fingerprint | Reject stale classification | ABI-004/024/025 | Blocked |
+| P1-ABI-007 | LLVM calling-convention enum is mistaken for complete project ABI profile | Reject incomplete profile evidence | ABI-003/004 | Blocked |
+| P1-ABI-008 | ABI result extraction is assigned to Smart Passing rather than ABI/backend layer | Reject responsibility violation | ABI-008/024/025; SP-031 | Blocked |
+| P1-SP-001 | PPP plan contains complete current evidence and passes compiler validator | Accept only if PPP path is owner-approved | SP-010/013/014 | Blocked |
+| P1-SP-002 | PPP plan contains unknown, missing, contradictory or stale evidence | Fail closed; do not silently fall back | SP-013/014 | Blocked |
+| P1-SP-003 | ABI-only path selected explicitly | Perform mandatory ABI classification without claiming PPP acceptance | ABI-025; SP-010/020 | Blocked |
+| P1-SP-004 | PPP attempts to alter logical Type/signature identity | Reject | SP-010/014; TYPE-001/022; ABI-025 | Blocked |
+| P1-SP-005 | PPP attempts to own ordinary call-result extraction | Reject unless SP-031 explicitly expands scope | SP-031; ABI-008/024 | Blocked |
+| P1-SP-006 | Non-call return/aggregate/closure/task-capture transfer | Defer unless SP-031 explicitly admits the boundary | SP-031 | Blocked |
+
+## 8. Cross-layer invariants and metamorphic tests
+
+These tests validate that independently owned layers do not silently redefine each other's facts.
+
+| Fixture ID | Transformation / comparison | Required invariant | Dependency | Status |
+|---|---|---|---|---|
+| P1-VER-001 | Change LLVM carrier while preserving logical source/IR signature where target permits | Source and logical IR identity remain unchanged | TYPE-001/028; ABI-001/004 | Blocked |
+| P1-VER-002 | Change ABI profile | Logical signature and source typing remain unchanged; physical classification is recomputed | ABI-004/024 | Blocked |
+| P1-VER-003 | Mutate IR after Place/ABI/PPP validation | Dependent validation evidence becomes stale unless a specified preservation rule applies | IR-009; PLACE-018/025; ABI-025; SP-014 | Blocked |
+| P1-VER-004 | Reorder independent declarations where source rules permit | Name/call semantics remain deterministic | GA-07/14 | Blocked |
+| P1-VER-005 | Replace direct callee with another function of same signature | Callee identity changes even if signature remains equal | IR-013; ABI-002/006 | Blocked |
+| P1-VER-006 | Replace a proven normal-return callee with an unknown-effect callee | Normal-return proof must be invalidated | IR-006; CFG-021 | Blocked |
+| P1-VER-007 | Run target-independent type verifier under multiple target profiles | Target-independent verdict remains invariant | TYPE-029/030 | Blocked |
+| P1-VER-008 | Remove source provenance or semantic metadata during optimization | Reject or invalidate downstream evidence that depends on it | IR-012; TYPE-028; PLACE-025 | Blocked |
+
+## 8.1 Evidence producer, validation and lifecycle fixtures — v0.1.1
+
+The following fixtures extend the original 84 scenarios to cover the producer-authority boundaries identified by the Gate B Evidence Producer Authority Matrix (2026-12-25). They remain design proposals. Their expected outcomes are conditional on the cited owner contracts; all are Blocked until those contracts close.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-019 | Profile-conformance analysis proves complete coverage of the exact source unit and admitted construct inventory | Accept only a typed, snapshot-bound, complete profile verdict; missing construct coverage rejects | AUTH-01; GA-01…GA-16; CYR-DOC-0085 | Blocked |
+| P1-SEM-020 | Source Type fact is produced for an exact declaration/expression and references canonical SourceTypeId | Accept only the source type authority's exact identity; LLVM carrier equality cannot substitute | GA-05 D01–D12; CYR-DOC-0025; TYPE-001/006/028/029 | Blocked |
+| P1-CFG-010 | Effect/normal-return summary has an explicit producer, callee dependency set and current CFG/call-graph revision | Unknown, missing or stale summary cannot authorize normal continuation | GA-06/08/09/13; CFG-011/021; CYR-DOC-0085 | Blocked |
+| P1-PLC-007 | PlaceNonApplicability proof is produced by the single owner-selected authority and covers every admitted source type/operation | Accept only after Gate B chooses exactly one producer and independent validation confirms complete scope | GA-05 D06–D09; PLACE-017/018/025; CYR-DOC-0083 | Blocked |
+| P1-PLC-008 | CleanupNonApplicability is proven independently from PlaceNonApplicability for every admitted exit and cleanup obligation | A Place proof cannot discharge Drop/cleanup; unknown exit or Drop state rejects | GA-05 D08/D09; CFG-011/021; PLACE-013/014/017 | Blocked |
+| P1-VER-009 | VLU receives a missing, unknown, conflicting or stale required fact | Reject the entire lowering boundary atomically; do not infer or synthesize the missing fact | VLU-OD-01…11; CYR-DOC-0088; CYR-DOC-0085/0086 | Blocked |
+| P1-IR-016 | Source-to-IR lowering records preserve, approved recompute or explicit invalidate disposition for each consumed source fact | Reject silent fact loss or an unapproved recomputation; verify source/IR mapping and provenance | CYR-DOC-0088; IR-012; TYPE-028 | Blocked |
+| P1-VER-010 | Logical IR mutation changes dependencies of a previously accepted IR analysis | Invalidate dependent analysis and preservation claims unless a declared, verified preservation rule applies | OPT decisions; CYR-DOC-0092; IR-009 | Blocked |
+| P1-SP-007 | PPP validator receives complete current source/IR/Place/effect/ABI evidence for an explicitly selected route | Accept only the approved PPP route; reject missing, stale or contradictory inputs; no implicit ABI-only fallback | SP-010/013/014/020/031; ABI-025; CYR-DOC-0074 | Blocked |
+| P1-ABI-009 | Target ABI profile or data-layout fingerprint changes after call classification | Invalidate target-dependent ABI classification and PPP verdict while preserving target-independent source/logical type identity | ABI-004/024/025; TYPE-029/030; CYR-DOC-0086/0095 | Blocked |
+
+| P1-VER-011 | Edit one source/configuration dependency and rebuild frontend facts under a new snapshot | Invalidate all transitive frontend/VLU facts whose declared dependencies changed; preserve only facts proven independent; reject mixed-snapshot dependency closure; target-only changes must not invalidate source-semantic facts unless a declared semantic dependency says otherwise | SESSION-001/007/008/010/027; FRONT-008/009; VLU-03/04/05/09; CYR-DOC-0085/0086/0088 | Blocked |
+
+These additions deliberately do not decide the PlaceNonApplicability producer, the CleanupNonApplicability proof route, VLU schema, PPP-vs-ABI-only policy or ABI profile details.
+
+## 9. Required suite layers and future CI jobs
+
+The future suite should be split so a failure identifies the contract boundary:
+
+1. **Lex/Parse:** lexical tokenization, grammar acceptance and deterministic rejection.
+2. **Semantic:** declaration collection, name resolution, type identity, call graph and return semantics.
+3. **IR Verify:** identity, SSA, operation, terminator, provenance and logical-type validation.
+4. **CFG/Effects:** reachability, normal return, divergence, exceptional exits and cleanup.
+5. **Place:** Place/ownership facts or proof of non-applicability, including stale-proof rejection.
+6. **ABI:** logical signature, profile selection, parameter/result classification and caller/callee agreement.
+7. **Smart Passing:** plan validation, evidence invalidation and explicit path selection.
+8. **Cross-layer:** mutation, profile-change and identity-separation invariants.
+9. **End-to-end source-to-object:** only after Gate A and the necessary Gate B contracts close and implementation is authorized.
+
+Stage 0 bootstrap CI must remain separately labelled. It is not a substitute for any suite above and must not be used to claim that Cyrastra source compiles.
+
+## 10. Gate closure evidence checklist
+
+A layer is ready for implementation only when:
+- its canonical decision IDs are Accepted;
+- normative clauses exist in the correct owner document;
+- fixture expected outcomes are unambiguous and versioned;
+- positive, negative and boundary cases exist;
+- cross-layer dependencies and invalidation rules are explicit;
+- fixture manifests can identify compiler, spec, target and ABI profile versions.
+
+A layer is conformant only after its implemented suite is executed and the run evidence is recorded. Gate closure requires the canonical owner register and gate checklist to say so; this matrix cannot close a gate.
+
+## 11. Current implementation state
+
+- No conformance fixture in this matrix is claimed implemented or passing.
+- No source Lexer/Parser, typed source frontend, source-to-IR lowering or source-to-object path is authorized by this document.
+- Stage 0 bootstrap infrastructure remains the only completed implementation milestone.
+- Compiler implementation progress remains **1/10 (10%)**.
+
+## 8.2 Frontend transactional publication and cycle-safety fixtures — 2026-12-25
+
+| P1-VER-012 | Frontend producer attempts to publish a multi-fact result bundle and fails or is cancelled before completion | Consumers observe either the prior complete publication or no new publication; no partial bundle or mixed-generation dependency closure is visible | FRONT-018/019/020; SESSION-010/027; VLU-03/04/05/09; CYR-DOC-0085/0086/0088 | Blocked |
+| P1-VER-013 | Two frontend analyses race to publish results for different snapshot/dependency generations | A stale producer cannot replace or contaminate the current generation; publication and dependency closure remain generation-consistent | FRONT-018/019/020; SESSION-010/027; CYR-DOC-0085/0086 | Blocked |
+| P1-CFG-011 | A declared cyclic semantic-analysis dependency is admitted without an approved cycle protocol | Reject scheduling/publication until participating analyses, convergence condition, resource bound and failure behavior are specified by their authorities | FRONT-012/013/014; CYR-DOC-0085; CFG-011/021 | Blocked |
+| P1-CFG-012 | An owner-approved iterative analysis reaches its convergence/resource boundary without a valid fixed point | Report the owning analysis failure; do not publish partial or non-converged facts as complete/current, and invalidate dependent candidates | FRONT-012/013/014/018; CYR-DOC-0085; SESSION-010 | Blocked |
+
+This addition is a blocked test-design proposal only; it does not select a transaction mechanism, pass scheduler, fixed-point algorithm, or owner decision.
+
+## 8.3 Semantic producer contract fixtures — 2026-12-25
+
+| P1-SEM-021 | Binding producer emits one result for every required name occurrence with exact SymbolId, declaration scope and source provenance | Accept only total, unambiguous binding results; unresolved/ambiguous states remain explicit and cannot be re-resolved by downstream consumers | GA-06/07/14; AUTH-01; CYR-DOC-0003/0084/0085 | Blocked |
+| P1-SEM-022 | Type/operation analysis selects a concrete operation identity for each admitted typed call/expression | Downstream consumers use the exact selected operation and cannot repeat overload/trait/conversion selection or substitute by spelling/signature | GA-04/05/06; TYPE decisions; CYR-DOC-0025/0085 | Blocked |
+| P1-CFG-013 | Source CFG producer emits complete source-level blocks, edges, program points and exit classifications for the admitted function body | Verify source CFG identity and semantics independently of IR CFG identities; missing or unsupported exits block dependent effect/ownership facts | GA-09/13; CFG-001…021; CYR-DOC-0026/0085/0091 | Blocked |
+| P1-PLC-009 | Ownership analysis is required for an admitted construct but only a profile-level PlaceNonApplicability claim is supplied | Reject the substitution; require actual Place/ownership facts or a separately owner-approved, exact-scope proof route | GA-05 D06–D09; PLACE-001…025; CYR-DOC-0027/0083 | Blocked |
+| P1-VER-014 | A producer returns Unknown, Unsupported, Invalid, Stale, Cancelled or InternalFailure for a required fact | Preserve distinct non-success states; none may be normalized to Valid, empty-success or NotApplicable by coordinator/VLU | FRONT-018/019/020; SESSION-010/027; VLU-OD-01…11; CYR-DOC-0085/0086/0088 | Blocked |
+
+These fixtures test producer authority, subject coverage and explicit result states. They do not select producer APIs, pass IDs, schemas or owner decisions.
+
+## 8.4 GA-05 source identity and value-preservation fixtures — 2026-12-25
+
+| P1-SEM-023 | Repeated canonical source type annotations occur under the same approved profile/specification contract | Resolve to the same canonical SourceType identity; spelling is lookup input, not the identity itself | GA-05 D01; CYR-SPEC-P1-01; CYR-DOC-0025/0084 | Blocked |
+| P1-SEM-024 | A SourceType identity/fact from an incompatible profile or source-specification generation is supplied to the current compilation | Reject incompatible identity; do not alias or silently reinterpret it across profile generations | GA-05 D01/D11; SESSION-010/027; CYR-DOC-0084/0086 | Blocked |
+| P1-IR-017 | An admitted source type maps to a logical IR type and then to different legal backend carriers | Verify source value-domain/operation preservation independently of carrier identity; reject a carrier-only mapping without logical IR semantics | GA-05 D02/D03/D11; TYPE-003/005/028/029; LOWER-002 | Blocked |
+| P1-IR-018 | Two source/IR types share layout or ABI compatibility but have distinct semantic identities/equality relations | Reject identity/equality substitution based on layout or ABI compatibility; preserve each relation as a distinct contract | GA-05 D01/D10/D11; TYPE-001/006/007/028; ABI-001/006 | Blocked |
+| P1-ABI-010 | The same source/logical signature is classified under a changed target ABI profile | Recompute target-dependent ABI classification only; source type identity and source value domain remain unchanged | GA-05 D02/D11/D12; ABI-004/024/025; SESSION-010/027; TYPE-029 | Blocked |
+| P1-PLC-010 | A scalar LLVM carrier is offered as the only evidence for Place/ownership/Drop non-applicability | Reject the inference; require actual Place/ownership facts or a separately owner-approved typed proof for Place and cleanup | GA-05 D09; PLACE-001…025; CYR-DOC-0083/0088/0094 | Blocked |
+
+These scenarios separate source identity, logical IR semantics, physical representation, ABI compatibility and ownership proof. All remain blocked pending owner decisions and executable implementation.
+
+## 8.5 GA-05 parameter, argument, result and ownership fixtures — 2026-12-25
+
+| P1-SEM-025 | A parameter is referenced in the bounded profile; source attempts rebinding, assignment, address-taking, address comparison or implicit borrow | Accept only the owner-approved immutable value-binding form; reject excluded mutations/address/borrow forms; ParameterId remains declaration identity, not physical storage identity | GA-05 D06; GA-14; CYR-DOC-0003/0084/0085 | Blocked |
+| P1-IR-019 | A resolved direct call supplies ordered argument values to a callee's parameter list | Verify exact callee identity, arity, ordered argument-to-parameter mapping and logical source type compatibility; physical ABI transport is checked separately | GA-05 D07; GA-06/07/08; IR-004/005; ABI-001/006; CYR-DOC-0088/0095 | Blocked |
+| P1-IR-020 | A function returns an admitted parameter reference or direct-call result and backend chooses a target-specific return location | Preserve logical result type and source-expression provenance independently of physical ABI result location/extraction | GA-05 D08; GA-09/13; IR-005/006/012; ABI-004/024; SP-031 | Blocked |
+| P1-PLC-011 | A result would expose a source-level borrowed/reference/Place capability, while backend may internally share or materialize storage for an unobservable value | Reject excluded source-visible borrow/reference results; do not reject or reinterpret unobservable backend storage sharing as a source alias contract | GA-05 D08; PLACE-001…025; LOWER-002; ABI-004/024 | Blocked |
+| P1-PLC-012 | A consumer receives PlaceNonApplicability evidence but lacks independent CleanupNonApplicability evidence, or vice versa | Reject substitution; require separate proof subjects, authority, completeness and freshness for Place and cleanup applicability | GA-05 D09; PLACE-001…025; FRONT-018/019/020; CYR-DOC-0083/0085/0086 | Blocked |
+| P1-VER-015 | Ownership/Drop/cleanup producer analysis is partial, Unknown, Unsupported, Invalid, Stale or InternalFailure, or covers only a subset of admitted operations/exits | Fail closed; do not publish or widen a complete no-ownership/no-cleanup claim from partial or non-success evidence | GA-05 D09; SESSION-010/027; FRONT-018/019/020; VLU-OD-01…11; CYR-DOC-0083/0085/0086/0088 | Blocked |
+
+These scenarios distinguish source-level value semantics, declaration/result provenance, physical ABI transport, Place applicability and cleanup proof. All remain blocked pending owner decisions and executable implementation.
+
+## 8.6 Integrated call, recursion, return and effect fixtures — 2026-12-25
+
+| P1-CALL-001 | A function performs a direct in-unit call with one or more parameter-reference arguments and no nested call expression | Accept under the selected ICP-1 profile only when callee identity, exact arity/type and ordered mapping are validated | GA-05 D07; GA-06/14; CYR-DEC-GA-CALL-RETURN-001; IR-005/013; ABI-006 | Blocked |
+| P1-CALL-002 | A direct call contains nested direct-call results as argument expressions | Reject within ICP-1; nested call arguments remain possible only under a separately designed future profile | GA-06/09/13; CYR-DEC-GA-CALL-RETURN-001; IR-005/006; CFG-004/011 | Blocked |
+| P1-SEM-026 | A call references a function declared later in the same source unit | Resolve after complete same-unit declaration collection; bind to exact stable declaration identity before graph construction | GA-07/14; CYR-DEC-GA-CALL-RETURN-001; CYR-DOC-0003/0084/0085/0086 | Blocked |
+| P1-CALL-003 | Resolved call graph contains a self-cycle, mutual cycle or longer cycle, or graph completeness is unknown | Reject every cycle and refuse acyclicity claims on incomplete, unresolved or stale graphs | GA-07/08/14; CYR-DEC-GA-CALL-RETURN-001; FRONT-018/019/020; SESSION-010/027 | Blocked |
+| P1-CFG-014 | A function contains one return whose call callee lacks a valid normal-return summary or may exit exceptionally | Reject/fail closed; neither return count nor acyclicity substitutes for the exact current callee summary | GA-09/13; CYR-DEC-GA-CALL-RETURN-001; IR-004/006; CFG-004/007/011/017 | Blocked |
+| P1-CFG-015 | A closed-profile leaf returns a parameter and callers form a complete acyclic graph with only approved single-call return bodies | Accept a profile-scoped structural NormalReturnProof only when every premise is validated, snapshot-bound and current; do not generalize to full Cyrastra | GA-05 D06–D09; GA-06/07/08/09/13; PLACE/CLEANUP; SESSION-010/027 | Blocked |
+| P1-CFG-016 | A future profile proposes divergence, exception, unwind, cancellation or cleanup behavior | Reject those constructs in ICP-1; any future profile that admits them requires a separate source/IR/CFG effect and exit contract | GA-13; CYR-DEC-GA-CALL-RETURN-001; IR-004/006/009/014/017; CFG-004/007/011/021 | Blocked |
+| P1-VER-016 | A callee body, call edge, source profile, type contract or relevant producer version changes after graph/effect/normal-return evidence was published | Invalidate dependent call graph, cycle, effect and normal-return facts; reject stale evidence and recompute from the compatible snapshot | GA-07/08/13; FRONT-018/019/020; SESSION-010/027; CYR-DOC-0085/0086/0092 | Blocked |
+
+These scenarios trace the accepted ICP-1 GA-06/07/08/09/13 profile. Their execution remains Blocked pending concrete grammar, Gate B effect/CFG evidence contracts, implementation authorization and executable tests.
+
+## 8.7 Stable name identity and diagnostic protocol fixtures — 2026-12-25
+
+| P1-SEM-027 | Two source identifier occurrences resolve to the same declaration under the approved namespace and equality rules | Both bindings reference the same context-valid SymbolId; no downstream textual re-lookup occurs | GA-14; GA-07/15; CYR-DOC-0084/0085/0086 | Blocked |
+| P1-SEM-028 | A binding fact or SymbolId from another compilation snapshot, owner context or invalidated revision is consumed | Reject as Foreign/Stale/Invalid; never reinterpret the bare ID in the current snapshot | GA-14; SESSION-010/027; FRONT-018/019/020 | Blocked |
+| P1-SEM-029 | Function and parameter declarations share spelling while their references occur in distinct approved lookup categories | Resolve independently only if the owner approves separate namespaces and cross-kind collision; otherwise reject exactly as specified | GA-14; GA-07; GA-15 | Blocked |
+| P1-SEM-030 | Source declaration or annotation requests public/exported/external visibility or linkage in the P1-01 source unit | Reject only if GA-15 internal-only source linkage is approved; keep source visibility distinct from backend-generated object symbol names and target linkage | GA-15; GA-01; CYR-DOC-0095 | Blocked |
+| P1-LEX-009 | Source contains multibyte UTF-8, supplementary Unicode scalars, tabs, BOM, LF/CRLF/CR or malformed encoding near a diagnostic span | Preserve canonical source byte ranges and convert to display/editor coordinates exactly under the approved encoding/newline/column policy | GA-16; CYR-DOC-0008; CYR-DOC-0084; SourceSpan authority | Blocked |
+| P1-VER-017 | A diagnostic is emitted by a producer for a source occurrence in a particular compilation snapshot | Require stable code, phase/producer version, snapshot identity, primary/related provenance and valid source spans | GA-16; CYR-DOC-0008; CYR-DOC-0085/0086 | Blocked |
+| P1-VER-018 | Multiple producers emit diagnostics in varying execution/hash/scheduling order for the same compilation | Final diagnostic sequence must be byte-for-byte deterministic under the approved stable ordering tuple and bounded grouping rules | GA-16; CYR-DOC-0008; CYR-DOC-0085 | Blocked |
+| P1-VER-019 | Invalid/recovery declaration or unresolved binding reaches call graph, type checking or object emission | Enforce explicit invalid states and phase barriers; no guessed SymbolId or object output from invalid source absent an approved partial-output contract | GA-14/16; CYR-DOC-0084/0085/0088 | Blocked |
+| P1-VER-020 | The same semantic failure is produced more than once or rendered in different locales | Deduplicate by stable event/provenance identity and preserve machine code/severity independently of message wording/localization | GA-16; CYR-DOC-0008; CYR-DOC-0085 | Blocked |
+
+These eight scenarios test identity validity, namespace behavior, source-coordinate conversion, diagnostic provenance/order, phase gating and localization-independent identity. They remain proposals and do not select owner options.
+
+## 8.8 End-to-end source-to-COFF vertical-slice simulation fixtures — 2026-12-25
+
+These fixtures compose the existing lexical, semantic, evidence, logical-IR, CFG, ownership, ABI and object-boundary contracts into complete source-to-object scenarios. They are **not executable tests** and do not authorize implementation. They become runnable only after the referenced owner decisions and Gate A/B contracts close.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-E2E-001 | One admitted function has one explicitly typed parameter and returns that parameter; all required source facts are complete and current | Accept source semantics, produce a verified logical function/return, classify the physical ABI under the selected Windows x64 profile, and emit one valid COFF object; no executable or runtime startup artifact is required | GA-01…GA-05; GA-09/13/14/15/16; IR-001/002/004/005; TYPE-001/022/028; CFG-001/002/021; ABI-001/003/004/008; CYR-DOC-0085/0086/0088/0089/0091/0094/0095 | Blocked |
+| P1-E2E-002 | Two or more same-unit functions form an acyclic direct-call chain; each call has exact arity/type and parameter-reference arguments; the terminal function returns one of its parameters | Accept only if declaration collection, callee identity, ordered argument mapping, cycle policy, effect/normal-return proof, result provenance and ABI classification all agree; the caller's logical result must trace to the terminal parameter without confusing source value provenance with physical ABI transport | GA-05…GA-09; GA-13/14/15; P1-CALL-001…003; P1-CFG-010/014…016; P1-IR-017…020; P1-VER-006/011/016; ABI-001…009 | Blocked |
+| P1-E2E-003 | The call graph is acyclic, but one callee has missing, Unknown, stale or incomplete effect/normal-return evidence | Reject the source-to-object transaction or preserve a non-normal/unknown exit according to the owner-approved effect model; never infer normal return from acyclicity, syntactic return presence or no-Drop evidence alone; emit no object under the fail-closed P1-01 candidate | GA-06…GA-09; GA-13; CFG-010/014…016; P1-VER-009/011/012/013; CYR-DOC-0085/0086/0088/0092 | Blocked |
+| P1-E2E-004 | A source unit contains a zero-parameter function and/or zero-argument call | Reject within ICP-1; the accepted non-empty parameter/argument rule ensures every finite acyclic call graph has a parameter-returning leaf | GA-06/07/08/09/13; CYR-DEC-GA-CALL-RETURN-001; GR-AUD-001; P1-PAR-004; P1-CFG-007 | Blocked |
+
+The end-to-end scenarios do not assert that a COFF object has been generated. They define expected future evidence boundaries only. In particular, P1-E2E-001 is the smallest positive vertical slice; P1-E2E-002 exercises transitive result provenance; P1-E2E-003 is a negative safety case; and P1-E2E-004 forces explicit resolution of the known empty-list/terminal-producer contradiction.
+
+
+## 8.9 Snapshot identity and dependency-scoped compatibility fixtures — 2026-12-25
+
+These fixtures exercise the identity and reuse distinctions proposed for CYR-DOC-0086. They remain Blocked pending owner decisions and an executable compatibility oracle.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-VER-021 | The same source-semantic inputs are compiled under two distinct target contexts; source facts have complete dependency closures that exclude target dimensions | Reuse or recompute target-independent facts only under an explicit compatibility verdict; independently invalidate and recompute ABI/physical results; do not treat target-independent VLU payload as automatic permission to reuse a target-bound acceptance capability | SESSION-001/007/008/010/027; VLU-03/04/05/09; ABI-004/024/025; CYR-DOC-0085/0086/0088/0095 | Blocked |
+| P1-VER-022 | Two different sessions/CompilationSnapshotIds request the same fact for a compatible subject and exact complete dependency closure | Permit reuse only when producer/schema version, subject, all transitive dependencies and compatibility relation are independently validated; reject reliance on snapshot-ID equality or path equality alone | SESSION-001/010/012/013/023/027; FRONT-018/019/020; CYR-DOC-0085/0086 | Blocked |
+| P1-VER-023 | A declared environment input or backend toolchain identity changes; separately, an undeclared environment input is discovered to affect a reusable result | Invalidate only declared dependents and their transitive consumers; mark results influenced by undeclared inputs non-reusable or reject them; preserve source-semantic facts independent of toolchain/environment | SESSION-007/009/010/012/027; ABI-004/024/025; CYR-DOC-0086/0095 | Blocked |
+| P1-VER-024 | A serialized producer result is loaded after its producer schema/semantic version changes or its dependency manifest is incomplete | Reject or explicitly revalidate/migrate only under an approved compatibility contract; missing dependency closure or unsupported producer version must never be treated as a valid cache hit | SESSION-010/012/013/023; FRONT-018/019/020; CYR-DOC-0085/0086/0092 | Blocked |
+
+These fixtures do not choose a hash algorithm, cache scope, serialization format, cross-target VLU capability policy or migration mechanism.
+
+
+## 8.10 Frontend pass descriptor, access isolation and barrier fixtures — 2026-12-25
+
+These fixtures cover the frontend lifecycle contract proposed for CYR-DOC-0085. They remain Blocked pending owner decisions and executable independent oracles.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-VER-025 | A pass descriptor omits semantic authority, prerequisite, dependency, subject scope or mutation capability required by its declared outputs | Reject registration/scheduling before execution; do not infer permissive defaults or run a pass whose ownership and dependency closure are unknown | FRONT-002/003/005/008; CYR-DOC-0085/0092 | Blocked |
+| P1-VER-026 | Two passes execute concurrently with overlapping write scopes or an undeclared read/write dependency | Reject or serialize the conflicting execution; result must match the approved deterministic dependency order and no candidate may publish from a conflicting generation | FRONT-012/018; SESSION-010/027; CYR-DOC-0085/0086 | Blocked |
+| P1-VER-027 | A stage barrier is presented with a missing required subject/fact, stale producer generation or mixed-snapshot dependency closure | Reject the barrier and publish no downstream-valid capability; preserve the precise missing/stale/foreign failure state | FRONT-007/017; VLU-OD-01…11; CYR-DOC-0085/0088 | Blocked |
+| P1-VER-028 | A producer is cancelled or fails after creating candidate outputs but before publication, while a previous generation may exist | No partial candidate becomes visible; prior generation is retained only if still compatible/current, otherwise consumers see unavailable/stale state | FRONT-018/019; SESSION-010/027; CYR-DOC-0085/0086 | Blocked |
+
+These scenarios do not select a descriptor schema, transaction primitive, concurrency algorithm, stage-barrier API or cache implementation.
+
+
+## 8.11 Accepted VLU architecture conformance fixtures — 2026-12-25
+
+The following scenarios directly test decisions recorded in CYR-DEC-0088-VLU-001. Their architecture is Accepted, but all fixtures remain Blocked until executable producers and independent oracles exist.
+
+| Fixture ID | Scenario | Expected outcome | Decision | Status |
+|---|---|---|---|---|
+| P1-VER-029 | A function VLU is assembled without an accepted module-validation context, or its referenced module context becomes stale | Reject/stale the VLU; invalidate every dependent function capability when the shared module context is invalidated | VLU-OD-01/08/11 | Blocked |
+| P1-VER-030 | An accepted VLU attempts to access an artifact after its retained snapshot/lifetime token is no longer valid | Access is impossible or rejected safely; no dangling borrowed pointer/span is consumed | VLU-OD-06 | Blocked |
+| P1-VER-031 | A P1-01 VLU request would require a separately materialized Frontend IR despite the admitted Typed AST being sufficient | Use the Typed-AST-backed read-only view; reject accidental duplicate representation; require explicit architecture review if a future admitted construct cannot be represented | VLU-OD-02 | Blocked |
+| P1-VER-032 | A VLU candidate is consumed before complete acceptance, or validation is cancelled/fails/loses pinned-snapshot compatibility during publication | No Accepted capability is visible; only a complete immutable Accepted verdict may be consumed | VLU-OD-03/07 | Blocked |
+| P1-VER-033 | Target ABI classification, physical locations, LLVM carriers or target layout are injected into the target-independent VLU payload | Reject the target-specific contamination; route physical decisions to target/ABI stages; preserve source facts only under explicit snapshot compatibility | VLU-OD-04/09; SESSION-008/027 | Blocked |
+| P1-VER-034 | A consumed semantic fact reaches lowering without an explicit Preserve, Recompute or Invalidate disposition | Reject lowering; require a validated per-fact disposition and prohibit silent evidence loss | VLU-OD-10 | Blocked |
+| P1-VER-035 | A module-wide declaration/call/effect prerequisite changes while a function VLU remains cached | Invalidate all dependent VLU capabilities according to the explicit module dependency closure; preserve only proven-independent units | VLU-OD-01/08/11; FRONT-008/009/019 | Blocked |
+
+These fixtures do not authorize a concrete VLU API, Typed AST schema, lifetime implementation, partial-build policy or lowering implementation.
+
+
+## 8.11 Source-to-logical-IR type mapping fixtures — 2026-12-25
+
+These fixtures exercise the bounded mapping architecture accepted by CYR-DEC-TYPE-MAP-001. Concrete source/IR type inventory and mapping entries remain Open; all scenarios are therefore Blocked.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-IR-021 | A lowering request consumes a source type without an explicit mapping applicable to its exact source identity, source-profile authority version and substitution context | Reject the affected VLU/lowering unit; do not infer a mapping from spelling, width, layout, LLVM carrier or ABI class | TM-01/07/08; GA-05; LOWER-002; TYPE-001/003; CYR-DOC-0084/0088/0094 | Blocked |
+| P1-IR-022 | Two distinct nominal source types have equal current size/layout or share a candidate logical representation | Preserve source-visible identity/equality distinctions; allow shared logical representation only with an explicit preservation proof and verifier-visible evidence, otherwise keep distinct logical types | TM-02/03/05; TYPE-006/007; CYR-DOC-0025/0088/0089/0094 | Blocked |
+| P1-IR-023 | A mapping candidate changes signedness, value domain, overflow/conversion behavior, or silently inserts a conversion while selecting a logical IR type | Reject the mapping; conversions must be source-semantically selected and explicitly represented, never hidden inside type mapping | TM-03/04; GA-05; TYPE-003/005; CYR-DOC-0025/0088/0094 | Blocked |
+| P1-IR-024 | The same accepted source/profile/mapping/IR-contract inputs are processed under different target ABI or data-layout contexts | Preserve the target-independent source-to-logical-IR mapping; invalidate/recompute only target-dependent layout, ABI and physical results | TM-06/08; SESSION-008/027; VLU-OD-09; ABI-004/024/025; CYR-DOC-0086/0088/0094/0095 | Blocked |
+
+These fixtures do not choose a concrete primitive mapping, Type ID allocation/interning model, LLVM carrier, target layout, ABI class or source conversion semantics.
+
+
+## 8.12 Accepted ICP-1 source type core fixtures — 2026-12-25
+
+These abstract, syntax-neutral fixtures test CYR-DEC-GA05-TYPE-CORE-001 and CYR-SPEC-P1-01 v0.2.0 §4.2. They are Blocked because the grammar, semantic frontend and executable conformance harness are not yet authorized/implemented.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-031 | A type annotation uses exact canonical spelling Int64 under the compatible ICP-1 profile authority generation; another occurrence appears in a parameter/result position | Resolve both to the same semantic source-type identity; identity is not defined by the spelling token or an ephemeral compiler handle | D01; CYR-DEC-GA05-TYPE-CORE-001; CYR-SPEC-P1-01 §4.2; CYR-DOC-0084/0086 | Blocked |
+| P1-SEM-032 | A source-type fact reports width, signedness and mathematical domain for ICP-1 Int64 under differing host widths, pointer widths or target triples | Preserve signed fixed-width 64-bit domain −2^63…2^63−1 independently of host/target; reject unsigned, different-width or incomplete metadata | D02; P1-SEM-019/020; CYR-DOC-0025/0084/0088/0094 | Blocked |
+| P1-SEM-033 | A frontend/backend path attempts to expose or depend on endianness, two's-complement layout, padding, register/stack/spill location, raw bits or LLVM carrier spelling as source-visible Int64 semantics | Reject the representation-dependent source operation or contaminated semantic fact; source value identity and meaning remain representation-independent | D03; CYR-DEC-TYPE-MAP-001 TM-03/06; CYR-DOC-0088/0094/0095 | Blocked |
+| P1-SEM-034 | A type annotation uses Int, Long, a case variant or an unlisted alias spelling in ICP-1 | Reject the spelling before typed IR; no alias is introduced by imports, metadata or internal type interning | D04; GA-14 lexical identity dependencies; CYR-SPEC-P1-01 §4.2 | Blocked |
+| P1-SEM-035 | A type checker or lowering path attempts to accept a conversion/promotion/cast/reinterpretation, or treats equal width/value domain/LLVM carrier/ABI class as type compatibility | Accept only exact canonical source-type identity; reject the conversion and never infer source equality from representation or layout | D10; P1-IR-021…024; CYR-DOC-0088/0094 | Blocked |
+
+These fixtures do not authorize a concrete grammar spelling beyond the already accepted type token, arithmetic/overflow semantics, literal typing, conversion semantics, LLVM carrier, ABI class, or executable frontend tests.
+
+
+## 8.13 Accepted ICP-1 logical transfer semantics fixtures — 2026-12-25
+
+These syntax-neutral fixtures test CYR-DEC-GA05-TRANSFER-001 and CYR-SPEC-P1-01 v0.3.0 §4.5. They remain Blocked until the grammar, semantic frontend, producer evidence and executable conformance harness are approved and implemented.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-036 | An admitted parameter binding is assigned/rebound, or a source operation attempts to obtain, compare, mutate, retain or export its storage identity | Reject the source operation; parameter references denote immutable logical values only. Backend spills/materialization remain legal when unobservable | D06; CYR-DEC-GA05-TRANSFER-001; CYR-DOC-0083/0084 | Blocked |
+| P1-SEM-037 | A call boundary attempts to transfer an argument as a borrow/reference/Place/caller-storage capability, or backend transport chooses registers/stack/indirect materialization without exposing those capabilities | Reject source-level borrow/reference/Place transfer; accept only logical by-value semantics independently of physical transport. Do not infer purity or normal return | D07; GA-06/07/08; CYR-DOC-0088/0089/0095 | Blocked |
+| P1-SEM-038 | A return path produces a logical result while physical ABI result extraction/placement or unobservable backend storage sharing differs | Preserve exact source expression/type provenance and logical by-value result; keep ABI transport under CYR-DOC-0095 and outside SP-031; reject source-visible borrow/reference/Place result | D08; GA-09/13; CYR-DOC-0088/0089/0091/0095; SP-031 | Blocked |
+
+These fixtures do not choose concrete syntax, evaluation order, eligible call targets, return-expression inventory, LLVM carrier, ABI class, or D09 proof producer. No source compiler test is implemented or claimed.
+
+
+## 8.14 Accepted ICP-1 Int64 type-level ownership/Drop fixtures — 2026-12-25
+
+These fixtures test CYR-DEC-GA05-DROP-001 and CYR-SPEC-P1-01 v0.4.0 §4.6. They validate only the exact built-in Int64 type property; they do not prove function-level Place or cleanup non-applicability.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-PLC-013 | The exact canonical ICP-1 Int64 SourceTypeId is used in admitted parameter/value/result roles; verify its source-semantic payload and destruction properties | Accept only the exact built-in Int64 identity/profile generation as containing no embedded reference/ownership payload and no user Drop/per-value source ownership destruction obligation; reject applying the property to wrappers or other types | CYR-DEC-GA05-DROP-001; D01/D02/D06/D07/D08; CYR-DOC-0083/0084 | Blocked |
+| P1-PLC-014 | A producer attempts to infer no-ownership/Drop from an LLVM i64 carrier, machine width, scalar category or ABI class without exact source Type identity provenance | Reject the inference; backend representation is not a semantic type authority. Require exact source identity and profile-bound type-property evidence | CYR-DEC-GA05-DROP-001; P1-IR-021…024; CYR-DOC-0088/0094/0095 | Blocked |
+
+These fixtures do not establish PlaceNonApplicability, function-level OwnershipCleanupNonApplicability, complete call-set closure, exceptional cleanup absence, purity or normal return. They do not authorize omitting Place/ownership analysis.
+
+
+## 8.15 Accepted Place and ownership-cleanup proof producer authorities — 2026-12-25
+
+These fixtures test CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001. They validate producer-authority boundaries only. They do not claim that Gate A's profile inventory or the function-level proofs are complete.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-PLC-015 | Frontend Profile Conformance Analysis attempts to issue PlaceNonApplicability for a complete typed P1-01 subject | Accept only if every declaration, binding, typed operation, call, argument and result is covered by the approved profile/applicability catalog and compatible snapshot; reject syntax-only, partial, unresolved, unsupported or unknown coverage | CYR-DEC-GATEB-PLACE-NA-001; GA-05 D05–D08; GA-06/07/08/09/13; CYR-DOC-0083/0085/0086 | Blocked |
+| P1-PLC-016 | A profile subject contains a Place-dependent or storage-observing operation, or the operation's Place applicability is unknown | Do not issue PlaceNonApplicability; reject the construct under the bounded profile or require ordinary Place/ownership facts under a separately approved profile; never let profile conformance manufacture positive Place facts | CYR-DEC-GATEB-PLACE-NA-001; CYR-DOC-0027/0083; PLACE-001…025 | Blocked |
+| P1-PLC-017 | Source Ownership/Drop Cleanup Analysis attempts to issue OwnershipCleanupNonApplicability independently of PlaceNonApplicability | Accept only with complete typed value/type/operation/call/exit coverage and exact source type/profile provenance; reject missing callees, unknown ownership effects, partial CFG/exit coverage, or contradictory positive Drop obligations | CYR-DEC-GATEB-CLEANUP-NA-001; CYR-DEC-GA05-DROP-001; CYR-DOC-0027/0083/0085/0086 | Blocked |
+| P1-PLC-018 | A consumer attempts to use OwnershipCleanupNonApplicability as proof of no panic, unwind, cancellation, runtime cleanup, effects, divergence or normal return | Reject the inference; source ownership/Drop cleanup proof remains independent from runtime exceptional cleanup, CallEffectSummary and NormalReturnProof | CYR-DEC-GATEB-CLEANUP-NA-001; GA-08/09/13; CYR-DOC-0026/0083/0091 | Blocked |
+
+All four fixtures remain Blocked until the relevant Gate A source inventory, Gate B proof contracts and executable conformance infrastructure are closed and implemented. No Place/ownership analysis is omitted by these test plans.
+
+## 8.16 Accepted ICP-1 D05 type-position and value-expression inventory fixtures — 2026-12-25
+
+These syntax-neutral scenarios trace CYR-DEC-GA05-D05-001 and CYR-SPEC-P1-01 v0.6.0 §4.7. They are design-only and remain Blocked until concrete grammar, dependent call/return decisions and executable frontend tests exist.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-039 | An ordinary function parameter carries the exact canonical Int64 type annotation | Accept the parameter annotation only when it resolves to the current compatible profile's canonical Int64 SourceType identity | D01/D05; CYR-DEC-GA05-D05-001; CYR-SPEC-P1-01 §4.7 | Blocked |
+| P1-SEM-040 | An ordinary function result carries the exact canonical Int64 type annotation | Accept the result annotation only when it resolves to the same exact canonical Int64 identity; ABI representation is not inferred here | D01/D05/D11/D12; CYR-DEC-GA05-D05-001 | Blocked |
+| P1-SEM-041 | A type annotation appears on a local, expression, cast, generic argument, aggregate member, field, pattern, pointer/reference or other non-parameter/non-result position | Reject as outside the ICP-1 type-position allowlist; do not normalize it into an admitted annotation | D05; CYR-DEC-GA05-D05-001 | Blocked |
+| P1-SEM-042 | A value node is a resolved reference to a parameter in its declaring function | Accept only as an immutable logical value reference; reject address/Place/storage identity semantics | D05/D06/GA-14; CYR-DEC-GA05-D05-001; CYR-DEC-GA05-TRANSFER-001 | Blocked |
+| P1-SEM-043 | A value node is the result of one statically resolved direct call | Accept the node kind only after GA-06 and GA-09/13 establish its legal context, call target, result type and effect/normal-return evidence; preserve logical provenance separately from ABI transport | D05/D08; GA-06/07/08/09/13; CYR-DEC-GA05-D05-001 | Blocked |
+| P1-SEM-044 | A value node is a literal, operator result, cast, local read, aggregate, field/index, address/reference, control-flow expression, closure, function value, indirect call or nested call result in an argument position | Reject within ICP-1; do not infer admission from the DirectCallResult node kind | D05/D06/D07; GA-06/09/13; CYR-DEC-GA05-D05-001 | Blocked |
+
+These fixtures do not authorize syntax, implementation, parser behavior, call argument evaluation order, normal-return inference, ABI classification or Place/Cleanup proof omission.
+
+## 8.17 Accepted ICP-1 call, return and effect profile fixtures — 2026-12-25
+
+These syntax-neutral scenarios trace CYR-DEC-GA-CALL-RETURN-001 and CYR-SPEC-P1-01 v0.7.0 §5.1. They remain Blocked because concrete grammar, Gate B evidence schemas, implementation authorization and executable tests are not yet available.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-CALL-004 | A direct call supplies one resolved ParameterReference for each target parameter, in declaration order, with exact canonical Int64 identity | Accept and preserve exact positional mapping; reject any arity or source Type identity mismatch | GA-05/06; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-005 | A call argument is a DirectCallResult or any expression other than a caller ParameterReference | Reject as outside the ICP-1 argument domain; DirectCallResult remains return-position-only | D05; GA-06; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-006 | A caller targets a function declared later in the same source unit | Accept only after complete declaration collection and exact target resolution | GA-07/14; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-007 | A function directly calls itself | Reject as a cycle in the complete resolved call graph | GA-08; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-008 | Two or more functions form a mutual or longer call cycle, including a cycle unreachable from any presumed entry | Reject every cycle in the complete graph; do not restrict validation to reachable functions | GA-07/08; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-009 | A later-declared callee chain is acyclic and every call uses ordered ParameterReferences | Accept the call graph; preserve declaration identity, ordered argument mapping and compositional result provenance | GA-06/07/08/09; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-010 | A function has zero parameters or a call supplies zero arguments | Reject within ICP-1; all functions have at least one parameter and exact call arity | GA-09; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-011 | A function has no return, multiple returns, an additional executable statement or an implicit fallthrough path | Reject; exactly one return is the only executable body operation | GA-09/13; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-012 | A return operand's exact source Type identity differs from the declared result type | Reject; no conversion, promotion or carrier-based equivalence is permitted | D01/D05/D08/D10; GA-09; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-013 | A parameter-returning leaf has a complete current declaration/type/body proof | Produce the inductive base normal-return summary with an empty source-effect set | GA-13; CYR-DEC-GA-CALL-RETURN-001; Gate B effect producer contract | Blocked |
+| P1-CALL-014 | A function returns a direct-call result and its exact callee has a complete current normal-return summary in the same acyclic snapshot | Accept compositional normal-return/provenance only after validating the exact callee dependency and ordered mapping | GA-06/07/08/09/13; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-CALL-015 | A callee effect/normal-return summary is missing, Unknown, Unsupported, Invalid, Stale, foreign or contradictory | Fail closed; do not infer normal return from one syntactic return or acyclicity alone | GA-13; CYR-DEC-GA-CALL-RETURN-001; CYR-DOC-0085/0086 | Blocked |
+
+These fixtures do not authorize source grammar, effect-summary schema, Place/Cleanup proof omission, CFG/IR representation, ABI classification, Smart Passing or compiler implementation.
+
+## 8.18 Accepted ICP-1 result, local and expression boundary fixtures — 2026-12-25
+
+These syntax-neutral scenarios trace CYR-DEC-GA-EXPR-BOUNDARY-001 and CYR-SPEC-P1-01 v0.9.0 §5.2. They remain Blocked pending concrete grammar, Gate B proof contracts, implementation authorization and executable tests.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-045 | A function declares Unit, Void, Never, an omitted result type or an inferred result instead of exact canonical Int64 | Reject within ICP-1; every function requires an explicit exact Int64 result annotation | GA-05/10; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-046 | A function body contains a source local declaration, mutable/immutable binding, initialization, assignment or destructuring | Reject; ICP-1 admits no source local declaration or local storage | GA-09/11/13; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-047 | A value expression reads a source local or source temporary | Reject; only current-function ParameterReference and return-position DirectCallResult are admitted | GA-11/12; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-048 | A resolved ParameterReference occurs as a direct-call argument or as the sole return operand | Accept only in those contexts, with immutable logical value semantics and exact source Type identity | D05/D06/D07; GA-06/09/12; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-049 | A resolved DirectCallResult occurs as the sole return operand of its containing function | Accept only after call target, ordered arguments, result type and current normal-return evidence are validated | D05/D08; GA-06/09/12/13; CYR-DEC-GA-CALL-RETURN-001; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-050 | A DirectCallResult appears in a call argument, nested expression or any context other than the sole return operand | Reject within ICP-1; DirectCallResult is return-position-only | D05; GA-06/12; both accepted ICP-1 decisions | Blocked |
+| P1-SEM-051 | A literal, operator, cast/conversion, aggregate, field/index, pointer/reference/address operation, dereference, conditional/match/loop, closure, function value or indirect call is used as a value expression | Reject within ICP-1; no expression node kinds outside the closed context map are admitted | D05; GA-12; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-052 | Backend lowering introduces an unobservable temporary, spill or rematerialized machine value without a source local declaration | Permit if semantics-preserving; do not confuse backend storage with source local-variable semantics | GA-11; D06; CYR-DEC-GA-EXPR-BOUNDARY-001; CYR-DOC-0088/0095 | Blocked |
+
+These fixtures do not authorize grammar, source local storage, Place/Cleanup proof omission, backend representation choices, or compiler implementation.
+
+## 8.19 Accepted ICP-1 identity, linkage and minimum diagnostic fixtures — 2026-12-25
+
+These syntax-neutral scenarios trace CYR-DEC-GA14-GA15-GA16-001 and CYR-SPEC-P1-01 v0.10.0 §§5.3–5.4. They remain Blocked pending concrete grammar/lexical contracts, Gate B proof contracts, implementation authorization and executable tests.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-053 | A function and a parameter have identical spelling, and a call-site function reference and body ParameterReference use that spelling in their respective syntactic categories | Resolve independently in the function and containing-function parameter namespaces; no cross-namespace ambiguity | GA-14; CYR-DEC-GA14-GA15-GA16-001 | Blocked |
+| P1-SEM-054 | Two functions in one source unit have identical names | Reject duplicate function declaration; never choose an arbitrary winner or publish a valid binding for the conflict | GA-14; GA-07; GA-16 | Blocked |
+| P1-SEM-055 | Two parameters in one function have identical names | Reject duplicate parameter declaration; do not bind references to either duplicate as if unique | GA-14; GA-16 | Blocked |
+| P1-SEM-056 | A ParameterReference names a parameter belonging to another function | Reject; parameter lookup is restricted to the containing function | GA-14; D06; CYR-DEC-GA14-GA15-GA16-001 | Blocked |
+| P1-SEM-057 | A same-unit call references a function declared later in the source unit | Resolve after whole-unit declaration collection; forward call is eligible if all other call constraints hold | GA-07/14; CYR-DEC-GA-CALL-RETURN-001 | Blocked |
+| P1-SEM-058 | A binding fact or declaration identity from another CompilationSnapshotId/SourceUnitId is supplied to current analysis | Reject as stale/foreign; do not reuse or silently rebind the identity | GA-14; CYR-DOC-0086; CYR-DEC-GA14-GA15-GA16-001 | Blocked |
+| P1-SEM-059 | A source function requests public/exported/external visibility or an import/cross-unit reference | Reject within ICP-1; all source functions are internal to one source compilation unit | GA-02/15; CYR-DEC-GA14-GA15-GA16-001 | Blocked |
+| P1-SEM-060 | A backend maps an internal source function to an object symbol without exposing a public source ABI | Permit only if backend mapping preserves internal-only source visibility; source visibility must not be inferred from COFF spelling/storage class | GA-15; ABI/COFF contracts remain dependencies | Blocked |
+| P1-SEM-061 | A source diagnostic is emitted for a specific immutable source snapshot | Diagnostic includes stable category, producer phase, primary span, snapshot/unit provenance and valid related identities only | GA-16; CYR-DEC-GA14-GA15-GA16-001 | Blocked |
+| P1-SEM-062 | Identical source/configuration/compiler inputs are analyzed repeatedly with different scheduling or hash iteration order | Produce identical diagnostic categories, spans and ordering; localized wording does not participate in sort identity | GA-16; deterministic diagnostic contract | Blocked |
+| P1-SEM-063 | A declaration/AST recovery node is marked invalid but is encountered by binding or call-graph construction | It must not enter valid declaration/binding/call-edge sets; dependent passes stop unless explicitly recovery-aware | GA-14/16; transactional publication and evidence lifecycle contracts | Blocked |
+| P1-SEM-064 | A frontend source error or required semantic proof failure exists when COFF output is requested | Suppress object emission; internal compiler failures remain distinct from user source diagnostics | GA-16; Gate B proof validation; CYR-DEC-GA14-GA15-GA16-001 | Blocked |
+
+The fixture set does not approve concrete identifier grammar, SymbolId implementation layout, COFF symbol naming, parser recovery algorithms, diagnostic public code allocation or Gate B proof schemas.
+
+## 8.20 Accepted ICP-1 milestone, source-unit, function and annotation fixtures — 2026-12-25
+
+These syntax-neutral scenarios trace CYR-DEC-GA01-GA04-001 and CYR-SPEC-P1-01 v0.11.0 §5.5. They remain Blocked pending concrete grammar/lexical contracts, Gate B contracts, implementation authorization and executable tests.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-SEM-065 | A successful ICP-1 compilation requests its promised artifact | Emit a Windows x86-64 MSVC/COFF object only; do not imply or emit an executable, process entry, startup or runtime package | GA-01; CYR-DEC-GA01-GA04-001 | Blocked |
+| P1-SEM-066 | One compilation invocation contains more than one physical source file in the same source unit | Reject within ICP-1; one physical file is exactly one source compilation unit | GA-02; CYR-DEC-GA01-GA04-001 | Blocked |
+| P1-SEM-067 | Source imports, modules, packages, dependency graphs or cross-unit references | Reject/defer within ICP-1; no cross-unit declaration aggregation or resolution | GA-02/14/15; CYR-DEC-GA01-GA04-001 | Blocked |
+| P1-SEM-068 | A declaration is not an ordinary free function | Reject within ICP-1; only ordinary free functions are admitted | GA-03; CYR-DEC-GA01-GA04-001 | Blocked |
+| P1-SEM-069 | A source unit contains generic, method/receiver, closure/capture, function-value, indirect, overload, async/coroutine, variadic, trait/operator-overload or nested-function forms | Reject within ICP-1; these callable categories are explicit profile exclusions | GA-03/06/12; CYR-DEC-GA01-GA04-001 | Blocked |
+| P1-SEM-070 | A function parameter omits its explicit type annotation | Reject within ICP-1; every parameter requires an explicit annotation | GA-04; GA-05 D05; CYR-DEC-GA01-GA04-001 | Blocked |
+| P1-SEM-071 | A function result annotation is omitted or inferred | Reject within ICP-1; every function requires an explicit result annotation | GA-04/10; CYR-DEC-GA01-GA04-001; CYR-DEC-GA-EXPR-BOUNDARY-001 | Blocked |
+| P1-SEM-072 | A parameter/result/call/return relies on inference, promotion, implicit conversion, cast, reinterpretation or conversion ranking | Reject within ICP-1; exact canonical source Type identity is required | GA-04/05/06/09/10/12; CYR-DEC-GA01-GA04-001 | Blocked |
+
+These fixtures do not authorize a concrete grammar, full-language feature exclusion, executable/runtime pipeline or frontend implementation.
+
+## 8.21 Accepted ICP-1 bounded lexical profile fixtures — 2026-12-25
+
+These syntax/token scenarios trace CYR-DEC-P1-01-LEX-001 and CYR-SPEC-P1-01 v0.12.0 §5.6. They remain Blocked as executable tests because no conforming Lexer/Parser implementation is authorized; the expected lexical contract itself is accepted within ICP-1.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-LEX-010 | Source contains a byte outside ASCII, including a UTF-8 multibyte sequence, malformed UTF-8 or BOM | Reject at the first unsupported byte with a one-byte half-open span; do not normalize or strip | LEX-01/02; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-011 | Identifier boundary cases: ASCII letter/underscore start, digit continuation, leading digit, non-ASCII byte | Accept only `[A-Za-z_][A-Za-z0-9_]*`; leading digit/non-ASCII rejected | LEX-06; GA-14; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-012 | Exact reserved words, keyword prefixes/suffixes and case variants | Exact full-token matches for `function`, `returns`, `return`, `Int64`; maximal identifier scan; variants remain identifiers | LEX-07; GA-14; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-013 | Whitespace bytes: SP, HT, LF, CRLF, standalone CR, NUL, VT and FF | Accept SP/HT/LF/CRLF; reject standalone CR and other controls | LEX-03/08; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-014 | Line-ending combinations LF, CRLF and isolated CR | LF/CRLF accepted; CRLF is one logical line break; isolated CR rejected; original bytes unchanged | LEX-03; GA-16; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-015 | Admitted and unlisted punctuation | Accept only `(){},:`; reject semicolon and every other punctuation family | LEX-09; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-016 | Line, block, nested or documentation comment introducers and bodies | Reject at first introducer byte; no comment is skipped or treated as trivia | LEX-08; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-017 | Numeric/string/character literals, operators, assignment, member/index, generic and attribute tokens | Reject as unsupported lexical input; no permissive catch-all token is produced | LEX-10; GA-03/12/15; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-018 | First unsupported byte occurs before otherwise valid later source | Emit one lexical error at first offending byte, stop lexing, suppress parser invocation and COFF output | LEX-11; GA-16; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-019 | EOF after a final identifier/punctuation token and EOF on empty input | Flush final token; emit implicit zero-width EOF span `[N,N)`; empty-unit parse validity remains undecided | LEX-11; GR-AUD-007; CYR-DEC-P1-01-LEX-001 | Blocked |
+| P1-LEX-020 | Token/error spans around accepted LF/CRLF and rejected input | Preserve original source bytes and exact half-open byte offsets; no newline normalization or direct display-column inference | LEX-03/04/05; GA-16; CYR-DEC-P1-01-LEX-001 | Blocked |
+
+All fixtures remain design-only. This decision does not approve parser productions, parser recovery, empty-source validity, user-facing columns or a Lexer/Parser implementation.
+
+## 8.22 Accepted ICP-1 concrete grammar and parser-boundary fixtures — 2026-12-25
+
+These scenarios trace CYR-DEC-P1-01-GRAMMAR-001 and CYR-SPEC-P1-01 v0.13.0 §§3.4–3.5. The expected grammar outcome is accepted; every fixture remains Blocked as an executable test because Lexer/Parser implementation is not authorized.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-PAR-010 | One ordinary function with one Int64 parameter and parameter-reference return | Parse successfully through EOF | GA-01…GA-04/09/10; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-011 | Function returns a same-unit direct call to a function declared later | Parse successfully; semantic resolution permits the forward call, subject to exact GA-06…GA-14 constraints | GA-06/07/08/09/14; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-012 | Empty source file | Reject at EOF because SourceFile requires one or more FunctionDeclarations | GR-AUD-007; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-013 | Empty parameter/argument list or trailing comma | Reject; ParameterList and ArgumentList are non-empty and have no trailing comma | GA-06/09; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-014 | Required token is missing at EOF | Emit one syntax error with zero-width primary span `[N,N)`; stop parsing | GA-16; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-015 | Unexpected token remains after the final complete function | Reject because parser must consume EOF; span the unexpected token | CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-016 | First syntax error followed by additional malformed source | Stop at the first syntax error; do not recover, publish partial AST or invoke semantic passes | GA-16; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-017 | Multiple function declarations are adjacent with no semicolon/newline separator | Parse each function by its closing brace and continue with the next `function` token | GA-02/07/15; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+| P1-PAR-018 | Semicolon or comment introducer appears in source | Lexical failure under LEX-08/09; parser is not invoked | CYR-DEC-P1-01-LEX-001; CYR-DEC-P1-01-GRAMMAR-001 | Blocked |
+
+Accepted positive source examples (parse-level only):
+
+```cyrastra
+function identity(value: Int64) returns Int64 { return value }
+```
+
+```cyrastra
+function relay(value: Int64) returns Int64 { return pass(value) }
+function pass(value: Int64) returns Int64 { return value }
+```
+
+The second example exercises a forward call and is acyclic. These examples do not prove semantic/IR/ABI conformance or authorize implementation. All scenarios remain design-only.
+
+## 12. Changelog
+
+- **0.2.18 — 2026-12-25:** Adds P1-PAR-010…018 for the accepted concrete ICP-1 grammar and fail-fast parser boundary; updates authority to v0.13.0. Retains all 227 prior IDs; total 236 unique scenarios, all Blocked. Previous v0.2.17 retained unchanged.
+- **0.2.17 — 2026-12-25:** Adds P1-LEX-010…020 for the accepted bounded ICP-1 lexical profile and updates authority to v0.12.0. Retains all 216 prior IDs; total 227 unique scenarios, all Blocked. Previous v0.2.16 retained unchanged.
+- **0.2.16 — 2026-12-25:** Adds P1-SEM-065…072 for accepted ICP-1 GA-01/02/03/04 milestone, source-unit, function and annotation boundaries; updates authority to v0.11.0. Retains all 208 prior IDs; total 216 unique scenarios, all Blocked. Previous v0.2.15 retained unchanged.
+- **0.2.15 — 2026-12-25:** Adds P1-SEM-053…064 for accepted ICP-1 GA-14/15 and the minimum GA-16 diagnostic contract; updates authority to v0.10.0. Retains all 196 prior IDs; total 208 unique scenarios, all Blocked. Previous v0.2.14 retained unchanged.
+- **0.2.14 — 2026-12-25:** Adds P1-SEM-045…052 for the accepted ICP-1 GA-10/11/12 result, local and expression boundaries; updates authority to v0.9.0. Retains all 188 prior IDs; total 196 unique scenarios, all Blocked. Previous v0.2.13 retained unchanged.
+- **0.2.13 — 2026-12-25:** Reconciles legacy call/semantic/CFG fixtures with the accepted ICP-1 call/return/effect profile and updates the authority baseline to v0.8.1. Adds no fixture IDs; retains 188 unique scenarios, all Blocked pending grammar, Gate B evidence contracts, authorization and executable tests. Previous v0.2.12 retained unchanged.
+- **0.2.12 — 2026-12-25:** Reconciles legacy scope/semantic/call fixtures with the accepted GA-06/07/08/09/13 profile and updates the authority baseline to v0.8.0. Adds no fixture IDs; retains 188 unique scenarios, all Blocked pending grammar, Gate B evidence contracts, authorization and executable tests. Previous v0.2.11 retained unchanged.
+- **0.2.11 — 2026-12-25:** Added P1-CALL-004…015 for the accepted bounded ICP-1 call/return/effect profile, including ordered parameter-only arguments, forward calls, full-graph cycle rejection, non-empty parameter lists, one-return bodies and fail-closed normal-return evidence. Retained all 176 prior IDs; total 188 unique scenarios. All 188 remain Blocked; no executable tests or implementation are claimed.
+- **0.2.10 — 2026-12-25:** Added P1-SEM-039…044 for the accepted bounded ICP-1 D05 type-position and value-expression inventory. Retained all 170 prior IDs; total 176 unique scenarios. All 176 remain Blocked; no executable tests or implementation are claimed.
+- **0.2.9 — 2026-12-25:** Added P1-PLC-015…018 for the accepted PlaceNonApplicability and OwnershipCleanupNonApplicability producer-authority decisions, complete typed subject coverage, rejection of Place-dependent constructs, and separation from runtime exceptional cleanup/effect/normal-return proofs. Retained all 166 prior IDs; total 170 unique scenarios. All 170 remain Blocked; no executable tests or implementation are claimed.
+- **0.2.8 — 2026-12-25:** Added P1-PLC-013/014 for the accepted exact ICP-1 Int64 no-ownership-payload/no-user-Drop type property and rejection of backend-carrier heuristics. Retained all 164 prior IDs; total 166 unique scenarios. All 166 remain Blocked; no function-level Place/cleanup proof or implementation is claimed.
+- **0.2.7 — 2026-12-25:** Added P1-SEM-036…038 for accepted bounded D06/D07/D08 logical parameter binding, argument transfer and result/provenance semantics. Retained all 161 prior IDs; total 164 unique scenarios. All 164 remain Blocked; no executable tests or implementation are claimed.
+- **0.2.6 — 2026-12-25:** Added P1-SEM-031…035 for accepted ICP-1 D01/D02/D03/D04/D10 type-core decisions: canonical identity, signed mathematical domain, representation opacity, empty alias set and exact-identity/no-conversion policy. Retained all 156 prior IDs; total 161 unique scenarios. All 161 remain Blocked; no executable tests or implementation are claimed.
+- **0.2.5 — 2026-12-25:** Added P1-IR-021…024 for explicit source-type mapping coverage, preservation of nominal distinctions, prohibition of implicit conversion in mapping, and target-independent mapping across ABI/layout contexts. Retained all 152 prior IDs; total 156. All 156 scenarios remain Blocked; accepted architecture does not establish concrete type semantics, executable tests or implementation.
+- **0.2.4 — 2026-12-25:** Added P1-VER-029…035 for function/module-context binding, retained snapshot lifetime, Typed-AST-backed representation, atomic VLU acceptance, target-independent payload, per-fact lowering disposition and module-context invalidation. Retained all 145 prior IDs; total 152. All 152 scenarios remain Blocked; architecture decisions do not constitute implementation or passing evidence.
+- **0.2.3 — 2026-12-25:** Added P1-VER-025…028 for incomplete pass descriptors, conflicting concurrent access, incomplete/stale stage-barrier inputs and cancelled/failed producer candidate publication. Retained all 141 prior IDs; total 145. All 145 scenarios remain Blocked; no test implementation, owner decision or implementation authorization added.
+- **0.2.2 — 2026-12-25:** Added P1-VER-021…024 for target-independent fact reuse across target contexts, cross-session compatibility, environment/toolchain dependency changes and producer/schema/dependency-manifest compatibility. Retained all 137 prior IDs; total 141. All 141 scenarios remain Blocked; no test implementation, owner decision or implementation authorization added.
+- **0.2.1 — 2026-12-25:** Corrected the version history after the 0.2.0 vertical-slice addition. Records P1-E2E-001…004 and the 137-scenario total explicitly; retains all prior fixture IDs and statuses. All 137 scenarios remain Blocked; no test implementation, owner decision or implementation authorization added.
+- **0.2.0 — 2026-12-25:** Added P1-E2E-001…004 to compose the minimal source-to-COFF vertical slice, acyclic call-chain result provenance, unknown/stale normal-return evidence and empty-list/terminal-producer contradiction. Retained all 133 prior IDs; total 137. All 137 scenarios remain Blocked; no test implementation, owner decision or implementation authorization added.
+
+- **0.1.8 — 2026-12-25:** Added P1-SEM-027/028/029, P1-LEX-009 and P1-VER-017/018/019/020 for resolved declaration identity, cross-snapshot/stale identity rejection, namespace collisions, source-coordinate conversion, diagnostic provenance/determinism, invalid-state barriers and stable event identity. Retained all 124 prior IDs; total 132. All remain Blocked.
+- **0.1.7 — 2026-12-25:** Added P1-CALL-001/002, P1-SEM-026, P1-CALL-003, P1-CFG-014/015/016 and P1-VER-016 for parameter-only versus nested-call arguments, forward declaration resolution, complete cycle rejection, normal-return proof boundaries, explicit effect/exit representation and evidence invalidation. Retained all prior IDs; total 124. All remain Blocked.
+- **0.1.6 — 2026-12-25:** Added P1-SEM-025, P1-IR-019/020, P1-PLC-011/012 and P1-VER-015 for parameter binding/storage identity, ordered logical argument mapping, result provenance vs ABI transport, source-visible result aliasing, independent Place/Cleanup applicability and fail-closed ownership/cleanup evidence. Retained all prior IDs; total 116. All remain Blocked.
+- **0.1.5 — 2026-12-25:** Added P1-SEM-023/024, P1-IR-017/018, P1-ABI-010 and P1-PLC-010 for source type identity scope, profile compatibility, value-domain preservation, identity/equality separation, target-only ABI invalidation and rejection of scalar-carrier ownership heuristics. Retained all prior IDs; total 110. All remain Blocked.
+- **0.1.4 — 2026-12-25:** Added P1-SEM-021/022 for total binding and selected-operation producer contracts, P1-CFG-013 for source CFG identity/completeness, P1-PLC-009 to prevent substituting profile non-applicability for required ownership facts, and P1-VER-014 for distinct non-success producer states. Retained all prior IDs; total 104. All remain Blocked.
+- **0.1.3 — 2026-12-25:** Added P1-VER-012/013 for atomic frontend publication and stale concurrent producer rejection, plus P1-CFG-011/012 for explicit cycle admission and fail-closed convergence/resource boundaries. Retained all prior fixture IDs; total 99. All remain Blocked; no implementation or owner decision added.
+- **0.1.2 — 2026-12-25:** Added P1-VER-011 for frontend dependency invalidation, mixed-snapshot rejection and preservation of target-independent semantic facts. Retained all 94 prior IDs; total 95 scenarios. All remain Blocked; no implementation or owner decision added.
+- **0.1.1 — 2026-12-25:** Added ten blocked scenarios for profile/type fact completeness, effect proof provenance, independent Place/Cleanup non-applicability, atomic VLU rejection, lowering dispositions, post-IR invalidation, PPP input validation and ABI-profile invalidation. Original fixture IDs retained. No test code or normative decisions added.
+- **0.1.0 — 2026-12-24:** Initial traceable fixture plan for P1-01 source, IR, CFG, Place, ABI, Smart Passing and cross-layer contracts. No test code or normative decisions added.
+
+
+## 10. D09 proof-scope conformance families — design-only
+
+The following scenarios trace CYR-DEC-P1-01-D09-PROOF-SCOPE-001. They are test-design obligations, not executable tests. Every scenario remains Blocked until Gate B schemas, validators and implementation are approved.
+
+| Fixture ID | Scenario | Expected outcome | Dependency | Status |
+|---|---|---|---|---|
+| P1-PLC-019 | Place proof includes every function declaration/signature and every immutable parameter binding identity | Accept proof only with complete subject and preserved Symbol/Parameter/SourceType provenance | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-020 | Place proof covers every ParameterReference and its value-read role | Reject missing reference occurrence or substitution of SSA identity for source binding identity | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-021 | Place proof covers every direct callee, call edge and ordered argument/formal mapping | Reject unresolved, foreign, stale or incomplete callee/argument dependency | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-022 | Place proof covers every DirectCallResult and return operand | Reject missing result provenance or source-type mismatch | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-023 | Place proof rejects an unclassified or Place-dependent typed operation | Reject proof when any member lacks an explicit catalog disposition | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-024 | Place proof binds exact profile generation and immutable source snapshot | Reject cross-snapshot, stale-profile or changed-source evidence | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-025 | Cleanup proof covers every parameter value at function entry and every reference occurrence | Reject omitted value occurrence or type-level-only proof | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-026 | Cleanup proof covers every ordered argument transfer and transitive callee | Reject omitted call edge, formal position or callee cleanup dependency | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-027 | Cleanup proof covers every DirectCallResult and returned value transfer | Reject missing call-result/return value coverage | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-028 | Cleanup proof covers the single normal source exit for every function | Reject missing function exit or incomplete source execution coverage | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-029 | Cleanup proof consumes exact Int64 no-Drop property plus complete operation inventory | Reject same-carrier non-Int64 type, hidden ownership payload or unsupported operation | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-030 | Place and cleanup proof results remain independent | Reject use of Place proof as cleanup proof or cleanup proof as Place proof | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-031 | Runtime exceptional cleanup remains outside D09 source cleanup result | Reject claim that no-Drop proves absence of panic/unwind/cancellation/runtime cleanup | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+| P1-PLC-032 | Any relevant source/type/call/exit/profile mutation invalidates both affected proofs | Reject stale evidence after mutation or unknown-impact transformation | D09; CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | Blocked |
+
+
+## 11. D09 scope decision update
+
+The applicability inventory and proof subjects are accepted by CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The two proof families remain independent; evidence schemas, validator contracts, proof issuance and implementation are still open. No fixture has been executed.
+
+
+- **0.2.19 — 2026-12-25:** Adds 14 D09 Place/Cleanup proof-scope scenarios (P1-PLC-019…P1-PLC-032), all Blocked. Records the accepted applicability/coverage boundary without claiming proof implementation or issuance. Total unique fixture IDs: 246.
