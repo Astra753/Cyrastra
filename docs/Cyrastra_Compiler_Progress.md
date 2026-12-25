@@ -729,3 +729,12 @@ CYR-SPEC-P1-01 v0.2.0 and Conformance Fixture Matrix v0.2.6 are registered; matr
 Accepted CYR-DEC-GA05-TRANSFER-001 for bounded D06/D07/D08 logical semantics after reviewing the transfer/ownership audit, GA-05 proof matrix, canonical Gate A register and Gate B evidence/ABI authorities. The accepted invariants are immutable logical parameter bindings without source-observable storage identity, logical by-value argument transfer without source borrow/reference/Place/caller-storage capability, and logical by-value results with expression provenance distinct from physical ABI return transport. No mandatory physical copy is imposed; backend materialization and unobservable storage sharing remain permitted. Ordinary call-result extraction/placement belongs to ABI lowering, not SP-031.
 
 CYR-SPEC-P1-01 v0.3.0, GA-05 Closure Proof Obligations Matrix v0.1.2 and Conformance Fixture Matrix v0.2.7 are registered. Matrix total: 164 unique scenarios, all Blocked. D05, D09, D11/D12 and coupled GA-06/07/08/09/13 remain open; GA-05/Gate A/Gate B remain Open. No compiler implementation milestone changes; progress remains **1/10 (10%)**.
+
+
+## ICP-1 Int64 no-Drop type property — 2026-12-25
+
+Accepted CYR-DEC-GA05-DROP-001 only for the exact canonical built-in ICP-1 Int64 type: no embedded reference/ownership-bearing payload, no user Drop and no per-value source ownership destruction obligation. This is a source type property, not a deduction from LLVM i64 or physical width.
+
+Function-level D09 remains Open: PlaceNonApplicability and OwnershipCleanupNonApplicability require independent complete, compiler-owned, snapshot-bound proofs; their producer authorities and exact coverage remain unresolved. Exceptional/runtime cleanup, effects and normal return are separate contracts. No Place analysis omission or implementation authorization is claimed.
+
+CYR-SPEC-P1-01 v0.4.0, GA-05 Closure Proof Obligations Matrix v0.1.3 and Conformance Fixture Matrix v0.2.8 are registered. Matrix total: 166 unique scenarios, all Blocked. Compiler implementation progress remains **1/10 (10%)**.
