@@ -749,6 +749,9 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.6 | Test-design proposal / non-executable; all 161 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.6.md` | 2026-12-25 | Adds P1-SEM-031…035 for the five accepted type-core decisions; retains all 156 previous IDs. |
 
 
+
+| CYR-P1-01-GA05-PROOF-MATRIX | GA-05 Closure Proof Obligations Matrix | 0.1.2 | Engineering proof-obligation matrix / Proposed; reconciles accepted D01–D04/D10 and bounded D06–D08 decisions; D09 remains Open | `docs/specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.2.md` | 2026-12-25 | Updates proof obligations without creating new owner decisions; PlaceNonApplicability and CleanupNonApplicability producer routes remain unresolved. |
+
 ## ICP-1 Logical Transfer Semantics — 2026-12-25
 
 | Document ID | Document | Version | Status | Path | Date | Notes |
