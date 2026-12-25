@@ -5,7 +5,7 @@
 **Status:** Test-design proposal / Proposed — not an executable conformance suite  
 **Created:** 2026-12-24; reconciled and extended 2026-12-25  
 **Branch:** `develop`  
-**Authority:** CYR-SPEC-P1-01 v0.13.0 and canonical Gate A/Gate B owner registers  
+**Authority:** CYR-SPEC-P1-01 v0.14.0 and canonical Gate A/Gate B owner registers  
 **Gate state:** Gate A Open; Gate B Open
 
 ## 1. Purpose
@@ -628,4 +628,4 @@ The following scenarios trace CYR-DEC-P1-01-D09-PROOF-SCOPE-001. They are test-d
 The applicability inventory and proof subjects are accepted by CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The two proof families remain independent; evidence schemas, validator contracts, proof issuance and implementation are still open. No fixture has been executed.
 
 
-- **0.2.19 — 2026-12-25:** Adds 14 D09 Place/Cleanup proof-scope scenarios (P1-PLC-019…P1-PLC-032), all Blocked. Records the accepted applicability/coverage boundary without claiming proof implementation or issuance. Total unique fixture IDs: 246.
+- **0.2.19 — 2026-12-25:** Adds 14 D09 Place/Cleanup proof-scope scenarios (P1-PLC-019…P1-PLC-032), all Blocked. Records the accepted applicability/coverage boundary without claiming proof implementation or issuance. Total unique fixture IDs: 250.
