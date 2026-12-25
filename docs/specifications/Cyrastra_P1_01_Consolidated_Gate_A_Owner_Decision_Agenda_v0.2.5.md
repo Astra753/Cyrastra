@@ -134,7 +134,7 @@ LEX-01…LEX-11 must settle at least:
 
 ## 6. Session 2 — GA-05 source Type contract (hard blocker)
 
-ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/D10 and D06–D08 are Accepted within ICP-1; D09's exact Int64 type property and bounded applicability/proof subjects are Accepted; schemas, validators and proof issuance remain Open. D11's concrete ICP-1 identity schemas and mapping entry are Accepted; D12 remains Open. CYR-DEC-TYPE-MAP-001 accepts D11 identity separation/explicit mapping architecture and D12 target-independent mapping architecture. The concrete schemas, mapping entry and physical ABI/Smart Passing route remain Open. D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (parameter/result annotations only; ParameterReference and DirectCallResult node kinds); GA-05 remains blocking for D09 function-level proofs and concrete D11/D12 entries/routes.
+ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/D10 and D06–D08 are Accepted within ICP-1; D09's exact Int64 type property and bounded applicability/proof subjects are Accepted; schemas, validators and proof issuance remain Open. D11's concrete ICP-1 identity schemas and mapping entry are Accepted; D12's Windows x64 profile and ABI-only route are Accepted. CYR-DEC-TYPE-MAP-001 accepts identity separation and explicit mapping architecture. D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (parameter/result annotations only; ParameterReference and DirectCallResult node kinds); GA-05 remains blocking for D09 proof issuance, D11 implementation/conformance and D12 ABI backend implementation/conformance.
 
 | Item | Owner must decide | Current recommendation / boundary |
 |---|---|---|
@@ -149,7 +149,7 @@ ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/
 | D09 | Ownership payload, Drop and cleanup | Compiler-owned proof over exact admitted types/operations; PlaceNonApplicability and CleanupNonApplicability remain separate |
 | D10 | Type compatibility and conversion | Accepted: exact canonical SourceTypeId equality; no promotion, implicit conversion, cast or reinterpretation |
 | D11 | Source/IR/LLVM/ABI identity mapping | Mapping architecture Accepted: four distinct identity domains and explicit versioned, semantics-preserving mapping; concrete Type ID schemas/entries remain Open |
-| D12 | Target independence and physical transfer route | Target-independent source-to-logical-IR mapping Accepted; physical ABI classification and PPP-vs-ABI-only/no-call route remain Open |
+| D12 | Target independence and physical transfer route | Target-independent mapping, Windows x64 Int64 ABI profile and explicit ABI-only route Accepted within ICP-1; ABI implementation/conformance Open |
 
 **GA-05 closure requires four aligned evidence classes:** explicit owner dispositions; normative source clauses; compiler-owned snapshot-bound proofs that fail closed; cross-layer source/IR/ABI/Smart Passing conformance. Documentation cross-reference alone is insufficient.
 
@@ -158,7 +158,7 @@ ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/
 - OwnershipCleanupNonApplicability producer authority is independently selected as Source Ownership/Drop Cleanup Analysis; complete subject/exit coverage, evidence schema, validator and proof issuance remain Open.
 - No-Drop is not a normal-return or effects proof.
 - Equal LLVM carriers or ABI classes do not imply equal source Type identity.
-- CYR-DEC-TYPE-MAP-001 accepts target-independent source-to-logical-IR mapping architecture; concrete Type IDs/entries and PPP-vs-ABI-only/no-call route remain Open.
+- CYR-DEC-TYPE-MAP-001 accepts target-independent source-to-logical-IR mapping architecture; CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts concrete ICP-1 IDs/mapping; CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts the Windows x64 profile and ABI-only route.
 
 ## 7. Session 3 — integrated calls, declarations, returns and effects
 
@@ -252,12 +252,12 @@ Gate A closure alone does not close Gate B or automatically authorize the entire
 
 ## 13. D09 applicability and proof-subject closure — 2026-12-25
 
-Accepted CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The ICP-1 typed construct inventory and exact subjects are now defined for both independent D09 proof families. PlaceNonApplicability covers every declaration/binding/reference/call/argument/result/return role and requires explicit per-role applicability. OwnershipCleanupNonApplicability covers every parameter/reference/argument/result/return value, transitive callee and the single normal source exit of each function. The accepted Int64 no-Drop property is necessary but not sufficient. GA-13 normal-return evidence remains a separate dependency; runtime exceptional cleanup is outside this proof. Evidence schemas, validators, proof issuance and implementation remain open. GA-05 remains open for D11/D12; Gate A/B remain open.
+Accepted CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The ICP-1 typed construct inventory and exact subjects are now defined for both independent D09 proof families. PlaceNonApplicability covers every declaration/binding/reference/call/argument/result/return role and requires explicit per-role applicability. OwnershipCleanupNonApplicability covers every parameter/reference/argument/result/return value, transitive callee and the single normal source exit of each function. The accepted Int64 no-Drop property is necessary but not sufficient. GA-13 normal-return evidence remains a separate dependency; runtime exceptional cleanup is outside this proof. Evidence schemas, validators, proof issuance and implementation remain open. GA-05 remains open for D11/D12 implementation and conformance; Gate A/B remain open.
 
 
 ## 14. D11 concrete ICP-1 type identities and mapping — 2026-12-25
 
-Accepted CYR-DEC-P1-01-D11-TYPE-IDENTITY-001. The exact SourceTypeId tuple is (CYR-SPEC-P1-01, ICP-1, type semantic generation 1, BuiltinInt64). The exact LogicalIRTypeId tuple is (CYR-DOC-0094, P1-01-LogicalTypeCatalog, contract generation 1, SignedInteger{bit_width=64}). The sole mapping rule is P1-01-SOURCE-INT64-TO-IR-SIGNED-I64 v1. Type IDs are distinct from snapshot identity and from each other; mapping evidence remains snapshot-bound. Full tuple equality, typed wrappers, generation rules and collision rejection are defined. Serialization and implementation remain open. D12 ABI/Smart Passing route remains the remaining concrete GA-05 decision; GA-05/Gate A remain Open.
+Accepted CYR-DEC-P1-01-D11-TYPE-IDENTITY-001. The exact SourceTypeId tuple is (CYR-SPEC-P1-01, ICP-1, type semantic generation 1, BuiltinInt64). The exact LogicalIRTypeId tuple is (CYR-DOC-0094, P1-01-LogicalTypeCatalog, contract generation 1, SignedInteger{bit_width=64}). The sole mapping rule is P1-01-SOURCE-INT64-TO-IR-SIGNED-I64 v1. Type IDs are distinct from snapshot identity and from each other; mapping evidence remains snapshot-bound. Full tuple equality, typed wrappers, generation rules and collision rejection are defined. Serialization and implementation remain open. D12 profile and ABI-only route are accepted; D09 proof issuance and D11/D12 implementation/conformance remain Open; GA-05/Gate A remain Open.
 
 
 ## 15. D12 Windows x64 ABI profile and ABI-only route — 2026-12-25
