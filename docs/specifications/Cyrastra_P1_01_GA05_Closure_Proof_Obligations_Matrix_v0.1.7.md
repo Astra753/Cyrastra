@@ -143,7 +143,7 @@ GA-05 remains Open until all are true:
 
 1. **This matrix does not create owner decisions.** CYR-DEC-GA05-TYPE-CORE-001 accepts D01/D02/D03/D04/D10, and CYR-DEC-GA05-TRANSFER-001 accepts bounded D06/D07/D08 semantics within ICP-1. The matrix only records their proof obligations; it does not widen their scope.
 2. **Accepted ICP-1 premises still require proof criteria.** Immutable logical by-value semantics and exclusion of ownership/Drop are not self-verifying; D06–D08 semantic acceptance does not close grammar or call/return eligibility.
-3. **D05 is a coupled source contract.** The type cannot be closed independently of the grammar and expression allowlist.
+3. **D05 boundary after acceptance.** The semantic type-position and value-node allowlists are Accepted within ICP-1 by CYR-DEC-GA05-D05-001. Concrete grammar remains Open, and the node inventory does not select call argument contexts, return placement, evaluation order or normal-return/effect rules.
 4. **D07/D08 require call and return closure.** The semantic transfer contract depends on GA-06/07/08/09/13 and Gate B call/CFG rules.
 5. **D09 is only partially resolved.** The exact built-in ICP-1 Int64 type has an accepted no-ownership-payload/no-user-Drop property, but function-level PlaceNonApplicability and OwnershipCleanupNonApplicability require independent compiler-owned proofs over the closed type/operation/call/exit inventory. No carrier heuristic is permitted.
 6. **D11/D12 are boundary decisions, not implementation details.** Source, IR, LLVM and ABI identities remain separate; Smart Passing remains downstream and optional.
@@ -163,6 +163,8 @@ The following points were verified against the focused GA-05 source identity aud
 These are clarifications of proof ownership and boundaries, not new source-language semantics.
 
 ## 9. Changelog
+
+- **0.1.7 — 2026-12-25:** Records the bounded ICP-1 D05 acceptance: parameter/result annotation positions and ParameterReference/DirectCallResult node kinds; call argument contexts and return/effect placement remain separately owned. Previous v0.1.6 retained unchanged.
 
 - **0.1.6 — 2026-12-25:** Reconciles D01–D04/D10 with the accepted ICP-1 type-core decision and D11/D12 mapping-architecture portions with CYR-DEC-TYPE-MAP-001. Concrete Type ID schemas, ICP-1 mapping entry, LLVM carrier, ABI classification and PPP-vs-ABI-only/no-call route remain Open. No Gate A/B closure or implementation authorization is created.
 - **0.1.5 — 2026-12-25:** Reconciles D09 with CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001. Records selected producer authorities for the independent PlaceNonApplicability and OwnershipCleanupNonApplicability proof families; exact scope, coverage, schema, validator and proof issuance remain Open. No analysis omission, gate closure or implementation is authorized.
