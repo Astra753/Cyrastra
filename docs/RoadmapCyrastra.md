@@ -2264,7 +2264,7 @@ Remaining Gate B blockers: concrete 0085 producer/fact lifecycle interfaces; 008
 
 Completed a final cross-reference pass on the D09 logical evidence schema. Published v0.2.3 with the current field name compilation_unit_identity_ref, resolving to the accepted conceptual CompilationUnitId domain under SESSION-002. Concrete identity representation/allocation, serialization and persistence remain Open; the schema remains Proposed/non-normative and does not authorize implementation.
 
-Published Conformance Matrix v0.2.48 with 376 unique fixture IDs (all Blocked), updating the D09 schema cross-references without changing the scenario set. Published D09 integration audit v0.2.2 and Evidence Producer Authority Matrix v0.2.11; updated the coverage audit, canonical Gate A owner register, document registry, roadmap and history.
+Published Conformance Matrix v0.2.49 with 376 unique fixture IDs (all Blocked), updating the D09 schema cross-references without changing the scenario set. Published D09 integration audit v0.2.2 and Evidence Producer Authority Matrix v0.2.11; updated the coverage audit, canonical Gate A owner register, document registry, roadmap and history.
 
 The accepted D09 proof subjects and separate producer authorities are not the remaining blocker. Remaining blockers are the proposed schema's owner acceptance, concrete 0085/0086/0088 hosting interfaces, independent validators, immutable proof issuance/publication and executable conformance. Gate A/B remain Open; no compiler implementation was added; progress remains 1/10 (10%).
 
