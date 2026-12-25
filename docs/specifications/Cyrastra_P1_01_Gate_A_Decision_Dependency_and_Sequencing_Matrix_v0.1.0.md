@@ -167,3 +167,16 @@ This matrix does not:
 ## 10. Changelog
 
 - **0.1.0 — 2026-12-24:** Initial dependency and sequencing analysis. Built from the canonical Gate A register, Owner Decision Sheet, Gate A Owner Resolution Batch 1, CYR-SPEC-P1-01 v0.1.0, Grammar Candidate v0.1.1 and existing Gate A/Gate B audits. No owner status changed.
+
+
+## 10. Current decision reconciliation — 2026-12-25
+
+This sequencing matrix is an engineering analysis and remains non-authoritative. The following canonical statuses supersede its earlier Proposed/Open baseline:
+
+- GA-01/02/03/04 Accepted within ICP-1 by CYR-DEC-GA01-GA04-001.
+- GA-05 remains Open/blocking for D09 function-level Place/Cleanup proof issuance and concrete D11/D12 schemas/mapping entries/ABI-Smart Passing route.
+- GA-06/07/08/09/10/11/12/13 Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 and CYR-DEC-GA-EXPR-BOUNDARY-001.
+- GA-14/15 and minimum GA-16 Accepted within ICP-1 by CYR-DEC-GA14-GA15-GA16-001; GA-16 subcontracts remain Open.
+- Concrete grammar and LEX-01…LEX-11 remain Proposed/Open; no Lexer/Parser implementation is authorized.
+- Gate A and Gate B remain Open. The decisions do not close logical IR/CFG/effect/VLU/Place/ABI/Smart Passing/verifier contracts or authorize source-to-object implementation.
+
