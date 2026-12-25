@@ -1,7 +1,7 @@
 # Cyrastra P1-01 Bounded Source Language Specification
 
 **Document ID:** CYR-SPEC-P1-01  
-**Version:** 0.8.0  
+**Version:** 0.8.1  
 **Status:** Owner-authorized bounded authority; ICP-1 D01–D05/D06–D08/D10 and GA-06/07/08/09/13 call/return/effect profile accepted within bounded scope; D09 function-level proofs and concrete D11/D12 entries/routes remain open; remaining clauses retain their individual statuses  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
@@ -117,9 +117,9 @@ D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (§4.7). GA-06/07/08/09/13 
 
 ### 4.3 Remaining GA-05 contract and proof obligations
 
-**Open / blocking:** exact parameter/argument/result syntax; call eligibility and evaluation order; complete Place/ownership/Drop/Cleanup proof scope, coverage and validator (D09; producer authorities selected by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12).
+**Open / blocking:** exact parameter/argument/result syntax and concrete grammar; complete Place/ownership/Drop/Cleanup proof scope, coverage and validator (D09; producer authorities selected by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12). Call eligibility, argument domain/order, forward calls, recursion exclusion, return shape and source-effect/normal-return semantics are accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 (§5.1).
 
-D06–D08 now have bounded logical semantic dispositions in CYR-DEC-GA05-TRANSFER-001, recorded in §4.5 below. Their grammar, call-eligibility and return-expression dependencies remain open. The accepted type/value domain and transfer rules do not prove normal return, purity, no-Drop, PlaceNonApplicability or CleanupNonApplicability.
+D06–D08 have bounded logical semantic dispositions in CYR-DEC-GA05-TRANSFER-001 (§4.5). Their concrete grammar remains open. Call/return eligibility and the ICP-1 source-effect/normal-return profile are separately accepted in §5.1. The transfer rules alone do not prove purity, no-Drop, PlaceNonApplicability or CleanupNonApplicability.
 
 ### 4.4 Representation separation
 
@@ -271,6 +271,7 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 - **0.7.0 — 2026-12-25:** Records CYR-DEC-GA-CALL-RETURN-001 as Accepted within ICP-1 for GA-06/07/08/09/13: parameter-reference-only ordered arguments, whole-unit declaration collection/forward calls, complete call-graph acyclicity, one-return bodies, non-empty parameter lists, empty source effects and fail-closed compositional normal-return evidence. Concrete grammar, schemas and Gate A/B remain open; no implementation authorized.
 
 - **0.8.0 — 2026-12-25:** Reconciles the accepted GA-06/07/08/09/13 profile across the earlier scope table, D06–D08 dependency notes and D05 context boundary. No new semantic choice beyond CYR-DEC-GA-CALL-RETURN-001; concrete grammar, D09 proofs, D11/D12 and Gate A/B remain open.
+- **0.8.1 — 2026-12-25:** Corrects residual stale wording in the D05/D06–D08 dependency clauses and grammar-audit follow-up after the call/return/effect decision. The non-empty-list semantic rule is Accepted; its concrete grammar remains Open.
 
 - **0.6.0 — 2026-12-25:** Records CYR-DEC-GA05-D05-001 as Accepted within ICP-1: annotations only on ordinary function parameters/results and value-expression node kinds limited to ParameterReference/DirectCallResult. Call argument contexts, concrete grammar, return placement, effects and normal-return evidence remain separately owned and open. GA-05 and Gate A/B remain Open; no frontend/lowering implementation authorized.
 
@@ -282,4 +283,4 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 14. GA-05 and grammar audit follow-up — 2026-12-24
 
-Added two review artifacts under the Path B authority: `Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md` and `Cyrastra_P1_01_Grammar_Consistency_Audit_v0.1.0.md`. The worksheet reconciles accepted ICP-1 premises against the still-open detailed D01–D12 decisions. The grammar audit identifies an internal inconsistency: optional empty parameter/argument lists are admitted syntactically although the proposed return-expression domain and acyclic-call restriction provide no terminal value for a zero-parameter function. It also records open namespace, forward-reference, effects and lexical details. The suggested non-empty-list correction remains Proposed; no grammar clause is approved. Gate A/B remain Open.
+Added two review artifacts under the Path B authority: `Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md` and `Cyrastra_P1_01_Grammar_Consistency_Audit_v0.1.0.md`. The worksheet reconciles accepted ICP-1 premises against the still-open detailed D01–D12 decisions. The grammar audit identified an internal inconsistency: optional empty parameter/argument lists were admitted syntactically although the return-expression domain and acyclic-call restriction provided no terminal value for a zero-parameter function. CYR-DEC-GA-CALL-RETURN-001 now resolves this semantic contradiction by requiring at least one parameter per function and exact non-empty call arity. The concrete grammar production implementing that restriction remains Open; namespace, lexical and diagnostic details also remain Open. Gate A/B remain Open.
