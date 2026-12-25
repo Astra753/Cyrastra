@@ -370,3 +370,8 @@ The lexical decision does not approve any of the seven concrete parser productio
 - Parser consumes EOF and is fail-fast: first syntax error stops parsing; no recovery, partial AST publication or downstream semantic pass.
 
 The former Grammar Candidate v0.1.5 is superseded and retained as provenance in v0.1.6. Gate A remains Open due GA-05 D09/D11/D12 and GA-16 presentation details; Gate B remains Open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 30. ICP-1 D09 applicability and proof-subject closure — 2026-12-25
+
+Accepted [CYR-DEC-P1-01-D09-PROOF-SCOPE-001](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.1.0.md). The decision fixes the complete typed ICP-1 construct inventory and independent subjects for PlaceNonApplicability and OwnershipCleanupNonApplicability. Place coverage includes every declaration/binding/reference/call/argument/result/return role; cleanup coverage includes every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence remains independent. Runtime exceptional cleanup is outside D09. Evidence schemas, validators, proof issuance and implementation remain open; GA-05 remains open for D11/D12, Gate A/B remain open. No implementation authorized.
