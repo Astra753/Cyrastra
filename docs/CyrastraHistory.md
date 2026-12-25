@@ -1464,3 +1464,10 @@ Published CYR-DOC-0086 v0.7, SESSION-006 taxonomy audit v0.1.0, Snapshot Identit
 Reconciled the D09 evidence schema proposal against accepted source revision/snapshot, target context and environment/external-tool decisions. D09 proof subjects and separate Place/Cleanup producer authorities are unchanged. The schema proposal v0.1.8 now binds source-semantic and complete snapshot identities separately, preserves source revision/provenance, excludes TargetContextId by default, and requires explicit admitted environment/external-tool dependencies. Secret-dependent proof results are non-reusable across sessions/processes absent a secure protocol. Historical CompilationSnapshotId wording in the D09 scope decision is interpreted as the opaque canonical 0086 snapshot reference, not a new identity domain.
 
 Published source authority v0.30.0, Conformance Matrix v0.2.36 (334 unique blocked scenarios), agenda v0.4.0 and registry. D09 schema/validator/issuance remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 68. D09 immutable issuing snapshot versus VLU consuming snapshot — 25 December 2026
+
+Refined the D09 evidence schema proposal to v0.2.0 after identifying ambiguity between immutable proof issuing snapshots and SESSION-008 target-only compatibility. Proof records retain their original complete snapshot identity; VLU binds to its current consuming snapshot; CYR-DOC-0086 independently validates source-semantic snapshot and complete dependency compatibility. Place/Cleanup proofs must cover the same typed source unit and source-semantic snapshot. Differing complete snapshot references are accepted only under explicit validated compatibility; proof records are never mutated or reissued.
+
+Published source authority v0.32.0, Conformance Matrix v0.2.38 (336 unique blocked scenarios), agenda v0.4.2 and registry. D09 proof issuance remains Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
