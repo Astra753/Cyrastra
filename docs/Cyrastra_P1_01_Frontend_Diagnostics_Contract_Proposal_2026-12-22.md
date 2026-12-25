@@ -233,3 +233,9 @@ No cycle diagnostic code, severity, wording or grouping policy is accepted here.
 CYR-DEC-GA14-GA15-GA16-001 and CYR-SPEC-P1-01 v0.10.0 accept the minimum P1-01 diagnostics contract within ICP-1: structured stable category, producer phase, primary/related spans, snapshot/unit provenance, deterministic ordering, half-open UTF-8 byte spans, Error-only severity, invalid/recovery isolation, internal-failure separation and no COFF object after frontend errors or failed required proofs.
 
 This acceptance does not promote the full proposal. The following remain Open: public code allocation/compatibility, localization/message catalogue/rendering, invalid-encoding/BOM/newline/tab behavior, external coordinate conversion, grammar-dependent recovery synchronization/budgets, cycle grouping/primary-edge policy, independent-error precedence/cascade rules and reconciliation/replacement of historical CYR-DOC-0008. This document remains non-normative for those subcontracts; no Lexer/Parser implementation is authorized.
+
+## 16. Current accepted GA-16 code and coordinate policy — 2026-12-25
+
+CYR-DEC-GA16-DIAGNOSTIC-CODES-001 supersedes the earlier candidate-only status for ICP-1 public code strings, additive code compatibility, 1-based source line/byte-column presentation and deterministic one-per-SCC call-cycle grouping. The accepted lexer/parser contracts also settle the ICP-1 no-recovery boundary: one lexical error at the first unsupported byte stops lexing; one parser error stops parsing without partial AST or downstream semantic execution.
+
+This proposal remains non-normative for message catalogue/localization/renderer, source excerpts, display columns/tab expansion, external UTF-16/LSP conversion, independent-error precedence, exact duplicate-event suppression identity and full CYR-DOC-0008 recovery/replacement. No diagnostic renderer or compiler producer implementation is claimed.
