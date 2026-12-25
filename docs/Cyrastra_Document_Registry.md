@@ -984,3 +984,15 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.15](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.15.md) | Engineering proof-obligation matrix | Proposed / non-normative | Reconciles final D09 identity wording. |
 | [Gate B Evidence Producer Authority Matrix v0.2.7](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.7.md) | Cross-specification engineering matrix | Proposed / non-normative | Reconciles opaque 0085/0086 identity references. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.2](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.2.md) | Decision-preparation aid | Proposed / non-authoritative | Records unresolved canonical field names/encodings. |
+
+
+## Current SESSION/FRONT identity-publication reconciliation — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [SESSION-001 / FRONT-005 / FRONT-018 Identity/Publication Reconciliation Audit v0.1.0](Cyrastra_Gate_B_SESSION001_FRONT005_FRONT018_Identity_Publication_Reconciliation_Audit_2026-12-25.md) | Cross-specification engineering audit | Proposed / non-normative; all owner decisions Open | Separates snapshot/unit identity, producer-result/generation identity, and FRONT-018 mutation/publication obligations. |
+| [Snapshot Identity Owner Resolution Packet v0.1.1](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.1.md) | Owner-resolution packet | Proposed / non-normative | Clarifies SESSION-001 vs SESSION-002 and candidate snapshot identity layers. |
+| [Frontend Fact Lifecycle Owner Resolution Packet v0.1.1](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.1.md) | Owner-resolution packet | Proposed / non-normative | Clarifies independent FRONT-018 mutation and result-publication obligations. |
+| [P1-01 Bounded Source Language Specification v0.24.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.24.0.md) | Bounded normative source authority | Owner-authorized; hosting identity/publication subcontracts Open | Records cross-specification hosting blockers and fixes D09 v0.1.6 link target. |
+| [P1-01 Conformance Fixture Matrix v0.2.29](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.29.md) | Test-design proposal | Proposed / non-executable; 302 scenarios, all Blocked | Adds four identity and transactional-boundary fixtures. |
+| [Consolidated Gate A Owner Decision Agenda v0.3.3](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.3.md) | Decision-preparation aid | Proposed / non-authoritative | Orders SESSION-001/002/007/008 and FRONT-005/018 resolution. |
