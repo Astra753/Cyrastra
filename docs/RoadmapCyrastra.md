@@ -2274,3 +2274,12 @@ The accepted D09 proof subjects and separate producer authorities are not the re
 A final review found a historical statement in the Conformance Matrix's earlier v0.1.1 section that said D09 producer authority was unresolved. That statement predated the accepted Place/Cleanup producer decisions and D09 proof-scope decision. Matrix v0.2.49 now explicitly marks it as historical/superseded, preserving the original history without allowing it to be mistaken for current status.
 
 Updated the D09 integration audit to v0.2.3, Evidence Producer Authority Matrix to v0.2.12, coverage audit and registry. The matrix remains at 376 unique scenarios, all Blocked. D09 schema v0.2.3 remains Proposed; proof issuance, independent validators and 0085/0086/0088 hosting interfaces remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.76 D09 logical evidence schema accepted — 2026-12-25
+
+Accepted CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 and published CYR-P1-01-D09-EVIDENCE-SCHEMA v0.3.0 as the normative logical evidence contract for ICP-1. It fixes the immutable shared envelope, separate Place/Cleanup payloads, exact typed coverage, producer outcome versus independent validator verdict, owner-resolved identity references, dependency/freshness/invalidation rules, VLU consumption and source-to-IR preservation obligations.
+
+The acceptance deliberately stops before wire formats and implementation. CYR-DOC-0085/0086/0088 retain ownership of concrete pass/fact/identity/dependency/VLU interfaces, encodings, publication/lifetime and preservation APIs. Proof producer implementation, independent validators, proof issuance and executable conformance remain Open.
+
+Conformance Matrix v0.2.50 now contains 380 unique scenarios, all Blocked; four new P1-D09 fixtures cover proof-family schema versioning, producer/validator state separation, owner-resolved identity references and lowering preservation. Published D09 integration audit v0.2.4 and Evidence Producer Authority Matrix v0.2.13; updated coverage audit, canonical Gate A register and registry. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
