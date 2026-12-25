@@ -1,6 +1,7 @@
 # Cyrastra — ICP-1 Int64 Ownership Payload and Drop Property
 
 **Decision ID:** CYR-DEC-GA05-DROP-001  
+**Version:** 0.2.0  
 **Date:** 2026-12-25  
 **Authority:** Project technical decision under the owner's explicit delegation to accept verified, bounded engineering decisions  
 **Scope:** Exact canonical built-in ICP-1 Int64 type only  
@@ -9,7 +10,7 @@
 
 ## 1. Review basis
 
-Reviewed CYR-SPEC-P1-01 v0.3.0, CYR-DEC-GA05-TYPE-CORE-001, CYR-DEC-GA05-TRANSFER-001, the GA-05 D06–D09 boundary audit, the Gate B Place/Ownership NonApplicability Proof Audit (especially its ICP-1 applicability review), the Gate B evidence producer authority matrix and the Gate B Place/ownership dependency contracts.
+Reviewed CYR-SPEC-P1-01 v0.5.0, CYR-DEC-GA05-TYPE-CORE-001, CYR-DEC-GA05-TRANSFER-001, CYR-DEC-GATEB-PLACE-NA-001, CYR-DEC-GATEB-CLEANUP-NA-001, the GA-05 D06–D09 boundary audit, the Gate B Place/Ownership NonApplicability Proof Audit (especially its ICP-1 applicability review), the Gate B evidence producer authority matrix and the Gate B Place/ownership dependency contracts.
 
 The decision is deliberately limited to the exact built-in mathematical integer type already defined by D01–D03. It does not infer semantic properties from an LLVM carrier, byte width or backend layout.
 
