@@ -730,3 +730,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-DEC-0088-VLU-001 | VLU Owner Decision Addendum | 0.1.0 | Selected VLU architecture decisions Accepted; dependent semantic contracts and implementation remain blocked | `docs/decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.1.0.md` | 2026-12-25 | Accepts VLU-OD-01…10; sets conservative default for OD-11. No source semantic decisions, API schema or implementation authorization. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.4 | Test-design proposal / Proposed; non-executable; all 152 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.4.md` | 2026-12-25 | Adds P1-VER-029…035 for accepted VLU architecture decisions; retains all 145 prior IDs. |
+
+
+## Source-to-Logical-IR Type Mapping Decision — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-DEC-TYPE-MAP-001 | Source-to-Logical-IR Type Mapping Decision | 0.1.0 | Bounded mapping architecture Accepted; concrete source/IR type inventory and mapping entries Open | `docs/decisions/CYR-DEC-TYPE-MAP-001_Source_to_Logical_IR_Type_Mapping_v0.1.0.md` | 2026-12-25 | Establishes mapping authority split, distinct identity domains, explicit/versioned semantics-preserving mapping, no implicit conversion, proof for non-injective mapping, target independence and fail-closed VLU integration. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.5 | Test-design proposal / Proposed; non-executable; all 156 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.5.md` | 2026-12-25 | Adds P1-IR-021…024 for explicit mapping, nominal identity preservation, no implicit conversion and target-independent mapping; retains all 152 prior IDs. |
