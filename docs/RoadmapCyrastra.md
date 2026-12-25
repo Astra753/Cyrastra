@@ -2132,3 +2132,13 @@ This is a partial SESSION-001 disposition only. Concrete ID widths, representati
 Accepted CYR-DEC-SESSION-002-UNIT-001. ICP-1 admits exactly one physical source file per compilation invocation, and that file forms exactly one compilation unit. The canonical hosting identity is 0086 CompilationUnitId, distinct from SourceFile identity, SourceRevision, SnapshotId and declaration identity. It is opaque and snapshot-scoped within ICP-1; no cross-snapshot persistence is promised. Older P1-01 SourceUnitId wording is descriptive only, not a second canonical type.
 
 Published CYR-DOC-0086 v0.4, Snapshot Identity Packet v0.1.3, identity/publication audit v0.1.3, source authority v0.27.0, matrix v0.2.32 (311 unique scenarios, all Blocked), agenda v0.3.6 and registry. SESSION-002 remains partial because concrete allocation/encoding, source revision, future multi-file identity and resolver implementation are Open. D09 proof issuance remains blocked. Gate A/B remain Open; no compiler implementation authorization; progress remains 1/10 (10%).
+
+
+## 7.57 SESSION-007 source revision and SESSION-008 target context — 2026-12-25
+
+Accepted two bounded Gate B decisions:
+
+- SESSION-007: SourceFileId identifies a logical source resource; SourceRevision binds exact admitted bytes; SourceSnapshotId binds source-semantic inputs and generated-source provenance. SESSION-001 SnapshotId remains the complete compilation-input view. CompilationSnapshotId is not a second canonical identity.
+- SESSION-008: TargetContextId identifies an immutable versioned target/ABI/backend context. Target-only changes invalidate target-dependent ABI/physical results, not source facts whose complete dependency closure excludes target dimensions. VLU cross-target acceptance reuse remains owned by CYR-DOC-0088.
+
+Published CYR-DOC-0086 v0.5, Snapshot Identity Packet v0.1.4, snapshot/dependency audit v0.1.1, P1-01 source authority v0.28.0, matrix v0.2.33 (318 unique scenarios, all Blocked), agenda v0.3.7 and registry updates. SESSION-007/008 remain partial because concrete ID schemas, allocation, hashing, serialization, persistence, source rename/move, target descriptor canonicalization and cache/reuse implementation remain Open. SESSION-006 and SESSION-009 remain Open. Gate A/B remain Open; no compiler implementation authorization; progress remains 1/10 (10%).
