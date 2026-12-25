@@ -1296,3 +1296,14 @@ Accepted [CYR-DEC-GA-EXPR-BOUNDARY-001](decisions/CYR-DEC-GA-EXPR-BOUNDARY-001_I
 The decision formalizes boundaries already implied by the accepted D05 and call/return profile; it does not define concrete grammar or full-language semantics. Independent D09 Place/Cleanup proofs remain mandatory. GA-14/15/16, lexical policy, concrete grammar, D11/D12 and Gate B proof schemas remain open.
 
 Updated CYR-SPEC-P1-01 to v0.9.0, canonical Gate A register, agenda v0.1.8, Conformance Matrix v0.2.14, Grammar Candidate v0.1.2, Grammar Consistency Audit reconciliation, Registry and Roadmap. Added P1-SEM-045…052; the matrix contains 196 unique scenarios, all Blocked. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 46. ICP-1 identity, linkage and minimum diagnostics — 25 December 2026
+
+Accepted [CYR-DEC-GA14-GA15-GA16-001](decisions/CYR-DEC-GA14-GA15-GA16-001_ICP1_Identity_Linkage_Diagnostics_v0.1.0.md). GA-14 now has separate function and per-function parameter namespaces, unique names, exact case-sensitive lookup without normalization, whole-unit declaration collection and opaque snapshot/unit-scoped declaration identity. Cross-revision identity persistence is not promised; stale/foreign/recovery identities fail closed. Concrete SymbolId schema/allocation remains open.
+
+GA-15 accepts internal-only source visibility for the one source compilation unit. Public/exported/external/imported/cross-unit source declarations/references are excluded; LLVM/COFF linkage, mangling and object symbol emission remain backend-owned.
+
+GA-16's minimum contract is accepted: structured stable category/phase/span/snapshot provenance, deterministic ordering, half-open UTF-8 byte spans, Error-only severity, invalid/recovery isolation, internal-failure separation and fail-closed COFF gating. Public code allocation, localization, invalid-encoding/display conversion, grammar-dependent parser recovery, cycle grouping/edge selection, independent-error precedence and CYR-DOC-0008 reconciliation remain open.
+
+Updated P1-01 to v0.10.0, canonical Gate A register, agenda v0.1.9, grammar candidate v0.1.3, Conformance Matrix v0.2.15, GA-14/15/16 audit, diagnostics proposal, Registry and Roadmap. Added P1-SEM-053…064; the matrix contains 208 unique scenarios, all Blocked. Concrete grammar/lexical policy and Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
