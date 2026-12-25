@@ -132,3 +132,8 @@ Any reopening must include compatibility impact, a source-semantic proof, an IR 
 ## 7. Changelog
 
 - **0.1.0 — 2026-12-25:** Accepted mapping ownership, identity separation, explicit/versioned mapping, semantics preservation, no implicit conversion, proof requirement for non-injective mapping, target independence, fail-closed behavior and VLU/snapshot integration. Concrete type inventory and mapping entries remain Open; no source semantic or implementation authorization added.
+
+
+## 8. Bounded ICP-1 D11 concrete entry reconciliation — 2026-12-25
+
+The previously deferred concrete ICP-1 identity schemas and first mapping entry are now accepted by [CYR-DEC-P1-01-D11-TYPE-IDENTITY-001](CYR-DEC-P1-01-D11-TYPE-IDENTITY-001_ICP1_Type_Identity_and_Mapping_Entry_v0.1.0.md). That decision defines the exact SourceTypeId and LogicalIRTypeId tuples, authority/catalog generations, collision and compatibility rules, snapshot separation, and the sole Int64-to-signed-64 logical IR mapping rule. This is a bounded ICP-1 addition; it does not define the complete source or IR type catalog. The architecture invariants in this decision remain in force. LLVM carrier, ABI classification, serialization and implementation remain open.
