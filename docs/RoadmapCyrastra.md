@@ -1880,3 +1880,12 @@ Accepted [CYR-DEC-GA05-TYPE-CORE-001](decisions/CYR-DEC-GA05-TYPE-CORE-001_ICP1_
 Within ICP-1 only, D01 selects exact case-sensitive spelling Int64 and a profile-authority-generation-scoped semantic identity; D02 selects signed fixed-width 64-bit mathematical domain −2^63…2^63−1; D03 selects representation-independent value semantics without a two's-complement or physical-layout guarantee; D04 selects an empty source alias set; D10 selects exact canonical source identity compatibility and excludes promotions/conversions/casts/reinterpretation. These restrictions do not permanently constrain the full Cyrastra language: aliases, conversions, representation-aware operations and richer types remain future-profile capabilities requiring their own semantics.
 
 CYR-SPEC-P1-01 advanced to v0.2.0. Canonical Gate A register updated. P1-SEM-031…035 added in Conformance Fixture Matrix v0.2.6; total 161 unique scenarios, all Blocked. D05–D09 and D11–D12 remain open; GA-05, Gate A and Gate B remain Open. No conforming frontend or lowering implementation authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.33 ICP-1 logical transfer semantics — 2026-12-25
+
+Accepted [CYR-DEC-GA05-TRANSFER-001](decisions/CYR-DEC-GA05-TRANSFER-001_ICP1_Logical_Transfer_Semantics_v0.1.0.md) after cross-checking the D06–D09 boundary audit, proof-obligation matrix, canonical Gate A register and Gate B producer/ABI boundaries.
+
+Within ICP-1: D06 establishes immutable logical parameter bindings without source-observable storage identity; D07 establishes logical by-value argument transfer without source borrow/reference/Place/caller-storage capabilities; D08 establishes logical by-value results with expression provenance separate from physical ABI return transport. Physical copies are not mandated; unobservable backend spills, materialization and storage sharing remain permitted. Ordinary call-result extraction/placement belongs to ABI lowering, not SP-031.
+
+CYR-SPEC-P1-01 advanced to v0.3.0. P1-SEM-036…038 added in Conformance Fixture Matrix v0.2.7; total 164 unique scenarios, all Blocked. D05, D09, D11/D12 and coupled GA-06/07/08/09/13 remain open. GA-05, Gate A and Gate B remain Open. No frontend/lowering implementation authorized; compiler progress remains 1/10 (10%).
