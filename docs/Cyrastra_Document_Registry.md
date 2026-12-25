@@ -1135,3 +1135,14 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.36.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.36.0.md) | Bounded source authority | Owner-authorized | Records final D12 integration fixture IDs. |
 | [P1-01 Conformance Matrix v0.2.42](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.42.md) | Test-design proposal | Proposed / non-executable; 341 unique scenario IDs, all Blocked | New D11/D12 integration scenarios use P1-ABI-026/027; existing P1-ABI-020…025 preserved. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.6](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.6.md) | Decision-preparation aid | Proposed / non-authoritative | Final D11/D12 conformance baseline. |
+
+
+## D11 / 0089 IR type-reference integration — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [CYR-DOC-0089 v0.3](specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.3.md) | IR core/value model | Draft / Proposed | Reconciles mapping authority and distinguishes stable LogicalIRTypeId from context/module-scoped IR Type ID handle. |
+| [D11 Type Identity / IR Entity / ABI Integration Audit v0.2.0](Cyrastra_P1_01_D11_Type_Identity_IR_Entity_ABI_Integration_Audit_v0.2.0.md) | Cross-specification integration audit | Non-normative | Integrates 0089 type references into the D11/0088/0094/0095 pipeline. |
+| [P1-01 Source Specification v0.37.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.37.0.md) | Bounded source authority | Owner-authorized | Cross-links the D11 type-reference reconciliation. |
+| [P1-01 Conformance Matrix v0.2.43](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.43.md) | Test-design proposal | Proposed / non-executable; 345 unique scenarios, all Blocked | Adds P1-SEM-086…088 and P1-IR-025. |
+| [Consolidated Gate A Owner Decision Agenda v0.4.7](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.7.md) | Decision-preparation aid | Proposed / non-authoritative | Records current D11/0089 integration state. |
