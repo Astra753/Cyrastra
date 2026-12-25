@@ -685,3 +685,10 @@ Published Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit 
 Completed a cross-contract readiness audit of CYR-DOC-0085/0086/0088/0092/0095 and related IR, CFG, type/layout, Place, conformance and Smart Passing drafts. Identified seven hard closure areas: canonical snapshot compatibility; frontend producer lifecycle; operational, atomic VLU acceptance; per-fact lowering preservation; layered logical IR/verifier acceptance; concrete Windows x64 ABI profile; and explicit PPP-versus-ABI-only Smart Passing route.
 
 Mapped existing fixture families without adding duplicates. The conformance matrix remains 137 unique scenarios, all Blocked. Gate A/B remain Open; no source frontend, VLU, source-to-IR, ABI or source-to-COFF implementation is authorized. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## Snapshot identity owner-resolution packet — 2026-12-25
+
+Published a non-normative owner-resolution packet for CYR-DOC-0086 SESSION-001/007/008/009/010/012/013/023/027/028. It separates source-semantic snapshot, target context, compilation snapshot, source revision, dependency graph, producer result and artifact identities. It proposes dependency-scoped compatibility, safe cross-session reuse, explicit environment/toolchain inputs and target-only invalidation that preserves independent source-semantic facts while invalidating ABI/physical results.
+
+Conformance Fixture Matrix v0.2.2 adds P1-VER-021…024; total 141 unique scenarios, all Blocked. No owner decision, canonical identity schema, cache API or implementation authorization was added. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
