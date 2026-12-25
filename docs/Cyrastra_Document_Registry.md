@@ -1215,3 +1215,14 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [P1-01 Conformance Matrix v0.2.49](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.49.md) | Test-design proposal | Proposed / non-executable; 376 unique scenarios, all Blocked | Clarifies historical D09 producer-status note; no fixture IDs changed. |
 | [D09 Frontend/Snapshot/VLU Integration Audit v0.2.3](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.3.md) | Cross-specification integration audit | Non-normative | Current D09 matrix baseline and historical-status correction. |
 | [Gate B Evidence Producer Authority Matrix v0.2.12](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.12.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 authority/fixture reconciliation. |
+
+
+## Accepted D09 logical evidence schema — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [D09 Logical Evidence Schema Decision v0.1.0](decisions/CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001_ICP1_D09_Logical_Evidence_Schema_and_Validation_Contract_v0.1.0.md) | Owner technical decision | Accepted, ICP-1 only | Accepts logical proof envelope, independent Place/Cleanup payloads, result/validator states, invalidation, VLU consumption and lowering-preservation obligations. |
+| [D09 Evidence Schema and Validation Contract v0.3.0](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.3.0.md) | Normative logical schema | Owner-authorized, ICP-1 only | Logical fields and validation obligations; concrete encodings, APIs and implementation remain Open. |
+| [P1-01 Conformance Matrix v0.2.50](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.50.md) | Test-design proposal | Proposed / non-executable; 380 unique scenarios, all Blocked | Adds P1-D09-015…018 for schema versioning, independent validation state, identity ownership and lowering preservation. |
+| [D09 Frontend/Snapshot/VLU Integration Audit v0.2.4](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.4.md) | Cross-specification integration audit | Non-normative | Records accepted logical schema and remaining 0085/0086/0088 blockers. |
+| [Gate B Evidence Producer Authority Matrix v0.2.13](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.13.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 logical schema and producer authority baseline. |
