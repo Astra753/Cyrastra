@@ -1843,3 +1843,10 @@ Issued Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit v0.
 Published [Gate B Source-to-COFF Contract Readiness Audit](audits/Cyrastra_Gate_B_Source_to_COFF_Contract_Readiness_Audit_v0.1.0.md). Cross-checked the current CYR-DOC-0085/0086/0088/0092/0095 v0.2 drafts with 0074/0083/0087/0089/0091/0094 and the existing 137-fixture matrix. Seven hard closure areas remain: snapshot compatibility, frontend producer lifecycle, operational VLU acceptance, per-fact lowering preservation, logical IR/verifier acceptance, concrete Windows x64 ABI profile and explicit Smart Passing route. The audit maps existing fixture families rather than creating duplicate IDs. It defines dependency-ordered closure criteria and safe-vs-blocked work.
 
 No owner decision was approved, no normative specification was changed, Gate A/B remain Open, and no source frontend/VLU/source-to-IR/ABI/source-to-COFF implementation is authorized. All 137 fixtures remain Blocked. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.28 Snapshot identity and dependency-scoped compatibility — 2026-12-25
+
+Published [Gate B Snapshot Identity and Compatibility Owner Resolution Packet](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.0.md). The packet proposes distinct CompilerContextId, CompilationSessionId, SourceSnapshotId, TargetContextId, CompilationSnapshotId, SourceFileId/SourceRevision, DependencyGraphRevision, ProducerResultId and ArtifactId domains. It recommends dependency-scoped compatibility rather than universal snapshot-ID equality, explicit environment/toolchain dependencies, and preservation of target-independent source facts across target-only changes while invalidating ABI/physical results.
+
+Added P1-VER-021…024 in Conformance Fixture Matrix v0.2.2. Matrix total is 141 unique scenarios, all Blocked. SESSION-001/007/008/009/010/012/013/023/027/028 remain Proposed/Open; no canonical 0086 clauses or implementation APIs were approved. Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
