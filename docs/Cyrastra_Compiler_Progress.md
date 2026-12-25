@@ -699,3 +699,10 @@ Conformance Fixture Matrix v0.2.2 adds P1-VER-021…024; total 141 unique scenar
 Published a non-normative owner-resolution packet for CYR-DOC-0085 FRONT-001…025. It proposes complete pass descriptors, typed producer-result provenance, dependency-scoped invalidation, atomic publication, generation-consistent reads, declared read/write concurrency scopes, exact stage-barrier validation, owner-defined cycle convergence, cancellation/recovery rules and deterministic diagnostic requirements. It preserves authority boundaries with CYR-DOC-0086, semantic fact owners, CYR-DOC-0088 and CYR-DOC-0092.
 
 Conformance Fixture Matrix v0.2.3 adds P1-VER-025…028; total 145 unique scenarios, all Blocked. No owner decision, API, scheduler or implementation authorization was added. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## VLU architecture decisions — 2026-12-25
+
+Accepted VLU-OD-01…10 under delegated technical decision authority; OD-11 receives a conservative default while full partial-build policy remains deferred. P1-01 VLU is one function plus an immutable module-validation context, represented as a read-only Typed-AST-backed view. It borrows canonical CYR-DOC-0086 snapshot identity, requires complete transitive dependencies, retained immutable lifetime, atomic fail-closed acceptance, target-independent semantic payload and explicit per-fact Preserve/Recompute/Invalidate dispositions.
+
+Conformance Matrix v0.2.4 adds P1-VER-029…035; total 152 unique scenarios, all Blocked. This is architecture closure only: no VLU/parser/type-checker/source-to-IR implementation is claimed. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
