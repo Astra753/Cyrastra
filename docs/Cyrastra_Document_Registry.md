@@ -1170,3 +1170,12 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.39.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.39.0.md) | Bounded source authority | Owner-authorized | Records accepted GA-16 diagnostic code and cycle policy. |
 | [P1-01 Conformance Matrix v0.2.45](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.45.md) | Test-design proposal | Proposed / non-executable; 362 unique scenarios, all Blocked | Adds P1-DIAG-001…011. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records partial GA-16 closure. |
+
+
+## GA-16 source-byte presentation clarification — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 Source Specification v0.40.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.40.0.md) | Bounded source authority | Owner-authorized | Clarifies accepted 1-based logical line and source-byte column. |
+| [P1-01 Conformance Matrix v0.2.46](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.46.md) | Test-design proposal | Proposed / non-executable; 362 unique scenarios, all Blocked | Updates source baseline; fixture IDs unchanged. |
+| [Consolidated Gate A Owner Decision Agenda v0.5.0](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.5.0.md) | Decision-preparation aid | Proposed / non-authoritative | Current GA-16 presentation-coordinate baseline. |
