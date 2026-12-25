@@ -853,3 +853,15 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | CYR-P1-01-GRAMMAR-CANDIDATE | P1-01 Grammar Candidate | 0.1.5 | Proposed parser EBNF; lexical policy Accepted within ICP-1 | `docs/specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.5.md` | 2026-12-25 | No parser grammar or Lexer/Parser implementation authorization. |
 | CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.2.1 | Decision-preparation / Proposed; non-authoritative; records current accepted ICP-1 decisions | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.1.md` | 2026-12-25 | Updates lexical disposition and source/matrix baselines. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.17 | Test-design proposal / Proposed; non-executable; all 227 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.17.md` | 2026-12-25 | Adds P1-LEX-010…020; all scenarios remain design-only. |
+
+
+## Current Gate A concrete-grammar tranche — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-DEC-P1-01-GRAMMAR-001 | ICP-1 Concrete Grammar and Parse Boundary | 0.1.0 | Accepted within ICP-1/P1-01 | `docs/decisions/CYR-DEC-P1-01-GRAMMAR-001_ICP1_Concrete_Grammar_and_Parse_Boundary_v0.1.0.md` | 2026-12-25 | Accepts seven concrete parser production areas, one-or-more source functions, empty-source rejection, fail-fast parser and no partial AST. |
+| CYR-P1-01-CONCRETE-GRAMMAR | P1-01 Concrete Grammar | 0.1.0 | Accepted within ICP-1/P1-01; not full-language grammar; implementation not authorized | `docs/specifications/Cyrastra_P1_01_Concrete_Grammar_v0.1.0.md` | 2026-12-25 | Normative EBNF derived from P1-01 v0.13.0 §§3.4–3.5. |
+| CYR-SPEC-P1-01 | P1-01 Bounded Source Language Specification | 0.13.0 | Owner-authorized bounded authority; ICP-1 grammar and lexical decisions accepted; GA-05 D09/D11/D12 and GA-16 presentation details remain Open | `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.13.0.md` | 2026-12-25 | Adds accepted concrete grammar and fail-fast parser boundary. |
+| CYR-P1-01-GRAMMAR-CANDIDATE | P1-01 Grammar Candidate | 0.1.6 | Superseded historical candidate; normative grammar is CYR-P1-01-CONCRETE-GRAMMAR v0.1.0 | `docs/specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.6.md` | 2026-12-25 | Retained for provenance; not normative. |
+| CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.2.2 | Decision-preparation / Proposed; non-authoritative; records current accepted ICP-1 decisions | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.2.md` | 2026-12-25 | Updates grammar disposition and source/matrix baselines. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.18 | Test-design proposal / Proposed; non-executable; all 236 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.18.md` | 2026-12-25 | Adds P1-PAR-010…018; all scenarios remain design-only. |
