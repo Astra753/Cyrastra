@@ -145,11 +145,11 @@ The following bounded decisions are **Accepted** by CYR-DEC-GA05-TYPE-CORE-001 (
 4. **D04 — Aliases:** the ICP-1 source alias set is empty. Only exact Int64 is accepted; Int, Long, case variants and unlisted spellings are rejected. This restriction does not prohibit aliases in later profiles or the full language.
 5. **D10 — Equality/conversions:** compatibility is exact canonical source-type identity. No promotion, implicit conversion, cast, reinterpretation or overload conversion is admitted. Width, value domain, LLVM carrier, ABI class or layout equality never imply source-type equality. Any future conversion requires a separate source rule and explicit logical-IR operation.
 
-D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (§4.7). GA-06/07/08/09/13 are Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 (§5.1). GA-10/11/12 are Accepted within ICP-1 by CYR-DEC-GA-EXPR-BOUNDARY-001 (§5.2). D09 function-level proofs and concrete D11/D12 entries/routes remain open. D06–D08 remain accepted only within their bounded logical semantics in §4.5. Place/ownership/Drop/Cleanup proof, concrete Type ID schemas, source-to-IR mapping entries and ABI/Smart Passing route remain open. GA-05 therefore remains Open / blocking.
+D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (§4.7). GA-06/07/08/09/13 are Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 (§5.1). GA-10/11/12 are Accepted within ICP-1 by CYR-DEC-GA-EXPR-BOUNDARY-001 (§5.2). D09 applicability and proof-subject scope are accepted by CYR-DEC-P1-01-D09-PROOF-SCOPE-001; concrete proof schemas, validators and issuance remain open. D06–D08 remain accepted only within their bounded logical semantics in §4.5. Concrete Type ID schemas, source-to-IR mapping entries and ABI/Smart Passing route remain open. GA-05 therefore remains Open / blocking.
 
 ### 4.3 Remaining GA-05 contract and proof obligations
 
-**Open / blocking:** exact parameter/argument/result syntax and concrete grammar; D09 applicability inventory and proof subjects are accepted by CYR-DEC-P1-01-D09-PROOF-SCOPE-001; serialized evidence schemas, validators, proof issuance and implementation remain Gate B Open; concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12). Call eligibility, argument domain/order, forward calls, recursion exclusion, return shape and source-effect/normal-return semantics are accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 (§5.1).
+**Open / blocking:** D09 applicability inventory and proof subjects are accepted by CYR-DEC-P1-01-D09-PROOF-SCOPE-001; serialized evidence schemas, validators, proof issuance and implementation remain Gate B Open; concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12). Call eligibility, argument domain/order, forward calls, recursion exclusion, return shape and source-effect/normal-return semantics are accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 (§5.1).
 
 D06–D08 have bounded logical semantic dispositions in CYR-DEC-GA05-TRANSFER-001 (§4.5). Their concrete grammar remains open. Call/return eligibility and the ICP-1 source-effect/normal-return profile are separately accepted in §5.1. The transfer rules alone do not prove purity, no-Drop, PlaceNonApplicability or CleanupNonApplicability.
 
@@ -185,8 +185,22 @@ CYR-DEC-GA05-DROP-001 accepts the following property for the exact canonical bui
 
 This is a property of the exact built-in source Type identity and compatible profile generation, not an inference from LLVM carrier, byte width or machine representation. It does not apply to wrappers, aggregates, handles or other types that happen to share a backend carrier.
 
-**D09 remains Open at function/profile level.** This type property does not prove PlaceNonApplicability, complete profile closure, no-borrow/no-escape for unresolved call forms, or function-level OwnershipCleanupNonApplicability. PlaceNonApplicability producer authority is selected as Frontend Profile Conformance Analysis by CYR-DEC-GATEB-PLACE-NA-001; its exact applicability catalog and proof issuance remain open. OwnershipCleanupNonApplicability is independently produced by Source Ownership/Drop Cleanup Analysis under CYR-DEC-GATEB-CLEANUP-NA-001 and must cover the complete admitted type/operation/call/required-exit set; its schema and proof issuance remain open. Runtime exceptional cleanup, panic, throw, unwind, abort, cancellation, effects and normal return remain independent contracts. No Place/ownership analysis may be omitted and no cleanup proof API or implementation is authorized by this type-level decision.
+**D09 proof issuance remains Open.** This type property does not itself prove PlaceNonApplicability or function-level OwnershipCleanupNonApplicability. The exact ICP-1 applicability inventory and proof subjects are accepted by CYR-DEC-P1-01-D09-PROOF-SCOPE-001 (§4.6.1). PlaceNonApplicability is produced by Frontend Profile Conformance Analysis under CYR-DEC-GATEB-PLACE-NA-001; OwnershipCleanupNonApplicability is independently produced by Source Ownership/Drop Cleanup Analysis under CYR-DEC-GATEB-CLEANUP-NA-001. Concrete schemas, validators and proof issuance remain open. Runtime exceptional cleanup remains outside the source ownership/Drop proof. No proof instance exists and no implementation is authorized.
 
+
+## 4.6.1 Accepted ICP-1 D09 applicability and proof subjects — proof issuance remains open
+
+CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the complete ICP-1 source construct inventory and exact applicability/coverage subjects for the two independent D09 proof families.
+
+**PlaceNonApplicability:** the complete typed source unit is checked, including every function/signature, parameter binding, annotation, ParameterReference, same-unit call target, ordered argument transfer, DirectCallResult, return operand, source provenance and snapshot dependency. Under accepted D06, parameter references denote immutable logical values rather than source Places. The profile admits no locals/source storage, mutable/addressable bindings, pointers/references/capabilities, borrow/reborrow, mutation, projections, aggregates, partial initialization/moves, indirect/external calls or other Place-dependent operation. Each admitted role must receive an explicit applicability disposition. Declaration/binding identity and exact SourceTypeId remain mandatory; the proof cannot manufacture positive Place facts or infer from LLVM representation.
+
+**OwnershipCleanupNonApplicability:** independently covers every parameter value at function entry, every ParameterReference occurrence, every ordered call argument/formal transfer, every DirectCallResult, every returned value, every same-unit transitive callee and every required source ownership exit. The accepted Int64 no-Drop/no-ownership-payload property is necessary but not sufficient; the producer must also establish that the complete D06–D08 value-transfer and operation inventory creates no source ownership/Drop obligation.
+
+**Exit scope:** one normal source return path per function, with no branches, loops, early returns, fallthrough or other source exits. GA-13's complete compositional normal-return evidence is a separate required dependency for call-returning functions. Host/environment failures and runtime exceptional cleanup (panic, unwind, abort, cancellation, process/runtime resource cleanup) are not discharged by this proof.
+
+The results are independent. PlaceNonApplicability does not prove absence of Drop cleanup, and OwnershipCleanupNonApplicability does not prove that Place facts are unnecessary. Both bind to the exact compatible CompilationSnapshotId, SourceUnitId, profile/semantic generation, typed subject, producer version and dependency closure. Unknown mutation impact invalidates them; Missing, Unknown, Unsupported, Invalid, Stale, Cancelled, InternalFailure, Conflicting and partial evidence fail closed.
+
+The accepted scope does not define proof serialization/schema, pass IDs, cache keys, CFG encoding, validator APIs, VLU representation, lowering-preservation records or algorithms. Those remain Gate B contracts. No proof instance or implementation is claimed, and no implementation is authorized.
 
 ## 4.7 Accepted ICP-1 D05 type positions and value-expression inventory
 
@@ -198,7 +212,7 @@ CYR-DEC-GA05-D05-001 accepts D05 within ICP-1/P1-01 only.
 
 A DirectCallResult is not permission for nested calls in argument positions. CYR-DEC-GA-CALL-RETURN-001 assigns call argument forms/order and call eligibility to GA-06, declaration ordering to GA-07, cycle exclusion to GA-08, return shape to GA-09, and source effects/normal-return proof to GA-13. Literals, arithmetic/comparison/boolean/bitwise/unary operations, casts/conversions, local reads, assignment, aggregates, field/index operations, pointers/references/address operations, dereference, conditional/match/loop/block-tail expressions, closures, function values, indirect calls and nested call results as arguments are excluded from ICP-1.
 
-These are P1-01 profile exclusions, not full-language design decisions. Concrete grammar remains Open. D05 acceptance does not close GA-05, Gate A or Gate B and does not authorize implementation.
+These are P1-01 profile exclusions, not full-language design decisions. Concrete grammar is accepted within ICP-1 by CYR-DEC-P1-01-GRAMMAR-001. D05 acceptance does not close GA-05, Gate A or Gate B and does not authorize implementation.
 
 ## 5. Function, name and call semantics
 
@@ -216,7 +230,7 @@ The non-empty parameter rule resolves the candidate's zero-parameter terminal-pr
 
 This profile does not waive independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs. Empty effects, Int64's no-Drop type property and call-graph acyclicity do not substitute for those proof families.
 
-Concrete grammar, declaration/name identity schemas, diagnostic codes/precedence, effect-summary schemas, CFG/IR schemas, VLU, ABI classification and Smart Passing remain separately owned and open. GA-14, GA-15 and GA-16 retain their canonical statuses. Gate A and Gate B remain Open.
+Concrete SymbolId allocation/serialization, public diagnostic codes/precedence, effect-summary schemas, CFG/IR schemas, VLU, ABI classification and Smart Passing remain separately owned and open; concrete grammar is accepted within ICP-1. GA-14, GA-15 and GA-16 retain their canonical statuses. Gate A and Gate B remain Open.
 
 ### 5.2 Accepted ICP-1 result, local and expression boundaries
 
@@ -226,7 +240,7 @@ CYR-DEC-GA-EXPR-BOUNDARY-001 accepts GA-10, GA-11 and GA-12 within ICP-1/P1-01 o
 - **GA-11 — Locals:** no source local declarations or source local storage are admitted. This includes immutable/mutable locals, initialization, reassignment, local reads, destructuring and source temporaries. Backend-only temporaries, spills and rematerialization remain permitted when unobservable and semantics-preserving.
 - **GA-12 — Expressions:** ParameterReference is permitted only as a call argument or sole return operand. DirectCallResult is permitted only as the sole return operand. No other expression node kind is admitted: literals, operators, casts/conversions, local reads, aggregates, field/index operations, pointers/references/address operations, dereference, control-flow expressions, closures, function values, indirect calls and nested call results in argument positions are excluded.
 
-These are ICP-1 profile boundaries only and do not constrain the full language. Concrete grammar remains Open. The decision does not waive independent D09 Place/Cleanup proofs or authorize implementation.
+These are ICP-1 profile boundaries only and do not constrain the full language. Concrete grammar is accepted within ICP-1. The decision does not waive independent D09 Place/Cleanup proofs or authorize implementation.
 
 ### 5.3 Accepted ICP-1 identity, lookup and visibility boundaries
 
@@ -399,3 +413,8 @@ Added two review artifacts under the Path B authority: `Cyrastra_P1_01_GA05_Clos
 ## 15. D09 applicability and proof-subject decision — 2026-12-25
 
 Accepted CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The complete ICP-1 source construct inventory and independent PlaceNonApplicability/OwnershipCleanupNonApplicability proof subjects are now fixed, including one normal source exit per function and transitive same-unit call coverage. D09 evidence schemas, validators, proof issuance and implementation remain open Gate B contracts; GA-05 remains Open pending D11/D12. No implementation authorized.
+
+
+## 16. D09 proof-scope status — 2026-12-25
+
+CYR-DEC-P1-01-D09-PROOF-SCOPE-001 closes the ICP-1 applicability inventory and exact proof subjects only. Proof schemas, validators, issuance and implementation remain Open; GA-05 remains Open for D11/D12 and Gate A/B remain Open.
