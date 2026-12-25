@@ -186,7 +186,17 @@ This profile does not waive independent D09 PlaceNonApplicability and OwnershipC
 
 Concrete grammar, declaration/name identity schemas, diagnostic codes/precedence, effect-summary schemas, CFG/IR schemas, VLU, ABI classification and Smart Passing remain separately owned and open. GA-14, GA-15 and GA-16 retain their canonical statuses. Gate A and Gate B remain Open.
 
-### 5.2 Accepted ICP-1 result, local and expression boundaries\n\nCYR-DEC-GA-EXPR-BOUNDARY-001 accepts GA-10, GA-11 and GA-12 within ICP-1/P1-01 only.\n\n- **GA-10 — Results:** every function has an explicit exact canonical Int64 result. Unit, Void, Never, inferred/omitted result types and every other result category are excluded.\n- **GA-11 — Locals:** no source local declarations or source local storage are admitted. This includes immutable/mutable locals, initialization, reassignment, local reads, destructuring and source temporaries. Backend-only temporaries, spills and rematerialization remain permitted when unobservable and semantics-preserving.\n- **GA-12 — Expressions:** ParameterReference is permitted only as a call argument or sole return operand. DirectCallResult is permitted only as the sole return operand. No other expression node kind is admitted: literals, operators, casts/conversions, local reads, aggregates, field/index operations, pointers/references/address operations, dereference, control-flow expressions, closures, function values, indirect calls and nested call results in argument positions are excluded.\n\nThese are ICP-1 profile boundaries only and do not constrain the full language. Concrete grammar remains Open. The decision does not waive independent D09 Place/Cleanup proofs or authorize implementation.\n\n## 6. Diagnostics and rejection behavior
+### 5.2 Accepted ICP-1 result, local and expression boundaries
+
+CYR-DEC-GA-EXPR-BOUNDARY-001 accepts GA-10, GA-11 and GA-12 within ICP-1/P1-01 only.
+
+- **GA-10 — Results:** every function has an explicit exact canonical Int64 result. Unit, Void, Never, inferred/omitted result types and every other result category are excluded.
+- **GA-11 — Locals:** no source local declarations or source local storage are admitted. This includes immutable/mutable locals, initialization, reassignment, local reads, destructuring and source temporaries. Backend-only temporaries, spills and rematerialization remain permitted when unobservable and semantics-preserving.
+- **GA-12 — Expressions:** ParameterReference is permitted only as a call argument or sole return operand. DirectCallResult is permitted only as the sole return operand. No other expression node kind is admitted: literals, operators, casts/conversions, local reads, aggregates, field/index operations, pointers/references/address operations, dereference, control-flow expressions, closures, function values, indirect calls and nested call results in argument positions are excluded.
+
+These are ICP-1 profile boundaries only and do not constrain the full language. Concrete grammar remains Open. The decision does not waive independent D09 Place/Cleanup proofs or authorize implementation.
+
+## 6. Diagnostics and rejection behavior
 
 **Proposed:** P1-01 should reject every source construct outside its approved subset and should provide deterministic diagnostics for malformed syntax, unresolved or ambiguous names, duplicate declarations/parameters, arity mismatch, type mismatch, invalid return, unsupported type and prohibited call-graph cycles.
 
