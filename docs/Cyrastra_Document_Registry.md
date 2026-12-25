@@ -912,3 +912,15 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.9](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.9.md) | Engineering proof-obligation matrix | Proposed / non-normative | Records D09 schema proposal and preserves implementation/issuance obligations. |
 | [P1-01 Conformance Fixture Matrix v0.2.22](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.22.md) | Test-design proposal | Proposed / non-executable; 290 unique scenarios, all Blocked | Adds 15 D09 schema, coverage, invalidation and VLU scenarios. |
 | [Gate B Evidence Producer Authority Matrix v0.2.1](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.1.md) | Cross-specification engineering matrix | Proposed / non-normative | Records D09 schema proposal while retaining producer and authority boundaries. |
+
+
+## Current ICP-1 D09 evidence refinement tranche — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) | Gate B evidence schema/validation proposal | Proposed / non-normative; proof issuance and hosting contracts Open | Separates immutable producer outcomes, independent validator verdicts and external freshness; keeps Place/cleanup validators distinct. |
+| [P1-01 Bounded Source Language Specification v0.18.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.18.0.md) | Bounded normative source authority | Owner-authorized; D09 proof subjects accepted; schema proposal referenced; proof issuance Open | References the refined Gate B proposal without treating it as normative. |
+| [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.10](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.10.md) | Engineering proof-obligation matrix | Proposed / non-normative | Reconciles D09 producer/validator/freshness state separation. |
+| [P1-01 Conformance Fixture Matrix v0.2.23](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.23.md) | Test-design proposal | Proposed / non-executable; 291 unique scenarios, all Blocked | Adds explicit immutable proof versus external freshness-state coverage. |
+| [Gate B Evidence Producer Authority Matrix v0.2.2](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.2.md) | Cross-specification engineering matrix | Proposed / non-normative | Records distinct Place/cleanup validator contracts and external freshness ownership. |
+| [Consolidated Gate A Owner Decision Agenda v0.2.7](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.7.md) | Decision-preparation aid | Proposed / non-authoritative | Records D09 schema refinement without changing accepted owner decisions. |
