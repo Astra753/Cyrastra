@@ -218,3 +218,12 @@ Until these decisions are recorded, no Smart Passing API or implementation shoul
 ## 14. Status
 
 Draft / Proposed only. GA-05, Gate A and Gate B remain Open. SP-001…SP-032 remain as recorded in CYR-DOC-0074 unless explicitly closed by an owner decision. No PPP schema, Smart Passing package API, compiler validator, ABI lowering, or source-to-object compiler implementation is claimed.
+
+
+## 15. D12 route decision reconciliation — 2026-12-25
+
+The owner-delegated bounded D12 decision [CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001](decisions/CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001_ICP1_Windows_x64_ABI_and_ABI_only_Route_v0.1.0.md) selects the explicit ABI-only route for ICP-1. The exact Int64 by-value argument/result profile has no additional Smart Passing strategy choice after source/logical semantics and the Microsoft x64 ABI classifier are fixed. No DirectValueIdentity PPP is required or produced for this profile; ABI classification and compiler validation remain mandatory.
+
+The no-call route is rejected because direct same-unit calls are admitted by ICP-1. This is not an implicit fallback: ABI-only is the selected route. Smart Passing remains a separate shipped internal package for future profiles with genuine strategy choices. SP-031 remains Open globally; ordinary call-result extraction and callee result placement remain ABI responsibilities.
+
+This proposal's PPP schema/API/validator candidates are not approved for ICP-1. They remain future-profile design material. No package implementation, PPP validator or ABI implementation is claimed.
