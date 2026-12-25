@@ -308,3 +308,20 @@ These are architectural decisions for P1-01, not source-language semantic decisi
 
 Conformance Matrix v0.2.4 adds P1-VER-029…035. The total is 152 unique fixtures, all Blocked.
 
+
+
+## 14. Current D09 Place/Cleanup evidence reconciliation — 2026-12-25
+
+The unresolved producer-authority statement in §4/VLU-07 is superseded for the bounded ICP-1 profile by accepted decisions:
+
+- CYR-DEC-GATEB-PLACE-NA-001 selects Frontend Profile Conformance Analysis as the sole producer of profile-scoped PlaceNonApplicability.
+- CYR-DEC-GATEB-CLEANUP-NA-001 selects Source Ownership/Drop Cleanup Analysis as the sole producer of the independent OwnershipCleanupNonApplicability result.
+- CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the complete ICP-1 subject/applicability inventory and source normal-exit coverage.
+
+The non-normative CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.1 now proposes the separate immutable proof payloads, complete role coverage, producer outcome/validator verdict/freshness separation, snapshot/dependency binding and independent validation. The proposal does not close VLU-03/04/05/09/10, the CYR-DOC-0088 capability/preservation contract, or the CYR-DOC-0085/0086 hosting schemas.
+
+For the bounded ICP-1 lowering gate, VLU must consume two distinct proof-family validation verdicts when both D09 facts are required. The proof subject remains the complete typed source unit; any narrower lowering unit must retain the exact SourceUnitId and module/source-unit context and demonstrate that its function/operation scope is covered by the unit-level proof. It must not reinterpret a source-unit proof as a new function-local proof. The exact lowering-unit granularity remains open under VLU-01.
+
+The accepted Place producer authority does not make Profile Conformance a general ownership producer. Cleanup remains independent and requires its own Source Ownership/Drop Cleanup Analysis. GA-13 normal-return evidence is separate. Neither D09 result proves absence of runtime exceptional cleanup, effects, divergence or panic.
+
+This reconciliation updates the current status only; it is not an owner decision on the open VLU contracts and authorizes no implementation. Gate A/B remain Open.
