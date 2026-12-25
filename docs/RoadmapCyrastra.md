@@ -1982,3 +1982,20 @@ Accepted [CYR-DEC-GA01-GA04-001](decisions/CYR-DEC-GA01-GA04-001_ICP1_Object_Uni
 **GA-04:** every parameter and function result requires an explicit annotation. Exact canonical source Type identity only; no inference, promotion, implicit conversion, casts, reinterpretation or conversion ranking. Int64 remains the only admitted source type under GA-05.
 
 Updated CYR-SPEC-P1-01 to v0.11.0, canonical Gate A register, decision agenda v0.2.0, grammar candidate v0.1.4, Conformance Matrix v0.2.16, sequencing matrix reconciliation, Registry and History. Added P1-SEM-065…072; matrix now contains 216 unique scenarios, all Blocked. Concrete grammar/lexical rules remain Proposed/Open. GA-05 D09 function proofs and concrete D11/D12 contracts remain open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.41 ICP-1 bounded lexical profile accepted — 2026-12-25
+
+Accepted [CYR-DEC-P1-01-LEX-001](decisions/CYR-DEC-P1-01-LEX-001_ICP1_Lexical_Profile_v0.1.0.md) under delegated technical-decision authority after reconciling Grammar Candidate v0.1.4, the grammar approval draft, seven-production closure audit, Gate A sequencing matrix, GA-14/GA-16, and the SourceSpan byte-coordinate audit.
+
+The ICP-1 lexical contract now defines:
+- ASCII-only source bytes; bytes 0x80–0xFF, including BOM and non-ASCII UTF-8, are rejected; original bytes are preserved without normalization.
+- LF and CRLF accepted; CRLF is one logical line break; standalone CR rejected.
+- Canonical half-open byte spans; SP/HT/LF/CRLF whitespace; tab display width and editor coordinates remain open.
+- ASCII identifiers `[A-Za-z_][A-Za-z0-9_]*`; exact case-sensitive reserved words `function`, `returns`, `return`, `Int64`; maximal identifier scan before keyword classification.
+- No comments; punctuation exactly `(){} ,:` (without a semicolon token); no literals or operators.
+- First unsupported byte emits one structured lexical error and terminates lexing; parser is not invoked. EOF is implicit at `[N,N)`.
+
+Updated CYR-SPEC-P1-01 to v0.12.0, Grammar Candidate v0.1.5, canonical Gate A register, Owner Decision Agenda v0.2.1, Conformance Matrix v0.2.17, sequencing matrix, seven-production audit, SourceSpan audit, Registry and History. Added P1-LEX-010…020; matrix now contains 227 unique scenarios, all Blocked.
+
+The lexical decision does not approve the seven parser productions. Empty-source validity, parser recovery, display/editor coordinates, tab expansion, public diagnostic code/localization policy, GA-05 D09/D11/D12 and Gate B remain open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
