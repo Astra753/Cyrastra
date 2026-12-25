@@ -422,8 +422,15 @@ Gate A and Gate B remain Open; compiler implementation progress remains 1/10 (10
 
 ## 43. Current D09 evidence schema and conformance baseline — 2026-12-25
 
-The current accepted D09 applicability and proof-subject decision is CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0. The current logical evidence schema is CYR-P1-01-D09-EVIDENCE-SCHEMA v0.2.3, Proposed/non-normative; it is not an accepted wire format or implementation authorization. Its current unit reference is compilation_unit_identity_ref, an opaque reference to the conceptual CompilationUnitId domain accepted under SESSION-002.
+The current accepted D09 applicability and proof-subject decision is CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0. The current normative logical evidence schema is CYR-P1-01-D09-EVIDENCE-SCHEMA v0.3.0, accepted by CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001. It is not a wire format or implementation authorization. Its current unit reference is compilation_unit_identity_ref, an opaque reference to the conceptual CompilationUnitId domain accepted under SESSION-002.
 
-The current conformance baseline is CYR-P1-01 Conformance Matrix v0.2.49 with 376 unique scenarios, all Blocked. P1-D09-001…014 cover independent Place/cleanup proof completeness, exit and call dependencies, snapshot compatibility, target-only reuse, environment admission, VLU module context and atomic publication.
+The current conformance baseline is CYR-P1-01 Conformance Matrix v0.2.50 with 376 unique scenarios, all Blocked. P1-D09-001…014 cover independent Place/cleanup proof completeness, exit and call dependencies, snapshot compatibility, target-only reuse, environment admission, VLU module context and atomic publication.
 
 The current D09 frontend/snapshot/VLU integration audit is v0.2.2; the Gate B Evidence Producer Authority Matrix is v0.2.11. Proof schema acceptance, proof issuance, independent validators, concrete 0085/0086/0088 hosting interfaces and executable conformance remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 44. Accepted D09 logical evidence schema — 2026-12-25
+
+Accepted CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 and CYR-P1-01-D09-EVIDENCE-SCHEMA v0.3.0 as the normative logical evidence envelope and validation contract for ICP-1. It defines separate Place and OwnershipCleanup payloads, exact typed coverage, immutable producer outcomes, independent validator verdicts, dependency/freshness/invalidation rules, VLU consumption and lowering-preservation obligations.
+
+This is logical schema acceptance only. Concrete 0085/0086/0088 identity/fact/VLU interfaces, encodings, APIs, algorithms, proof issuance, independent validator implementation and executable conformance remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
