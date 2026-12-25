@@ -642,3 +642,8 @@ Completed a cross-packet audit of Gate A Owner Resolution Batches 1–4 against 
 The audit preserves the key semantic boundaries: SymbolId is snapshot-local under the proposed P1-01 option and cannot be treated as globally persistent; namespace equality is distinct from lexical/Unicode rules; GA-06 parameter-only vs nested-call argument forms remain owner alternatives; the non-empty parameter/argument restriction is not approved; and acyclicity plus one return does not prove general termination without complete body, callee, Place and Cleanup evidence.
 
 Conformance Fixture Matrix v0.1.8 has 132 unique proposed scenarios, all Blocked. Gate A/B remain Open; AUTH-01 Path B selected; ICP-1 Option A direction Accepted; detailed GA-05 Open/blocking. No source frontend implementation authorized. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## AUTH-01 checklist correction — 2026-12-25
+
+Updated the clause-level normative edit checklist to v0.2.0 after finding a stale pre-Path-B status: it had said AUTH-01 was unselected even though Path B was accepted on 2026-12-24. The new version marks the owner disposition complete, identifies CYR-SPEC-P1-01 v0.1.0 as the new bounded authority and explicitly preserves the Unverified status of historical originals. Cross-packet audit v0.1.1 records DOC-GA-007. This is documentation reconciliation only; Gate A/B remain Open, and compiler implementation progress remains 1/10 (10%).
