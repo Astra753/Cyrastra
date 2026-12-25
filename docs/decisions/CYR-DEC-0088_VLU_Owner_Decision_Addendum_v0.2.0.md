@@ -10,7 +10,7 @@
 
 ## 1. Decision scope
 
-This addendum resolves VLU-OD-01…10 in the P1-01 VLU closure review and establishes a conservative default for VLU-OD-11. The decisions are architectural and bounded to the first compiler profile. They do not approve source grammar, source type semantics, Place/ownership non-applicability, ABI/Smart Passing policy, a public API, serialized schema or implementation.
+This addendum resolves VLU-OD-01…10 in the P1-01 VLU closure review and establishes a conservative default for VLU-OD-11. The decisions are architectural and bounded to the first compiler profile. They do not approve source grammar or type semantics, the exact Place/Cleanup proof scopes or instances, ABI/Smart Passing policy, a public API, serialized schema or implementation. Producer authorities for the two non-applicability proof families are selected separately by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001.
 
 The decisions were checked against:
 - CYR-DOC-0084 v0.2 Typed AST / Frontend IR authority;
