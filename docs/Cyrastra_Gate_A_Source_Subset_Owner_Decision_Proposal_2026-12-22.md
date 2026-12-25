@@ -382,3 +382,12 @@ Accepted [CYR-DEC-P1-01-D09-PROOF-SCOPE-001](decisions/CYR-DEC-P1-01-D09-PROOF-S
 Accepted [CYR-DEC-P1-01-D11-TYPE-IDENTITY-001](decisions/CYR-DEC-P1-01-D11-TYPE-IDENTITY-001_ICP1_Type_Identity_and_Mapping_Entry_v0.1.0.md). The decision fixes separate typed tuple schemas for SourceTypeId and LogicalIRTypeId, with semantic/catalog generations distinct from CompilationSnapshotId. The exact source identity is (CYR-SPEC-P1-01, ICP-1, generation 1, BuiltinInt64); the exact logical identity is (CYR-DOC-0094, P1-01-LogicalTypeCatalog, generation 1, SignedInteger{bit_width=64}). The sole mapping rule is P1-01-SOURCE-INT64-TO-IR-SIGNED-I64 v1, target-independent and semantics-preserving. Full tuple equality, typed identity domains, duplicate-key conflict rejection and explicit cross-generation compatibility prevent silent identity collapse.
 
 This closes the concrete D11 identity/mapping entry design only for ICP-1. Serialization, registry/interner implementation, cross-layer conformance, LLVM carrier and D12 ABI/Smart Passing route remain open. GA-05 and Gate A remain Open; no implementation authorized.
+
+
+## 32. ICP-1 D12 Windows x64 ABI profile and ABI-only route — 2026-12-25
+
+Accepted [CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001](decisions/CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001_ICP1_Windows_x64_ABI_and_ABI_only_Route_v0.1.0.md). The exact bounded profile is cyrastra.windows-x86_64.microsoft-x64.int64.v1, target x86_64-pc-windows-msvc, COFF, fixed-prototype same-unit native functions with the exact signed-64 logical type. LLVM i64 is the backend carrier while source/logical signedness remains separately identified. Parameters 1–4 map positionally to RCX/RDX/R8/R9; 5+ use the stack; calls reserve 32-byte shadow space and obey 16-byte stack alignment; scalar results use RAX; register preservation and platform-required unwind metadata are mandatory.
+
+The explicit ABI-only route is selected for ICP-1 direct calls/results; no PPP is required for this trivial scalar boundary, and the no-call route is rejected because direct calls are accepted. ABI classification and compiler validation remain mandatory; unsupported or failed classification rejects emission. Smart Passing remains a separate shipped package for future nontrivial strategy choices; SP-031 remains Open globally.
+
+The profile/route design is accepted only. ABI classifier/backend implementation, COFF frame/unwind emission, caller/callee conformance, source-generated COFF tests and GA-05 closure remain Open. No implementation authorized.
