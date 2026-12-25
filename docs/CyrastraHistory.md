@@ -1408,3 +1408,10 @@ Published source spec v0.22.0, D09 schema v0.1.5, Conformance Matrix v0.2.27 (29
 D09 v0.1.5 retained active prose assuming canonical CompilationSnapshotId and finalized source-unit identity fields. D09 v0.1.6 now uses opaque owner-resolved references only: snapshot/unit identity through 0086; producer-result/publication generation through 0085 bound to 0086 context. No new identity domain, canonical field name or encoding is created. SESSION-001 and FRONT-005/018 remain Open.
 
 Published source spec v0.23.0, D09 schema v0.1.6, Conformance Matrix v0.2.28 (298 unique blocked scenarios), GA-05 Matrix v0.1.15, Evidence Producer Authority Matrix v0.2.7 and Agenda v0.3.2. Updated VLU review, snapshot audit and CYR-DOC-0088. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 60. SESSION-001 / FRONT-005 / FRONT-018 identity-publication audit — 25 December 2026
+
+Audited CYR-DOC-0085/0086/0088 against the snapshot and frontend fact lifecycle owner packets. Found that candidate SourceSnapshotId/CompilationSnapshotId names were being treated too much like canonical 0086 fields; SESSION-001 and SESSION-002 had been conflated for source-unit identity; producer-result identity and publication generation needed a stricter 0085/0086 ownership split; and FRONT-018 had a scope mismatch between transactional pass mutation and transactional result publication.
+
+Created a cross-specification audit and clarified both owner-resolution packets in v0.1.1. Added four blocked conformance fixtures, bringing the matrix to 302 unique scenarios. Published source authority v0.24.0, matrix v0.2.29 and agenda v0.3.3; fixed the D09 v0.1.6 link target. All SESSION/FRONT decisions remain Open, D09 proof issuance remains blocked, Gate A/B remain Open and compiler progress remains 1/10 (10%).
