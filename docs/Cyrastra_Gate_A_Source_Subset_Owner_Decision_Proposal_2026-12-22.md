@@ -374,7 +374,7 @@ The former Grammar Candidate v0.1.5 is superseded and retained as provenance in 
 
 ## 30. ICP-1 D09 applicability and proof-subject closure — 2026-12-25
 
-Accepted [CYR-DEC-P1-01-D09-PROOF-SCOPE-001](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.1.0.md). The decision fixes the complete typed ICP-1 construct inventory and independent subjects for PlaceNonApplicability and OwnershipCleanupNonApplicability. Place coverage includes every declaration/binding/reference/call/argument/result/return role; cleanup coverage includes every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence remains independent. Runtime exceptional cleanup is outside D09. Evidence schemas, validators, proof issuance and implementation remain open. D11/D12 bounded design decisions are accepted; their implementation/conformance remain open. Gate A/B remain open. No implementation authorized.
+Accepted [CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.2.0.md). The decision fixes the complete typed ICP-1 construct inventory and independent subjects for PlaceNonApplicability and OwnershipCleanupNonApplicability. Place coverage includes every declaration/binding/reference/call/argument/result/return role; cleanup coverage includes every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence remains independent. Runtime exceptional cleanup is outside D09. Evidence schemas, validators, proof issuance and implementation remain open. D11/D12 bounded design decisions are accepted; their implementation/conformance remain open. Gate A/B remain open. No implementation authorized.
 
 
 ## 31. ICP-1 D11 concrete type identities and mapping entry — 2026-12-25
@@ -395,7 +395,7 @@ The profile/route design is accepted only. ABI classifier/backend implementation
 
 ## 33. D09 evidence schema and validation proposal — 2026-12-25
 
-Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.2](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
+Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.2.3](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.2.3.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
 
 The proposal does not alter accepted D09 applicability/subject decisions or producer authorities. It does not close proof issuance, CYR-DOC-0085/0086/0088 hosting contracts, validator implementation, serialization, identity encoding or cache/API decisions. GA-05 remains Open; Gate A/B remain Open. No proof instance or implementation is claimed.
 
@@ -418,3 +418,12 @@ D11's SourceTypeId/LogicalIRTypeId tuples and Int64 mapping entry are Accepted. 
 D12's bounded Windows x64 ABI profile and explicit ABI-only direct-call route are Accepted. General CYR-DOC-0095 ABI schema, classifier/backend implementation, COFF frame/unwind emission and source-generated conformance remain Open. Smart Passing SP-031 remains Open outside the bounded ICP-1 scalar call route.
 
 Gate A and Gate B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 43. Current D09 evidence schema and conformance baseline — 2026-12-25
+
+The current accepted D09 applicability and proof-subject decision is CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0. The current logical evidence schema is CYR-P1-01-D09-EVIDENCE-SCHEMA v0.2.3, Proposed/non-normative; it is not an accepted wire format or implementation authorization. Its current unit reference is compilation_unit_identity_ref, an opaque reference to the conceptual CompilationUnitId domain accepted under SESSION-002.
+
+The current conformance baseline is CYR-P1-01 Conformance Matrix v0.2.48 with 376 unique scenarios, all Blocked. P1-D09-001…014 cover independent Place/cleanup proof completeness, exit and call dependencies, snapshot compatibility, target-only reuse, environment admission, VLU module context and atomic publication.
+
+The current D09 frontend/snapshot/VLU integration audit is v0.2.2; the Gate B Evidence Producer Authority Matrix is v0.2.11. Proof schema acceptance, proof issuance, independent validators, concrete 0085/0086/0088 hosting interfaces and executable conformance remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
