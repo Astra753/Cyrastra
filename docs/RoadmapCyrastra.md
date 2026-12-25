@@ -1850,3 +1850,10 @@ No owner decision was approved, no normative specification was changed, Gate A/B
 Published [Gate B Snapshot Identity and Compatibility Owner Resolution Packet](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.0.md). The packet proposes distinct CompilerContextId, CompilationSessionId, SourceSnapshotId, TargetContextId, CompilationSnapshotId, SourceFileId/SourceRevision, DependencyGraphRevision, ProducerResultId and ArtifactId domains. It recommends dependency-scoped compatibility rather than universal snapshot-ID equality, explicit environment/toolchain dependencies, and preservation of target-independent source facts across target-only changes while invalidating ABI/physical results.
 
 Added P1-VER-021…024 in Conformance Fixture Matrix v0.2.2. Matrix total is 141 unique scenarios, all Blocked. SESSION-001/007/008/009/010/012/013/023/027/028 remain Proposed/Open; no canonical 0086 clauses or implementation APIs were approved. Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.29 Frontend fact lifecycle owner-resolution — 2026-12-25
+
+Published [Gate B Frontend Fact Lifecycle Owner Resolution Packet](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.0.md) for FRONT-001…025. The proposal consolidates pass descriptor groups, typed producer-result provenance, dependency-scoped invalidation, atomic publication, generation consistency, read/write isolation, stage-barrier acceptance, owner-defined cycle convergence, recovery/cancellation and deterministic diagnostic requirements. It preserves semantic producer authority boundaries: 0085 coordinates frontend lifecycle, 0086 owns snapshot compatibility, semantic authorities own facts, 0088 owns VLU/lowering handoff and 0092 owns post-IR lifecycle.
+
+Added P1-VER-025…028 in Conformance Fixture Matrix v0.2.3. Matrix total is 145 unique scenarios, all Blocked. FRONT-001…025 remain Proposed/Open; no descriptor schema, API, transaction primitive, scheduler algorithm or implementation was approved. Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
