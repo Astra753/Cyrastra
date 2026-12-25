@@ -272,3 +272,10 @@ AUTH-01 Path A/Path B remains unselected; CYR-DOC-0025 remains Unverified; GA-05
 ## 16. Authority-path reconciliation — 2026-12-24
 
 The owner selected Path B. CYR-SPEC-P1-01 v0.1.0 is now the new versioned authority track; this does not recover CYR-DOC-0025 or any other historical original. Earlier AUTH-01 unselected statements in this audit are historical. The accepted ICP-1 Option A premises remain binding within their recorded scope; detailed GA-05 remains Open pending explicit owner choices, normative wording and compiler-checkable proof. The new GA-05 closure worksheet is `specifications/Cyrastra_P1_01_GA05_Closure_Worksheet_v0.1.0.md`. Gate A/B remain Open.
+
+
+## Current D11 disposition — 2026-12-25
+
+The previously open concrete ICP-1 identity/mapping item is now accepted by CYR-DEC-P1-01-D11-TYPE-IDENTITY-001. SourceTypeId is the full tuple (CYR-SPEC-P1-01, ICP-1, type semantic generation 1, BuiltinInt64); LogicalIRTypeId is the full tuple (CYR-DOC-0094, P1-01-LogicalTypeCatalog, contract generation 1, SignedInteger{bit_width=64}). The mapping rule P1-01-SOURCE-INT64-TO-IR-SIGNED-I64 v1 is the only admitted mapping. Semantic/catalog generations are not snapshot IDs; mapping and consumer evidence remain snapshot-bound. Full tuple equality, nominally distinct typed wrappers, key conflict rejection and explicit cross-generation compatibility are required.
+
+This closes D11 concrete identity and mapping design only within ICP-1. Serialization, registry/interner implementation, full type catalog, LLVM representation, D12 ABI/Smart Passing route and executable conformance evidence remain open. GA-05 remains Open.
