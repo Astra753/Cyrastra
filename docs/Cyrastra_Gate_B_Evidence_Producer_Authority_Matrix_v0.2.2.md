@@ -186,7 +186,7 @@ The order is a dependency proposal, not an owner-approved sequence. No decision 
 
 ## 7. D09 evidence schema proposal — 2026-12-25
 
-The proposed [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) refines EA-10/EA-11 payload and validation obligations without changing producer authority. It preserves independent Place and cleanup results, exact snapshot/source-unit binding, typed subject manifests, complete role coverage, fail-closed statuses and VLU validation. CYR-DOC-0085/0086/0088 still own the hosting contracts. This proposal does not approve ID encodings, cache keys, serialization or APIs; no proof issuance or implementation is claimed.
+The proposed [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) refines EA-10/EA-11 payload and validation obligations without changing producer authority. It preserves independent Place and cleanup results, exact snapshot/source-unit binding, typed subject manifests, complete role coverage, fail-closed statuses and VLU validation. CYR-DOC-0085/0086/0088 still own the hosting contracts. This proposal does not approve ID encodings, cache keys, serialization or APIs; no proof issuance or implementation is claimed.
 
 
 ## 8. D09 immutable evidence state clarification — 2026-12-25
