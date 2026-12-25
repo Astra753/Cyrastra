@@ -678,3 +678,10 @@ Conformance Fixture Matrix v0.2.0 adds four blocked vertical-slice scenarios; to
 ## Fixture version-history reconciliation — 2026-12-25
 
 Published Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit v0.1.1 to make the four P1-E2E additions and 137-scenario total explicit in the version history. All 137 scenarios remain Blocked; this is documentation traceability only. No compiler implementation, owner decision or gate status changed. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## Gate B source-to-COFF contract readiness — 2026-12-25
+
+Completed a cross-contract readiness audit of CYR-DOC-0085/0086/0088/0092/0095 and related IR, CFG, type/layout, Place, conformance and Smart Passing drafts. Identified seven hard closure areas: canonical snapshot compatibility; frontend producer lifecycle; operational, atomic VLU acceptance; per-fact lowering preservation; layered logical IR/verifier acceptance; concrete Windows x64 ABI profile; and explicit PPP-versus-ABI-only Smart Passing route.
+
+Mapped existing fixture families without adding duplicates. The conformance matrix remains 137 unique scenarios, all Blocked. Gate A/B remain Open; no source frontend, VLU, source-to-IR, ABI or source-to-COFF implementation is authorized. Compiler implementation progress remains **1/10 (10%)**.
