@@ -2214,3 +2214,10 @@ Extended the D11 cross-spec audit through CYR-DOC-0089. Found and corrected anot
 The stable D11 LogicalIRTypeId remains distinct from 0089/0094's context/module-scoped IR Type ID handle. TYPE-001/002 still must define the exact resolution/reference relation, handle scope, table ownership, allocation and lifetime. No persistent or serialized handle schema was invented.
 
 Published audit v0.2.0, source authority v0.37.0, matrix v0.2.43 (345 unique scenarios, all Blocked), agenda v0.4.7 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.68 Bounded ICP-1 IR Type entity handle and module-local table — 2026-12-25
+
+After reconciling D11 with 0088/0089/0094, accepted CYR-DEC-P1-01-IR-TYPE-ENTITY-001. For ICP-1 only, LogicalIRTypeId is the stable semantic/catalog identity; each live IRModule resolves it through its own module-local type table to an opaque TypeId handle. Each module has at most one immutable entity per full logical identity. The sole entity is SignedInteger{bit_width=64}. The 0088 mapping result remains separate from the module-local TypeId consumed by 0089 typed SSA references.
+
+CYR-DOC-0094 v0.3 partially resolves TYPE-001/002 for ICP-1; 0089 v0.4 records the consumer boundary. Numeric handle representation, allocation, IRModule stable identity, serialization, reclamation and future type inventory remain Open. Published integration audit v0.3.0, source authority v0.38.0, matrix v0.2.44 (351 unique scenarios, all Blocked), agenda v0.4.8 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
