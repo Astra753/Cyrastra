@@ -706,3 +706,10 @@ Conformance Fixture Matrix v0.2.3 adds P1-VER-025…028; total 145 unique scenar
 Accepted VLU-OD-01…10 under delegated technical decision authority; OD-11 receives a conservative default while full partial-build policy remains deferred. P1-01 VLU is one function plus an immutable module-validation context, represented as a read-only Typed-AST-backed view. It borrows canonical CYR-DOC-0086 snapshot identity, requires complete transitive dependencies, retained immutable lifetime, atomic fail-closed acceptance, target-independent semantic payload and explicit per-fact Preserve/Recompute/Invalidate dispositions.
 
 Conformance Matrix v0.2.4 adds P1-VER-029…035; total 152 unique scenarios, all Blocked. This is architecture closure only: no VLU/parser/type-checker/source-to-IR implementation is claimed. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## Source-to-logical-IR type mapping architecture — 2026-12-25
+
+Accepted CYR-DEC-TYPE-MAP-001's bounded architecture: source type meaning remains with source semantic authorities; 0084 carries references; 0088 owns the explicit, versioned source-to-logical-IR mapping and preservation obligations; 0089/0094 own logical IR type entities; 0095 owns ABI classification. SourceTypeId, LogicalIRTypeId, LLVM type identity and ABI class are distinct. Mapping is semantics-preserving, has no implicit conversions, requires proof for non-injective sharing, is target-independent and fails closed when absent/ambiguous/stale.
+
+Concrete source/IR inventories, Type ID schema, exact Int64 mapping, LLVM carrier and ABI class remain Open because GA-05/source semantic contracts are not closed. Conformance Matrix v0.2.5 adds P1-IR-021…024; total 156 unique scenarios, all Blocked. No implementation milestone earned. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
