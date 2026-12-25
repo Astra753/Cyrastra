@@ -624,3 +624,12 @@ Published Gate A Owner Resolution Packet Batch 3 with three coherent options for
 A conditional structural NormalReturnProof can be derived by induction over a complete acyclic graph only if the entire restricted body/call inventory, internal-only targets, exact signatures, current callee evidence and independent Place/ownership/cleanup obligations are validated. Acyclicity, one return, immutable by-value transfer or no-Drop alone are not sufficient. GA-06/07/08/09/13 and GA-14/16 dependencies remain open; no implementation authorized.
 
 Conformance Fixture Matrix v0.1.7 contains 124 proposed scenarios (116 retained + eight additions); all remain Blocked. Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## GA-14 identity and GA-16 diagnostics owner packet — 2026-12-25
+
+Published Gate A Owner Resolution Packet Batch 4. It distinguishes source spelling/occurrence, AST identity, SymbolId, CompilationSnapshotId and backend symbols. Snapshot-local SymbolId is the recommended bounded P1-01 option, but owner, scope, equality, invalidation and stale-handle semantics remain unresolved. The proposed function-wide and per-function parameter namespaces remain unapproved and coupled to GA-07/15 and lexical identity rules.
+
+GA-16 packet proposes a minimum provenance-correct diagnostic protocol and compares coordinate models. Canonical UTF-8 byte ranges plus explicit display/editor conversion are recommended but unapproved. Stable code/severity authority, coordinate conversion details, deterministic ordering/cycle grouping, recovery barriers and emission gating remain open; CYR-DOC-0008 has not been recovered/authenticated. No API or implementation authorized.
+
+Conformance Fixture Matrix v0.1.8 contains 132 proposed scenarios (124 retained + eight additions); all remain Blocked. Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
