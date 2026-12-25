@@ -737,4 +737,4 @@ Accepted CYR-DEC-GA05-DROP-001 only for the exact canonical built-in ICP-1 Int64
 
 Function-level D09 remains Open: PlaceNonApplicability and OwnershipCleanupNonApplicability require independent complete, compiler-owned, snapshot-bound proofs; their producer authorities and exact coverage remain unresolved. Exceptional/runtime cleanup, effects and normal return are separate contracts. No Place analysis omission or implementation authorization is claimed.
 
-CYR-SPEC-P1-01 v0.4.0, GA-05 Closure Proof Obligations Matrix v0.1.3 and Conformance Fixture Matrix v0.2.8 are registered. Matrix total: 166 unique scenarios, all Blocked. Compiler implementation progress remains **1/10 (10%)**.
+CYR-SPEC-P1-01 v0.4.0, GA-05 Closure Proof Obligations Matrix v0.1.4 and Conformance Fixture Matrix v0.2.8 are registered. Matrix total: 166 unique scenarios, all Blocked. Compiler implementation progress remains **1/10 (10%)**.
