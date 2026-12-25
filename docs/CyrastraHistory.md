@@ -1231,3 +1231,10 @@ Conformance Matrix v0.2.4 adds P1-VER-029…035; total 152 unique scenarios, all
 Accepted the bounded mapping architecture in [CYR-DEC-TYPE-MAP-001](decisions/CYR-DEC-TYPE-MAP-001_Source_to_Logical_IR_Type_Mapping_v0.1.0.md). The decision separates source type authority, Typed AST references, the 0088 mapping relation, 0089/0094 logical IR type entities and 0095 target ABI classification. It requires explicit versioned semantics-preserving mappings, distinct identity domains, no implicit conversions, proof for non-injective mapping, target independence and fail-closed rejection.
 
 Concrete type inventories and mapping entries remain Open; GA-05 and exact Int64 semantics remain blocking. Conformance Matrix v0.2.5 adds P1-IR-021…024; total 156 unique scenarios, all Blocked. No source semantic or implementation authorization was added; Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+## 40. ICP-1 type core partial decision — 25 December 2026
+
+Using the owner's delegated authority for verified technical decisions, accepted CYR-DEC-GA05-TYPE-CORE-001 for D01/D02/D03/D04/D10 within ICP-1: canonical case-sensitive Int64 spelling and profile-scoped identity; signed fixed-width 64-bit mathematical domain; representation-independent value semantics; no source aliases in ICP-1; exact identity compatibility with no conversions. The decision was checked against the Path B authority, GA-05 D01–D12 material, proof obligations and Gate B type/mapping contracts.
+
+Updated CYR-SPEC-P1-01 to v0.2.0 and the canonical Gate A register. Added P1-SEM-031…035 to Conformance Fixture Matrix v0.2.6; total 161 unique scenarios, all Blocked. D05–D09 and D11–D12 remain open; GA-05 and both gates remain open. No frontend or lowering implementation authorized; compiler progress remains 1/10 (10%).
