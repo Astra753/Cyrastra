@@ -20,7 +20,7 @@ It is **not** a new decision register. It does not change any canonical status, 
 |---|---|
 | AUTH-01 | Path B Selected; CYR-SPEC-P1-01 is a new bounded authority, currently v0.11.0; historical originals remain Unverified |
 | ICP-1 Option A | High-level initial compiler profile direction Accepted |
-| GA-05 D01–D10 | Bounded ICP-1 decisions Accepted in part; D09 function-level proofs and concrete D11/D12 mapping/ABI details remain Open / blocking |
+| GA-05 D01–D10 | Bounded ICP-1 decisions Accepted in part; D09 applicability/proof subjects accepted; schemas/validators/issuance remain Open; D11/D12 concrete mapping/ABI details remain Open / blocking |
 | GA-05 D11/D12 | Mapping architecture Accepted by CYR-DEC-TYPE-MAP-001; concrete Type ID schemas/entries and physical ABI/Smart Passing route remain Open |
 | GA-01…GA-04 | Proposed |
 | GA-06 | Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 |
@@ -134,7 +134,7 @@ LEX-01…LEX-11 must settle at least:
 
 ## 6. Session 2 — GA-05 source Type contract (hard blocker)
 
-ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/D10 and D06–D08 are Accepted within ICP-1; D09's exact Int64 type property is Accepted while function-level proofs remain Open. CYR-DEC-TYPE-MAP-001 accepts D11 identity separation/explicit mapping architecture and D12 target-independent mapping architecture. The concrete schemas, mapping entry and physical ABI/Smart Passing route remain Open. D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (parameter/result annotations only; ParameterReference and DirectCallResult node kinds); GA-05 remains blocking for D09 function-level proofs and concrete D11/D12 entries/routes.
+ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/D10 and D06–D08 are Accepted within ICP-1; D09's exact Int64 type property and bounded applicability/proof subjects are Accepted; schemas, validators and proof issuance remain Open. CYR-DEC-TYPE-MAP-001 accepts D11 identity separation/explicit mapping architecture and D12 target-independent mapping architecture. The concrete schemas, mapping entry and physical ABI/Smart Passing route remain Open. D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (parameter/result annotations only; ParameterReference and DirectCallResult node kinds); GA-05 remains blocking for D09 function-level proofs and concrete D11/D12 entries/routes.
 
 | Item | Owner must decide | Current recommendation / boundary |
 |---|---|---|
