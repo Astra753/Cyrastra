@@ -901,3 +901,14 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.8](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.8.md) | Engineering proof-obligation matrix | Proposed / non-normative; reconciles D12 acceptance | Updates D12 obligations; preserves ABI/backend implementation and conformance requirements. |
 | [P1-01 Conformance Fixture Matrix v0.2.21](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.21.md) | Test-design proposal | Proposed / non-executable; 275 scenarios, all Blocked | Adds 15 D12 Windows x64 ABI and route scenarios. |
 | [Consolidated Gate A Owner Decision Agenda v0.2.5](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.5.md) | Decision-preparation aid | Proposed / non-authoritative | Reconciles accepted D12 profile and ABI-only route. |
+
+
+## Current ICP-1 D09 evidence-schema tranche — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) | Gate B evidence schema/validation proposal | Proposed / non-normative; proof issuance and hosting contracts Open | Defines separate Place/cleanup envelopes and coverage, result states, dependency/invalidation, independent validation and VLU consumption. No ID encoding/API/implementation. |
+| [P1-01 Bounded Source Language Specification v0.17.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.17.0.md) | Bounded normative source authority | Owner-authorized; D09 proof subjects accepted; schema proposal referenced; proof issuance Open | References proposed Gate B D09 schema without treating it as normative. |
+| [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.9](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.9.md) | Engineering proof-obligation matrix | Proposed / non-normative | Records D09 schema proposal and preserves implementation/issuance obligations. |
+| [P1-01 Conformance Fixture Matrix v0.2.22](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.22.md) | Test-design proposal | Proposed / non-executable; 290 unique scenarios, all Blocked | Adds 15 D09 schema, coverage, invalidation and VLU scenarios. |
+| [Gate B Evidence Producer Authority Matrix v0.2.1](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.1.md) | Cross-specification engineering matrix | Proposed / non-normative | Records D09 schema proposal while retaining producer and authority boundaries. |
