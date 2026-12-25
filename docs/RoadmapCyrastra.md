@@ -2065,3 +2065,10 @@ A schema review identified an important lifecycle ambiguity: an immutable proof 
 Published CYR-SPEC-P1-01 v0.18.0, GA-05 proof matrix v0.1.10, Conformance Matrix v0.2.23 (one additional scenario; 291 unique fixtures, all Blocked), Evidence Producer Authority Matrix v0.2.2 and Agenda v0.2.7. Reconciled the owner register, D09 proof audit, GA-05 transfer/ownership audit and Registry.
 
 The refinement remains Proposed/non-normative. No proof issuance, compiler API, cache key, serialized ID, validator implementation or VLU implementation is claimed. CYR-DOC-0085/0086/0088 hosting contracts remain Open. GA-05 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.48 D09 proof subject remains source-unit scoped across VLU granularity — 2026-12-25
+
+A final interface review against CYR-DOC-0088 and the VLU closure audit identified a potential scope mismatch: D09 proofs cover the complete typed source unit, while VLU-01 has not yet selected function- versus module-level lowering units. Updated D09 evidence proposal v0.1.2 to make the boundary explicit. If VLU later uses function-level units, each function VLU must retain its parent SourceUnitId/module-validation context and validate membership in the complete source-unit proof coverage; it cannot narrow, clone or reissue the D09 proof. This does not decide VLU-01.
+
+Reconciled the VLU Contract Closure Review, Frontend Semantic Fact Producer Matrix, CYR-DOC-0088, GA-05 boundary audit and owner register. Published CYR-SPEC-P1-01 v0.19.0, GA-05 Proof Matrix v0.1.11, Conformance Matrix v0.2.24 (292 unique scenarios, all Blocked), Evidence Producer Authority Matrix v0.2.3 and Agenda v0.2.8. The schema remains Proposed; D09 proof issuance, VLU-01/03/04/05/09/10, CYR-DOC-0085/0086/0088 hosting contracts and implementation remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
