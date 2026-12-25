@@ -325,3 +325,19 @@ For the bounded ICP-1 lowering gate, VLU must consume two distinct proof-family 
 The accepted Place producer authority does not make Profile Conformance a general ownership producer. Cleanup remains independent and requires its own Source Ownership/Drop Cleanup Analysis. GA-13 normal-return evidence is separate. Neither D09 result proves absence of runtime exceptional cleanup, effects, divergence or panic.
 
 This reconciliation updates the current status only; it is not an owner decision on the open VLU contracts and authorizes no implementation. Gate A/B remain Open.
+
+
+## 15. Superseding status correction — VLU-01 and D09 module context — 2026-12-25
+
+The status statement in §4 that VLU-01 remains open is stale and is superseded by the accepted owner addendum CYR-DEC-0088-VLU-001 v0.2.0:
+
+- **VLU-OD-01 Accepted:** one VLU per source function, dependent on a separately validated immutable module-validation context.
+- **VLU-OD-08 Accepted:** the module context is explicit, immutable, snapshot-bound, dependency-complete and independently verdict-bearing. It covers every module-scoped premise required by the source profile, including declaration inventory, duplicate/namespace checks, binding and applicable call-graph/effect constraints.
+- **VLU-OD-04/05/06/07 Accepted:** canonical 0086 snapshot binding, complete transitive dependency closure, retained immutable lifetime and atomic acceptance.
+
+This is not a new decision. The review's remaining VLU blockers are the still-open detailed contracts and implementation obligations (including VLU-03/04/05/09/10, producer/identity schemas and LOWER-001/014), not the already selected function/module architecture.
+
+D09 proofs remain scoped to the complete typed source unit. A function VLU validates exact function/operation membership in that proof coverage and separately consumes the Accepted module-validation context. Neither D09 proof substitutes for module context or the VLU verdict.
+
+The prior D09 field `SourceUnitId` is not established by CYR-DOC-0086 v0.2, whose identity list names Compilation Unit ID and leaves SESSION-001 open. D09 proposal v0.1.3 therefore uses an opaque `source_unit_identity_ref` that must resolve through 0086's canonical identity contract; it creates no competing identity. Exact mapping remains Open.
+
