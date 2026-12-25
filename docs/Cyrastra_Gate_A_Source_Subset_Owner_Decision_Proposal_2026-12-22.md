@@ -357,3 +357,16 @@ These are first-profile boundaries only. They do not define full-language featur
 | LEX-11 — Invalid input/EOF/recovery | First unsupported byte yields one one-byte lexical error and fail-fast stop; parser not invoked; EOF is implicit at `[N,N)` | Parser recovery, public diagnostic codes, multi-error recovery and empty-unit validity |
 
 The lexical decision does not approve any of the seven concrete parser productions. Gate A and Gate B remain Open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 29. ICP-1 concrete grammar and parser boundary — 2026-12-25
+
+[CYR-DEC-P1-01-GRAMMAR-001](decisions/CYR-DEC-P1-01-GRAMMAR-001_ICP1_Concrete_Grammar_and_Parse_Boundary_v0.1.0.md) accepts all seven concrete parser production areas within ICP-1/P1-01. The normative grammar is incorporated in CYR-SPEC-P1-01 v0.13.0 §§3.4–3.5 and republished in [CYR-P1-01-CONCRETE-GRAMMAR v0.1.0](specifications/Cyrastra_P1_01_Concrete_Grammar_v0.1.0.md).
+
+- SourceFile requires one or more FunctionDeclarations and implicit EOF; empty source is invalid.
+- Function declarations are ordinary free functions with non-empty parameter lists, exact Int64 result annotations and one-return blocks.
+- Calls are bare same-unit function identifiers, admitted only as the sole return operand; arguments are non-empty caller ParameterReferences.
+- No trailing commas, semicolons, comments, literals, operators, modifiers, attributes, generics or other excluded token families.
+- Parser consumes EOF and is fail-fast: first syntax error stops parsing; no recovery, partial AST publication or downstream semantic pass.
+
+The former Grammar Candidate v0.1.5 is superseded and retained as provenance in v0.1.6. Gate A remains Open due GA-05 D09/D11/D12 and GA-16 presentation details; Gate B remains Open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
