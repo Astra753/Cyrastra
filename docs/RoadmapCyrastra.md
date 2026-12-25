@@ -1923,3 +1923,12 @@ Reconciled the current Gate A register and supporting review artifacts after acc
 - D05 remains Open. GA-05 remains Open/blocking; Gate A and Gate B remain Open.
 
 Updated the canonical Gate A register, GA-05 proof matrix v0.1.6 and Consolidated Gate A Owner Decision Agenda v0.1.2. Registry and project history record this reconciliation. Conformance Matrix remains v0.2.9 with 170 unique scenarios, all Blocked. No source frontend, VLU, Place/Drop analysis, lowering or PPP implementation is claimed. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.36 ICP-1 D05 type-position and value-expression inventory — 2026-12-25
+
+Accepted CYR-DEC-GA05-D05-001 within ICP-1/P1-01. Type annotations are permitted only on ordinary function parameters and function results, and only the exact canonical Int64 type is admitted there. The closed value-expression node inventory is ParameterReference and DirectCallResult. Other expression families and all other type-annotation positions are excluded from this first profile.
+
+The decision is deliberately context-limited: DirectCallResult does not authorize nested calls in argument positions. GA-06 owns call arguments/evaluation; GA-07/08 own declaration ordering/recursion; GA-09/13 own return placement, effects and normal-return guarantees. Concrete grammar remains Open. The D05 decision does not close GA-05: D09 function-level Place/Cleanup proof schemas and coverage, concrete D11 mapping entries and D12 ABI/Smart Passing route remain open.
+
+Updated CYR-SPEC-P1-01 to v0.6.0, canonical Gate A register, GA-05 proof matrix v0.1.7, decision agenda v0.1.3 and Conformance Fixture Matrix v0.2.10. Added P1-SEM-039…044; matrix total is 176 unique scenarios, all Blocked. Gate A/B remain Open. No source frontend, VLU, lowering or ABI implementation is authorized. Compiler implementation progress remains 1/10 (10%).
