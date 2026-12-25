@@ -1945,3 +1945,12 @@ The non-empty parameter restriction resolves the zero-parameter terminal-produce
 Independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs remain mandatory; the call/effect decision does not waive them. Concrete grammar, GA-10/11/12/14/15/16, diagnostic taxonomy, effect/CFG schemas, VLU, concrete D11 mappings, D12 ABI/Smart Passing route and implementation authorization remain Open.
 
 Updated CYR-SPEC-P1-01 to v0.8.1; canonical Gate A register; agenda v0.1.6; Conformance Matrix v0.2.13; Registry and project history. Added P1-CALL-004…015. Matrix total remains 188 unique scenarios, all Blocked. Gate A/B remain Open. No source frontend, call-graph/effect analysis, VLU, lowering or source-to-object implementation is claimed. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.38 ICP-1 result, local and expression boundaries accepted — 2026-12-25
+
+Accepted [CYR-DEC-GA-EXPR-BOUNDARY-001](decisions/CYR-DEC-GA-EXPR-BOUNDARY-001_ICP1_Result_Local_and_Expression_Boundaries_v0.1.0.md) under the delegated technical-decision authority after cross-checking CYR-SPEC-P1-01, the D05 and call/return decisions, the canonical Gate A register, grammar consistency audit and conformance matrix.
+
+Within ICP-1/P1-01, GA-10 requires every function to explicitly return exact canonical Int64; Unit/Void/Never/inferred/omitted result categories are excluded. GA-11 excludes all source local declarations and source local storage, while unobservable backend temporaries/spills remain permitted. GA-12 closes the value-expression context map: ParameterReference is allowed only as a call argument or sole return operand; DirectCallResult only as the sole return operand; every other literal/operator/cast/aggregate/address/control-flow/closure/function-value expression family is excluded. These are first-profile boundaries only, not restrictions on the full language.
+
+Updated CYR-SPEC-P1-01 to v0.9.0; canonical Gate A register; agenda v0.1.8; Conformance Matrix v0.2.14; Grammar Candidate v0.1.2; Grammar Consistency Audit reconciliation; Registry and project history. Added P1-SEM-045…052; matrix now contains 196 unique scenarios, all Blocked. Concrete grammar and lexical rules remain Proposed/Open; GA-14/15/16, D09 proof issuance, D11/D12 concrete contracts, Gate B and implementation authorization remain open. Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
