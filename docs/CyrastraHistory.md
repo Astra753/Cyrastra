@@ -1325,3 +1325,12 @@ Accepted [CYR-DEC-P1-01-LEX-001](decisions/CYR-DEC-P1-01-LEX-001_ICP1_Lexical_Pr
 Updated P1-01 to v0.12.0, Grammar Candidate v0.1.5, canonical Gate A register, agenda v0.2.1, Conformance Matrix v0.2.17, sequencing matrix, grammar closure audit, SourceSpan audit, Registry and Roadmap. Added P1-LEX-010…020; matrix contains 227 unique scenarios, all Blocked.
 
 The lexical profile does not approve concrete parser grammar. Empty-source validity, parser recovery, display coordinates/tab width, GA-05 D09/D11/D12 and Gate B remain open. No Lexer/Parser implementation is authorized; compiler implementation progress remains 1/10 (10%).
+
+
+## 49. ICP-1 concrete grammar and fail-fast parser boundary — 25 December 2026
+
+Accepted [CYR-DEC-P1-01-GRAMMAR-001](decisions/CYR-DEC-P1-01-GRAMMAR-001_ICP1_Concrete_Grammar_and_Parse_Boundary_v0.1.0.md). All seven concrete parser production areas are now accepted within ICP-1/P1-01. The grammar requires one or more ordinary free functions, non-empty parameter and argument lists, explicit Int64 annotations, one return per function, and bare same-unit direct calls only in return position. Empty source is invalid; no trailing commas, semicolons, comments, literals, operators, modifiers, attributes or generic syntax are admitted. Parser consumes EOF and stops at the first syntax error without recovery or partial AST publication.
+
+Published CYR-P1-01-CONCRETE-GRAMMAR v0.1.0 and CYR-SPEC-P1-01 v0.13.0; superseded the former grammar candidate with v0.1.6; updated the canonical register, agenda v0.2.2, Conformance Matrix v0.2.18 and Registry/Roadmap. Added P1-PAR-010…018; matrix contains 236 unique scenarios, all Blocked as executable tests.
+
+Grammar design is closed only within ICP-1. GA-05 D09/D11/D12, GA-16 presentation details and Gate B remain open. No Lexer/Parser implementation is authorized; compiler implementation progress remains 1/10 (10%).
