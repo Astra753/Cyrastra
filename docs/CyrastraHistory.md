@@ -1507,3 +1507,10 @@ Final uniqueness audit found P1-ABI-020…025 were all pre-existing. Preserved t
 Extended the D11 integration audit through CYR-DOC-0089. Reconciled stale v0.2 wording by publishing proposed 0089 v0.3: 0088 owns mapping relation, 0094 owns logical IR entities/references, and 0089 consumes valid type references. Stable LogicalIRTypeId is distinct from the context/module-scoped IR Type ID handle; TYPE-001/002 remain Open for their exact resolution, scope, table ownership and lifetime.
 
 Published audit v0.2.0, source authority v0.37.0, Conformance Matrix v0.2.43 (345 unique blocked scenarios), agenda v0.4.7 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 75. Bounded ICP-1 IR Type entity handle and module-local table — 25 December 2026
+
+Accepted CYR-DEC-P1-01-IR-TYPE-ENTITY-001: LogicalIRTypeId is stable semantic identity; TypeId is an opaque handle scoped to one live IRModule; each module owns its own type table keyed by full LogicalIRTypeId, with one immutable entity for the exact signed-64 type. Source mapping remains in 0088, logical type entity resolution in 0094, and typed SSA references in 0089. TYPE-001/002 are partially resolved for ICP-1 only; handle representation, allocation, serialization, reclamation and general type inventory remain Open.
+
+Published CYR-DOC-0094 v0.3, CYR-DOC-0089 v0.4, integration audit v0.3.0, source authority v0.38.0, Conformance Matrix v0.2.44 (351 unique blocked scenarios), agenda v0.4.8 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
