@@ -1495,3 +1495,8 @@ A post-publication uniqueness audit found two new D12 integration fixtures dupli
 ## 72. Final D12 fixture ID collision resolution — 25 December 2026
 
 A second uniqueness pass found P1-ABI-022/023 were also pre-existing IDs. Kept all prior P1-ABI-020…023 unchanged and assigned the new D12 integration cases P1-ABI-024/025. Published Conformance Matrix v0.2.41 (341 unique IDs, all Blocked), source authority v0.35.0, agenda v0.4.5 and registry. No source or ABI semantics changed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 73. D11/D12 conformance fixture IDs — final allocation — 25 December 2026
+
+Final uniqueness audit found P1-ABI-020…025 were all pre-existing. Preserved those identifiers and assigned the two new integration cases P1-ABI-026/027. Published Conformance Matrix v0.2.42 with 341 unique IDs, all Blocked, source authority v0.36.0, agenda v0.4.6 and registry. No source/ABI semantics changed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
