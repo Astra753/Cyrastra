@@ -1146,3 +1146,16 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.37.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.37.0.md) | Bounded source authority | Owner-authorized | Cross-links the D11 type-reference reconciliation. |
 | [P1-01 Conformance Matrix v0.2.43](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.43.md) | Test-design proposal | Proposed / non-executable; 345 unique scenarios, all Blocked | Adds P1-SEM-086…088 and P1-IR-025. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.7](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.7.md) | Decision-preparation aid | Proposed / non-authoritative | Records current D11/0089 integration state. |
+
+
+## Bounded ICP-1 IR Type entity decision — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [IR Type Entity Handle and Module-Local Table Decision v0.1.0](decisions/CYR-DEC-P1-01-IR-TYPE-ENTITY-001_ICP1_IR_Type_Entity_Handle_and_Module_Local_Table_v0.1.0.md) | Owner technical decision | Accepted, ICP-1 only | Separates stable LogicalIRTypeId from module-local TypeId; selects one type table per live IRModule and one immutable signed-64 entity per logical identity. |
+| [CYR-DOC-0089 v0.4](specifications/CYR-DOC-0089_IR_Core_Instruction_Set_Value_Model_v0.4.md) | IR core/value model | Draft / Proposed | Records module-local TypeId use in typed SSA values and references. |
+| [CYR-DOC-0094 v0.3](specifications/CYR-DOC-0094_IR_Type_System_Layout_Semantics_v0.3.md) | IR type/layout model | Draft / Proposed | Partially resolves TYPE-001/002 for the exact ICP-1 signed-64 entity. |
+| [D11 Integration Audit v0.3.0](Cyrastra_P1_01_D11_Type_Identity_IR_Entity_ABI_Integration_Audit_v0.3.0.md) | Cross-specification integration audit | Non-normative | Records accepted module-local type entity relationship and remaining handle/schema gaps. |
+| [P1-01 Source Specification v0.38.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.38.0.md) | Bounded source authority | Owner-authorized | Cross-links bounded IR entity decision. |
+| [P1-01 Conformance Matrix v0.2.44](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.44.md) | Test-design proposal | Proposed / non-executable; 351 unique scenarios, all Blocked | Adds P1-SEM-089…092 and P1-IR-026…027. |
+| [Consolidated Gate A Owner Decision Agenda v0.4.8](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.8.md) | Decision-preparation aid | Proposed / non-authoritative | Records bounded TYPE-001/002 disposition. |
