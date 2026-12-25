@@ -659,3 +659,10 @@ No new owner decision was made. No normative v0.2.0 was published. All 132 fixtu
 ## GA-15 fixture coverage correction — 2026-12-25
 
 The P1-01 normative package review identified missing direct conformance coverage for GA-15 source-level visibility/linkage. Added P1-SEM-030 in Conformance Fixture Matrix v0.1.9. It covers a public/exported/external source visibility/linkage request and distinguishes source semantics from LLVM/COFF symbol representation. The expected rejection remains conditional on GA-15 approval; the scenario is Blocked and no test code exists. Matrix v0.1.9 has 133 unique IDs, all Blocked. Normative Change Package v0.1.1 now maps GA-15 to this fixture. No owner decision or implementation authorization changed; Gate A/B remain Open and **compiler implementation progress remains 1/10 (10%).**
+
+
+## Consolidated Gate A Owner Decision Agenda — 2026-12-25
+
+Created a non-authoritative Owner Decision Agenda consolidating the Gate A canonical register, sequencing matrix and Batches 1–4. It provides a dependency-ordered decision path for P1-01 boundary, GA-14 and lexical identity, GA-05 D01–D12, coupled call/return/effect decisions and GA-16 diagnostics. It records candidate recommendations and alternatives without changing owner status. It also makes the minimum closure evidence and canonical register update protocol explicit.
+
+No Gate A or Gate B decision was approved. All 133 conformance scenarios remain Blocked; no source frontend implementation is authorized. Compiler implementation progress remains **1/10 (10%)**.
