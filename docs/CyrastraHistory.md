@@ -1443,3 +1443,10 @@ Published CYR-DOC-0086 v0.4, Snapshot Identity Packet v0.1.3, cross-contract aud
 Accepted CYR-DEC-SESSION-007-SOURCE-SNAPSHOT-001 and CYR-DEC-SESSION-008-TARGET-CONTEXT-001. SourceFileId, exact-byte SourceRevision, SourceSnapshotId and complete SESSION-001 SnapshotId are distinct. Generated source retains generator/version/input provenance. TargetContextId is a separate immutable target/ABI/backend identity; target-only changes invalidate target-dependent ABI/physical results but do not blanket-invalidate source facts whose dependency closure excludes target dimensions. CompilationSnapshotId is not a second canonical ID; VLU cross-target acceptance reuse remains CYR-DOC-0088-owned.
 
 Published CYR-DOC-0086 v0.5, Snapshot Identity Packet v0.1.4, snapshot/dependency audit v0.1.1, source authority v0.28.0, Conformance Matrix v0.2.33 (318 unique blocked scenarios), agenda v0.3.7 and registry. SESSION-007/008 remain partial; concrete schemas/hash/serialization/persistence and cache reuse remain Open. SESSION-006/009 remain Open. Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+## 65. SESSION-009 environment and external-tool input semantics — 25 December 2026
+
+Accepted CYR-DEC-SESSION-009-ENV-INPUT-001: environment and external-tool state is default-deny for reusable results; affecting inputs require explicit admission and dependency declaration. Undeclared influence makes affected results non-reusable. Secret values are excluded from ordinary metadata; secret-dependent results are non-reusable across sessions/processes without a future secure protocol. External-tool outputs require exact tool/version, invocation, input and consumed-output provenance.
+
+Published CYR-DOC-0086 v0.6, Snapshot Identity Packet v0.1.5, snapshot/dependency audit v0.1.2, source authority v0.29.0, Conformance Matrix v0.2.34 (325 unique blocked scenarios), agenda v0.3.8 and registry. SESSION-009 remains partial; Gate A/B remain Open; compiler progress remains 1/10 (10%).
