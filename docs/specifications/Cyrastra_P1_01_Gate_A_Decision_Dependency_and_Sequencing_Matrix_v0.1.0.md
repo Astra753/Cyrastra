@@ -174,7 +174,7 @@ This matrix does not:
 This sequencing matrix is an engineering analysis and remains non-authoritative. The following canonical statuses supersede its earlier Proposed/Open baseline:
 
 - GA-01/02/03/04 Accepted within ICP-1 by CYR-DEC-GA01-GA04-001.
-- GA-05 remains Open/blocking for D09 function-level Place/Cleanup proof issuance and concrete D11/D12 schemas/mapping entries/ABI-Smart Passing route.
+- GA-05 remains Open/blocking for D09 proof schemas/validators/issuance, D11 registry/mapping implementation and cross-layer conformance, and D12 ABI classifier/backend implementation and conformance.
 - GA-06/07/08/09/10/11/12/13 Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 and CYR-DEC-GA-EXPR-BOUNDARY-001.
 - GA-14/15 and minimum GA-16 Accepted within ICP-1 by CYR-DEC-GA14-GA15-GA16-001; GA-16 subcontracts remain Open.
 - Concrete grammar and LEX-01…LEX-11 remain Proposed/Open; no Lexer/Parser implementation is authorized.
@@ -195,17 +195,17 @@ The sequencing matrix remains non-authoritative. The seven parser productions, p
 
 CYR-DEC-P1-01-GRAMMAR-001 accepts the seven concrete parser production areas for ICP-1. The authoritative EBNF is CYR-SPEC-P1-01 v0.13.0 §§3.4–3.5 and CYR-P1-01-CONCRETE-GRAMMAR v0.1.0. Empty source is rejected; one or more function declarations are required; parameter/argument lists are non-empty; one-return blocks and bare same-unit calls are defined; parser is fail-fast with no recovery or partial AST publication.
 
-The grammar and lexical inventory are accepted within ICP-1, but this does not close Gate A. GA-05 D09 Place/Cleanup proof issuance and D11 concrete type mapping/D12 ABI-Smart Passing route remain open; GA-16 public code catalogue, localization, display coordinates and independent-error precedence remain open. Gate B remains open for CFG/effects/IR/VLU/verifier/ABI/Smart Passing. No Lexer/Parser or source-to-object implementation is authorized.
+The grammar and lexical inventory are accepted within ICP-1, but this does not close Gate A. GA-05 D09 proof issuance, D11 implementation/conformance and D12 ABI backend implementation/conformance remain open; GA-16 public code catalogue, localization, display coordinates and independent-error precedence remain open. Gate B remains open for CFG/effects/IR/VLU/verifier/ABI/Smart Passing. No Lexer/Parser or source-to-object implementation is authorized.
 
 
 ## 13. Current D09 proof-scope reconciliation — 2026-12-25
 
-CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the ICP-1 applicability inventory and proof subjects. PlaceNonApplicability and OwnershipCleanupNonApplicability remain independent; their producer authorities were previously selected separately. The former covers every typed source role and requires explicit applicability dispositions; the latter covers every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence is independent; runtime exceptional cleanup is not discharged. Proof schemas, validators, proof issuance and implementation remain open. GA-05 D11/D12 and GA-16 subcontracts remain open; Gate A/B remain open.
+CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the ICP-1 applicability inventory and proof subjects. PlaceNonApplicability and OwnershipCleanupNonApplicability remain independent; their producer authorities were previously selected separately. The former covers every typed source role and requires explicit applicability dispositions; the latter covers every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence is independent; runtime exceptional cleanup is not discharged. Proof schemas, validators, proof issuance and implementation remain open. GA-05 D11/D12 implementation/conformance and GA-16 subcontracts remain open; Gate A/B remain open.
 
 
 ## 14. Current D11 concrete identity/mapping reconciliation — 2026-12-25
 
-CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts the bounded ICP-1 SourceTypeId and LogicalIRTypeId schemas and the sole Int64-to-signed-64 logical IR mapping entry. Type semantic/catalog generations are separate from CompilationSnapshotId; type IDs remain stable across compatible snapshots, while mapping evidence and all consumers remain snapshot-bound. Typed identity wrappers, full tuple equality, duplicate-key conflict rejection and explicit cross-generation compatibility are required. Serialized encoding, registry implementation, broader type inventory, LLVM carrier and D12 physical ABI/Smart Passing route remain open. D11 implementation and cross-layer tests remain necessary; GA-05/Gate A remain Open.
+CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts the bounded ICP-1 SourceTypeId and LogicalIRTypeId schemas and the sole Int64-to-signed-64 logical IR mapping entry. Type semantic/catalog generations are separate from CompilationSnapshotId; type IDs remain stable across compatible snapshots, while mapping evidence and all consumers remain snapshot-bound. Typed identity wrappers, full tuple equality, duplicate-key conflict rejection and explicit cross-generation compatibility are required. Serialized encoding, registry implementation, broader type inventory and cross-layer conformance remain open; LLVM carrier and D12 profile/ABI-only route are accepted, while ABI backend implementation remains open. D11 implementation and cross-layer tests remain necessary; GA-05/Gate A remain Open.
 
 
 ## 15. Current D12 ABI profile and route reconciliation — 2026-12-25
