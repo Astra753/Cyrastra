@@ -2010,3 +2010,12 @@ The grammar requires one or more ordinary free functions, non-empty parameter/ar
 Updated P1-01 to v0.13.0, added the separate concrete grammar authority, marked Grammar Candidate v0.1.6 superseded, updated the canonical Gate A register, Owner Decision Agenda v0.2.2, Conformance Matrix v0.2.18 and Registry/History. Added P1-PAR-010…018; matrix now contains 236 unique scenarios, all Blocked as executable tests.
 
 This closes grammar design within ICP-1, not Gate A. GA-05 D09 function-level proofs and D11/D12 concrete mapping/ABI route remain open; GA-16 public codes/localization/display coordinates remain open; Gate B remains open. No Lexer/Parser implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.43 ICP-1 D09 applicability and proof-subject scope accepted — 2026-12-25
+
+Accepted [CYR-DEC-P1-01-D09-PROOF-SCOPE-001](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.1.0.md) after reconciling the v0.13.0 source authority, accepted lexical/concrete grammar, D06–D08 transfer semantics, GA-13 call/normal-return profile and the independent producer-authority decisions.
+
+The complete ICP-1 typed source inventory and exact subjects are now fixed for both D09 proof families. PlaceNonApplicability covers every declaration/binding/reference/call/argument/result/return role with explicit applicability dispositions and preserves source identity. OwnershipCleanupNonApplicability independently covers every parameter/reference/argument/result/return value, transitive same-unit callee and the single normal source exit per function. The accepted Int64 no-Drop property is necessary but not sufficient; GA-13 normal-return evidence remains a separate dependency. Runtime exceptional cleanup is outside this proof.
+
+Published CYR-SPEC-P1-01 v0.14.0, Conformance Matrix v0.2.19 (14 new blocked scenarios; 246 unique fixture IDs), Agenda v0.2.3, and reconciled the canonical Gate A register, sequencing matrix, D09 audit and Registry. Evidence schemas, validators, proof issuance and implementation remain Open; GA-05 remains Open for D11/D12 and GA-16 subcontracts. Gate A/B remain Open. No proof instance or compiler implementation is claimed; implementation progress remains 1/10 (10%).
