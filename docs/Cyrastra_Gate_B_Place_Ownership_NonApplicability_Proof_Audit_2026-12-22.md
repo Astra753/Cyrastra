@@ -380,6 +380,11 @@ The decision does not define serialization schemas, IDs, cache keys, CFG encodin
 
 ## 17. D09 evidence schema proposal reconciliation — 2026-12-25
 
-The accepted subject/applicability boundary in §16 is now accompanied by the non-normative [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md). The proposal defines a common immutable evidence envelope, separate Place and cleanup payloads, complete role manifests, explicit result states, dependency closure/invalidation and independent VLU validation.
+The accepted subject/applicability boundary in §16 is now accompanied by the non-normative [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md). The proposal defines a common immutable evidence envelope, separate Place and cleanup payloads, complete role manifests, explicit result states, dependency closure/invalidation and independent VLU validation.
 
 This is a schema proposal only. It deliberately delegates identity encodings/dependency records to CYR-DOC-0085/0086 and VLU capability/atomic acceptance/preservation to CYR-DOC-0088. It does not create proof instances, select cache keys or APIs, close general PLACE decisions, or authorize implementation. D09 proof issuance remains Open.
+
+
+## 18. Immutable evidence and freshness-state refinement — 2026-12-25
+
+The schema proposal is now v0.1.1. The immutable producer record contains a producer outcome; independent proof-family validation yields a separate verdict; current freshness is queried from the session/frontend lifecycle and never mutates the proof. NotRun/Missing are lookup states, while Stale is a validation state. Place and cleanup retain separate validation contracts even if they share implementation utilities. This clarification does not authorize proof issuance or implementation.
