@@ -653,3 +653,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-2 | P1-01 Gate A Owner Resolution Packet, Batch 2 | 0.1.1 | Owner review packet / Proposed; supersedes 0.1.0 | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.1.md` | 2026-12-25 | Corrects GA-16 status wording to match the canonical register (Proposed); no recommendation or owner disposition changed. |
 | CYR-P1-01-GATE-A-PACKET-CROSS-RECONCILIATION | Gate A Owner Packets Batch 1–4 Cross-Packet Reconciliation Audit | 0.1.0 | Audit complete / Non-normative | `docs/audits/Cyrastra_P1_01_Gate_A_Owner_Packets_Batch_1_to_4_Cross_Reconciliation_Audit_v0.1.0.md` | 2026-12-25 | Reconciles all four owner packets against the canonical register, Path B and fixture matrix; records one corrected status inconsistency and five further documentary/interpretation findings. No owner decision approved. |
+
+
+## AUTH-01 checklist and cross-reconciliation refresh — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-CLAUSE-LEVEL-NORMATIVE-EDIT-CHECKLIST | P1-01 Clause-Level Normative Edit Checklist | 0.2.0 | Non-normative editorial/engineering checklist; supersedes 2026-12-23 version | `docs/Cyrastra_P1_01_Clause_Level_Normative_Edit_Checklist_v0.2.0.md` | 2026-12-25 | Reconciles AUTH-01 to the recorded Path B selection; historical originals remain Unverified. |
+| CYR-P1-01-GATE-A-PACKET-CROSS-RECONCILIATION | Gate A Owner Packets Batch 1–4 Cross-Packet Reconciliation Audit | 0.1.1 | Audit complete / Non-normative; supersedes 0.1.0 | `docs/audits/Cyrastra_P1_01_Gate_A_Owner_Packets_Batch_1_to_4_Cross_Reconciliation_Audit_v0.1.1.md` | 2026-12-25 | Adds stale AUTH-01 checklist finding DOC-GA-007 and records correction in checklist v0.2.0. |
