@@ -948,3 +948,15 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.12](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.12.md) | Engineering proof-obligation matrix | Proposed / non-normative | Reconciles D09 with accepted VLU-OD-01/08. |
 | [Gate B Evidence Producer Authority Matrix v0.2.4](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.4.md) | Cross-specification engineering matrix | Proposed / non-normative | Separates D09 unit-level proofs from module context and VLU verdict. |
 | [Consolidated Gate A Owner Decision Agenda v0.2.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records status correction and open 0086 identity mapping. |
+
+
+## Current D09 identity-reference wording correction — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.4](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.4.md) | Gate B evidence schema proposal | Proposed / non-normative; SESSION-001 identity mapping and proof issuance Open | Uses an opaque 0086-owned unit identity reference; does not assume SourceUnitId is already defined. |
+| [P1-01 Bounded Source Language Specification v0.21.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.21.0.md) | Bounded normative source authority | Owner-authorized; proof issuance Open | Records canonical unit identity terminology correction. |
+| [P1-01 Conformance Fixture Matrix v0.2.26](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.26.md) | Test-design proposal | Proposed / non-executable; 295 scenarios, all Blocked | Preserves the identity non-invention fixture and corrects historical fixture-count metadata. |
+| [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.13](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.13.md) | Engineering proof-obligation matrix | Proposed / non-normative | Reconciles D09 identity ownership. |
+| [Gate B Evidence Producer Authority Matrix v0.2.5](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.5.md) | Cross-specification engineering matrix | Proposed / non-normative | Corrects D09 unit identity owner wording. |
+| [Consolidated Gate A Owner Decision Agenda v0.3.0](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.0.md) | Decision-preparation aid | Proposed / non-authoritative | Records unresolved 0086 identity mapping without creating a competing ID. |
