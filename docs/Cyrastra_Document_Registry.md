@@ -1117,3 +1117,12 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.34.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.34.0.md) | Bounded source authority | Owner-authorized | Records the conformance ID uniqueness correction. |
 | [P1-01 Conformance Matrix v0.2.40](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.40.md) | Test-design proposal | Proposed / non-executable; 341 unique scenario IDs, all Blocked | Renames the new D12 integration fixtures to P1-ABI-022/023 to avoid collisions. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.4](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.4.md) | Decision-preparation aid | Proposed / non-authoritative | Current D11 integration and conformance baseline. |
+
+
+## Final D12 fixture identifier baseline — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 Source Specification v0.35.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.35.0.md) | Bounded source authority | Owner-authorized | Records final unique D12 fixture identifiers. |
+| [P1-01 Conformance Matrix v0.2.41](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.41.md) | Test-design proposal | Proposed / non-executable; 341 unique scenario IDs, all Blocked | New D12 integration fixtures use P1-ABI-024/025; existing P1-ABI-020…023 preserved. |
+| [Consolidated Gate A Owner Decision Agenda v0.4.5](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.5.md) | Decision-preparation aid | Proposed / non-authoritative | Final D11/D12 conformance baseline. |
