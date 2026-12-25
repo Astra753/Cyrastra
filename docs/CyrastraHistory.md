@@ -1371,3 +1371,10 @@ Published CYR-SPEC-P1-01 v0.17.0, GA-05 Proof Matrix v0.1.9, Conformance Matrix 
 Refined the proposed CYR-P1-01-D09-EVIDENCE-SCHEMA from v0.1.0 to v0.1.1 after schema review. Published proof records are immutable and carry a producer outcome; independent Place and cleanup validators issue separate verdicts; freshness is resolved externally and never mutates a proof. NotRun/Missing are lookup states, Stale is a validation state, and the two proof-family validation contracts remain distinct.
 
 Published CYR-SPEC-P1-01 v0.18.0, GA-05 Proof Matrix v0.1.10, Conformance Matrix v0.2.23 with one additional blocked fixture (291 unique fixture IDs), Evidence Producer Authority Matrix v0.2.2 and Agenda v0.2.7. Reconciled the owner register, D09 proof audit, GA-05 boundary audit and Registry. The schema remains Proposed/non-normative; proof issuance, CYR-DOC-0085/0086/0088 hosting contracts and implementation remain Open. GA-05/Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 55. D09 source-unit proof scope and VLU granularity — 25 December 2026
+
+Refined the proposed D09 evidence schema to v0.1.2 after cross-checking the VLU closure review and CYR-DOC-0088. Both D09 proofs remain scoped to the complete typed source unit. If VLU later uses function-level lowering units, a function VLU must retain parent SourceUnitId/module context and validate membership in full source-unit proof coverage; it cannot narrow or reissue the proof. VLU-01 remains Open.
+
+Reconciled the VLU review, Frontend Semantic Fact Producer Matrix, CYR-DOC-0088, GA-05 boundary audit and owner register. Published CYR-SPEC-P1-01 v0.19.0, GA-05 Proof Matrix v0.1.11, Conformance Matrix v0.2.24 (292 unique blocked fixtures), Evidence Producer Authority Matrix v0.2.3 and Agenda v0.2.8. D09 proof issuance, VLU contracts, CYR-DOC-0085/0086/0088 hosting schemas and implementation remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
