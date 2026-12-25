@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — Consolidated Gate A Owner Decision Agenda
 
 **Document ID:** CYR-P1-01-OWNER-DECISION-AGENDA  
-**Version:** 0.1.7  
+**Version:** 0.1.8  
 **Date:** 2026-12-25  
 **Status:** Decision-preparation / Proposed — no owner decisions approved by this agenda  
 **Branch:** `develop`  
@@ -264,7 +264,8 @@ Gate A closure alone does not close Gate B or automatically authorize the entire
 
 ## 13. Changelog
 
-- - **0.1.7 — 2026-12-25:** Records the accepted bounded ICP-1 GA-10/11/12 result/local/expression boundary decision and updates the source authority/matrix baselines. Concrete grammar, diagnostics and Gate B proof contracts remain open. Previous v0.1.6 retained unchanged.
+- - - **0.1.8 — 2026-12-25:** Records the accepted bounded ICP-1 GA-10/11/12 result/local/expression boundary decision and updates the agenda status summary. Concrete grammar, diagnostics and Gate B proof contracts remain open. Previous v0.1.7 retained unchanged.
+- **0.1.7 — 2026-12-25:** Records the accepted bounded ICP-1 GA-10/11/12 result/local/expression boundary decision and updates the source authority/matrix baselines. Concrete grammar, diagnostics and Gate B proof contracts remain open. Previous v0.1.6 retained unchanged.
 - **0.1.6 — 2026-12-25:** Updates the agenda baseline to CYR-SPEC-P1-01 v0.8.1 and Conformance Matrix v0.2.13 after cross-document reconciliation. The integrated semantic bundle remains accepted; concrete grammar, diagnostics and Gate B proof contracts remain open. Previous v0.1.5 retained unchanged.
 - **0.1.5 — 2026-12-25:** Reconciles the agenda after acceptance of CYR-DEC-GA-CALL-RETURN-001 and updates the normative authority baseline to v0.8.0. The integrated semantic bundle is closed within ICP-1; grammar, diagnostic and Gate B proof contracts remain open. Previous v0.1.4 retained unchanged.
 
