@@ -346,3 +346,8 @@ The prior D09 field `SourceUnitId` is not established by CYR-DOC-0086 v0.2, whos
 ## 16. D09 identity reference terminology correction — 2026-12-25
 
 The current D09 evidence schema is v0.1.4. It does not assert that CYR-DOC-0086 already defines SourceUnitId; it carries an opaque `source_unit_identity_ref` that must resolve through the canonical 0086 compilation-unit/source-unit identity contract. Exact mapping and encoding remain Open under SESSION-001. This is a terminology/authority correction only and does not change accepted VLU-OD-01/08.
+
+
+## 17. D09 snapshot/result identity field ownership correction — 2026-12-25
+
+D09 schema v0.1.5 removes assumed canonical fields `CompilationSnapshotId`, `EvidenceId` and `issued_at_revision`. The current 0086 v0.2 draft lists a Snapshot ID but leaves SESSION-001 open; the 0085 frontend lifecycle packet proposes ProducerResultId but leaves FRONT-005/018 open. D09 therefore uses opaque references resolved by 0086 for snapshot identity and by 0085 for producer-result identity/publication generation. Source revision, snapshot identity, producer result and publication generation are separate. No new ID domain or encoding is created.
