@@ -1531,3 +1531,8 @@ Updated GA14/15/16 decision to v0.2.0. Remaining GA-16 subcontracts are localiza
 ## 78. GA-16 presentation-coordinate clarification and audit reconciliation — 25 December 2026
 
 Reconciled historical GA-16 audits/proposals with the accepted public code registry, one-per-SCC cycle grouping and fail-fast/no-recovery decisions. Clarified accepted 1-based logical line and source-byte column presentation; LF/CRLF count as one line break, tabs as one source byte column. Display columns, tab expansion, excerpts/carets and external UTF-16/LSP conversion remain Open. Updated source authority v0.40.0, Conformance Matrix v0.2.46 (362 unique blocked scenarios), agenda v0.5.0 and registry. No diagnostic renderer implementation is claimed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 79. Canonical Gate A register and historical readiness matrix reconciliation — 25 December 2026
+
+Updated the canonical Gate A owner register §3/current sections to reflect accepted D11, module-local IR Type entity, D12 and GA-16 code/coordinate/SCC decisions. Published GA14/15/16 decision v0.2.1 to correct stale no-recovery and status wording. Added a current-status reconciliation to the historical unified readiness matrix so its 2026-12-23 Proposed rows are not mistaken for current dispositions. Gate A/B remain Open; D09 proof issuance/validation and implementation/conformance remain blockers; compiler progress remains 1/10 (10%).
