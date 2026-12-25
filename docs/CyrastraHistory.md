@@ -1545,3 +1545,10 @@ Reconciled the D09 proof boundary with the current source, identity and VLU deci
 Published D09 evidence schema v0.2.2 as a Proposed logical contract, correcting stale source baseline and CompilationUnitId wording without inventing identity domains. Published integration audit v0.2.1 and Evidence Producer Authority Matrix v0.2.9; updated the producer conformance coverage audit and registry. Conformance Matrix v0.2.47 has 376 unique blocked scenarios, including 14 dedicated D09 cases.
 
 Proof issuance, independent validators, concrete 0085/0086/0088 hosting interfaces and executable conformance remain Open. Gate A/B remain Open; no compiler implementation was added; progress remains 1/10 (10%).
+
+
+## 81. D09 evidence schema field and traceability correction — 25 December 2026
+
+Published D09 evidence schema v0.2.3, correcting the current logical unit-reference field to compilation_unit_identity_ref, an opaque reference to the conceptual CompilationUnitId domain accepted under SESSION-002. Concrete identity representation, allocation, serialization and persistence remain Open; the schema remains Proposed/non-normative.
+
+Published Conformance Matrix v0.2.48 with 376 unique blocked scenarios, D09 integration audit v0.2.2 and Evidence Producer Authority Matrix v0.2.11. Updated the producer coverage audit, canonical Gate A register and document registry. No fixture IDs changed in v0.2.48. Proof issuance, independent validators and 0085/0086/0088 hosting interfaces remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
