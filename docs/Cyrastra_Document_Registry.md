@@ -1090,3 +1090,10 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.32.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.32.0.md) | Bounded source authority | Owner-authorized | Cross-links D09 issuing/consuming snapshot reconciliation; source semantics unchanged. |
 | [P1-01 Conformance Matrix v0.2.38](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.38.md) | Test-design proposal | Proposed / non-executable; 336 unique scenarios, all Blocked | Adds P1-VER-073. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.2](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.2.md) | Decision-preparation aid | Proposed / non-authoritative | Records immutable issuing/consuming snapshot separation. |
+
+
+## D09 / 0085 / 0086 / 0088 cross-spec integration audit — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [D09 Frontend/Snapshot/VLU Cross-Spec Integration Audit v0.1.0](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_2026-12-25.md) | Cross-specification integration audit | Non-normative; D09 schema and all lifecycle implementations remain Open | Reconciles D09 v0.2.0 with 0085 producer lifecycle, 0086 identity/dependency ownership and 0088/VLU acceptance; records residual blockers. |
