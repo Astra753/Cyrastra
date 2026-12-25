@@ -699,3 +699,10 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GATE-A-CLOSURE-SIMULATION | Gate A Closure Simulation and Source-to-COFF Vertical-Slice Audit | 0.1.1 | Engineering simulation / Proposed — non-normative; supersedes 0.1.0 | `docs/audits/Cyrastra_P1_01_Gate_A_Closure_Simulation_and_Source_to_COFF_Vertical_Slice_Audit_v0.1.1.md` | 2026-12-25 | Reconciles the conformance matrix reference to v0.2.1; technical findings and decision states unchanged. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.1 | Test-design proposal / Proposed; non-executable; all 137 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.1.md` | 2026-12-25 | Corrects version history for P1-E2E-001…004; retains all 133 prior IDs; 137 unique scenarios total. |
+
+
+## Gate B Source-to-COFF Contract Readiness Audit — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-GATE-B-SOURCE-TO-COFF-READINESS | Gate B Source-to-COFF Contract Readiness Audit | 0.1.0 | Cross-contract engineering audit / Proposed — non-normative; no owner decisions approved | `docs/audits/Cyrastra_Gate_B_Source_to_COFF_Contract_Readiness_Audit_v0.1.0.md` | 2026-12-25 | Reconciles CYR-DOC-0085/0086/0088/0092/0095 and related IR/CFG/type/Place/Smart Passing authorities against the P1-01 source-to-COFF slice. Identifies seven hard closure areas, invariant set, fixture coverage and dependency-ordered Gate B sequence. No implementation authorization. |
