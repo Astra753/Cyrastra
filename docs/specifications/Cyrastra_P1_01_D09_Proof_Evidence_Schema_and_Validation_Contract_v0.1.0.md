@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — D09 Proof Evidence Schema and Validation Contract
 
 **Document ID:** CYR-P1-01-D09-EVIDENCE-SCHEMA  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-25  
 **Status:** Engineering contract proposal / Proposed — non-normative; requires reconciliation with CYR-DOC-0085/0086/0088 and owner review  
 **Scope:** ICP-1/P1-01 D09 only  
@@ -49,7 +49,7 @@ Each proof result has a common immutable envelope. The following is a logical fi
 | schema_id / schema_version | Exact proof-family schema identity/version | Required; versioned independently for Place and cleanup |
 | evidence_id | EvidenceId owned by the session/evidence identity authority | Required; unique immutable result identity; encoding remains CYR-DOC-0086/0085-owned |
 | proof_family | Closed enum: PlaceNonApplicability or OwnershipCleanupNonApplicability | Required; cannot be changed by consumer |
-| result_status | D09 result-state enum in §4 | Required |
+| producer_outcome | Immutable producer outcome enum in §4.1 | Required |
 | producer_authority_id / producer_version | Exact producer authority and implementation/schema version | Required; must match the selected producer decision |
 | producer_invocation_ref | Typed frontend invocation/pass-result reference | Required; owned by CYR-DOC-0085 |
 | compilation_snapshot_id | CompilationSnapshotId | Required; exact immutable source/configuration snapshot |
@@ -64,31 +64,47 @@ Each proof result has a common immutable envelope. The following is a logical fi
 | dependency_closure_ref | Session-owned validated transitive dependency-closure identity | Required; never reconstructed from source paths |
 | provenance_manifest_ref | Complete source provenance coverage for the subject | Required |
 | issued_at_revision | Snapshot/session-owned publication revision or equivalent immutable publication identity | Required; representation owned by 0085/0086 |
-| invalidation_state | Session/frontend-owned current validity state | Required; mutable validity is not embedded by mutating the immutable result |
+| validity_query_ref | Optional session/frontend-owned validity query reference | Optional; current validity is resolved externally and never mutates the immutable proof record |
 | diagnostics_ref | Optional diagnostics reference for non-Established outcomes | Optional; diagnostic schema owned elsewhere |
 
 The subject manifest must enumerate typed semantic subject identities and source roles, not just a count, digest, function name or source span. Stable semantic identities and provenance remain separate fields.
 
 ## 4. Result-state model
 
-The schema uses the following distinct states:
+The proof record is immutable. Producer outcome, validator verdict and current freshness are separate state domains; a validator never edits a producer result to make it current.
+
+### 4.1 Producer outcome
 
 | State | Meaning | May satisfy VLU? |
 |---|---|---|
-| NotRun | Producer has not run for this exact subject | No |
-| Missing | Required producer result or dependency is absent | No |
 | Unknown | Producer cannot establish the proposition from available facts | No |
 | Unsupported | Subject contains a construct outside the approved profile/contract | No |
 | Invalid | Evidence or subject violates a schema/semantic invariant | No |
-| Stale | One or more dependencies no longer match the requested snapshot/context | No |
 | Cancelled | Producer invocation was cancelled before complete publication | No |
-| InternalFailure | Producer/validator failed internally | No |
+| InternalFailure | Producer failed internally | No |
 | Conflicting | Mutually incompatible authoritative facts/results exist | No |
 | Partial | Only a strict subset of the required subject was analyzed | No |
 | Rejected | The candidate non-applicability route is not valid for this subject; ordinary required analysis or profile rejection applies | No |
-| Established | The exact proof proposition is established for the complete declared subject | **Yes, only after independent validation** |
+| Established | The exact proof proposition is established for the complete declared subject | **Only after independent validation** |
 
-Established is the only success state. A producer must never serialize an incomplete result as Established and must not publish a partially constructed record. Rejected is not a source diagnostic code; user-facing diagnostic taxonomy remains GA-16/CYR-DOC-0008-owned.
+NotRun and Missing are lookup/request states, not proof records. They describe the absence of a producer result or a required dependency. Stale is a freshness/validation state, not a producer outcome. Rejected is not a source diagnostic code; user-facing diagnostic taxonomy remains GA-16/CYR-DOC-0008-owned.
+
+### 4.2 Independent validator verdict
+
+| State | Meaning | May satisfy VLU? |
+|---|---|---|
+| NotValidated | No current independent validation verdict exists | No |
+| Accepted | The immutable Established producer result passed all current checks | Yes, subject to the atomic VLU verdict |
+| Missing | A required result/dependency cannot be resolved | No |
+| Unknown | Validator cannot determine compatibility/completeness | No |
+| Stale | Snapshot, schema, producer or dependency no longer matches | No |
+| Invalid | Schema, provenance, coverage or semantic invariant failed | No |
+| Conflicting | Authoritative inputs or proof results conflict | No |
+| Rejected | The candidate proof cannot satisfy the required predicate | No |
+| Cancelled | Validation was cancelled | No |
+| InternalFailure | Validator failed internally | No |
+
+Only an Accepted validation verdict over an immutable producer outcome of Established may be consumed. The VLU lowering-readiness verdict remains a third, separate result. A producer must never publish an incomplete result as Established or publish a partially constructed record.
 
 ## 5. PlaceNonApplicability payload
 
@@ -198,7 +214,7 @@ A stable path, function name, AST node ID or unchanged source span does not prov
 
 ## 8. Independent validator and VLU acceptance
 
-The producer does not validate itself. A compiler-owned boundary validator, consumed by VLU under CYR-DOC-0088, must independently check:
+The producer does not validate itself. A compiler-owned validator must expose distinct Place-proof and cleanup-proof validation contracts. Shared validation utilities are permitted, but neither family may certify or widen the other. VLU consumes their separate verdicts under CYR-DOC-0088. Each validator must independently check:
 
 1. exact schema ID/version and proof-family identity;
 2. exact authorized producer authority and producer version;
@@ -269,3 +285,4 @@ This document is a proposal for the exact D09 proof payload/validation contract,
 ## 13. Changelog
 
 - **0.1.0 — 2026-12-25:** Defines a proposed shared immutable evidence envelope, distinct Place/cleanup payloads, result states, completeness, invalidation, independent validation and VLU consumption. Preserves CYR-DOC-0085/0086/0088 authority boundaries; no IDs, cache keys, API, implementation or proof instances are approved.
+- **0.1.1 — 2026-12-25:** Separates immutable producer outcome from independent validator verdict and externally queried freshness; clarifies that NotRun/Missing are lookup states and Stale is a validation state. Requires distinct validation contracts for Place and cleanup while permitting shared validation utilities.
