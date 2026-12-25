@@ -738,3 +738,15 @@ Accepted CYR-DEC-GA05-DROP-001 only for the exact canonical built-in ICP-1 Int64
 Function-level D09 remains Open: PlaceNonApplicability and OwnershipCleanupNonApplicability require independent complete, compiler-owned, snapshot-bound proofs; their producer authorities and exact coverage remain unresolved. Exceptional/runtime cleanup, effects and normal return are separate contracts. No Place analysis omission or implementation authorization is claimed.
 
 CYR-SPEC-P1-01 v0.4.0, GA-05 Closure Proof Obligations Matrix v0.1.4 and Conformance Fixture Matrix v0.2.8 are registered. Matrix total: 166 unique scenarios, all Blocked. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## Gate B Place/Cleanup producer authorities — 2026-12-25
+
+Accepted two architecture-level producer decisions:
+
+- **PlaceNonApplicability:** Frontend Profile Conformance Analysis is the sole profile-scoped producer. It must validate a complete typed subject against an approved operation/type applicability catalog. It cannot create positive Place facts.
+- **OwnershipCleanupNonApplicability:** Source Ownership/Drop Cleanup Analysis is the sole producer of a distinct source ownership/Drop cleanup result. It must cover the complete typed subject and the exits required by the approved ownership contract.
+
+This division preserves the source semantic authorities in CYR-DOC-0027/0083, frontend lifecycle coordination in CYR-DOC-0085, snapshot identity in CYR-DOC-0086 and VLU/lowering validation in CYR-DOC-0088. The proofs remain independent. OwnershipCleanupNonApplicability does not establish absence of runtime exceptional cleanup, effects, divergence or normal return.
+
+Updated Gate B Evidence Producer Authority Matrix v0.2.0 and Conformance Fixture Matrix v0.2.9. Matrix total: 170 unique scenarios, all Blocked. Exact applicability inventory, cleanup exit coverage, evidence schemas, validators and proof issuance remain Open. No source frontend, Place/Drop analysis, VLU, lowering or PPP implementation is claimed. Gate A/B remain Open; compiler implementation progress remains **1/10 (10%)**.
