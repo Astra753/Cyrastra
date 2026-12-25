@@ -201,3 +201,8 @@ The grammar and lexical inventory are accepted within ICP-1, but this does not c
 ## 13. Current D09 proof-scope reconciliation — 2026-12-25
 
 CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the ICP-1 applicability inventory and proof subjects. PlaceNonApplicability and OwnershipCleanupNonApplicability remain independent; their producer authorities were previously selected separately. The former covers every typed source role and requires explicit applicability dispositions; the latter covers every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence is independent; runtime exceptional cleanup is not discharged. Proof schemas, validators, proof issuance and implementation remain open. GA-05 D11/D12 and GA-16 subcontracts remain open; Gate A/B remain open.
+
+
+## 14. Current D11 concrete identity/mapping reconciliation — 2026-12-25
+
+CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts the bounded ICP-1 SourceTypeId and LogicalIRTypeId schemas and the sole Int64-to-signed-64 logical IR mapping entry. Type semantic/catalog generations are separate from CompilationSnapshotId; type IDs remain stable across compatible snapshots, while mapping evidence and all consumers remain snapshot-bound. Typed identity wrappers, full tuple equality, duplicate-key conflict rejection and explicit cross-generation compatibility are required. Serialized encoding, registry implementation, broader type inventory, LLVM carrier and D12 physical ABI/Smart Passing route remain open. D11 implementation and cross-layer tests remain necessary; GA-05/Gate A remain Open.
