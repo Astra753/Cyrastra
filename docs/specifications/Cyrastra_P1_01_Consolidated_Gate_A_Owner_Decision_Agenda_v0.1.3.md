@@ -303,6 +303,7 @@ Gate A closure alone does not close Gate B or automatically authorize the entire
 
 ## 13. Changelog
 
-- **0.1.3 — 2026-12-25:** Records the bounded ICP-1 D05 acceptance while preserving GA-06/09 context boundaries and the remaining D09/D11/D12 blockers.\n- **0.1.2 — 2026-12-25:** Updates the GA-05 Session 2 table to distinguish Accepted bounded ICP-1 decisions from remaining Open schemas, mapping entries, proofs and physical ABI/Smart Passing choices. No D05 choice, GA-05 closure or implementation authorization is created.
+- **0.1.3 — 2026-12-25:** Records the bounded ICP-1 D05 acceptance while preserving GA-06/09 context boundaries and the remaining D09/D11/D12 blockers.
+- **0.1.2 — 2026-12-25:** Updates the GA-05 Session 2 table to distinguish Accepted bounded ICP-1 decisions from remaining Open schemas, mapping entries, proofs and physical ABI/Smart Passing choices. No D05 choice, GA-05 closure or implementation authorization is created.
 - **0.1.1 — 2026-12-25:** Reconciles the baseline with CYR-SPEC-P1-01 v0.5.0, accepted GA-05 ICP-1 decisions, CYR-DEC-TYPE-MAP-001, the selected independent D09 proof producers and Conformance Matrix v0.2.9 (170 Blocked scenarios). Historical candidate recommendations remain non-normative; GA-05, Gate A and Gate B remain Open.
 - **0.1.0 — 2026-12-25:** Consolidated the existing Gate A register, sequencing matrix and Owner Resolution Batches 1–4 into ordered owner-review sessions. Preserved all canonical statuses, recorded recommended options and alternatives, and made the GA-05, identity, call/effect and diagnostic dependencies explicit. No owner decision or implementation authorization added.
