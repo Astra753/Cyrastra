@@ -224,3 +224,16 @@ The matrix retains all 133 previous IDs and contains 137 unique scenarios. All 1
 
 - **0.1.1 — 2026-12-25:** Reconciles the fixture reference to Conformance Fixture Matrix v0.2.1, which preserves the four end-to-end scenarios and explicitly records its 137-scenario version history. No technical finding or owner status changed.
 - **0.1.0 — 2026-12-25:** Initial dependency-oriented Gate A closure simulation from source bytes through COFF object emission. Identified the empty-parameter semantic impossibility, conditional inductive normal-return proof requirements, source result provenance/ABI separation, snapshot invalidation boundaries and object-only acceptance boundary. No owner decision or implementation authorization added.
+
+
+## 14. Current decision reconciliation — 2026-12-25
+
+This simulation predates the accepted ICP-1 D05 and integrated call/return/effect decisions. Its conditional candidate assumptions are now bounded as follows:
+
+- CYR-DEC-GA05-D05-001 accepts only parameter/result Int64 annotations and the ParameterReference/DirectCallResult value-node inventory.
+- CYR-DEC-GA-CALL-RETURN-001 accepts direct same-unit calls with ordered ParameterReference-only arguments; complete same-unit declaration collection with forward calls; rejection of every cycle; exactly one return as the only executable body operation; at least one parameter per function; an empty source-effect set; and fail-closed compositional normal-return evidence.
+- The previous zero-parameter terminal-producer contradiction is resolved by requiring non-empty parameter lists and exact non-empty call arity. Concrete grammar remains Open.
+- Normal-return evidence must remain explicit, current, complete and snapshot-bound. Acyclicity alone is not a proof, and host/environment resource failures are outside the source-level guarantee.
+- Independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs remain mandatory and are not discharged by the call/effect profile.
+
+CYR-SPEC-P1-01 is now v0.8.1. These decisions do not close GA-01…GA-04, GA-10…GA-12, GA-14…GA-16, remaining GA-05 D09/D11/D12 obligations, Gate B effect/CFG/IR/VLU schemas or ABI/Smart Passing. Gate A/B remain Open; no source frontend or source-to-COFF implementation is authorized. Compiler implementation progress remains 1/10 (10%).
