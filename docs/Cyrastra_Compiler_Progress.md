@@ -742,7 +742,7 @@ CYR-SPEC-P1-01 v0.4.0, GA-05 Closure Proof Obligations Matrix v0.1.4 and Conform
 
 ## Gate B Place/Cleanup producer authorities — 2026-12-25
 
-Accepted two architecture-level producer decisions:
+Accepted two architecture-level producer decisions, recorded as CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001:
 
 - **PlaceNonApplicability:** Frontend Profile Conformance Analysis is the sole profile-scoped producer. It must validate a complete typed subject against an approved operation/type applicability catalog. It cannot create positive Place facts.
 - **OwnershipCleanupNonApplicability:** Source Ownership/Drop Cleanup Analysis is the sole producer of a distinct source ownership/Drop cleanup result. It must cover the complete typed subject and the exits required by the approved ownership contract.
