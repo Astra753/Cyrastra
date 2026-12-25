@@ -129,3 +129,16 @@ These are candidate Stage 0 unit tests. They do not authorize a source grammar, 
 ## 7. Changelog
 
 - **2026-12-23:** Completed SourceSpan/byte-coordinate boundary audit; recorded COORD-01…COORD-06. No code, language authority or gate status changed.
+
+
+## 8. Current source-byte and newline authority reconciliation — 2026-12-25
+
+CYR-DEC-P1-01-LEX-001 and CYR-SPEC-P1-01 v0.12.0 §5.6 now accept for ICP-1:
+- ASCII-only source bytes; all bytes >= 0x80 (including BOM and non-ASCII UTF-8) are rejected, and original bytes are preserved;
+- LF and CRLF accepted; CRLF is one logical line break; standalone CR rejected;
+- SP, HT, LF and CRLF are accepted whitespace;
+- canonical spans remain half-open byte ranges into the immutable original buffer.
+
+This does not change the audited Stage 0 implementation observations: line indexing is LF-based, CRLF works through its LF byte, and CR remains in the preceding raw line range. The accepted language contract treats CRLF as one logical line break; future line/column presentation must honor that without rewriting bytes or changing canonical spans.
+
+User-facing line/column conversion, tab expansion, editor/terminal display width, source excerpts, Unicode/full UTF-8 support and diagnostic rendering remain Open. No source-coordinate implementation change or Lexer/Parser authorization is claimed.
