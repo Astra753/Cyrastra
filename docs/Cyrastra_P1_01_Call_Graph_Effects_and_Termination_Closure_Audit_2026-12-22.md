@@ -193,3 +193,18 @@ The call/effect/termination boundary is independent of Smart Passing. CYR-DOC-00
 A bounded normal-return-only profile could be proven only after owner approval of its premises and compiler-owned evidence: complete direct-call graph; acyclicity when recursion is excluded; restricted local bodies/operations; current per-callee effect/exit summaries; and fail-closed rejection of unknown, stale or unsupported summaries. If any call may diverge, panic, throw, unwind, cancel or require cleanup, the profile must represent that behavior or reject the affected call.
 
 **SP-031 scope correction:** CYR-DOC-0074 §18 defines SP-031 as the question whether Smart Passing optimizes non-call transfer boundaries (returns, aggregates, closure/task captures). It is not the owner of call-effect inference or the entire physical call-result path. Logical call-result creation belongs to IR; physical caller extraction/callee placement belongs to ABI-008/CYR-DOC-0095; source return semantics belong to Gate A. SP-031 remains a separate optional decision for non-call return/result transfer. No effect, termination or SP decision was selected.
+
+
+## 11. Current decision reconciliation — 2026-12-25
+
+The original findings and recommendations in §§1–6 remain historical audit evidence. The owner-authorized bounded ICP-1 disposition is now recorded in CYR-DEC-GA-CALL-RETURN-001 and CYR-SPEC-P1-01 v0.8.1:
+
+- GA-06: direct same-unit calls; exact arity/type; ordered ParameterReference-only arguments; nested calls in argument positions excluded.
+- GA-07: whole-unit declaration collection; forward calls within the same unit permitted.
+- GA-08: recursion excluded; every cycle in the complete resolved graph rejected.
+- GA-09: exactly one return as the only executable body operation; operand is a same-function parameter reference or one direct-call result; non-empty parameter list required.
+- GA-13: empty source-effect set and compositional, snapshot-bound normal-return evidence; unknown/stale/incomplete/foreign/contradictory evidence fails closed.
+
+The earlier empty-list contradiction is resolved semantically by the non-empty parameter requirement. Concrete grammar implementing it remains Open. The source-level guarantee excludes host/environment failures such as process termination, hardware faults and resource exhaustion. The decision does not waive independent D09 Place/Cleanup proofs or select Gate B effect-summary schemas, CFG/IR/VLU implementation, ABI or Smart Passing route.
+
+Gate A and Gate B remain Open. No source frontend, call-graph validator, effect analysis or source-to-object implementation is claimed.
