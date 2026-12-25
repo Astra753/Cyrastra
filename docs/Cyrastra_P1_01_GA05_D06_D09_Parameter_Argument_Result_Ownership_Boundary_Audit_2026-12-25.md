@@ -298,3 +298,16 @@ All 116 scenarios remain Blocked. These are test-design proposals only; no owner
 ## 11. Changelog
 
 - **2026-12-25:** Added D06–D09 transfer/ownership boundary reconciliation and six blocked conformance scenarios. No owner decision or implementation status changed.
+
+
+## 12. Producer authority decision reconciliation — 2026-12-25
+
+The previously open producer choices in §6.4 and §8 are resolved at the Gate B architecture level:
+
+- CYR-DEC-GATEB-PLACE-NA-001 selects Frontend Profile Conformance Analysis as the sole producer of profile-scoped PlaceNonApplicability. Positive Place/ownership facts remain with the source Place/ownership analyses.
+- CYR-DEC-GATEB-CLEANUP-NA-001 selects Source Ownership/Drop Cleanup Analysis as the sole producer of OwnershipCleanupNonApplicability. This is independent of PlaceNonApplicability.
+- CYR-DEC-GA05-DROP-001 supplies only the exact built-in Int64 type-level no-ownership-payload/no-user-Drop property. It does not establish a function-level proof.
+- The cleanup result is limited to source ownership/Drop obligations and does not establish no runtime exceptional cleanup, no effects, no divergence or normal return.
+
+The decisions select producer authority, not proof schemas or executable analyses. Complete type/operation/call/exit coverage, evidence lifecycle, independent validation and implementation remain Open. Gate A/B and GA-05 remain Open/blocking; no compiler implementation milestone is earned.
+
