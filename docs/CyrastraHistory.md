@@ -1182,3 +1182,12 @@ Published Normative Change Package v0.1.1 to update the matrix reference and GA-
 Published [Consolidated Gate A Owner Decision Agenda](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.1.0.md). This decision-preparation document consolidates the canonical Gate A register, sequencing matrix and Owner Resolution Batches 1–4 into ordered owner-review sessions. It groups P1-01 boundary decisions, GA-14/lexical identity, GA-05 D01–D12, coupled GA-06/07/08/09/13 call/effect decisions, and GA-16 diagnostics. It provides recommended options, alternatives, dependencies, closure evidence and a canonical decision-record protocol.
 
 No owner decision was made; canonical statuses are unchanged. The agenda preserves the distinction between PlaceNonApplicability and CleanupNonApplicability, between acyclicity and normal return, and between source Type identity and LLVM/ABI representation. Gate A/B remain Open; all 133 conformance fixtures remain Blocked; compiler implementation progress remains 1/10 (10%).
+
+
+## 33. Gate A closure simulation and source-to-COFF vertical slice — 25 December 2026
+
+Published [Gate A Closure Simulation and Source-to-COFF Vertical-Slice Audit](audits/Cyrastra_P1_01_Gate_A_Closure_Simulation_and_Source_to_COFF_Vertical_Slice_Audit_v0.1.0.md) and Conformance Fixture Matrix v0.2.0. The simulation composes the candidate source profile with frontend fact production, call/effect proofs, Place/Cleanup evidence, VLU, logical IR, ABI classification and COFF object emission.
+
+The central new proof result is that the current optional parameter/argument grammar cannot support a zero-parameter function under the candidate's return-only parameter-reference/direct-call expression set, exact arity and acyclic call graph: a finite call chain must reach a leaf, but the leaf has no terminal value producer. This remains an owner decision: require non-empty lists or admit a terminal producer. The audit also gives the conditions for an inductive normal-return proof, separates source result provenance from physical ABI transport, and specifies the target-only invalidation boundary and COFF-only output scope.
+
+Added four composition fixtures P1-E2E-001…004; matrix v0.2.0 contains 137 unique scenarios, all Blocked. No GA decision changed, no normative spec v0.2.0 published, Gate A/B remain Open, no source frontend implementation authorized, compiler progress remains 1/10 (10%).
