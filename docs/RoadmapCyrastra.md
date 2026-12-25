@@ -1922,4 +1922,4 @@ Reconciled the current Gate A register and supporting review artifacts after acc
 - D12 target-independent source-to-logical-IR mapping architecture is Accepted; physical ABI classification and PPP-vs-ABI-only/no-call route remain Open.
 - D05 remains Open. GA-05 remains Open/blocking; Gate A and Gate B remain Open.
 
-Updated the canonical Gate A register, GA-05 proof matrix to v0.1.6 and Consolidated Gate A Owner Decision Agenda to v0.1.1. Registry and project history record this reconciliation. Conformance Matrix remains v0.2.9 with 170 unique scenarios, all Blocked. No source frontend, VLU, Place/Drop analysis, lowering or PPP implementation is claimed. Compiler implementation progress remains 1/10 (10%).
+Updated the canonical Gate A register, GA-05 proof matrix v0.1.6 and Consolidated Gate A Owner Decision Agenda v0.1.2. Registry and project history record this reconciliation. Conformance Matrix remains v0.2.9 with 170 unique scenarios, all Blocked. No source frontend, VLU, Place/Drop analysis, lowering or PPP implementation is claimed. Compiler implementation progress remains 1/10 (10%).
