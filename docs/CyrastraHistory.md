@@ -1269,3 +1269,12 @@ Performed a current-authority consistency pass across the canonical Gate A regis
 Updated the canonical register to record the partial D11/D12 disposition from CYR-DEC-TYPE-MAP-001. Updated GA-05 Closure Proof Obligations Matrix to v0.1.6 and Consolidated Gate A Owner Decision Agenda to v0.1.2. The accepted mapping architecture keeps SourceTypeId, LogicalIRTypeId, LLVM type identity and ABI classification distinct; mapping is explicit, versioned, semantics-preserving, target-independent, snapshot/dependency-bound and fail-closed. Concrete Type ID schemas, ICP-1 mapping entry, LLVM carrier, ABI classification and PPP-vs-ABI-only/no-call route remain Open.
 
 No new source-language rule was invented, no D05 choice was promoted, and no implementation authorization was added. GA-05, Gate A and Gate B remain Open; 170 conformance scenarios remain Blocked; compiler implementation progress remains 1/10 (10%).
+
+
+## 2026-12-25 — ICP-1 D05 type positions and value-expression inventory
+
+Accepted CYR-DEC-GA05-D05-001 within ICP-1/P1-01 after cross-checking the current bounded source specification, GA-05 proof matrix, canonical Gate A register, call/effects/termination audit and Gate A closure simulation. The only legal source type-annotation positions are ordinary function parameters and function results, with exact canonical Int64. The admitted value-expression node kinds are ParameterReference and DirectCallResult. All other annotation positions and expression families are excluded from ICP-1 only.
+
+The decision does not authorize nested calls in argument positions: GA-06 owns argument forms/order; GA-07/08 own declaration ordering and recursion; GA-09/13 own return placement, fallthrough, effects and normal-return evidence. Concrete grammar remains Open. The empty-parameter-list/terminal-producer issue remains explicitly unresolved and is not silently decided by D05.
+
+Updated CYR-SPEC-P1-01 to v0.6.0; canonical Gate A register; GA-05 proof matrix v0.1.7; agenda v0.1.3; Conformance Matrix v0.2.10; document registry and roadmap. Added P1-SEM-039…044. Matrix total is 176 unique scenarios, all Blocked. Gate A/B remain Open; no frontend/lowering implementation authorized; compiler progress remains 1/10 (10%).
