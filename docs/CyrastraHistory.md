@@ -1307,3 +1307,12 @@ GA-15 accepts internal-only source visibility for the one source compilation uni
 GA-16's minimum contract is accepted: structured stable category/phase/span/snapshot provenance, deterministic ordering, half-open UTF-8 byte spans, Error-only severity, invalid/recovery isolation, internal-failure separation and fail-closed COFF gating. Public code allocation, localization, invalid-encoding/display conversion, grammar-dependent parser recovery, cycle grouping/edge selection, independent-error precedence and CYR-DOC-0008 reconciliation remain open.
 
 Updated P1-01 to v0.10.0, canonical Gate A register, agenda v0.1.9, grammar candidate v0.1.3, Conformance Matrix v0.2.15, GA-14/15/16 audit, diagnostics proposal, Registry and Roadmap. Added P1-SEM-053…064; the matrix contains 208 unique scenarios, all Blocked. Concrete grammar/lexical policy and Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 47. ICP-1 milestone, source-unit, function and annotation boundaries — 25 December 2026
+
+Accepted [CYR-DEC-GA01-GA04-001](decisions/CYR-DEC-GA01-GA04-001_ICP1_Object_Unit_Function_and_Annotation_Boundary_v0.1.0.md). P1-01 promises a Windows x86-64 MSVC/COFF object only, not an executable/startup/runtime. One physical source file is one compilation unit; imports/modules/packages/cross-unit references are excluded. Only ordinary free functions are admitted; generic/method/closure/async/variadic/trait/operator-overload/function-value/nested-function forms are excluded from ICP-1. Every parameter and result requires explicit annotation; exact canonical source Type identity only; no inference or conversions.
+
+These are first-profile boundaries and do not remove full-language features from the long-term roadmap. Object emission remains gated by frontend and required Gate B proof success.
+
+Updated P1-01 to v0.11.0, canonical Gate A register, agenda v0.2.0, grammar candidate v0.1.4, Conformance Matrix v0.2.16, sequencing matrix reconciliation, Registry and Roadmap. Added P1-SEM-065…072; matrix contains 216 unique scenarios, all Blocked. Concrete grammar/lexical policy and Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
