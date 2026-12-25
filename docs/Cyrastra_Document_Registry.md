@@ -1226,3 +1226,13 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [P1-01 Conformance Matrix v0.2.50](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.50.md) | Test-design proposal | Proposed / non-executable; 380 unique scenarios, all Blocked | Adds P1-D09-015…018 for schema versioning, independent validation state, identity ownership and lowering preservation. |
 | [D09 Frontend/Snapshot/VLU Integration Audit v0.2.4](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.4.md) | Cross-specification integration audit | Non-normative | Records accepted logical schema and remaining 0085/0086/0088 blockers. |
 | [Gate B Evidence Producer Authority Matrix v0.2.13](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.13.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 logical schema and producer authority baseline. |
+
+
+## D09 VLU/lowering owner reconciliation — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [VLU Owner Decision Addendum v0.3.1](decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.3.1.md) | Owner technical decision reconciliation | Accepted VLU architecture; current ICP-1 status reconciled | D09 logical schema and proof-scope decisions recognized; concrete VLU hosting interfaces remain Open. |
+| [CYR-DOC-0088 v0.4.0](specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.4.md) | Frontend–IR boundary specification | Draft / Proposed | Current D09 proof/VLU/lowering reconciliation; no implementation authorization. |
+| [D09 Frontend/Snapshot/VLU Integration Audit v0.2.5](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.5.md) | Cross-specification integration audit | Non-normative | Reconciles VLU addendum and 0088 current D09 state. |
+| [Gate B Evidence Producer Authority Matrix v0.2.14](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.14.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09/VLU/lowering status. |
