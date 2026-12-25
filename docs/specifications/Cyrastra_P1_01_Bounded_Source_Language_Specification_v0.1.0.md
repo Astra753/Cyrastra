@@ -210,7 +210,9 @@ Independent Stage 0 infrastructure, CI, toolchain reproducibility, LLVM/COFF mec
 | Date | Decision | Status | Effect |
 |---|---|---|---|
 | 2026-12-24 | Project owner selected Path B: establish a new versioned bounded P1-01 authority instead of treating inaccessible historical originals as recovered | Accepted | Authorizes this new specification track; does not approve GA-01…GA-16 or detailed GA-05 |
-| 2026-12-24 | ICP-1 Option A profile direction | Accepted (prior owner decision) | One canonical signed 64-bit source type direction; detailed type contract remains Open |\n| 2026-12-25 | ICP-1 GA-05 D01/D02/D03/D04/D10 | Accepted — CYR-DEC-GA05-TYPE-CORE-001 | Canonical Int64 spelling/identity, signed mathematical domain, representation opacity, empty ICP-1 alias set and exact-identity/no-conversion policy; D05/D09/D11/D12 remain open |\n| 2026-12-25 | ICP-1 GA-05 D06/D07/D08 | Accepted — CYR-DEC-GA05-TRANSFER-001 | Immutable logical parameter binding, logical by-value argument transfer and logical by-value result/provenance; grammar/call/return dependencies remain open |
+| 2026-12-24 | ICP-1 Option A profile direction | Accepted (prior owner decision) | One canonical signed 64-bit source type direction; detailed type contract remains Open |
+| 2026-12-25 | ICP-1 GA-05 D01/D02/D03/D04/D10 | Accepted — CYR-DEC-GA05-TYPE-CORE-001 | Canonical Int64 spelling/identity, signed mathematical domain, representation opacity, empty ICP-1 alias set and exact-identity/no-conversion policy; D05/D09/D11/D12 remain open |
+| 2026-12-25 | ICP-1 GA-05 D06/D07/D08 | Accepted — CYR-DEC-GA05-TRANSFER-001 | Immutable logical parameter binding, logical by-value argument transfer and logical by-value result/provenance; grammar/call/return dependencies remain open |
 
 ## 11. Change control
 
@@ -239,7 +241,9 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 13. Changelog
 
-- **0.3.0 — 2026-12-25:** Records CYR-DEC-GA05-TRANSFER-001 as Accepted for bounded D06/D07/D08 logical binding/transfer/result semantics; separates semantic invariants from unresolved grammar, call/return eligibility and D09 proof. Corrects §4 subsection numbering. D05, D09, D11/D12, Gate A/B remain Open; no frontend/lowering implementation authorized.\n- **0.2.0 — 2026-12-25:** Records CYR-DEC-GA05-TYPE-CORE-001 as Accepted for D01/D02/D03/D04/D10 within ICP-1; rewrites §4 to distinguish accepted type-core clauses from remaining D05/D09/D11/D12 blockers. Gate A/B remain Open; no frontend/lowering implementation authorized.\n- **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
+- **0.3.0 — 2026-12-25:** Records CYR-DEC-GA05-TRANSFER-001 as Accepted for bounded D06/D07/D08 logical binding/transfer/result semantics; separates semantic invariants from unresolved grammar, call/return eligibility and D09 proof. Corrects §4 subsection numbering. D05, D09, D11/D12, Gate A/B remain Open; no frontend/lowering implementation authorized.
+- **0.2.0 — 2026-12-25:** Records CYR-DEC-GA05-TYPE-CORE-001 as Accepted for D01/D02/D03/D04/D10 within ICP-1; rewrites §4 to distinguish accepted type-core clauses from remaining D05/D09/D11/D12 blockers. Gate A/B remain Open; no frontend/lowering implementation authorized.
+- **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
 
 
 ## 14. GA-05 and grammar audit follow-up — 2026-12-24
