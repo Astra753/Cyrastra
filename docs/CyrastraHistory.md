@@ -1278,3 +1278,12 @@ Accepted CYR-DEC-GA05-D05-001 within ICP-1/P1-01 after cross-checking the curren
 The decision does not authorize nested calls in argument positions: GA-06 owns argument forms/order; GA-07/08 own declaration ordering and recursion; GA-09/13 own return placement, fallthrough, effects and normal-return evidence. Concrete grammar remains Open. The empty-parameter-list/terminal-producer issue remains explicitly unresolved and is not silently decided by D05.
 
 Updated CYR-SPEC-P1-01 to v0.6.0; canonical Gate A register; GA-05 proof matrix v0.1.7; agenda v0.1.3; Conformance Matrix v0.2.10; document registry and roadmap. Added P1-SEM-039…044. Matrix total is 176 unique scenarios, all Blocked. Gate A/B remain Open; no frontend/lowering implementation authorized; compiler progress remains 1/10 (10%).
+
+
+## 44. ICP-1 integrated call, return and effect profile — 25 December 2026
+
+Accepted [CYR-DEC-GA-CALL-RETURN-001](decisions/CYR-DEC-GA-CALL-RETURN-001_ICP1_Call_Return_and_Effect_Profile_v0.1.0.md) for GA-06/07/08/09/13 within ICP-1/P1-01. The decision selects direct same-unit calls, exact arity/type, ordered ParameterReference-only arguments, whole-unit declaration collection with forward calls, complete call-graph cycle rejection, one-return function bodies, non-empty parameter lists, an empty source-effect set and compositional snapshot-bound normal-return evidence. Unknown, stale, unsupported, foreign, incomplete or contradictory evidence fails closed.
+
+The non-empty parameter rule resolves the zero-parameter terminal-producer contradiction without reopening D05 or admitting literals. It remains a bounded first-profile restriction, not a permanent limitation on full Cyrastra. Host/environment failures are outside the source-level guarantee. The decision does not waive the independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs.
+
+Updated CYR-SPEC-P1-01 to v0.8.1, canonical Gate A register, agenda v0.1.6, Conformance Matrix v0.2.13, Registry and Roadmap. Added P1-CALL-004…015; the matrix contains 188 unique scenarios, all Blocked. Concrete grammar, diagnostics, Gate B effect/CFG/VLU schemas, D09 proof issuance, D11 mapping entries, D12 ABI/Smart Passing route and implementation authorization remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
