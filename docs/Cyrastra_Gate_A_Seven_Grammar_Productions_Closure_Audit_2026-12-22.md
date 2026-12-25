@@ -233,3 +233,20 @@ No path is selected by this audit. No source rule, scalar type, syntax or diagno
 The historical conclusion that no lexical clause had been accepted is superseded for the bounded ICP-1 profile by CYR-DEC-P1-01-LEX-001 and CYR-SPEC-P1-01 v0.12.0 §5.6. The ASCII source-byte repertoire, BOM rejection, LF/CRLF policy, identifier/keyword rules, whitespace/comment policy, punctuation inventory, excluded token families, fail-fast lexical error and implicit EOF are now Accepted within ICP-1.
 
 This closes the minimum lexical decision inventory for the first profile, not the seven concrete parser productions. The EBNF remains Proposed. Empty-source validity, user-facing coordinates, tab expansion, parser recovery and public diagnostic code/localization policy remain Open. The audit's evidence classifications (5 partial, 2 unresolved) are historical grammar-evidence findings, not the current lexical decision status. Gate A/B remain Open; no Lexer/Parser implementation is authorized.
+
+
+## 13. Current parser-grammar disposition reconciliation — 2026-12-25
+
+The historical conclusion in §§1–11 that no complete production was approved is superseded for ICP-1 by CYR-DEC-P1-01-GRAMMAR-001 and CYR-SPEC-P1-01 v0.13.0 §§3.4–3.5. All seven concrete parser production areas are Accepted within ICP-1, and the normative EBNF is republished in CYR-P1-01-CONCRETE-GRAMMAR v0.1.0.
+
+The accepted grammar resolves:
+- function header, parameter list and result annotation;
+- braced one-return body and return operand;
+- bare direct-call and non-empty argument list;
+- internal-only visibility and whole-unit declaration ordering;
+- empty source invalidity and implicit EOF;
+- fail-fast parser behavior without recovery or partial AST publication.
+
+The accepted lexical prerequisite is CYR-DEC-P1-01-LEX-001. The old 5-partial/2-unresolved classification remains valid only as an audit of what was present in the historical archive before the new Path B authority was created. It is not the current design status.
+
+Gate A remains Open due GA-05 D09/D11/D12 and GA-16 public diagnostic/presentation subcontracts. Gate B remains Open. No Lexer/Parser implementation is authorized.
