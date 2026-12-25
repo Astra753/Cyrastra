@@ -673,3 +673,8 @@ No Gate A or Gate B decision was approved. All 133 conformance scenarios remain 
 Completed a non-normative end-to-end contract simulation from source bytes to Windows x86-64 COFF. It identifies the dependency-oriented frontend/IR/ABI stage boundaries, the empty-parameter semantic impossibility in the current candidate grammar, the conditions needed for a sound inductive normal-return proof, compositional source result provenance, independent Place/Cleanup proofs, target-only ABI invalidation and the COFF-only artifact boundary.
 
 Conformance Fixture Matrix v0.2.0 adds four blocked vertical-slice scenarios; total 137 unique, all Blocked. No owner decision was approved, Gate A/B remain Open, CYR-SPEC-P1-01 remains v0.1.0, and no Lexer/Parser, typed frontend or source-to-IR implementation is authorized. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## Fixture version-history reconciliation — 2026-12-25
+
+Published Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit v0.1.1 to make the four P1-E2E additions and 137-scenario total explicit in the version history. All 137 scenarios remain Blocked; this is documentation traceability only. No compiler implementation, owner decision or gate status changed. Compiler implementation progress remains **1/10 (10%)**.
