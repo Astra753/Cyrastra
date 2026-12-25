@@ -395,6 +395,11 @@ The profile/route design is accepted only. ABI classifier/backend implementation
 
 ## 33. D09 evidence schema and validation proposal — 2026-12-25
 
-Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
+Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
 
 The proposal does not alter accepted D09 applicability/subject decisions or producer authorities. It does not close proof issuance, CYR-DOC-0085/0086/0088 hosting contracts, validator implementation, serialization, identity encoding or cache/API decisions. GA-05 remains Open; Gate A/B remain Open. No proof instance or implementation is claimed.
+
+
+## 34. D09 evidence state-model refinement — 2026-12-25
+
+The proposed CYR-P1-01-D09-EVIDENCE-SCHEMA was refined to v0.1.1. The immutable proof record now carries a producer outcome; independent validation has a separate verdict; freshness is resolved externally and does not mutate the proof. NotRun/Missing are lookup states and Stale is a validation state. Place and cleanup validation contracts remain separate. This is a non-normative Gate B proposal only; proof issuance and CYR-DOC-0085/0086/0088 hosting contracts remain Open.
