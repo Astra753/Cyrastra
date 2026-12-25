@@ -375,3 +375,10 @@ The former Grammar Candidate v0.1.5 is superseded and retained as provenance in 
 ## 30. ICP-1 D09 applicability and proof-subject closure — 2026-12-25
 
 Accepted [CYR-DEC-P1-01-D09-PROOF-SCOPE-001](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.1.0.md). The decision fixes the complete typed ICP-1 construct inventory and independent subjects for PlaceNonApplicability and OwnershipCleanupNonApplicability. Place coverage includes every declaration/binding/reference/call/argument/result/return role; cleanup coverage includes every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence remains independent. Runtime exceptional cleanup is outside D09. Evidence schemas, validators, proof issuance and implementation remain open; GA-05 remains open for D11/D12, Gate A/B remain open. No implementation authorized.
+
+
+## 31. ICP-1 D11 concrete type identities and mapping entry — 2026-12-25
+
+Accepted [CYR-DEC-P1-01-D11-TYPE-IDENTITY-001](decisions/CYR-DEC-P1-01-D11-TYPE-IDENTITY-001_ICP1_Type_Identity_and_Mapping_Entry_v0.1.0.md). The decision fixes separate typed tuple schemas for SourceTypeId and LogicalIRTypeId, with semantic/catalog generations distinct from CompilationSnapshotId. The exact source identity is (CYR-SPEC-P1-01, ICP-1, generation 1, BuiltinInt64); the exact logical identity is (CYR-DOC-0094, P1-01-LogicalTypeCatalog, generation 1, SignedInteger{bit_width=64}). The sole mapping rule is P1-01-SOURCE-INT64-TO-IR-SIGNED-I64 v1, target-independent and semantics-preserving. Full tuple equality, typed identity domains, duplicate-key conflict rejection and explicit cross-generation compatibility prevent silent identity collapse.
+
+This closes the concrete D11 identity/mapping entry design only for ICP-1. Serialization, registry/interner implementation, cross-layer conformance, LLVM carrier and D12 ABI/Smart Passing route remain open. GA-05 and Gate A remain Open; no implementation authorized.
