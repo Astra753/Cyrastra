@@ -54,7 +54,7 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 ### A. Close the first-slice contracts (Gate A / Gate B)
 
 1. Reconcile authoritative grammar evidence for ordinary function declarations, parameters, blocks, calls and return statements. Do not invent source syntax.
-2. Close the detailed ICP-1 GA-05 source Type contract: canonical identity/spelling, signed width/value domain, representation, aliases, legal positions/expressions, parameter binding, argument/result transfer, exact compatibility and no-Drop/ownership proof. The Option A direction is already Accepted; its details are not.
+2. Close the remaining ICP-1 GA-05 source contract: D01/D02/D03/D04/D10 are Accepted; bounded D06/D07/D08 logical transfer semantics and the exact Int64 type-level no-ownership-payload/no-user-Drop property are also Accepted. Still open: D05 legal positions/expressions, function-level PlaceNonApplicability and OwnershipCleanupNonApplicability proofs/producers, D11 source-to-IR mapping schemas and D12 ABI/Smart Passing route. The Option A direction is not a substitute for these remaining contracts.
 3. Define function signature, parameter passing, return, direct-call and symbol/linkage semantics.
 4. Define expression and argument evaluation order.
 5. Define scope/name-resolution rules and whether local bindings are in the first subset.
