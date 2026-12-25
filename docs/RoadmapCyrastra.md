@@ -2267,3 +2267,10 @@ Completed a final cross-reference pass on the D09 logical evidence schema. Publi
 Published Conformance Matrix v0.2.48 with 376 unique fixture IDs (all Blocked), updating the D09 schema cross-references without changing the scenario set. Published D09 integration audit v0.2.2 and Evidence Producer Authority Matrix v0.2.11; updated the coverage audit, canonical Gate A owner register, document registry, roadmap and history.
 
 The accepted D09 proof subjects and separate producer authorities are not the remaining blocker. Remaining blockers are the proposed schema's owner acceptance, concrete 0085/0086/0088 hosting interfaces, independent validators, immutable proof issuance/publication and executable conformance. Gate A/B remain Open; no compiler implementation was added; progress remains 1/10 (10%).
+
+
+## 7.75 D09 historical-status and fixture-baseline correction — 2026-12-25
+
+A final review found a historical statement in the Conformance Matrix's earlier v0.1.1 section that said D09 producer authority was unresolved. That statement predated the accepted Place/Cleanup producer decisions and D09 proof-scope decision. Matrix v0.2.49 now explicitly marks it as historical/superseded, preserving the original history without allowing it to be mistaken for current status.
+
+Updated the D09 integration audit to v0.2.3, Evidence Producer Authority Matrix to v0.2.12, coverage audit and registry. The matrix remains at 376 unique scenarios, all Blocked. D09 schema v0.2.3 remains Proposed; proof issuance, independent validators and 0085/0086/0088 hosting interfaces remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
