@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — Consolidated Gate A Owner Decision Agenda
 
 **Document ID:** CYR-P1-01-OWNER-DECISION-AGENDA  
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-25  
 **Status:** Decision-preparation / Proposed — no owner decisions approved by this agenda  
 **Branch:** `develop`  
