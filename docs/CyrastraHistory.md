@@ -1387,3 +1387,10 @@ Corrected the stale VLU-01 status in the closure review: CYR-DEC-0088-VLU-001 v0
 Found that D09 schema v0.1.2 named SourceUnitId although CYR-DOC-0086 v0.2 does not establish that ID and leaves SESSION-001 open. D09 v0.1.3 now uses an opaque unit-identity reference resolved by the canonical 0086 contract; no competing ID or alias is introduced.
 
 Published CYR-SPEC-P1-01 v0.20.0, D09 schema v0.1.3, Conformance Matrix v0.2.25 (295 unique blocked fixtures), GA-05 Proof Matrix v0.1.12, Evidence Producer Authority Matrix v0.2.4 and Agenda v0.2.9. Reconciled VLU closure review, snapshot/fact invalidation audit and CYR-DOC-0088. SESSION-001 and FRONT-001…025 remain Open; proof issuance and implementation remain blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 57. D09 canonical unit identity terminology correction — 25 December 2026
+
+A line-by-line review found residual claims in D09 v0.1.3 that SourceUnitId was already owned/defined by CYR-DOC-0086. The current 0086 v0.2 identity inventory does not define that field; exact canonical compilation-unit/source-unit mapping and encoding remain Open under SESSION-001. D09 v0.1.4 consistently uses an opaque reference resolved through the 0086 identity contract and creates no parallel ID.
+
+Published source spec v0.21.0, D09 schema v0.1.4, Conformance Matrix v0.2.26 (295 unique blocked scenarios), GA-05 Matrix v0.1.13, Evidence Producer Authority Matrix v0.2.5 and Agenda v0.3.0. Corrected the historical count for matrix v0.2.23 to 291. Reconciled VLU review, snapshot identity audit and CYR-DOC-0088. SESSION-001 and FRONT-001…025 remain Open; D09 proof issuance and implementation remain blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
