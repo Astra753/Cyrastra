@@ -187,7 +187,7 @@ CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts profile cyrastra.windows-x86
 
 ## 11. D09 evidence schema proposal reconciliation — 2026-12-25
 
-[P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) proposes the common immutable evidence envelope, distinct Place/cleanup payloads, complete role coverage, result states, dependency/invalidation rules, independent validation and VLU consumption. It is explicitly Proposed/non-normative and does not close D09. CYR-DOC-0085/0086/0088 remain the owners of frontend producer lifecycle, identity/dependency records and VLU acceptance/preservation. Exact IDs, serialization, cache keys and APIs remain open. No proof instance or implementation exists.
+[P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) proposes the common immutable evidence envelope, distinct Place/cleanup payloads, complete role coverage, result states, dependency/invalidation rules, independent validation and VLU consumption. It is explicitly Proposed/non-normative and does not close D09. CYR-DOC-0085/0086/0088 remain the owners of frontend producer lifecycle, identity/dependency records and VLU acceptance/preservation. Exact IDs, serialization, cache keys and APIs remain open. No proof instance or implementation exists.
 
 - **0.1.9 — 2026-12-25:** Adds a reference to the proposed D09 evidence schema contract; proof issuance and hosting contracts remain Open.
 
