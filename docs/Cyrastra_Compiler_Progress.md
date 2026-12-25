@@ -647,3 +647,10 @@ Conformance Fixture Matrix v0.1.8 has 132 unique proposed scenarios, all Blocked
 ## AUTH-01 checklist correction — 2026-12-25
 
 Updated the clause-level normative edit checklist to v0.2.0 after finding a stale pre-Path-B status: it had said AUTH-01 was unselected even though Path B was accepted on 2026-12-24. The new version marks the owner disposition complete, identifies CYR-SPEC-P1-01 v0.1.0 as the new bounded authority and explicitly preserves the Unverified status of historical originals. Cross-packet audit v0.1.1 records DOC-GA-007. This is documentation reconciliation only; Gate A/B remain Open, and compiler implementation progress remains 1/10 (10%).
+
+
+## P1-01 normative change package — 2026-12-25
+
+Published a non-normative clause-level owner-review package for the future CYR-SPEC-P1-01 v0.2.0. It maps every GA-01…GA-16 decision to a target clause, current canonical status, candidate wording and closure evidence; integrates the GA-06/07/08/09/13 bundles and GA-13 proof/effect routes; separates accepted ICP-1 directions from open D01–D12 details; maps Gate B owners and the 132 existing conformance scenarios. The audit identifies that no dedicated GA-15 source-linkage fixture is clearly present.
+
+No new owner decision was made. No normative v0.2.0 was published. All 132 fixtures remain Blocked. Gate A/B remain Open, source Lexer/Parser and source-to-IR implementation remain unauthorized, and **compiler implementation progress remains 1/10 (10%).**
