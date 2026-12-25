@@ -1,8 +1,8 @@
 # Cyrastra P1-01 Bounded Source Language Specification
 
 **Document ID:** CYR-SPEC-P1-01  
-**Version:** 0.1.0  
-**Status:** Owner-authorized new-authority track; semantic clauses are not yet individually approved  
+**Version:** 0.2.0  
+**Status:** Owner-authorized bounded authority; ICP-1 D01/D02/D03/D04/D10 accepted; remaining clauses retain their individual statuses  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
 **Branch:** `develop`  
@@ -103,11 +103,23 @@ The archive example `function identity<T>(value: T) returns T { return value }` 
 
 This acceptance does not close detailed GA-05.
 
-### 4.2 Detailed type contract
+### 4.2 Accepted ICP-1 type core — D01, D02, D03, D04 and D10
 
-**Open / blocking (GA-05):** the exact source type identity, spelling, value domain, representation guarantees, alias policy, legal positions, transfer semantics and compiler-checkable proof that ownership/Place/Drop machinery is not applicable.
+The following bounded decisions are **Accepted** by CYR-DEC-GA05-TYPE-CORE-001 (2026-12-25), within ICP-1 only:
 
-A candidate contract proposes a source type spelled `Int64`, mathematical value domain `−2^63 … 2^63 − 1`, no aliases in P1-01, exact type identity, and use only in explicit function parameter/result positions. These details remain Proposed until adopted by a numbered clause.
+1. **D01 — Canonical spelling and identity:** Int64 is the sole exact, case-sensitive built-in source type spelling. It denotes one semantic source type identity within the exact compatible CYR-SPEC-P1-01 profile/authority generation. The spelling is a lookup token, not the identity itself. Cross-profile reuse requires an explicit compatibility relation.
+2. **D02 — Domain:** Int64 is a signed fixed-width 64-bit integer with mathematical domain −2^63 through 2^63−1 inclusive, independent of host width, LLVM carrier, pointer width and target ABI. Arithmetic, numeric literal value production and conversions are outside P1-01; overflow/underflow and parsing behavior for later operations remain unspecified until those operations are admitted.
+3. **D03 — Representation:** source semantics are representation-independent mathematical values. Physical representation, endianness, register/stack/spill location and LLVM spelling are not source-observable. P1-01 excludes bitwise, raw-memory, pointer-cast and representation-dependent operations. No two's-complement guarantee is made by this clause.
+4. **D04 — Aliases:** the ICP-1 source alias set is empty. Only exact Int64 is accepted; Int, Long, case variants and unlisted spellings are rejected. This restriction does not prohibit aliases in later profiles or the full language.
+5. **D10 — Equality/conversions:** compatibility is exact canonical source-type identity. No promotion, implicit conversion, cast, reinterpretation or overload conversion is admitted. Width, value domain, LLVM carrier, ABI class or layout equality never imply source-type equality. Any future conversion requires a separate source rule and explicit logical-IR operation.
+
+These decisions do not close D05–D09 or D11–D12. In particular, legal positions and expression forms, complete binding/argument/result transfer, Place/ownership/Drop/Cleanup proof, concrete Type ID schemas, source-to-IR mapping entries and ABI/Smart Passing route remain open. GA-05 therefore remains Open / blocking.
+
+### 4.3 Remaining GA-05 contract and proof obligations
+
+**Open / blocking:** legal type positions and expression forms (D05); complete immutable parameter binding proof (D06); argument transfer and no-borrow/no-retention/no-escape proof (D07); result provenance and no-alias proof (D08); compiler-owned Place/ownership/Drop/Cleanup non-applicability proof and producer authority (D09); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12).
+
+The accepted value domain does not define overflow behavior for excluded arithmetic, does not prove normal return, and does not establish absence of Place, ownership, Drop, panic, divergence, exceptions, unwind, cancellation or runtime cleanup.
 
 ### 4.3 Representation separation
 
@@ -185,7 +197,7 @@ Independent Stage 0 infrastructure, CI, toolchain reproducibility, LLVM/COFF mec
 | Date | Decision | Status | Effect |
 |---|---|---|---|
 | 2026-12-24 | Project owner selected Path B: establish a new versioned bounded P1-01 authority instead of treating inaccessible historical originals as recovered | Accepted | Authorizes this new specification track; does not approve GA-01…GA-16 or detailed GA-05 |
-| 2026-12-24 | ICP-1 Option A profile direction | Accepted (prior owner decision) | One canonical signed 64-bit source type direction; detailed type contract remains Open |
+| 2026-12-24 | ICP-1 Option A profile direction | Accepted (prior owner decision) | One canonical signed 64-bit source type direction; detailed type contract remains Open |\n| 2026-12-25 | ICP-1 GA-05 D01/D02/D03/D04/D10 | Accepted — CYR-DEC-GA05-TYPE-CORE-001 | Canonical Int64 spelling/identity, signed mathematical domain, representation opacity, empty ICP-1 alias set and exact-identity/no-conversion policy; D05–D09/D11–D12 remain open |
 
 ## 11. Change control
 
@@ -214,7 +226,7 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 13. Changelog
 
-- **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
+- **0.2.0 — 2026-12-25:** Records CYR-DEC-GA05-TYPE-CORE-001 as Accepted for D01/D02/D03/D04/D10 within ICP-1; rewrites §4 to distinguish accepted type-core clauses from remaining D05–D09/D11–D12 blockers. Gate A/B remain Open; no frontend/lowering implementation authorized.\n- **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
 
 
 ## 14. GA-05 and grammar audit follow-up — 2026-12-24
