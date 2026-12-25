@@ -2283,3 +2283,10 @@ Accepted CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 and published CYR-P1-01-D09-EVIDE
 The acceptance deliberately stops before wire formats and implementation. CYR-DOC-0085/0086/0088 retain ownership of concrete pass/fact/identity/dependency/VLU interfaces, encodings, publication/lifetime and preservation APIs. Proof producer implementation, independent validators, proof issuance and executable conformance remain Open.
 
 Conformance Matrix v0.2.50 now contains 380 unique scenarios, all Blocked; four new P1-D09 fixtures cover proof-family schema versioning, producer/validator state separation, owner-resolved identity references and lowering preservation. Published D09 integration audit v0.2.4 and Evidence Producer Authority Matrix v0.2.13; updated coverage audit, canonical Gate A register and registry. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.77 VLU and lowering owner reconciliation with D09 — 2026-12-25
+
+Reconciled the VLU owner addendum to v0.3.1 and CYR-DOC-0088 lowering specification to v0.4.0. Their current text now recognizes the accepted D09 proof subjects, separate Place/Cleanup producers and normative logical evidence schema v0.3.0. It also aligns the accepted one-function-VLU plus immutable module-context architecture, atomic acceptance, proof lifetime and per-fact Preserve/Recompute/Invalidate obligations.
+
+Remaining Open work is now more precisely bounded: concrete CYR-DOC-0085 producer/fact lifecycle interfaces; CYR-DOC-0086 identity/dependency/compatibility encodings; CYR-DOC-0088 VLU capability/handle, atomic publication/pinning, lifetime/reclamation and lowering-preservation record representations; proof producer/validator algorithms, proof issuance and executable conformance. Published D09 integration audit v0.2.5 and Evidence Producer Authority Matrix v0.2.14; updated coverage audit, register and registry. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
