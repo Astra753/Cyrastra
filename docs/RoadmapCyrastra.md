@@ -1807,3 +1807,8 @@ The audit maps all GA-01…GA-16 statuses to the canonical register and confirms
 ## 7.21 AUTH-01 stale checklist reconciliation — 2026-12-25
 
 A deeper scan found that the older Clause-Level Normative Edit Checklist still described AUTH-01 Path A/Path B as unselected and left the owner action unchecked, despite the 2026-12-24 Path B selection. Created checklist v0.2.0 with the correct state: Path B selected; CYR-SPEC-P1-01 v0.1.0 is the new bounded authority; historical originals remain Unverified. The old checklist remains unchanged and is superseded. Cross-packet audit v0.1.1 now includes finding DOC-GA-007 and the correction. This is status/documentation hygiene only; no source-language rule or gate status changed. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.22 P1-01 normative change package for owner review — 2026-12-25
+
+Created [P1-01 Normative Change Package for Owner Review](specifications/Cyrastra_P1_01_Normative_Change_Package_v0.1.0.md). It maps the current CYR-SPEC-P1-01 clauses to GA-01…GA-16, supplies status-labelled candidate clause intents, reconciles the coupled GA-06/07/08/09/13 alternatives, distinguishes GA-05 D01–D12 accepted directions from unresolved details, maps Gate B ownership and traces the existing 132 fixtures. It explicitly does **not** create CYR-SPEC-P1-01 v0.2.0 or approve new language rules. The only accepted dispositions remain AUTH-01 Path B and the high-level ICP-1 Option A direction; detailed GA-05 remains Open/blocking; all other statuses remain as in the canonical register. All 132 fixtures remain Blocked. Gate A/B remain Open; no source frontend implementation authorized; progress remains 1/10 (10%).
