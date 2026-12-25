@@ -1564,3 +1564,10 @@ Corrected the historical Conformance Matrix note that D09 producer authority rem
 Accepted CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 and normative logical schema v0.3.0 for ICP-1. The decision accepts the shared immutable envelope, independent Place/Cleanup payloads, complete typed coverage, separate producer and validator states, owner-resolved identity references, dependency/invalidation rules, VLU consumption and lowering-preservation obligations. It does not accept wire encoding, APIs or implementation.
 
 Published Conformance Matrix v0.2.50 with 380 unique blocked scenarios, D09 integration audit v0.2.4 and Evidence Producer Authority Matrix v0.2.13. Updated coverage audit, canonical Gate A register and registry. Concrete 0085/0086/0088 interfaces, proof issuance, independent validators and executable conformance remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 84. VLU and lowering owner reconciliation with D09 — 25 December 2026
+
+Published VLU owner addendum v0.3.1 and CYR-DOC-0088 v0.4.0 reconciliation. Both now recognize the accepted D09 proof scope and logical evidence schema v0.3.0, as well as function VLU/module context, atomic acceptance, retained lifetime and per-fact lowering disposition. Concrete 0085/0086/0088 hosting interfaces, publication/reclamation, validator algorithms and proof issuance remain Open.
+
+Published D09 integration audit v0.2.5 and Evidence Producer Authority Matrix v0.2.14; updated coverage audit, canonical Gate A register and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
