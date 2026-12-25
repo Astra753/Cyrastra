@@ -119,3 +119,8 @@ Conformance Matrix v0.2.49 corrects the stale historical note that earlier fixtu
 CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 accepts CYR-P1-01-D09-EVIDENCE-SCHEMA v0.3.0 as the normative logical evidence contract. The accepted surface includes immutable shared envelopes, separate Place/Cleanup payloads, complete role coverage, producer outcome versus independent validator verdict, owner-resolved identity references, dependency/freshness rules, VLU consumption and per-fact lowering preservation. Concrete 0085/0086/0088 hosting schemas, algorithms, APIs, proof issuance, independent validator implementation and executable conformance remain Open.
 
 Conformance Matrix v0.2.50 adds P1-D09-015…018, for 380 unique scenarios total, all Blocked. No D09 proof instance or passing executable test is claimed.
+
+
+## 11. VLU/lowering current-contract reconciliation — 2026-12-25
+
+CYR-DEC-0088-VLU-001 v0.3.1 and CYR-DOC-0088 v0.4.0 now explicitly consume the accepted D09 logical schema v0.3.0 and proof-scope decisions. Remaining gaps are concrete VLU capability/handle schema, atomic publication and dependency pinning, handle lifetime/reclamation, lowering-preservation record encoding, producer/validator algorithms and executable tests. The D09 integration audit is v0.2.5; Evidence Producer Authority Matrix is v0.2.14; Conformance Matrix v0.2.50 contains 380 unique scenarios, all Blocked.
