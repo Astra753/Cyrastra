@@ -1436,3 +1436,10 @@ Published CYR-DOC-0086 v0.3, Snapshot Identity Owner Packet v0.1.2, audit v0.1.2
 Accepted CYR-DEC-SESSION-002-UNIT-001: one physical source file per ICP-1 invocation is exactly one compilation unit. The canonical 0086 identity domain is CompilationUnitId, distinct from SourceFile identity, SourceRevision and SnapshotId, opaque and snapshot-scoped within ICP-1. Older SourceUnitId wording is descriptive, not a parallel canonical type. Concrete allocation/encoding and source revision semantics remain Open.
 
 Published CYR-DOC-0086 v0.4, Snapshot Identity Packet v0.1.3, cross-contract audit v0.1.3, source authority v0.27.0, Conformance Matrix v0.2.32 (311 unique blocked scenarios), agenda v0.3.6 and registry. SESSION-002 remains partial; D09 proof issuance remains blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 64. SESSION-007 source revision and SESSION-008 target context — 25 December 2026
+
+Accepted CYR-DEC-SESSION-007-SOURCE-SNAPSHOT-001 and CYR-DEC-SESSION-008-TARGET-CONTEXT-001. SourceFileId, exact-byte SourceRevision, SourceSnapshotId and complete SESSION-001 SnapshotId are distinct. Generated source retains generator/version/input provenance. TargetContextId is a separate immutable target/ABI/backend identity; target-only changes invalidate target-dependent ABI/physical results but do not blanket-invalidate source facts whose dependency closure excludes target dimensions. CompilationSnapshotId is not a second canonical ID; VLU cross-target acceptance reuse remains CYR-DOC-0088-owned.
+
+Published CYR-DOC-0086 v0.5, Snapshot Identity Packet v0.1.4, snapshot/dependency audit v0.1.1, source authority v0.28.0, Conformance Matrix v0.2.33 (318 unique blocked scenarios), agenda v0.3.7 and registry. SESSION-007/008 remain partial; concrete schemas/hash/serialization/persistence and cache reuse remain Open. SESSION-006/009 remain Open. Gate A/B remain Open; progress remains 1/10 (10%).
