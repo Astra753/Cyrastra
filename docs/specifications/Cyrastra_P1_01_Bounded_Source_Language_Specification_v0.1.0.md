@@ -170,19 +170,21 @@ These are P1-01 profile exclusions, not full-language design decisions. Concrete
 
 ## 5. Function, name and call semantics
 
-The following topics remain Proposed or Open under the canonical GA register:
+### 5.1 Accepted ICP-1 call, return and effect profile
 
-- declaration collection and forward references (GA-07);
-- recursion and call-graph cycle policy (GA-08);
-- exact return shape and normal-return guarantees (GA-09/GA-13);
-- exclusion of unit/void/never results (GA-10);
-- exclusion of local declarations (GA-11);
-- argument expression domain and evaluation order (GA-06);
-- stable declaration identity and name resolution (GA-14);
-- internal-only visibility/linkage (GA-15);
-- deterministic diagnostics and error precedence (GA-16).
+CYR-DEC-GA-CALL-RETURN-001 accepts GA-06, GA-07, GA-08, GA-09 and GA-13 within ICP-1/P1-01 only.
 
-A single syntactic return does not prove that a called function returns normally. Any admitted call graph must have explicit treatment of divergence, exceptional exits, cleanup and Drop obligations. These may be excluded only by an approved source/type contract and corresponding verifier checks; they must not be assumed absent.
+- **Calls:** only direct, statically resolved calls to functions in the same source compilation unit. Each call has exact arity and exact canonical Int64 type identity at every argument position. Arguments are resolved ParameterReferences from the caller; nested calls and all other expression forms are excluded from argument positions. Argument i maps to parameter i, and the ordered mapping is preserved.
+- **Declaration order:** collect the complete function declaration inventory before resolving bodies/calls. Forward calls to later declarations in the same unit are admitted. External, foreign and cross-unit targets are not.
+- **Recursion:** direct and indirect recursion are excluded. The complete resolved call graph must be acyclic; all cycles are rejected, including cycles not reachable from an entry point.
+- **Returns:** every function returns exact canonical Int64 and contains exactly one return as its only executable body operation. Its sole operand is either a ParameterReference from that function or one admitted DirectCallResult. No fallthrough, implicit return, early return or additional statement is admitted. Every function has at least one parameter; empty parameter lists and, by exact arity, empty call argument lists are excluded from ICP-1.
+- **Effects/normal return:** the admitted source operation set has an empty source-effect set. Parameter reads are pure; a call inherits the validated effect and normal-return summary of its exact callee. A parameter-returning leaf is the inductive base case. A call-returning function is proven normal-returning only with a complete, current callee summary and complete acyclic graph. Unknown, unsupported, stale, foreign or contradictory evidence fails closed. Host/environment failures such as process termination, hardware faults and resource exhaustion are outside this source-level guarantee.
+
+The non-empty parameter rule resolves the candidate's zero-parameter terminal-producer contradiction without reopening D05 or admitting literals: every finite acyclic call graph has a leaf, and every leaf can return one of its parameters. The rule is a bounded ICP-1 limitation, not a permanent restriction on full Cyrastra.
+
+This profile does not waive independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs. Empty effects, Int64's no-Drop type property and call-graph acyclicity do not substitute for those proof families.
+
+Concrete grammar, declaration/name identity schemas, diagnostic codes/precedence, effect-summary schemas, CFG/IR schemas, VLU, ABI classification and Smart Passing remain separately owned and open. GA-10, GA-11, GA-12, GA-14, GA-15 and GA-16 retain their canonical statuses. Gate A and Gate B remain Open.
 
 ## 6. Diagnostics and rejection behavior
 
@@ -265,6 +267,8 @@ Before source syntax is approved, tests must remain abstract and syntax-neutral.
 No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 13. Changelog
+
+- **0.7.0 — 2026-12-25:** Records CYR-DEC-GA-CALL-RETURN-001 as Accepted within ICP-1 for GA-06/07/08/09/13: parameter-reference-only ordered arguments, whole-unit declaration collection/forward calls, complete call-graph acyclicity, one-return bodies, non-empty parameter lists, empty source effects and fail-closed compositional normal-return evidence. Concrete grammar, schemas and Gate A/B remain open; no implementation authorized.
 
 - **0.6.0 — 2026-12-25:** Records CYR-DEC-GA05-D05-001 as Accepted within ICP-1: annotations only on ordinary function parameters/results and value-expression node kinds limited to ParameterReference/DirectCallResult. Call argument contexts, concrete grammar, return placement, effects and normal-return evidence remain separately owned and open. GA-05 and Gate A/B remain Open; no frontend/lowering implementation authorized.
 
