@@ -1032,3 +1032,17 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.27.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.27.0.md) | Bounded source authority | Owner-authorized | Cross-links ICP-1 compilation-unit identity boundary. |
 | [P1-01 Conformance Matrix v0.2.32](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.32.md) | Test-design proposal | Proposed / non-executable; 311 scenarios, all Blocked | Adds P1-VER-045…048. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.6](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.6.md) | Decision-preparation aid | Proposed / non-authoritative | Records partial SESSION-002 disposition and updated baseline. |
+
+
+## SESSION-007/008 source and target identity decisions — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [CYR-DEC-SESSION-007-SOURCE-SNAPSHOT-001 v0.1.0](decisions/CYR-DEC-SESSION-007-SOURCE-SNAPSHOT-001_Source_Revision_and_Snapshot_Semantics_v0.1.0.md) | Gate B owner decision | Accepted — conceptual semantics only | Separates SourceFileId, exact-byte SourceRevision, SourceSnapshotId and complete SESSION-001 SnapshotId; records generated-source provenance. |
+| [CYR-DEC-SESSION-008-TARGET-CONTEXT-001 v0.1.0](decisions/CYR-DEC-SESSION-008-TARGET-CONTEXT-001_Target_Context_Identity_v0.1.0.md) | Gate B owner decision | Accepted — conceptual semantics only | Defines TargetContextId and target-only invalidation boundary; VLU cross-target acceptance remains CYR-DOC-0088-owned. |
+| [CYR-DOC-0086 v0.5](specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.5.md) | Compiler context/session/snapshot specification | Draft / Proposed; SESSION-001/002/007/008 partial decisions recorded | Separates source-semantic, target and complete compilation input identities. |
+| [Snapshot Identity Owner Packet v0.1.4](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.4.md) | Owner-resolution packet | Proposed / non-normative | Reconciles accepted SESSION-007/008 decisions with SESSION-001 SnapshotId. |
+| [Snapshot/Dependency Invalidation Audit v0.1.1](Cyrastra_P1_01_Compilation_Snapshot_Identity_Frontend_Dependency_Invalidation_Audit_2026-12-25.md) | Cross-specification audit | Proposed / non-normative | Resolves source-snapshot/target-context/complete-snapshot separation. |
+| [P1-01 Source Specification v0.28.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.28.0.md) | Bounded source authority | Owner-authorized | Cross-links hosting identity boundaries; source syntax/semantics unchanged. |
+| [P1-01 Conformance Matrix v0.2.33](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.33.md) | Test-design proposal | Proposed / non-executable; 318 scenarios, all Blocked | Adds P1-VER-049…055. |
+| [Consolidated Gate A Owner Decision Agenda v0.3.7](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.7.md) | Decision-preparation aid | Proposed / non-authoritative | Records partial SESSION-007/008 dispositions and updated baseline. |
