@@ -206,3 +206,10 @@ CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the ICP-1 applicability inventory and 
 ## 14. Current D11 concrete identity/mapping reconciliation — 2026-12-25
 
 CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts the bounded ICP-1 SourceTypeId and LogicalIRTypeId schemas and the sole Int64-to-signed-64 logical IR mapping entry. Type semantic/catalog generations are separate from CompilationSnapshotId; type IDs remain stable across compatible snapshots, while mapping evidence and all consumers remain snapshot-bound. Typed identity wrappers, full tuple equality, duplicate-key conflict rejection and explicit cross-generation compatibility are required. Serialized encoding, registry implementation, broader type inventory, LLVM carrier and D12 physical ABI/Smart Passing route remain open. D11 implementation and cross-layer tests remain necessary; GA-05/Gate A remain Open.
+
+
+## 15. Current D12 ABI profile and route reconciliation — 2026-12-25
+
+CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts the exact ICP-1 project ABI profile cyrastra.windows-x86_64.microsoft-x64.int64.v1 for x86_64-pc-windows-msvc/COFF, including LLVM i64 carrier, positional RCX/RDX/R8/R9 and stack argument classification, shadow space, stack alignment, RAX result, register preservation and platform unwind metadata. It explicitly selects ABI-only for ICP-1 direct calls/results; no PPP is required for the trivial scalar boundary and no-call is rejected. ABI classification is mandatory and no implicit route switching is allowed.
+
+Smart Passing remains a separate package for future nontrivial strategy choices; SP-031 remains Open globally. ABI classifier/LLVM backend implementation, frame/unwind emission and source-generated caller/callee conformance remain Open. D12 design is accepted; GA-05/Gate A remain Open.
