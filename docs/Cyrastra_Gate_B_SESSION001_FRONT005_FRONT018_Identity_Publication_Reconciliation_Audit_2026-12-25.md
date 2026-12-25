@@ -1,7 +1,7 @@
 # Cyrastra Gate B — SESSION-001, FRONT-005 and FRONT-018 Identity/Publication Reconciliation Audit
 
 **Document ID:** CYR-GATE-B-SESSION-FRONT-IDENTITY-PUBLICATION-AUDIT  
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-25  
 **Status:** Cross-specification engineering audit / Proposed; no owner decision approved  
 **Branch:** `develop`  
@@ -24,7 +24,7 @@ No implementation or proof issuance is authorized by this audit.
 
 | Concern | Canonical owner | Current state |
 |---|---|---|
-| Compiler context/session/snapshot identity and compatibility | CYR-DOC-0086 | Draft / Proposed; SESSION-001 Open |
+| Compiler context/session/snapshot identity and compatibility | CYR-DOC-0086 | SESSION-001 conceptual semantics Accepted; concrete formats Open |
 | Compilation-unit granularity and identity mapping | CYR-DOC-0086 | SESSION-002 Open |
 | Snapshot contents/source revision inputs | CYR-DOC-0086 | SESSION-007 Open |
 | Target/configuration identity | CYR-DOC-0086 | SESSION-008 Open |
@@ -165,3 +165,21 @@ The current implementation has no immutable source/configuration snapshot, targe
 This source inspection does not reveal a defect in the current narrow SourceManager contract. It establishes a strict boundary on what its identity can legitimately mean.
 
 - **0.1.1 — 2026-12-25:** Adds a source-level Stage 0 implementation reconciliation: distinguishes process-local SourceManager/SourceId handles from all durable 0085/0086 identity domains and records current implementation/test coverage limits.
+
+
+## 13. SESSION-001 partial acceptance and implementation boundary — 2026-12-25
+
+Accepted [CYR-DEC-SESSION-001-IDENTITY-001](decisions/CYR-DEC-SESSION-001-IDENTITY-001_Compiler_Context_Session_Snapshot_Identity_v0.1.0.md). This closes the conceptual meanings and separation of CompilerContextId, CompilationSessionId and SnapshotId, but does not close their concrete formats.
+
+The decision explicitly establishes:
+- CompilerContextId is a logical context-instance identity, not process identity or a compatibility fingerprint.
+- CompilationSessionId identifies one logical compilation request/lifecycle and is not content/cache identity.
+- SnapshotId identifies an immutable binding of all admitted inputs relevant to one compilation view; it is not a universal cache key.
+- Context equality does not prove cross-context compatibility; session identity does not prove reuse; snapshot equality does not replace dependency-closure validation.
+- Source revision, compilation unit, target/configuration context, dependency graph revision and snapshot remain distinct typed domains.
+
+CYR-DOC-0086 v0.3 records this partial disposition. SESSION-001 concrete width/representation/allocation/collision/serialization/persistence/cross-process equality remain Open. SESSION-002/007/008 remain Open, as do cache and publication contracts. D09 references remain opaque and proof issuance remains blocked.
+
+The existing SourceManager identity/SourceId remains an in-memory ownership handle only. The new decision neither replaces nor promotes it to a durable identity.
+
+- **0.1.2 — 2026-12-25:** Records partial acceptance of SESSION-001 conceptual identity semantics; retains the concrete format and dependent identity decisions as Open.
