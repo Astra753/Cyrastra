@@ -654,3 +654,8 @@ Updated the clause-level normative edit checklist to v0.2.0 after finding a stal
 Published a non-normative clause-level owner-review package for the future CYR-SPEC-P1-01 v0.2.0. It maps every GA-01…GA-16 decision to a target clause, current canonical status, candidate wording and closure evidence; integrates the GA-06/07/08/09/13 bundles and GA-13 proof/effect routes; separates accepted ICP-1 directions from open D01–D12 details; maps Gate B owners and the 132 existing conformance scenarios. The audit identifies that no dedicated GA-15 source-linkage fixture is clearly present.
 
 No new owner decision was made. No normative v0.2.0 was published. All 132 fixtures remain Blocked. Gate A/B remain Open, source Lexer/Parser and source-to-IR implementation remain unauthorized, and **compiler implementation progress remains 1/10 (10%).**
+
+
+## GA-15 fixture coverage correction — 2026-12-25
+
+The P1-01 normative package review identified missing direct conformance coverage for GA-15 source-level visibility/linkage. Added P1-SEM-030 in Conformance Fixture Matrix v0.1.9. It covers a public/exported/external source visibility/linkage request and distinguishes source semantics from LLVM/COFF symbol representation. The expected rejection remains conditional on GA-15 approval; the scenario is Blocked and no test code exists. Matrix v0.1.9 has 133 unique IDs, all Blocked. Normative Change Package v0.1.1 now maps GA-15 to this fixture. No owner decision or implementation authorization changed; Gate A/B remain Open and **compiler implementation progress remains 1/10 (10%).**
