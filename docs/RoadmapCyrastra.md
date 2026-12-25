@@ -1932,3 +1932,16 @@ Accepted CYR-DEC-GA05-D05-001 within ICP-1/P1-01. Type annotations are permitted
 The decision is deliberately context-limited: DirectCallResult does not authorize nested calls in argument positions. GA-06 owns call arguments/evaluation; GA-07/08 own declaration ordering/recursion; GA-09/13 own return placement, effects and normal-return guarantees. Concrete grammar remains Open. The D05 decision does not close GA-05: D09 function-level Place/Cleanup proof schemas and coverage, concrete D11 mapping entries and D12 ABI/Smart Passing route remain open.
 
 Updated CYR-SPEC-P1-01 to v0.6.0, canonical Gate A register, GA-05 proof matrix v0.1.7, decision agenda v0.1.3 and Conformance Fixture Matrix v0.2.10. Added P1-SEM-039…044; matrix total is 176 unique scenarios, all Blocked. Gate A/B remain Open. No source frontend, VLU, lowering or ABI implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.37 ICP-1 call, return and effect profile accepted — 2026-12-25
+
+Accepted [CYR-DEC-GA-CALL-RETURN-001](decisions/CYR-DEC-GA-CALL-RETURN-001_ICP1_Call_Return_and_Effect_Profile_v0.1.0.md) under the delegated technical-decision authority after cross-checking the canonical Gate A register, D05/D06–D08 decisions, call/effects/termination audit, Gate A closure simulation, Gate B CFG/Place/Smart Passing reconciliation and source/IR/ABI cross-contract audit.
+
+Within ICP-1/P1-01, GA-06/07/08/09/13 now have one coherent accepted profile: direct same-unit statically resolved calls; exact arity/type; ordered ParameterReference-only arguments; whole-unit declaration collection with forward calls; rejection of every cycle in the complete resolved graph; exactly one return as the only executable body operation; at least one parameter per function; no empty argument lists; empty source-effect set; and snapshot-bound compositional normal-return evidence that fails closed on unknown, stale, foreign or incomplete facts.
+
+The non-empty parameter restriction resolves the zero-parameter terminal-producer contradiction without changing the D05 value-expression inventory or adding literals. It is an ICP-1 restriction, not a permanent full-language rule. Host/environment failures such as process termination, hardware faults and resource exhaustion are outside the source-level normal-return guarantee.
+
+Independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs remain mandatory; the call/effect decision does not waive them. Concrete grammar, GA-10/11/12/14/15/16, diagnostic taxonomy, effect/CFG schemas, VLU, concrete D11 mappings, D12 ABI/Smart Passing route and implementation authorization remain Open.
+
+Updated CYR-SPEC-P1-01 to v0.8.1; canonical Gate A register; agenda v0.1.6; Conformance Matrix v0.2.13; Registry and project history. Added P1-CALL-004…015. Matrix total remains 188 unique scenarios, all Blocked. Gate A/B remain Open. No source frontend, call-graph/effect analysis, VLU, lowering or source-to-object implementation is claimed. Compiler implementation progress remains 1/10 (10%).
