@@ -212,3 +212,14 @@ These are requirements for a future approved contract, not frozen C++ types, pas
 ## 9. Status and changelog
 
 - **2026-12-23:** Initial integrated GA-14/15/16 audit. No owner decision selected, no normative specification promoted, no source implementation or fixture authorized, and no gate status changed. Gate A and Gate B remain Open. Compiler progress remains 1/10 (10%).
+
+
+## 10. Current decision reconciliation — 2026-12-25
+
+The findings in §§1–9 are historical audit evidence. Their former dispositions (GA-14/15/16 Proposed) are superseded by CYR-DEC-GA14-GA15-GA16-001 and CYR-SPEC-P1-01 v0.10.0:
+
+- GA-14 is Accepted within ICP-1: separate function and per-function parameter namespaces; unique declarations; exact case-sensitive equality without normalization; whole-unit collection; opaque snapshot/unit-scoped identity; stale/foreign/recovery identities fail closed. Concrete SymbolId representation remains Open.
+- GA-15 is Accepted within ICP-1: internal-only source visibility for the one source compilation unit; no public/exported/external/imported/cross-unit source declarations or references. LLVM/COFF linkage and mangling remain backend-owned/Open.
+- GA-16 minimum is Accepted within ICP-1: structured category/phase/span/snapshot provenance, deterministic ordering, half-open UTF-8 byte spans, Error-only severity, invalid/recovery isolation, separation of internal failures and fail-closed COFF gating.
+
+GA-16 public code allocation, localization/rendering, invalid-encoding and external coordinate conversion, grammar-dependent parser recovery/budgets, cycle grouping/primary-edge policy, independent-error precedence and CYR-DOC-0008 reconciliation remain Open. Concrete grammar/lexical policy, Gate A and Gate B remain Open. No source frontend implementation is claimed.
