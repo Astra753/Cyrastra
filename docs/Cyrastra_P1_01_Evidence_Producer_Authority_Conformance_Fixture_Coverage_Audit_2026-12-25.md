@@ -100,9 +100,9 @@ Sections 2–6 above record the state before the owner decisions completed later
 - CYR-DEC-GATEB-CLEANUP-NA-001: Source Ownership/Drop Cleanup Analysis is the sole OwnershipCleanupNonApplicability producer.
 - CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0: exact complete source-unit subjects, ICP-1 role inventory, independent proof families and single normal-source-exit cleanup coverage are Accepted.
 
-The current evidence schema is CYR-P1-01-D09-EVIDENCE-SCHEMA v0.2.2, Proposed/non-normative. It does not authorize implementation or proof issuance. Independent validators, canonical 0085/0086/0088 hosting interfaces and executable producer/validator paths remain Open.
+The current evidence schema is CYR-P1-01-D09-EVIDENCE-SCHEMA v0.2.3, Proposed/non-normative. It does not authorize implementation or proof issuance. Independent validators, canonical 0085/0086/0088 hosting interfaces and executable producer/validator paths remain Open.
 
-Conformance Matrix v0.2.47 adds P1-D09-001…014 and updates P1-PLC-007/008 and P1-VER-009. The suite now contains 376 unique scenarios, all Blocked. The ten earlier additions P1-SEM-019…P1-ABI-009 remain design scenarios, not passing tests. Provenance producer completeness, source CFG producer completeness, atomic publication/concurrency and independent validator trust-boundary implementation remain residual Gate B work.
+Conformance Matrix v0.2.48 adds P1-D09-001…014 and updates P1-PLC-007/008 and P1-VER-009. The suite now contains 376 unique scenarios, all Blocked. The ten earlier additions P1-SEM-019…P1-ABI-009 remain design scenarios, not passing tests. Provenance producer completeness, source CFG producer completeness, atomic publication/concurrency and independent validator trust-boundary implementation remain residual Gate B work.
 
 Current status: Gate A and Gate B Open; no D09 proof instance or compiler implementation is claimed; compiler progress remains 1/10 (10%).
 
