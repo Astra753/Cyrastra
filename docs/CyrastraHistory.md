@@ -1457,3 +1457,10 @@ Published CYR-DOC-0086 v0.6, Snapshot Identity Packet v0.1.5, snapshot/dependenc
 Completed a non-normative audit distinguishing workspace membership, package/project dependency, source module/import, build task, frontend fact, IR analysis, declaration/name-resolution and call graphs. CYR-DOC-0007 and CYR-DOC-0063 originals remain Unverified/not found as standalone sources. No ProjectId/PackageId/WorkspaceId schema, generic graph revision or cycle policy was accepted; SESSION-006 remains Open.
 
 Published CYR-DOC-0086 v0.7, SESSION-006 taxonomy audit v0.1.0, Snapshot Identity Packet v0.1.6, Conformance Matrix v0.2.35 (329 unique blocked scenarios), agenda v0.3.9 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 67. D09 evidence reconciliation with SESSION-007/008/009 — 25 December 2026
+
+Reconciled the D09 evidence schema proposal against accepted source revision/snapshot, target context and environment/external-tool decisions. D09 proof subjects and separate Place/Cleanup producer authorities are unchanged. The schema proposal v0.1.8 now binds source-semantic and complete snapshot identities separately, preserves source revision/provenance, excludes TargetContextId by default, and requires explicit admitted environment/external-tool dependencies. Secret-dependent proof results are non-reusable across sessions/processes absent a secure protocol. Historical CompilationSnapshotId wording in the D09 scope decision is interpreted as the opaque canonical 0086 snapshot reference, not a new identity domain.
+
+Published source authority v0.30.0, Conformance Matrix v0.2.36 (334 unique blocked scenarios), agenda v0.4.0 and registry. D09 schema/validator/issuance remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
