@@ -144,3 +144,9 @@ These are not all immediate test requests: many require owner-approved semantics
 ## 9. Changelog
 
 - **2026-12-23:** Audited diagnostic storage, severity/error accounting, source-span validation boundary, ordering, provenance, presentation and test coverage. Recorded DIAG-01…DIAG-08. A follow-up added direct session-boundary tests for reversed diagnostic spans and a zero-length EOF span in an empty source; the tests are awaiting Stage 0 CI. No production C++ code, source-language authority, owner decision or gate status changed.
+
+## 10. Current GA-16 contract reconciliation — 2026-12-25
+
+The Stage 0 findings above remain valid implementation observations. CYR-DEC-GA16-DIAGNOSTIC-CODES-001 now supplies the bounded ICP-1 contract for stable public code strings, source line/byte-column presentation, SCC cycle grouping and fail-fast/no-recovery behavior. This acceptance does not change the Stage 0 implementation: the registry, producer/phase/snapshot provenance, related locations, deterministic global ordering and renderer are still not implemented by the audited storage layer.
+
+Remaining Open design subcontracts include localized message catalogue/parameters, renderer/source excerpts, display columns/tab expansion, external UTF-16/LSP conversion, independent-error precedence, exact duplicate-event suppression identity and historical CYR-DOC-0008 recovery/replacement. No C++ implementation change is claimed by this audit addendum.
