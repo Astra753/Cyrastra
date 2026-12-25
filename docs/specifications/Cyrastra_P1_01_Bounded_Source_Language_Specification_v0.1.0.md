@@ -237,7 +237,9 @@ Independent Stage 0 infrastructure, CI, toolchain reproducibility, LLVM/COFF mec
 | 2026-12-25 | ICP-1 GA-05 D09 Int64 type property | Accepted — CYR-DEC-GA05-DROP-001 | Exact built-in Int64 has no ownership-bearing payload, embedded reference or user Drop; function-level Place/Cleanup proof remains Open |
 | 2026-12-25 | Gate B D09 producer authority | Accepted — CYR-DEC-GATEB-PLACE-NA-001 / CYR-DEC-GATEB-CLEANUP-NA-001 | Profile Conformance produces profile-scoped PlaceNonApplicability; Source Ownership/Drop Cleanup Analysis produces independent OwnershipCleanupNonApplicability; proof contracts remain Open |
 
-| 2026-12-25 | ICP-1 GA-05 D05 type positions and value-expression inventory | Accepted — CYR-DEC-GA05-D05-001 | Only parameter/result annotation positions and ParameterReference/DirectCallResult node kinds are admitted; call argument contexts, concrete grammar, effects and return placement remain separately owned and open |\n\n## 11. Change control
+| 2026-12-25 | ICP-1 GA-05 D05 type positions and value-expression inventory | Accepted — CYR-DEC-GA05-D05-001 | Only parameter/result annotation positions and ParameterReference/DirectCallResult node kinds are admitted; call argument contexts, concrete grammar, effects and return placement remain separately owned and open |
+
+## 11. Change control
 
 - Patch version: editorial clarification only; no normative meaning changes.
 - Minor version: adds or changes bounded-profile clauses without claiming historical recovery; requires explicit owner approval for every normative semantic change.
@@ -263,6 +265,8 @@ Before source syntax is approved, tests must remain abstract and syntax-neutral.
 No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 13. Changelog
+
+- **0.6.0 — 2026-12-25:** Records CYR-DEC-GA05-D05-001 as Accepted within ICP-1: annotations only on ordinary function parameters/results and value-expression node kinds limited to ParameterReference/DirectCallResult. Call argument contexts, concrete grammar, return placement, effects and normal-return evidence remain separately owned and open. GA-05 and Gate A/B remain Open; no frontend/lowering implementation authorized.
 
 - **0.4.0 — 2026-12-25:** Records CYR-DEC-GA05-DROP-001 as Accepted for the exact ICP-1 Int64 type-level absence of ownership-bearing payload, embedded references and user Drop. Function-level D09 proof scope/coverage/schema/validator, exceptional cleanup, effects and normal-return contracts remain Open. Place/Cleanup producer authorities are selected by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001; no proof is yet issued and no analysis omission or implementation is authorized.
 - **0.3.0 — 2026-12-25:** Records CYR-DEC-GA05-TRANSFER-001 as Accepted for bounded D06/D07/D08 logical binding/transfer/result semantics; separates semantic invariants from unresolved grammar, call/return eligibility and D09 proof. Corrects §4 subsection numbering. D05, D09, D11/D12, Gate A/B remain Open; no frontend/lowering implementation authorized.
