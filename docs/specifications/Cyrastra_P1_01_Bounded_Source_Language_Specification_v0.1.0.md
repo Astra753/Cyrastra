@@ -1,8 +1,8 @@
 # Cyrastra P1-01 Bounded Source Language Specification
 
 **Document ID:** CYR-SPEC-P1-01  
-**Version:** 0.2.0  
-**Status:** Owner-authorized bounded authority; ICP-1 D01/D02/D03/D04/D10 accepted; remaining clauses retain their individual statuses  
+**Version:** 0.3.0  
+**Status:** Owner-authorized bounded authority; ICP-1 D01/D02/D03/D04/D10 and bounded D06/D07/D08 logical transfer semantics accepted; remaining clauses retain their individual statuses  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
 **Branch:** `develop`  
@@ -95,7 +95,7 @@ The archive example `function identity<T>(value: T) returns T { return value }` 
 
 **Rule:** no example in this document is valid source syntax unless a future approved grammar clause labels it as a conformance fixture.
 
-## 4. Initial source type profile
+## 4. Initial source type and transfer profile
 
 ### 4.1 Profile direction
 
@@ -117,11 +117,11 @@ These decisions do not close D05–D09 or D11–D12. In particular, legal positi
 
 ### 4.3 Remaining GA-05 contract and proof obligations
 
-**Open / blocking:** legal type positions and expression forms (D05); complete immutable parameter binding proof (D06); argument transfer and no-borrow/no-retention/no-escape proof (D07); result provenance and no-alias proof (D08); compiler-owned Place/ownership/Drop/Cleanup non-applicability proof and producer authority (D09); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12).
+**Open / blocking:** legal type positions and expression forms (D05); exact parameter/argument/result syntax and admissible operations; call eligibility and evaluation order; complete Place/ownership/Drop/Cleanup proof and producer authority (D09); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12).
 
-The accepted value domain does not define overflow behavior for excluded arithmetic, does not prove normal return, and does not establish absence of Place, ownership, Drop, panic, divergence, exceptions, unwind, cancellation or runtime cleanup.
+D06–D08 now have bounded logical semantic dispositions in CYR-DEC-GA05-TRANSFER-001, recorded in §4.5 below. Their grammar, call-eligibility and return-expression dependencies remain open. The accepted type/value domain and transfer rules do not prove normal return, purity, no-Drop, PlaceNonApplicability or CleanupNonApplicability.
 
-### 4.3 Representation separation
+### 4.4 Representation separation
 
 The following identities must remain distinct:
 
@@ -133,6 +133,19 @@ The following identities must remain distinct:
 - target-specific ABI classification.
 
 LLVM `i64` is a backend representation candidate, not the definition of a Cyrastra source type. The accepted Windows x86-64 / Microsoft x64 ABI family does not itself approve the project's detailed function ABI profile.
+
+### 4.5 Accepted logical transfer semantics — D06, D07 and D08
+
+CYR-DEC-GA05-TRANSFER-001 accepts the following ICP-1 invariants:
+
+**D06 — Parameter binding:** each parameter introduces an immutable logical binding to the accepted argument value. Source code cannot reassign/rebind it or obtain, compare, mutate, retain or export its address/storage identity. A parameter reference, once admitted by the still-open grammar and D05 expression inventory, denotes the logical value, not a source Place. ParameterId is declaration identity scoped to its function and compatible compilation snapshot, never a physical register/stack identity. Backend spills and materialization remain permitted when unobservable and semantics-preserving.
+
+**D07 — Argument transfer:** the only source transfer mode for an admitted function argument is logical by-value. The callee receives a logical value, not a source borrow/reference/pointer/Place or caller-storage capability. Value forwarding to another eligible call remains value transfer. This does not require a physical byte copy; ABI registers, stack slots, indirect transport and materialization are allowed if they preserve semantics. This rule does not imply purity, no I/O, no divergence, exception/cancellation freedom or normal return.
+
+**D08 — Result:** every admitted return produces a logical by-value result of the declared source result type, without a source-visible reference/borrow/Place/caller-storage/retained-reference capability. Result provenance identifies the exact admitted source expression and logical source type independently of physical return location. Observable reference/borrow aliasing is excluded; unobservable physical sharing, coalescing, rematerialization and storage reuse remain permitted. Ordinary call-result extraction and callee result placement belong to ABI lowering, not SP-031.
+
+The following remain conditional/open: concrete grammar and expression inventory (D05); eligible calls, callee resolution, forward declarations, recursion, evaluation order and argument mapping (GA-06/07/08); admitted return expressions, direct-call result use, fallthrough and non-normal exits (GA-09/13); D09 proof families and producers; D11 mapping schemas; D12 ABI/Smart Passing route. No parser, type-checker, ownership, lowering or ABI implementation is authorized by these semantic dispositions.
+
 
 ## 5. Function, name and call semantics
 
@@ -226,7 +239,7 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 13. Changelog
 
-- **0.2.0 — 2026-12-25:** Records CYR-DEC-GA05-TYPE-CORE-001 as Accepted for D01/D02/D03/D04/D10 within ICP-1; rewrites §4 to distinguish accepted type-core clauses from remaining D05–D09/D11–D12 blockers. Gate A/B remain Open; no frontend/lowering implementation authorized.\n- **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
+- **0.3.0 — 2026-12-25:** Records CYR-DEC-GA05-TRANSFER-001 as Accepted for bounded D06/D07/D08 logical binding/transfer/result semantics; separates semantic invariants from unresolved grammar, call/return eligibility and D09 proof. Corrects §4 subsection numbering. D05, D09, D11/D12, Gate A/B remain Open; no frontend/lowering implementation authorized.\n- **0.2.0 — 2026-12-25:** Records CYR-DEC-GA05-TYPE-CORE-001 as Accepted for D01/D02/D03/D04/D10 within ICP-1; rewrites §4 to distinguish accepted type-core clauses from remaining D05–D09/D11–D12 blockers. Gate A/B remain Open; no frontend/lowering implementation authorized.\n- **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
 
 
 ## 14. GA-05 and grammar audit follow-up — 2026-12-24
