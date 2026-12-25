@@ -1175,3 +1175,10 @@ This is non-normative owner-review material. It does not publish CYR-SPEC-P1-01 
 The P1-01 normative package review found a traceability gap: GA-15's proposed internal-only source visibility/linkage rule had no dedicated source-level fixture. Added P1-SEM-030 in Conformance Fixture Matrix v0.1.9. It tests a source declaration or annotation requesting public/exported/external visibility/linkage and keeps that source contract distinct from LLVM/COFF symbol representation. The expected rejection is conditional on owner approval of GA-15; fixture remains Blocked. Matrix v0.1.9 retains all 132 earlier IDs and contains 133 unique scenarios, all Blocked.
 
 Published Normative Change Package v0.1.1 to update the matrix reference and GA-15 fixture mapping. No owner decision was approved, no test implementation was added, CYR-SPEC-P1-01 v0.2.0 was not published, Gate A/B remain Open and compiler implementation progress remains 1/10 (10%).
+
+
+## 32. Consolidated Gate A Owner Decision Agenda — 25 December 2026
+
+Published [Consolidated Gate A Owner Decision Agenda](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.1.0.md). This decision-preparation document consolidates the canonical Gate A register, sequencing matrix and Owner Resolution Batches 1–4 into ordered owner-review sessions. It groups P1-01 boundary decisions, GA-14/lexical identity, GA-05 D01–D12, coupled GA-06/07/08/09/13 call/effect decisions, and GA-16 diagnostics. It provides recommended options, alternatives, dependencies, closure evidence and a canonical decision-record protocol.
+
+No owner decision was made; canonical statuses are unchanged. The agenda preserves the distinction between PlaceNonApplicability and CleanupNonApplicability, between acyclicity and normal return, and between source Type identity and LLVM/ABI representation. Gate A/B remain Open; all 133 conformance fixtures remain Blocked; compiler implementation progress remains 1/10 (10%).
