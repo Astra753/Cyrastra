@@ -1252,3 +1252,12 @@ Updated CYR-SPEC-P1-01 to v0.3.0, canonical Gate A register, Registry and Roadma
 Accepted CYR-DEC-GA05-DROP-001 for the exact canonical built-in ICP-1 Int64 source type: only the abstract mathematical integer value is part of its source-semantic payload; it has no embedded reference/ownership-bearing payload, user-defined Drop or per-value source ownership destruction obligation. This is not inferred from LLVM i64 or target representation.
 
 Updated CYR-SPEC-P1-01 to v0.4.0, canonical Gate A register and Registry. Reconciled GA-05 Closure Proof Obligations Matrix v0.1.4 and added P1-PLC-013/014 in Conformance Fixture Matrix v0.2.8; total 166 unique scenarios, all Blocked. D09 function-level PlaceNonApplicability and OwnershipCleanupNonApplicability remain Open with unresolved producers/coverage; runtime exceptional cleanup, effects and normal return remain separate. No Place analysis omission or implementation authorized; Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+## 43. Gate B Place and ownership-cleanup producer decisions — 25 December 2026
+
+Accepted CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001 under the delegated technical decision authority. Frontend Profile Conformance Analysis is the sole producer of profile-scoped PlaceNonApplicability; Source Ownership/Drop Cleanup Analysis is the sole producer of the independent OwnershipCleanupNonApplicability result. Positive Place/ownership facts remain under the source ownership authorities. The two proof families cannot substitute for one another.
+
+The decisions were checked against CYR-DOC-0027/0083 source ownership/Place/Drop semantics, CYR-DOC-0085 frontend orchestration, CYR-DOC-0086 snapshot identity, CYR-DOC-0088/VLU handoff, the P1-01 accepted D06–D09 decisions and the existing Place applicability audit. Cleanup proof is limited to source ownership/Drop obligations and does not prove absence of runtime exceptional cleanup, effects, divergence or normal return.
+
+Updated Gate B Evidence Producer Authority Matrix v0.2.0, Gate B dependency register, Place/ownership audits, Registry and Roadmap. Added P1-PLC-015…018 in Conformance Fixture Matrix v0.2.9; total 170 unique scenarios, all Blocked. Proof schemas, complete profile/exit coverage and executable analyses remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
