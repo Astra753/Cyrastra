@@ -170,3 +170,15 @@ The fixture is Blocked and is not an executable test. Existing P1-VER-009, P1-VE
 ## 11. Changelog
 
 - **2026-12-25:** Reconciled the existing identity, session, frontend dependency, VLU and evidence-authority documents into a candidate snapshot/fact invalidation model. Added one blocked fixture proposal. No owner decision, gate state or implementation claim changed.
+
+
+## 11. D09 source-unit identity and accepted VLU architecture reconciliation — 2026-12-25
+
+A direct source-contract comparison exposed two concrete reconciliation items:
+
+1. D09 schema v0.1.2 named `SourceUnitId`, but CYR-DOC-0086 v0.2's identity inventory names a Compilation Unit ID and leaves SESSION-001 (identity formats) Open. The audit must not treat SourceUnitId as already canonical. D09 v0.1.3 changes this to an opaque `source_unit_identity_ref` that must resolve through the 0086-owned canonical unit identity contract. No new identity encoding or alias is approved; the exact mapping remains Open.
+2. Older VLU closure-review prose still says VLU-01 is open. CYR-DEC-0088-VLU-001 v0.2.0 has already accepted VLU-OD-01 (one function per VLU) and VLU-OD-08 (separate immutable module-validation context). The stale review status is corrected. The function VLU depends on the separately Accepted module context, exact canonical snapshot, complete dependency closure and D09 source-unit proofs.
+
+The accepted module context is not a D09 proof and must not be folded into either Place or Cleanup evidence. Its subject, snapshot, dependency closure and verdict are independently validated. Invalidation of module context invalidates dependent function VLU capabilities, as VLU-OD-08 requires.
+
+This reconciliation does not close SESSION-001…028 or FRONT-001…025, does not select an ID encoding or compilation-unit granularity, and does not authorize implementation. D09 proof issuance remains Open.
