@@ -1316,3 +1316,12 @@ Accepted [CYR-DEC-GA01-GA04-001](decisions/CYR-DEC-GA01-GA04-001_ICP1_Object_Uni
 These are first-profile boundaries and do not remove full-language features from the long-term roadmap. Object emission remains gated by frontend and required Gate B proof success.
 
 Updated P1-01 to v0.11.0, canonical Gate A register, agenda v0.2.0, grammar candidate v0.1.4, Conformance Matrix v0.2.16, sequencing matrix reconciliation, Registry and Roadmap. Added P1-SEM-065…072; matrix contains 216 unique scenarios, all Blocked. Concrete grammar/lexical policy and Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 48. ICP-1 bounded lexical profile — 25 December 2026
+
+Accepted [CYR-DEC-P1-01-LEX-001](decisions/CYR-DEC-P1-01-LEX-001_ICP1_Lexical_Profile_v0.1.0.md). The first source profile is ASCII-byte-only; BOM and non-ASCII bytes are rejected; LF/CRLF are accepted and standalone CR is rejected; source bytes are preserved without normalization. Identifiers use `[A-Za-z_][A-Za-z0-9_]*`; reserved words are exactly `function`, `returns`, `return`, `Int64`, matched case-sensitively after maximal identifier scan. Whitespace is SP/HT/LF/CRLF; comments are excluded; punctuation is limited to parentheses, braces, comma and colon; literals/operators/semicolon are excluded. First unsupported byte causes one lexical error and fail-fast termination; EOF is implicit at `[N,N)`.
+
+Updated P1-01 to v0.12.0, Grammar Candidate v0.1.5, canonical Gate A register, agenda v0.2.1, Conformance Matrix v0.2.17, sequencing matrix, grammar closure audit, SourceSpan audit, Registry and Roadmap. Added P1-LEX-010…020; matrix contains 227 unique scenarios, all Blocked.
+
+The lexical profile does not approve concrete parser grammar. Empty-source validity, parser recovery, display coordinates/tab width, GA-05 D09/D11/D12 and Gate B remain open. No Lexer/Parser implementation is authorized; compiler implementation progress remains 1/10 (10%).
