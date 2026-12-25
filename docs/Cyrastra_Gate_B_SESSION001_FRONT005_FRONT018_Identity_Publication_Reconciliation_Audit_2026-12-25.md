@@ -1,7 +1,7 @@
 # Cyrastra Gate B — SESSION-001, FRONT-005 and FRONT-018 Identity/Publication Reconciliation Audit
 
 **Document ID:** CYR-GATE-B-SESSION-FRONT-IDENTITY-PUBLICATION-AUDIT  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-25  
 **Status:** Cross-specification engineering audit / Proposed; no owner decision approved  
 **Branch:** `develop`  
@@ -144,3 +144,24 @@ This order does not imply that every identity representation must be serialized 
 ## 11. Changelog
 
 - **0.1.0 — 2026-12-25:** Identified snapshot vocabulary/identity ownership gaps, SESSION-001 versus SESSION-002 boundary, FRONT-005 producer-result versus FRONT-018 publication-generation ownership, and FRONT-018 transactional mutation/publication scope mismatch. No owner decision or implementation status changed.
+
+
+## 12. Stage 0 implementation boundary — process-local SourceManager identity — 2026-12-25
+
+A source-level inspection of the current implementation confirms that the existing session layer is deliberately narrower than the proposed CYR-DOC-0086 identity model:
+
+- `CompilationSession` owns one `SourceManager`, one diagnostic engine and its `FrontendInvocation` objects.
+- Each `FrontendInvocation` owns an AST context and name table and holds a reference to the session's SourceManager.
+- `SourceManager::identity()` is allocated from a process-local atomic 64-bit counter.
+- `SourceId` is a typed pair of that manager identity and a local 32-bit file index; `SourceManager::get` validates manager ownership and local range.
+- Existing unit tests verify session isolation, foreign SourceId rejection, span containment, invocation lifetime/address stability and diagnostic/source integration.
+
+This is appropriate as an in-memory ownership handle for the current Stage 0 foundation. It is **not** a durable or reproducible identity contract. It does not establish CompilerContextId, CompilationSessionId, Snapshot ID, SourceFileId/SourceRevision, CompilationUnitId, TargetContextId or ProducerResultId. It must not be serialized as one of those identities, used as a persistent cache key, or treated as stable across process restarts.
+
+No replacement is required for this internal handle merely because the durable identity model remains Open. The eventual 0086 layer may bind durable typed identities to the in-memory SourceManager/SourceId objects through an explicit mapping, with ownership/lifetime validation. That mapping belongs to the accepted 0086 contract and must not be guessed by the Stage 0 layer.
+
+The current implementation has no immutable source/configuration snapshot, target-context binding, dependency graph revision, producer-result registry, publication generation or cross-session compatibility validator. The existing tests therefore establish only local state ownership and source-handle isolation; they do not prove SESSION-001/002/007/008, FRONT-005/018 or D09 readiness.
+
+This source inspection does not reveal a defect in the current narrow SourceManager contract. It establishes a strict boundary on what its identity can legitimately mean.
+
+- **0.1.1 — 2026-12-25:** Adds a source-level Stage 0 implementation reconciliation: distinguishes process-local SourceManager/SourceId handles from all durable 0085/0086 identity domains and records current implementation/test coverage limits.
