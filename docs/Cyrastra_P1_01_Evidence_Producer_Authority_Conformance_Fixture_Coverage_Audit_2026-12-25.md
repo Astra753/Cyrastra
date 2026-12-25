@@ -91,3 +91,19 @@ These are audit findings, not authorization to create a speculative evidence sch
 ## 7. Changelog
 
 - **2026-12-25:** Reconciled the 18 authority families against the existing fixture inventory, identified partial/insufficient coverage and extended the fixture matrix with ten blocked cases. Recorded eight residual coverage gaps. No owner decision, gate status or implementation milestone changed.
+
+
+## 8. Current D09 producer and fixture coverage reconciliation — 2026-12-25
+
+Sections 2–6 above record the state before the owner decisions completed later on 2026-12-25. Their historical statements that the Place/Cleanup producer authorities were unresolved are superseded by:
+- CYR-DEC-GATEB-PLACE-NA-001: Frontend Profile Conformance Analysis is the sole PlaceNonApplicability producer.
+- CYR-DEC-GATEB-CLEANUP-NA-001: Source Ownership/Drop Cleanup Analysis is the sole OwnershipCleanupNonApplicability producer.
+- CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0: exact complete source-unit subjects, ICP-1 role inventory, independent proof families and single normal-source-exit cleanup coverage are Accepted.
+
+The current evidence schema is CYR-P1-01-D09-EVIDENCE-SCHEMA v0.2.2, Proposed/non-normative. It does not authorize implementation or proof issuance. Independent validators, canonical 0085/0086/0088 hosting interfaces and executable producer/validator paths remain Open.
+
+Conformance Matrix v0.2.47 adds P1-D09-001…014 and updates P1-PLC-007/008 and P1-VER-009. The suite now contains 376 unique scenarios, all Blocked. The ten earlier additions P1-SEM-019…P1-ABI-009 remain design scenarios, not passing tests. Provenance producer completeness, source CFG producer completeness, atomic publication/concurrency and independent validator trust-boundary implementation remain residual Gate B work.
+
+Current status: Gate A and Gate B Open; no D09 proof instance or compiler implementation is claimed; compiler progress remains 1/10 (10%).
+
+- **0.2.0 — 2026-12-25:** Reconciles historical producer-authority findings with accepted D09 producer/scope decisions and matrix v0.2.47. No gate closure or implementation milestone changed.
