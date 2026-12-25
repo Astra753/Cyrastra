@@ -865,3 +865,14 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | CYR-P1-01-GRAMMAR-CANDIDATE | P1-01 Grammar Candidate | 0.1.6 | Superseded historical candidate; normative grammar is CYR-P1-01-CONCRETE-GRAMMAR v0.1.0 | `docs/specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.6.md` | 2026-12-25 | Retained for provenance; not normative. |
 | CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.2.2 | Decision-preparation / Proposed; non-authoritative; records current accepted ICP-1 decisions | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.2.md` | 2026-12-25 | Updates grammar disposition and source/matrix baselines. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.18 | Test-design proposal / Proposed; non-executable; all 236 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.18.md` | 2026-12-25 | Adds P1-PAR-010…018; all scenarios remain design-only. |
+
+
+## Current ICP-1 D09 tranche — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [ICP-1 D09 Place and Cleanup Proof Scope](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.1.0.md) | Bounded normative decision | Accepted within ICP-1/P1-01; schemas/validators/proof issuance/implementation Open | Fixes the complete typed applicability inventory and independent Place/Cleanup proof subjects and normal-source-exit coverage. |
+| [P1-01 Bounded Source Language Specification v0.14.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.14.0.md) | Bounded normative source authority | Owner-authorized; D09 proof scope accepted; proof implementation and D11/D12 remain Open | Incorporates the D09 applicability/coverage decision. |
+| [P1-01 Conformance Fixture Matrix v0.2.19](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.19.md) | Test-design proposal | Proposed / non-executable; 246 scenarios, all Blocked | Adds 14 D09 proof-scope fixture families. |
+| [Consolidated Gate A Owner Decision Agenda v0.2.3](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.3.md) | Decision-preparation aid | Proposed / non-authoritative | Reconciles D09 proof-subject closure. |
+
