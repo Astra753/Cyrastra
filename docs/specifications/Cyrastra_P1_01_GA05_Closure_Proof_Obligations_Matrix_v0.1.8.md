@@ -156,7 +156,7 @@ The following points were verified against the focused GA-05 source identity aud
 2. The source-to-IR/LLVM value-preservation relation remains unapproved and unimplemented.
 3. Producer authorities are selected: Frontend Profile Conformance Analysis for profile-scoped PlaceNonApplicability, and Source Ownership/Drop Cleanup Analysis for OwnershipCleanupNonApplicability. Exact applicability inventory, complete proof subject/exit coverage, schemas and validators remain Open.
 4. Unknown, missing, stale or conditional evidence cannot authorize a PPP identity plan or an ABI-only path.
-5. The PPP-vs-ABI-only-vs-no-call route remains an owner decision; no fallback is implied.
+5. The ABI-only route is explicitly selected for ICP-1 by CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001; it is not an implicit fallback. No-call is rejected for ICP-1. General Smart Passing routes for future profiles remain separately Open.
 6. Ordinary call-result ABI extraction/placement is distinct from SP-031's non-call Smart Passing scope.
 7. No-Drop/non-applicability does not prove normal return, purity, absence of divergence, panic, unwind, cancellation or other effects.
 
