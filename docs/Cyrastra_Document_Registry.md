@@ -1070,3 +1070,13 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [Snapshot Identity Owner Packet v0.1.6](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.6.md) | Owner-resolution packet | Proposed / non-normative | Records SESSION-006 blockers; no graph schema accepted. |
 | [P1-01 Conformance Matrix v0.2.35](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.35.md) | Test-design proposal | Proposed / non-executable; 329 scenarios, all Blocked | Adds P1-VER-063…066 graph-family safeguards. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records SESSION-006 authority blockers and updated baseline. |
+
+
+## D09 evidence schema reconciliation with SESSION-007/008/009 — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [D09 Proof Evidence Schema and Validation Contract v0.1.8](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.8.md) | Gate B evidence-schema proposal | Proposed / non-normative; proof issuance and implementation Open | Adds source-semantic snapshot identity, explicit admitted environment/external-tool references, target-context non-dependency by default, and canonical snapshot wording reconciliation. |
+| [P1-01 Source Specification v0.30.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.30.0.md) | Bounded source authority | Owner-authorized | Cross-links D09 schema reconciliation; no source syntax/semantics changed. |
+| [P1-01 Conformance Matrix v0.2.36](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.36.md) | Test-design proposal | Proposed / non-executable; 334 unique scenarios, all Blocked | Adds P1-VER-067…071 for SESSION-007/008/009 D09 evidence dependencies. |
+| [Consolidated Gate A Owner Decision Agenda v0.4.0](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.0.md) | Decision-preparation aid | Proposed / non-authoritative | Records D09 identity reconciliation and current source/matrix baselines. |
