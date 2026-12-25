@@ -1080,3 +1080,13 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.30.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.30.0.md) | Bounded source authority | Owner-authorized | Cross-links D09 schema reconciliation; no source syntax/semantics changed. |
 | [P1-01 Conformance Matrix v0.2.36](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.36.md) | Test-design proposal | Proposed / non-executable; 334 unique scenarios, all Blocked | Adds P1-VER-067…071 for SESSION-007/008/009 D09 evidence dependencies. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.0](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.0.md) | Decision-preparation aid | Proposed / non-authoritative | Records D09 identity reconciliation and current source/matrix baselines. |
+
+
+## D09 immutable issuing-snapshot / VLU consuming-snapshot reconciliation — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [D09 Proof Evidence Schema and Validation Contract v0.2.0](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.2.0.md) | Gate B evidence-schema proposal | Proposed / non-normative; proof issuance and implementation Open | Separates immutable issuing snapshot from current VLU consuming snapshot; requires 0086 compatibility validation. |
+| [P1-01 Source Specification v0.32.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.32.0.md) | Bounded source authority | Owner-authorized | Cross-links D09 issuing/consuming snapshot reconciliation; source semantics unchanged. |
+| [P1-01 Conformance Matrix v0.2.38](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.38.md) | Test-design proposal | Proposed / non-executable; 336 unique scenarios, all Blocked | Adds P1-VER-073. |
+| [Consolidated Gate A Owner Decision Agenda v0.4.2](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.2.md) | Decision-preparation aid | Proposed / non-authoritative | Records immutable issuing/consuming snapshot separation. |
