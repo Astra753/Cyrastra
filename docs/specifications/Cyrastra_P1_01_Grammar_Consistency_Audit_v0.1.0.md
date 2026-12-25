@@ -152,3 +152,16 @@ This revision removes empty parameter and argument lists. It does not solve the 
 The initial audit finding GR-AUD-003 identified a mismatch between the candidate's declarative whole-file collection/forward-call statement and its unresolved list. [Grammar Candidate v0.1.1](Cyrastra_P1_01_Grammar_Candidate_v0.1.1.md) now explicitly marks GA-07 as Open and the forward-call behavior as a proposal only. The same clarification covers GA-06/08/09/13 and makes rejection families conditional on owner approval.
 
 This resolves the document-status ambiguity, not the underlying owner decisions. GR-AUD-001 (empty parameter/argument lists), GR-AUD-002 (namespace/lookup), GR-AUD-004 (effects/normal return), GR-AUD-005 (lexical completeness), GR-AUD-006 (comment rejection), and GR-AUD-007 (empty source file) remain open. No grammar clause is approved and no Lexer/Parser implementation is authorized.
+
+
+## 7. Current semantic-decision reconciliation — 2026-12-25
+
+The findings in §§2–6 are retained as historical audit evidence. The following owner-authorized semantic dispositions now resolve the corresponding candidate-level findings:
+
+- **GR-AUD-001 (empty lists):** resolved semantically by CYR-DEC-GA-CALL-RETURN-001, which requires at least one parameter per function and exact non-empty argument lists. The grammar candidate v0.1.2 reflects non-empty productions, but the grammar itself remains Proposed and is not approved.
+- **GR-AUD-003 (forward calls):** GA-07 is Accepted within ICP-1; complete same-unit declaration collection precedes body/call resolution, and forward calls are permitted.
+- **GR-AUD-004 (effects/normal return):** GA-08/GA-13 are Accepted within ICP-1 under CYR-DEC-GA-CALL-RETURN-001. Acyclicity alone is insufficient; compositional, complete, current, snapshot-bound evidence is required and fails closed.
+- **GR-AUD-008 (call/result constraints):** GA-06/GA-09 are Accepted within ICP-1 under the call/return decision; exact arity/type and return provenance are required.
+- GA-10/11/12 are Accepted within ICP-1 under CYR-DEC-GA-EXPR-BOUNDARY-001: Int64-only results, no source local declarations/storage, and the closed ParameterReference/DirectCallResult context map.
+
+GR-AUD-002 (GA-14 namespace/lookup), GR-AUD-005/006 (lexical completeness/comment rejection), and GR-AUD-007 (empty source unit) remain Open. Concrete grammar remains Proposed. No lexer/parser implementation is authorized; Gate A/B remain Open.
