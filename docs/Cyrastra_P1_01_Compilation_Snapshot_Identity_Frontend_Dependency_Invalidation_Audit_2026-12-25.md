@@ -186,7 +186,7 @@ This reconciliation does not close SESSION-001…028 or FRONT-001…025, does no
 
 ## 12. D09 identity reference wording correction — 2026-12-25
 
-D09 schema v0.1.5 removes all residual assertions that SourceUnitId is already defined by CYR-DOC-0086. The schema requires an opaque reference to the canonical 0086 unit identity; SESSION-001 still owns the unresolved exact mapping/encoding. This preserves the authority boundary and does not create an alternate identity system.
+D09 schema v0.1.6 removes all residual assertions that SourceUnitId is already defined by CYR-DOC-0086. The schema requires an opaque reference to the canonical 0086 unit identity; SESSION-001 still owns the unresolved exact mapping/encoding. This preserves the authority boundary and does not create an alternate identity system.
 
 
 ## 13. Snapshot and producer-result identity field names remain owner-resolved — 2026-12-25
