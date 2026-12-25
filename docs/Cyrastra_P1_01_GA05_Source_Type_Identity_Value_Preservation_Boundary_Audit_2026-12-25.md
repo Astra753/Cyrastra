@@ -246,3 +246,16 @@ CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts the bounded project ABI prof
 The route is explicitly ABI-only for ICP-1 direct calls and ordinary call results. No PPP is required for this trivial scalar profile; ABI classification and compiler validation remain mandatory. The no-call route is rejected because direct calls are admitted. Smart Passing remains a separate shipped package for future nontrivial strategy choices; SP-031 remains open globally.
 
 This accepts D12's bounded profile/route design only. ABI classifier implementation, LLVM lowering, COFF frame/unwind emission, caller/callee validation and source-generated conformance remain Open. GA-05 and Gate A/B remain Open.
+
+
+## Current D11/D12 and IR Type entity status reconciliation — 2026-12-25
+
+The historical status statements above are superseded by the following accepted bounded decisions:
+
+- **D11:** CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts the exact ICP-1 SourceTypeId, LogicalIRTypeId and Int64-to-signed-64 mapping entry.
+- **Mapping authority:** CYR-DEC-TYPE-MAP-001 assigns the mapping relation/preservation contract to CYR-DOC-0088 and logical IR type entities/references to CYR-DOC-0094. Proposed 0088 v0.3 and 0089 v0.3/v0.4 reconcile stale owner wording.
+- **IR Type entity:** CYR-DEC-P1-01-IR-TYPE-ENTITY-001 accepts the bounded ICP-1 LogicalIRTypeId-to-module-local-TypeId relation and module-local table ownership. CYR-DOC-0094 v0.3 partially resolves TYPE-001/002 for the exact signed-64 entity. Handle representation, allocation, serialization, reclamation and future types remain Open.
+- **D12:** CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts the bounded Windows x64 profile, LLVM i64 carrier and explicit ABI-only route for ICP-1 direct calls. The general CYR-DOC-0095 ABI schema, classifier implementation and conformance remain Open.
+- **GA-05:** D11/D12 design decisions are accepted within ICP-1; GA-05 itself remains Open until D09 proof issuance/validation, implementation evidence and remaining diagnostic/source contracts close.
+
+These bounded decisions do not close Gate A or Gate B and do not authorize compiler implementation. Compiler implementation progress remains 1/10 (10%).
