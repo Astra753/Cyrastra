@@ -342,3 +342,16 @@ Those are CallEffectSummary / NormalReturnProof and runtime/IR exit-contract res
 ### 14.8 Disposition
 
 Option A remains a plausible engineering target for the restricted P1-01 slice, but **is not presently justified or selected**. The first unresolved owner premise is GA-05 parameter binding/address observability and the exact Int64 no-Drop/type property. GA-06/07/08/09/13 and the closed-call/normal-return proof remain necessary. No Place/ownership/cleanup proof is established, no PLACE decision is closed, no tests are implemented, and no C++ interface is authorized.
+
+
+## 15. Producer-authority disposition update — 2026-12-25
+
+The producer-authority alternatives discussed in §§4.4, 14.4 and 14.8 are resolved at the architecture level by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001:
+
+- Profile Conformance Analysis under CYR-DOC-0085 is the sole producer for profile-scoped PlaceNonApplicability. It must validate a complete typed subject against an explicit approved applicability catalog. It does not produce positive Place/ownership facts.
+- Source Ownership/Drop Cleanup Analysis under CYR-DOC-0027/0083 is the sole producer for the independent OwnershipCleanupNonApplicability result. It must cover the complete subject and the exits required by the approved ownership contract.
+- The accepted CYR-DEC-GA05-DROP-001 Int64 type property is now an input to, not a substitute for, the function-level cleanup proof.
+- CYR-DOC-0085 coordinates frontend lifecycle; CYR-DOC-0086 owns snapshot compatibility; CYR-DOC-0088/VLU validates/consumes the evidence. None of these coordinators or boundary validators becomes the semantic proof producer.
+
+This resolves only producer selection. It does not close PLACE-001…025, the complete P1-01 grammar/type/operation/call inventory, proof schema, exit taxonomy, validator, or any proof instance. A Place-dependent operation remains unsupported by the narrow profile unless separately admitted with positive Place/ownership facts. Ownership cleanup proof does not establish absence of runtime exceptional cleanup, effects, divergence or non-normal return. Gate A/B remain Open and no implementation is authorized.
+
