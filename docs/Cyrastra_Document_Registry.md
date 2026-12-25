@@ -842,3 +842,14 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | CYR-P1-01-GRAMMAR-CANDIDATE | P1-01 Grammar Candidate | 0.1.4 | Proposed / non-normative; semantic/profile decisions reconciled, concrete grammar and lexical rules not approved | `docs/specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.4.md` | 2026-12-25 | No Lexer/Parser implementation authorization. |
 | CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.2.0 | Decision-preparation / Proposed; non-authoritative; records current accepted ICP-1 decisions | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.0.md` | 2026-12-25 | Updated GA-01…GA-04 status and source/matrix baselines. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.16 | Test-design proposal / Proposed; non-executable; all 216 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.16.md` | 2026-12-25 | Adds P1-SEM-065…072; all scenarios remain design-only. |
+
+
+## Current Gate A lexical-profile tranche — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-DEC-P1-01-LEX-001 | ICP-1 Bounded Lexical Profile | 0.1.0 | Accepted within ICP-1/P1-01; display and parser-recovery subcontracts remain Open | `docs/decisions/CYR-DEC-P1-01-LEX-001_ICP1_Lexical_Profile_v0.1.0.md` | 2026-12-25 | ASCII-only byte repertoire; identifier/keyword/token inventory; LF/CRLF; whitespace/comment policy; fail-fast lexical errors and implicit EOF. |
+| CYR-SPEC-P1-01 | P1-01 Bounded Source Language Specification | 0.12.0 | Owner-authorized bounded authority; ICP-1 semantic and lexical decisions accepted except explicit open subcontracts and GA-05 D09/D11/D12 obligations | `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.12.0.md` | 2026-12-25 | Adds §5.6; concrete parser grammar remains Proposed/Open. |
+| CYR-P1-01-GRAMMAR-CANDIDATE | P1-01 Grammar Candidate | 0.1.5 | Proposed parser EBNF; lexical policy Accepted within ICP-1 | `docs/specifications/Cyrastra_P1_01_Grammar_Candidate_v0.1.5.md` | 2026-12-25 | No parser grammar or Lexer/Parser implementation authorization. |
+| CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.2.1 | Decision-preparation / Proposed; non-authoritative; records current accepted ICP-1 decisions | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.1.md` | 2026-12-25 | Updates lexical disposition and source/matrix baselines. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.17 | Test-design proposal / Proposed; non-executable; all 227 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.17.md` | 2026-12-25 | Adds P1-LEX-010…020; all scenarios remain design-only. |
