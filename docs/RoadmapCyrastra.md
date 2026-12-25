@@ -2177,3 +2177,16 @@ Published source authority v0.32.0, matrix v0.2.38 (336 unique scenarios, all Bl
 Completed a cross-specification integration audit of D09 evidence schema v0.2.0 against CYR-DOC-0085 v0.2, CYR-DOC-0086 v0.7, CYR-DOC-0088 v0.2 and accepted VLU-OD-01…11. No direct architectural contradiction remains after separating immutable D09 issuing snapshots from the current VLU consuming snapshot and requiring explicit 0086 compatibility validation.
 
 Recorded residual blockers: 0085 FRONT-002/003/005/008/009 producer/fact/dependency lifecycle schemas; 0086 SESSION-001/002/007/008/009 concrete identity and dependency schemas plus cache/reuse policy; 0088 VLU handle, atomic acceptance, lifetime and per-fact preservation schemas. SESSION-009 default-deny input rules apply to D09 producers and validators. Published non-normative integration audit and updated registry. D09 schema remains Proposed, proof issuance/validators remain Open, Gate A/B remain Open, compiler progress remains 1/10 (10%).
+
+
+## 7.63 D11 logical identity, IR entity handle and ABI integration — 2026-12-25
+
+Completed a line-by-line cross-spec audit of accepted D11 and D12 decisions against CYR-DOC-0088, 0094 and 0095.
+
+Found a real stale ownership statement in CYR-DOC-0088 v0.2: §6.1 and LOWER-CF-02 assigned source-to-IR mapping to 0094, while 0094 §17 and accepted CYR-DEC-TYPE-MAP-001 assign the mapping relation to 0088 and logical IR type entities/references to 0094. Published proposed CYR-DOC-0088 v0.3 to reconcile the authority split.
+
+Identified a separate unresolved identity bridge: D11's stable, snapshot-independent LogicalIRTypeId is not automatically interchangeable with 0094's context/module-scoped IR Type ID handle. TYPE-001/002 and the 0089/0094 integration must define the entity/reference resolution, handle scope and table ownership. No duplicate identity domain or storage schema was invented.
+
+Confirmed D12's accepted ICP-1 Windows x64 ABI-only profile does not close the general CYR-DOC-0095 ABI schema. Mandatory ABI classification remains required; ABI-only only means no PPP for this bounded scalar call route. SP-031 remains Open.
+
+Published non-normative integration audit, source authority v0.33.0, matrix v0.2.39 (341 unique scenarios, all Blocked), agenda v0.4.3 and registry updates. Gate A/B remain Open; compiler progress remains 1/10 (10%).
