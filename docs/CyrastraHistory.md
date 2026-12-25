@@ -1191,3 +1191,8 @@ Published [Gate A Closure Simulation and Source-to-COFF Vertical-Slice Audit](au
 The central new proof result is that the current optional parameter/argument grammar cannot support a zero-parameter function under the candidate's return-only parameter-reference/direct-call expression set, exact arity and acyclic call graph: a finite call chain must reach a leaf, but the leaf has no terminal value producer. This remains an owner decision: require non-empty lists or admit a terminal producer. The audit also gives the conditions for an inductive normal-return proof, separates source result provenance from physical ABI transport, and specifies the target-only invalidation boundary and COFF-only output scope.
 
 Added four composition fixtures P1-E2E-001…004; matrix v0.2.0 contains 137 unique scenarios, all Blocked. No GA decision changed, no normative spec v0.2.0 published, Gate A/B remain Open, no source frontend implementation authorized, compiler progress remains 1/10 (10%).
+
+
+## 34. Fixture matrix and simulation version-history reconciliation — 25 December 2026
+
+Published Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit v0.1.1. This is a version-history/traceability correction: v0.2.1 explicitly records the four P1-E2E scenarios and 137 total blocked fixtures; audit v0.1.1 references that matrix. The original v0.2.0 and audit v0.1.0 remain preserved. No owner decision or technical disposition changed; Gate A/B remain Open and compiler progress remains 1/10 (10%).
