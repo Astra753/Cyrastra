@@ -1777,3 +1777,12 @@ Published the [GA-05 D06–D09 Parameter, Argument, Result & Ownership Boundary 
 The audit records that ParameterId is declaration identity rather than a register/stack location; exact call eligibility and ordered argument mapping remain coupled to GA-06/07/08; result provenance and normal-return/effect semantics remain coupled to GA-09/13; PlaceNonApplicability and CleanupNonApplicability are separate proof families with unresolved producer authority. No scalar LLVM carrier, ABI class, no-Drop claim or profile-conformance result can substitute for the required independent proofs.
 
 Conformance Fixture Matrix v0.1.6 retains 110 IDs and adds six scenarios. Total 116 proposed scenarios, all Blocked. D06–D09 detailed wording/proof remains Open; Gate A/B remain Open. No call/type/ownership API or implementation authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.18 Integrated GA-06/07/08/09/13 owner-resolution packet — 2026-12-25
+
+Published [Gate A Owner Resolution Packet, Batch 3](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_3_v0.1.0.md). It presents three coherent owner-review bundles: (A) narrow acyclic normal-return-only profile; (B) nested call arguments with explicit evaluation sequencing; (C) recursion and/or broader control flow with explicit divergence/effect semantics. It formalizes the dependency order GA-07 + GA-14 → GA-08 → GA-06 → GA-09 → GA-13 and keeps GA-16 diagnostics downstream of semantic error classes.
+
+The packet derives a conditional structural normal-return argument for Bundle A by induction over a complete acyclic call graph, but only if every premise is owner-approved and compiler-checked: exact closed body/argument forms, internal-only resolved calls, exact signatures, current callee evidence, and independent Place/ownership/cleanup proof. Acyclicity, one syntactic return, or no-Drop evidence alone remain insufficient. The packet also records the unresolved non-empty parameter/argument policy when no terminal literal/constant producer exists. All options remain Proposed; canonical GA statuses are unchanged.
+
+Conformance Fixture Matrix v0.1.7 retains 116 prior IDs and adds eight blocked scenarios for argument domains, forward resolution, cycle completeness, normal-return proof and explicit effect/exit representation. Total 124; none implemented or passing. Gate A/B remain Open. No compiler implementation authorized; progress remains 1/10 (10%).
