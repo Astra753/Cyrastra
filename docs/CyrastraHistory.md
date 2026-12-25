@@ -1394,3 +1394,10 @@ Published CYR-SPEC-P1-01 v0.20.0, D09 schema v0.1.3, Conformance Matrix v0.2.25 
 A line-by-line review found residual claims in D09 v0.1.3 that SourceUnitId was already owned/defined by CYR-DOC-0086. The current 0086 v0.2 identity inventory does not define that field; exact canonical compilation-unit/source-unit mapping and encoding remain Open under SESSION-001. D09 v0.1.4 consistently uses an opaque reference resolved through the 0086 identity contract and creates no parallel ID.
 
 Published source spec v0.21.0, D09 schema v0.1.4, Conformance Matrix v0.2.26 (295 unique blocked scenarios), GA-05 Matrix v0.1.13, Evidence Producer Authority Matrix v0.2.5 and Agenda v0.3.0. Corrected the historical count for matrix v0.2.23 to 291. Reconciled VLU review, snapshot identity audit and CYR-DOC-0088. SESSION-001 and FRONT-001…025 remain Open; D09 proof issuance and implementation remain blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 58. D09 snapshot and producer-result identity separation — 25 December 2026
+
+A line-by-line schema review found assumed canonical field names `CompilationSnapshotId`, `EvidenceId` and `issued_at_revision` that are not approved by the current 0085/0086 drafts. D09 v0.1.5 uses opaque owner-resolved references for canonical snapshot identity (0086), producer-result identity (0085) and publication generation (0085/0086 context). Source revision, snapshot, producer result and publication generation remain distinct; no new identity domain or encoding is created.
+
+Published source spec v0.22.0, D09 schema v0.1.5, Conformance Matrix v0.2.27 (298 unique blocked scenarios), GA-05 Matrix v0.1.14, Evidence Producer Authority Matrix v0.2.6 and Agenda v0.3.1. Reconciled VLU review, snapshot identity audit and CYR-DOC-0088. SESSION-001 and FRONT-005/018 remain Open; proof issuance and implementation remain blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
