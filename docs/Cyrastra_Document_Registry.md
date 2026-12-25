@@ -668,3 +668,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | Document ID | Document | Version | Status | Path | Date | Notes |
 |---|---|---|---|---|---|---|
 | CYR-P1-01-NORMATIVE-CHANGE-PACKAGE | P1-01 Normative Change Package for Owner Review | 0.1.0 | Draft / Proposed — non-normative; no new decisions approved | `docs/specifications/Cyrastra_P1_01_Normative_Change_Package_v0.1.0.md` | 2026-12-25 | Clause-level change map for future CYR-SPEC-P1-01 v0.2.0; maps GA-01…GA-16, Gate B ownership and all 132 blocked fixtures. Does not publish v0.2.0 or authorize implementation. |
+
+
+## P1-01 normative package and GA-15 fixture update — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.9 | Test-design proposal / Proposed; non-executable; all 133 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.9.md` | 2026-12-25 | Retains all 132 prior IDs and adds P1-SEM-030 for GA-15 source-level visibility/linkage. No test implementation or owner decision. |
+| CYR-P1-01-NORMATIVE-CHANGE-PACKAGE | P1-01 Normative Change Package for Owner Review | 0.1.1 | Draft / Proposed — non-normative; supersedes 0.1.0 | `docs/specifications/Cyrastra_P1_01_Normative_Change_Package_v0.1.1.md` | 2026-12-25 | Reconciles fixture mapping to v0.1.9 / 133 Blocked scenarios; maps GA-15 to P1-SEM-030. Does not publish CYR-SPEC-P1-01 v0.2.0. |
