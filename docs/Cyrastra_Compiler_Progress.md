@@ -692,3 +692,10 @@ Mapped existing fixture families without adding duplicates. The conformance matr
 Published a non-normative owner-resolution packet for CYR-DOC-0086 SESSION-001/007/008/009/010/012/013/023/027/028. It separates source-semantic snapshot, target context, compilation snapshot, source revision, dependency graph, producer result and artifact identities. It proposes dependency-scoped compatibility, safe cross-session reuse, explicit environment/toolchain inputs and target-only invalidation that preserves independent source-semantic facts while invalidating ABI/physical results.
 
 Conformance Fixture Matrix v0.2.2 adds P1-VER-021…024; total 141 unique scenarios, all Blocked. No owner decision, canonical identity schema, cache API or implementation authorization was added. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## Frontend fact lifecycle owner-resolution — 2026-12-25
+
+Published a non-normative owner-resolution packet for CYR-DOC-0085 FRONT-001…025. It proposes complete pass descriptors, typed producer-result provenance, dependency-scoped invalidation, atomic publication, generation-consistent reads, declared read/write concurrency scopes, exact stage-barrier validation, owner-defined cycle convergence, cancellation/recovery rules and deterministic diagnostic requirements. It preserves authority boundaries with CYR-DOC-0086, semantic fact owners, CYR-DOC-0088 and CYR-DOC-0092.
+
+Conformance Fixture Matrix v0.2.3 adds P1-VER-025…028; total 145 unique scenarios, all Blocked. No owner decision, API, scheduler or implementation authorization was added. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
