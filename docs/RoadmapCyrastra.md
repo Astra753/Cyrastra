@@ -2205,3 +2205,12 @@ A second uniqueness check found that P1-ABI-022/023 were also occupied by earlie
 ## 7.66 D11/D12 conformance fixture IDs — final allocation — 2026-12-25
 
 The matrix audit established that P1-ABI-020 through P1-ABI-025 were already occupied by earlier D12 fixtures. Preserved all existing rows and allocated P1-ABI-026/027 to the two new D11/D12 integration scenarios. Published Conformance Matrix v0.2.42 with 341 unique IDs (all Blocked), source authority v0.36.0, agenda v0.4.6 and registry. This is a traceability correction only. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.67 D11 / CYR-DOC-0089 type-reference integration — 2026-12-25
+
+Extended the D11 cross-spec audit through CYR-DOC-0089. Found and corrected another stale mapping-owner statement: 0089 v0.2 §5 identity/use and §6.1/IR-CF-04 assigned source-to-IR mapping to 0094. Proposed 0089 v0.3 now assigns mapping relation to 0088, logical IR entities/references to 0094 and typed SSA references to 0089.
+
+The stable D11 LogicalIRTypeId remains distinct from 0089/0094's context/module-scoped IR Type ID handle. TYPE-001/002 still must define the exact resolution/reference relation, handle scope, table ownership, allocation and lifetime. No persistent or serialized handle schema was invented.
+
+Published audit v0.2.0, source authority v0.37.0, matrix v0.2.43 (345 unique scenarios, all Blocked), agenda v0.4.7 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
