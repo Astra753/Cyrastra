@@ -492,4 +492,9 @@ This section reconciles already accepted VLU architecture; it does not close LOW
 
 ## 26. D09 canonical unit identity reference — 2026-12-25
 
-The D09 proposal v0.1.4 requires an opaque unit-identity reference resolved by CYR-DOC-0086. It does not assume that a SourceUnitId field or encoding already exists in the current 0086 v0.2 draft. SESSION-001 remains the authority for exact canonical identity mapping. Function VLU continues to use the accepted VLU-OD-01/08 architecture and the complete unit-level D09 proof coverage.
+The D09 proposal v0.1.5 requires an opaque unit-identity reference resolved by CYR-DOC-0086. It does not assume that a SourceUnitId field or encoding already exists in the current 0086 v0.2 draft. SESSION-001 remains the authority for exact canonical identity mapping. Function VLU continues to use the accepted VLU-OD-01/08 architecture and the complete unit-level D09 proof coverage.
+
+
+## 27. D09 snapshot/result/publication references — 2026-12-25
+
+D09 v0.1.5 carries opaque references to canonical snapshot identity (0086), producer-result identity (0085) and immutable publication generation (0085/0086 context). These remain distinct from source revision and unit identity. The D09 schema does not establish CompilationSnapshotId or EvidenceId fields; SESSION-001 and FRONT-005/018 remain Open. VLU-OD-04/05/06/07/08 continue to govern canonical snapshot binding, complete closure, retained lifetime, atomic acceptance and module context.
