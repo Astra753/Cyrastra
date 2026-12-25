@@ -462,3 +462,18 @@ LOWER-001/002/003/004/005/006/007/014/017 remain open. The matrix does not defin
 The [Frontend Fact Dependency Graph and Stage Barriers Proposal](../Cyrastra_P1_01_Frontend_Fact_Dependency_Graph_and_Stage_Barriers_Proposal_2026-12-22.md) identifies the proposed B0–B7 prerequisite chain for VLU acceptance and lowering. It requires module-wide call context, typed facts, CFG/effects, Place/ownership facts or approved typed non-applicability proof, source-to-IR mapping, provenance and complete dependency freshness before lowering.
 
 These barriers are proposed and do not close LOWER-001…018 or authorize a VLU API/implementation.
+
+
+## 24. ICP-1 D09 proof handoff reconciliation — 2026-12-25
+
+For the bounded ICP-1/P1-01 source profile, the D09 proof authority and applicability boundary are now accepted by CYR-DEC-GATEB-PLACE-NA-001, CYR-DEC-GATEB-CLEANUP-NA-001 and CYR-DEC-P1-01-D09-PROOF-SCOPE-001:
+
+- PlaceNonApplicability is produced solely by Frontend Profile Conformance Analysis.
+- OwnershipCleanupNonApplicability is independently produced solely by Source Ownership/Drop Cleanup Analysis.
+- Both proofs are required as separate evidence families where the P1-01 lowering gate requires them. Neither substitutes for the other.
+- The accepted D09 subject is the complete typed source unit. A narrower function lowering unit must retain its parent SourceUnitId/module-validation context and be shown to be covered by the unit-level proof; it cannot narrow or reissue the proof by inference.
+- Cleanup proof depends on the exact Int64 no-Drop type property and complete D06–D08 value/transfer/call/exit inventory; GA-13 normal-return evidence remains a separate required dependency for call-returning functions.
+
+CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.1 is a non-normative proposal for the evidence envelope, role coverage, explicit producer outcomes, independent proof-family validator verdicts, external freshness, dependency closure and VLU consumption. It is not a closed LOWER-001/014 or VLU contract. CYR-DOC-0085/0086/0088 must still reconcile producer lifecycle, canonical identities/dependencies, atomic VLU acceptance, handle lifetime and preservation records.
+
+The D09 results are source-semantic facts and are target-independent. LLVM carriers, ABI classes, register/stack locations and machine temporaries cannot establish or recreate them. VLU must reject missing, stale, partial, mixed-snapshot or unvalidated evidence. No proof issuance, VLU implementation or lowering implementation is claimed; Gate A/B remain Open.
