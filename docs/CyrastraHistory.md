@@ -1514,3 +1514,8 @@ Published audit v0.2.0, source authority v0.37.0, Conformance Matrix v0.2.43 (34
 Accepted CYR-DEC-P1-01-IR-TYPE-ENTITY-001: LogicalIRTypeId is stable semantic identity; TypeId is an opaque handle scoped to one live IRModule; each module owns its own type table keyed by full LogicalIRTypeId, with one immutable entity for the exact signed-64 type. Source mapping remains in 0088, logical type entity resolution in 0094, and typed SSA references in 0089. TYPE-001/002 are partially resolved for ICP-1 only; handle representation, allocation, serialization, reclamation and general type inventory remain Open.
 
 Published CYR-DOC-0094 v0.3, CYR-DOC-0089 v0.4, integration audit v0.3.0, source authority v0.38.0, Conformance Matrix v0.2.44 (351 unique blocked scenarios), agenda v0.4.8 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 76. GA-05 historical audit status reconciliation — 25 December 2026
+
+Added a current-status reconciliation to the GA-05 source identity/value-preservation boundary audit. Historical Open statements are now explicitly superseded by accepted bounded D11 identity/mapping, the 0088/0094 authority split, module-local TypeId entity decision and D12 Windows x64 ABI-only profile. GA-05 and Gate A/B remain Open pending proof issuance/validation and executable implementation evidence; compiler progress remains 1/10 (10%).
