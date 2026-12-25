@@ -179,7 +179,7 @@ ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/
 
 ## 7. Session 3 — integrated calls, declarations, returns and effects
 
-<badge>Accepted within ICP-1</badge>
+**Accepted within ICP-1**
 
 The coupled semantic profile is closed by CYR-DEC-GA-CALL-RETURN-001 and recorded in CYR-SPEC-P1-01 v0.7.0:
 
