@@ -1526,3 +1526,8 @@ Added a current-status reconciliation to the GA-05 source identity/value-preserv
 Accepted CYR-DEC-GA16-DIAGNOSTIC-CODES-001 for ICP-1: stable public diagnostic codes, additive compatibility, 1-based source line/byte-column presentation, deterministic one-per-SCC cycle diagnostics and no-recovery alignment with the accepted lexical/grammar boundaries. Internal compiler failures remain separate; source errors and failed required proofs suppress COFF emission.
 
 Updated GA14/15/16 decision to v0.2.0. Remaining GA-16 subcontracts are localization/message catalogue/renderer, display columns/tab expansion, external coordinates, independent-error precedence, duplicate-event suppression and historical CYR-DOC-0008 recovery/replacement. Published source authority v0.39.0, Conformance Matrix v0.2.45 (362 unique blocked scenarios), agenda v0.4.9 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 78. GA-16 presentation-coordinate clarification and audit reconciliation — 25 December 2026
+
+Reconciled historical GA-16 audits/proposals with the accepted public code registry, one-per-SCC cycle grouping and fail-fast/no-recovery decisions. Clarified accepted 1-based logical line and source-byte column presentation; LF/CRLF count as one line break, tabs as one source byte column. Display columns, tab expansion, excerpts/carets and external UTF-16/LSP conversion remain Open. Updated source authority v0.40.0, Conformance Matrix v0.2.46 (362 unique blocked scenarios), agenda v0.5.0 and registry. No diagnostic renderer implementation is claimed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
