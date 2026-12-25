@@ -1422,3 +1422,10 @@ Created a cross-specification audit and clarified both owner-resolution packets 
 Inspected CompilationSession, FrontendInvocation, SourceManager, SourceId and their unit/integration tests. SourceManager uses a process-local atomic identity; SourceId is a manager-qualified local file index. These are valid in-memory ownership handles, not durable session/snapshot/source/unit identities or cache keys. Existing tests establish local isolation, foreign-handle rejection, span membership, AST/name-table ownership and diagnostic integration, but not snapshot/dependency/producer publication readiness.
 
 Extended the SESSION/FRONT reconciliation audit to v0.1.1, added P1-VER-040, published source authority v0.25.0, Conformance Matrix v0.2.30 (303 unique blocked scenarios) and Agenda v0.3.4. No code change or implementation authorization; SESSION-001/002/007/008 and FRONT-005/018 remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 62. SESSION-001 conceptual identity semantics — 25 December 2026
+
+Accepted CYR-DEC-SESSION-001-IDENTITY-001: CompilerContextId denotes one logical context instance, CompilationSessionId one logical compilation request/lifecycle, and SnapshotId one immutable admitted-input binding. Context compatibility, session attribution and snapshot-based reuse are separate concerns; none is inferred from ID equality alone. Concrete formats/encoding/allocation/persistence remain Open, as do SESSION-002/007/008.
+
+Published CYR-DOC-0086 v0.3, Snapshot Identity Owner Packet v0.1.2, audit v0.1.2, source authority v0.26.0, Conformance Matrix v0.2.31 (307 unique blocked scenarios), agenda v0.3.5 and registry updates. Corrected stale D11/D12 and GA-01…04 summary states in the agenda. No compiler implementation authorization; Gate A/B remain Open; progress remains 1/10 (10%).
