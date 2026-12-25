@@ -290,7 +290,7 @@ The package does not select VLU-OD-01…11 or authorize implementation. VLU rema
 
 ## 15. Owner decision resolution — 2026-12-25
 
-The project technical authority exercised the explicit delegation to independently approve bounded technical decisions. The following VLU-OD decisions are now Accepted by [CYR-DEC-0088 VLU Owner Decision Addendum](../decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.1.0.md):
+The project technical authority exercised the explicit delegation to independently approve bounded technical decisions. The following VLU-OD decisions are now Accepted by [CYR-DEC-0088 VLU Owner Decision Addendum](decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.1.0.md):
 
 - **VLU-OD-01:** one function per VLU, with a separately validated immutable module-validation context.
 - **VLU-OD-02:** read-only Typed-AST-backed view for P1-01; no duplicate Frontend IR solely for VLU.
