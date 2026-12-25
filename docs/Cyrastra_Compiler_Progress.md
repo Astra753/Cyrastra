@@ -615,3 +615,12 @@ Published a non-normative audit of parameter binding, argument transfer, result 
 The exact D06–D09 clauses remain Open. GA-06/07/08 call eligibility/mapping and GA-09/13 result/exit semantics remain coupled. PlaceNonApplicability producer choice and CleanupNonApplicability authority/coverage remain unresolved. No producer API, proof schema, pass ID, borrow checker or Drop analysis was implemented or authorized.
 
 Conformance Fixture Matrix v0.1.6 contains 116 proposed scenarios (110 retained + six additions); all remain Blocked. Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## Integrated GA-06/07/08/09/13 owner-resolution packet — 2026-12-25
+
+Published Gate A Owner Resolution Packet Batch 3 with three coherent options for calls, declaration visibility, recursion, return and effects. The recommended narrow bundle remains only a proposal: whole-unit declaration collection + stable identity, reject all call-graph cycles, parameter-reference-only arguments, one return, and a strict normal-return-only profile. Alternative bundles cover nested calls with explicit left-to-right sequencing or recursion/broader exits with explicit CFG/effect semantics.
+
+A conditional structural NormalReturnProof can be derived by induction over a complete acyclic graph only if the entire restricted body/call inventory, internal-only targets, exact signatures, current callee evidence and independent Place/ownership/cleanup obligations are validated. Acyclicity, one return, immutable by-value transfer or no-Drop alone are not sufficient. GA-06/07/08/09/13 and GA-14/16 dependencies remain open; no implementation authorized.
+
+Conformance Fixture Matrix v0.1.7 contains 124 proposed scenarios (116 retained + eight additions); all remain Blocked. Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
