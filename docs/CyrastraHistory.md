@@ -1245,3 +1245,10 @@ Updated CYR-SPEC-P1-01 to v0.2.0 and the canonical Gate A register. Added P1-SEM
 Accepted CYR-DEC-GA05-TRANSFER-001 for bounded D06/D07/D08 semantics: immutable logical parameter binding without source-observable storage identity; logical by-value argument transfer without source borrow/reference/Place/caller-storage capability; logical by-value result with expression provenance distinct from physical ABI return transport. The decision preserves backend freedom: physical byte copies are not mandated, and unobservable spills/materialization/storage sharing remain legal. Ordinary call-result extraction and placement belong to ABI lowering, not SP-031.
 
 Updated CYR-SPEC-P1-01 to v0.3.0, canonical Gate A register, Registry and Roadmap; reconciled GA-05 Closure Proof Obligations Matrix v0.1.2. Added P1-SEM-036…038 to Conformance Fixture Matrix v0.2.7; total 164 unique scenarios, all Blocked. D05/D09/D11/D12 and coupled call/return decisions remain open; GA-05 and both gates remain open. No implementation authorized; compiler progress remains 1/10 (10%).
+
+
+## 42. ICP-1 Int64 no-Drop type property — 25 December 2026
+
+Accepted CYR-DEC-GA05-DROP-001 for the exact canonical built-in ICP-1 Int64 source type: only the abstract mathematical integer value is part of its source-semantic payload; it has no embedded reference/ownership-bearing payload, user-defined Drop or per-value source ownership destruction obligation. This is not inferred from LLVM i64 or target representation.
+
+Updated CYR-SPEC-P1-01 to v0.4.0, canonical Gate A register and Registry. Reconciled GA-05 Closure Proof Obligations Matrix v0.1.3 and added P1-PLC-013/014 in Conformance Fixture Matrix v0.2.8; total 166 unique scenarios, all Blocked. D09 function-level PlaceNonApplicability and OwnershipCleanupNonApplicability remain Open with unresolved producers/coverage; runtime exceptional cleanup, effects and normal return remain separate. No Place analysis omission or implementation authorized; Gate A/B remain Open and compiler progress remains 1/10 (10%).
