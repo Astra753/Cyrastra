@@ -112,3 +112,10 @@ Current status: Gate A and Gate B Open; no D09 proof instance or compiler implem
 ## 9. Historical fixture-status wording correction — 2026-12-25
 
 Conformance Matrix v0.2.49 corrects the stale historical note that earlier fixture additions did not decide D09 producer authority. Current producer authorities and proof subjects are Accepted by CYR-DEC-GATEB-PLACE-NA-001, CYR-DEC-GATEB-CLEANUP-NA-001 and CYR-DEC-P1-01-D09-PROOF-SCOPE-001 v0.2.0. Matrix v0.2.49 retains 376 unique scenarios, all Blocked. The current integration audit is v0.2.3 and Evidence Producer Authority Matrix is v0.2.12. No proof issuance, executable validation or implementation is claimed.
+
+
+## 10. Accepted D09 logical schema coverage — 2026-12-25
+
+CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 accepts CYR-P1-01-D09-EVIDENCE-SCHEMA v0.3.0 as the normative logical evidence contract. The accepted surface includes immutable shared envelopes, separate Place/Cleanup payloads, complete role coverage, producer outcome versus independent validator verdict, owner-resolved identity references, dependency/freshness rules, VLU consumption and per-fact lowering preservation. Concrete 0085/0086/0088 hosting schemas, algorithms, APIs, proof issuance, independent validator implementation and executable conformance remain Open.
+
+Conformance Matrix v0.2.50 adds P1-D09-015…018, for 380 unique scenarios total, all Blocked. No D09 proof instance or passing executable test is claimed.
