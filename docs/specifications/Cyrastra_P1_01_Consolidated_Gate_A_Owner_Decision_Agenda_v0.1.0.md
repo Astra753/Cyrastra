@@ -1,12 +1,12 @@
 # Cyrastra P1-01 — Consolidated Gate A Owner Decision Agenda
 
 **Document ID:** CYR-P1-01-OWNER-DECISION-AGENDA  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-25  
 **Status:** Decision-preparation / Proposed — no owner decisions approved by this agenda  
 **Branch:** `develop`  
 **Canonical authority:** `docs/Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md`  
-**Supporting analysis:** Gate A sequencing matrix v0.1.0; Owner Resolution Batches 1–4; GA-05 proof matrix v0.1.1; Normative Change Package v0.1.1; Gate B dependency register.
+**Supporting analysis:** Gate A sequencing matrix v0.1.0; Owner Resolution Batches 1–4; GA-05 proof matrix v0.1.6; Normative Change Package v0.1.1; Gate B dependency register.
 
 ## 1. Purpose
 
@@ -18,16 +18,17 @@ It is **not** a new decision register. It does not change any canonical status, 
 
 | Item | Canonical state |
 |---|---|
-| AUTH-01 | Path B Selected; CYR-SPEC-P1-01 v0.1.0 is a new bounded authority; historical originals remain Unverified |
+| AUTH-01 | Path B Selected; CYR-SPEC-P1-01 is a new bounded authority, currently v0.5.0; historical originals remain Unverified |
 | ICP-1 Option A | High-level initial compiler profile direction Accepted |
-| GA-05 D01–D12 | Detailed contract Open / blocking |
+| GA-05 D01–D04/D06–D10 | Bounded ICP-1 decisions Accepted; D05 and function-level D09 proof remain Open / blocking |
+| GA-05 D11/D12 | Mapping architecture Accepted by CYR-DEC-TYPE-MAP-001; concrete Type ID schemas/entries and physical ABI/Smart Passing route remain Open |
 | GA-01…GA-04 | Proposed |
 | GA-06 | Proposed |
 | GA-07 | Open |
 | GA-08…GA-16 | Proposed, except statuses otherwise recorded in the canonical register |
 | Gate A / Gate B | Open |
 | Grammar Candidate | Non-normative candidate only |
-| Conformance Matrix v0.1.9 | 133 unique scenarios; all Blocked |
+| Conformance Matrix v0.2.9 | 170 unique scenarios; all Blocked |
 | Implementation authorization | Not granted for conforming Lexer/Parser, typed frontend or source-to-IR |
 
 **Status caution:** the agenda's recommended options are recommendations only. “Recommended” never means “accepted”.
@@ -169,12 +170,12 @@ ICP-1 Option A establishes only the high-level direction: one canonical signed 6
 
 **GA-05 closure requires four aligned evidence classes:** explicit owner dispositions; normative source clauses; compiler-owned snapshot-bound proofs that fail closed; cross-layer source/IR/ABI/Smart Passing conformance. Documentation cross-reference alone is insufficient.
 
-**Blocking subchoices that must not be collapsed:**
-- PlaceNonApplicability producer authority remains unresolved between profile-conformance and Place/ownership analysis.
-- CleanupNonApplicability is a separate proof family; its producer and coverage are unresolved.
+**Blocking subchoices that must not be collapsed (reconciled 2026-12-25):**
+- PlaceNonApplicability producer authority is selected as Frontend Profile Conformance Analysis; exact applicability inventory, evidence schema, validator and proof issuance remain Open.
+- OwnershipCleanupNonApplicability producer authority is independently selected as Source Ownership/Drop Cleanup Analysis; complete subject/exit coverage, evidence schema, validator and proof issuance remain Open.
 - No-Drop is not a normal-return or effects proof.
 - Equal LLVM carriers or ABI classes do not imply equal source Type identity.
-- PPP-vs-ABI-only cannot be settled by choosing a source Type.
+- CYR-DEC-TYPE-MAP-001 accepts target-independent source-to-logical-IR mapping architecture; concrete Type IDs/entries and PPP-vs-ABI-only/no-call route remain Open.
 
 ## 7. Session 3 — integrated calls, declarations, returns and effects
 
@@ -302,4 +303,5 @@ Gate A closure alone does not close Gate B or automatically authorize the entire
 
 ## 13. Changelog
 
+- **0.1.1 — 2026-12-25:** Reconciles the baseline with CYR-SPEC-P1-01 v0.5.0, accepted GA-05 ICP-1 decisions, CYR-DEC-TYPE-MAP-001, the selected independent D09 proof producers and Conformance Matrix v0.2.9 (170 Blocked scenarios). Historical candidate recommendations remain non-normative; GA-05, Gate A and Gate B remain Open.
 - **0.1.0 — 2026-12-25:** Consolidated the existing Gate A register, sequencing matrix and Owner Resolution Batches 1–4 into ordered owner-review sessions. Preserved all canonical statuses, recorded recommended options and alternatives, and made the GA-05, identity, call/effect and diagnostic dependencies explicit. No owner decision or implementation authorization added.
