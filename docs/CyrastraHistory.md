@@ -1156,3 +1156,8 @@ Completed the [Gate A Owner Packets Batch 1–4 Cross-Packet Reconciliation Audi
 One documentary status inconsistency was found: Batch 2 v0.1.0 said GA-16 was Open while the canonical register says Proposed. Published Batch 2 v0.1.1 correcting both references; the original is retained unchanged and superseded. Also recorded Batch 3's missing item number 7 as a minor editorial defect. The audit clarifies snapshot-local SymbolId scope, separates namespace rules from lexical/Unicode equality, keeps the empty-parameter rule unapproved, and prevents overgeneralizing the conditional normal-return proof.
 
 Fixture Matrix v0.1.8 remains 132 unique scenarios, all Blocked; no executable source conformance or passing result exists. AUTH-01 Path B selected; ICP-1 Option A direction Accepted; detailed GA-05 Open/blocking; Gate A/B Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 29. AUTH-01 stale checklist reconciliation — 25 December 2026
+
+A deeper document scan found an older Clause-Level Normative Edit Checklist dated 2026-12-23 that still listed Path A/Path B as unselected and left AUTH-01's owner action unchecked. This was stale after the explicit 2026-12-24 Path B decision. Published checklist v0.2.0, which records Path B as selected and CYR-SPEC-P1-01 v0.1.0 as the new authority track; historical originals remain Unverified. The prior checklist remains unchanged and is superseded. Cross-packet audit v0.1.1 adds finding DOC-GA-007. No owner decision was newly made, and Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
