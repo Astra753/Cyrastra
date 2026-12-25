@@ -1168,3 +1168,10 @@ A deeper document scan found an older Clause-Level Normative Edit Checklist date
 Published [P1-01 Normative Change Package for Owner Review](specifications/Cyrastra_P1_01_Normative_Change_Package_v0.1.0.md). The package establishes a clause-level change map for a future CYR-SPEC-P1-01 v0.2.0, with candidate formulations and exact status labels for GA-01…GA-16. It reconciles the GA-06/07/08/09/13 call/return alternatives, GA-05 D01–D12, GA-14 identity, GA-16 diagnostics and Gate B producer/representation boundaries. It maps the current 132 conformance scenarios and identifies the lack of a dedicated GA-15 source-linkage fixture.
 
 This is non-normative owner-review material. It does not publish CYR-SPEC-P1-01 v0.2.0, promote Proposed/Open decisions, add test implementations or authorize Lexer/Parser/source-to-IR work. AUTH-01 Path B and the high-level ICP-1 Option A direction remain the only relevant accepted dispositions; detailed GA-05 is Open/blocking; Gate A/B remain Open; all 132 fixtures remain Blocked. Compiler implementation progress remains 1/10 (10%).
+
+
+## 31. GA-15 source-linkage fixture — 25 December 2026
+
+The P1-01 normative package review found a traceability gap: GA-15's proposed internal-only source visibility/linkage rule had no dedicated source-level fixture. Added P1-SEM-030 in Conformance Fixture Matrix v0.1.9. It tests a source declaration or annotation requesting public/exported/external visibility/linkage and keeps that source contract distinct from LLVM/COFF symbol representation. The expected rejection is conditional on owner approval of GA-15; fixture remains Blocked. Matrix v0.1.9 retains all 132 earlier IDs and contains 133 unique scenarios, all Blocked.
+
+Published Normative Change Package v0.1.1 to update the matrix reference and GA-15 fixture mapping. No owner decision was approved, no test implementation was added, CYR-SPEC-P1-01 v0.2.0 was not published, Gate A/B remain Open and compiler implementation progress remains 1/10 (10%).
