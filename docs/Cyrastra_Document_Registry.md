@@ -879,3 +879,14 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 
 | CYR-SPEC-P1-01 | P1-01 Bounded Source Language Specification | 0.14.0 | Owner-authorized bounded authority; D09 applicability/proof subjects accepted; schemas/validators/issuance and D11/D12 remain Open | `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.14.0.md` | 2026-12-25 | Adds §4.6.1 for accepted ICP-1 D09 applicability and proof-subject coverage. |
 | CYR-DEC-P1-01-D09-PROOF-SCOPE-001 | ICP-1 D09 Place and Cleanup Proof Scope | 0.1.0 | Accepted within ICP-1/P1-01; schemas/validators/proof issuance/implementation Open | `docs/decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.1.0.md` | 2026-12-25 | Defines complete Place and ownership-cleanup proof subjects, per-role applicability and normal source exit coverage. |
+
+
+## Current ICP-1 D11 tranche — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [ICP-1 D11 Type Identity and Int64 Mapping Entry](decisions/CYR-DEC-P1-01-D11-TYPE-IDENTITY-001_ICP1_Type_Identity_and_Mapping_Entry_v0.1.0.md) | Bounded normative decision | Accepted within ICP-1/P1-01; serialization/implementation/D12 Open | Defines separate SourceTypeId and LogicalIRTypeId schemas, generation/snapshot separation, collision rules and the sole Int64 mapping entry. |
+| [P1-01 Bounded Source Language Specification v0.15.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.15.0.md) | Bounded normative source authority | Owner-authorized; D09 proof scope and D11 identities/mapping accepted; D09 proof issuance and D12 remain Open | Incorporates accepted D11 concrete identity and mapping clauses. |
+| [P1-01 GA-05 Closure Proof Obligations Matrix v0.1.7](specifications/Cyrastra_P1_01_GA05_Closure_Proof_Obligations_Matrix_v0.1.7.md) | Engineering proof-obligation matrix | Proposed / non-normative; reconciles D11 acceptance | Updates D01/D11 proof obligations and preserves implementation/conformance requirements. |
+| [P1-01 Conformance Fixture Matrix v0.2.20](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.20.md) | Test-design proposal | Proposed / non-executable; 260 scenarios, all Blocked | Adds 10 D11 identity/mapping scenarios. |
+| [Consolidated Gate A Owner Decision Agenda v0.2.4](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.2.4.md) | Decision-preparation aid | Proposed / non-authoritative | Reconciles accepted D11 identity and mapping entry. |
