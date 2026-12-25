@@ -213,3 +213,10 @@ CYR-DEC-P1-01-D11-TYPE-IDENTITY-001 accepts the bounded ICP-1 SourceTypeId and L
 CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts the exact ICP-1 project ABI profile cyrastra.windows-x86_64.microsoft-x64.int64.v1 for x86_64-pc-windows-msvc/COFF, including LLVM i64 carrier, positional RCX/RDX/R8/R9 and stack argument classification, shadow space, stack alignment, RAX result, register preservation and platform unwind metadata. It explicitly selects ABI-only for ICP-1 direct calls/results; no PPP is required for the trivial scalar boundary and no-call is rejected. ABI classification is mandatory and no implicit route switching is allowed.
 
 Smart Passing remains a separate package for future nontrivial strategy choices; SP-031 remains Open globally. ABI classifier/LLVM backend implementation, frame/unwind emission and source-generated caller/callee conformance remain Open. D12 design is accepted; GA-05/Gate A remain Open.
+
+
+## 16. D09 evidence schema proposal dependency update — 2026-12-25
+
+The accepted D09 applicability and proof subjects remain unchanged. The non-normative [D09 Proof Evidence Schema and Validation Contract v0.1.0](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md) now proposes distinct Place/cleanup evidence payloads, complete coverage manifests, explicit non-success states, dependency closure, invalidation and independent VLU validation.
+
+The proposal is not an accepted Gate B contract. CYR-DOC-0085 must close producer/pass lifecycle and frontend dependency schemas; CYR-DOC-0086 must close identity/snapshot/dependency record formats; CYR-DOC-0088 must close VLU capability, atomic acceptance and lowering-preservation records. D09 proof issuance remains blocked until those owners reconcile and validators are implemented. GA-05 and Gate A/B remain Open.
