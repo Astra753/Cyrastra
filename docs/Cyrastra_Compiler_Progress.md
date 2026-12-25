@@ -633,3 +633,12 @@ Published Gate A Owner Resolution Packet Batch 4. It distinguishes source spelli
 GA-16 packet proposes a minimum provenance-correct diagnostic protocol and compares coordinate models. Canonical UTF-8 byte ranges plus explicit display/editor conversion are recommended but unapproved. Stable code/severity authority, coordinate conversion details, deterministic ordering/cycle grouping, recovery barriers and emission gating remain open; CYR-DOC-0008 has not been recovered/authenticated. No API or implementation authorized.
 
 Conformance Fixture Matrix v0.1.8 contains 132 proposed scenarios (124 retained + eight additions); all remain Blocked. Gate A/B remain Open. **Compiler implementation progress remains 1/10 (10%).**
+
+
+## Gate A Batch 1–4 cross-packet reconciliation — 2026-12-25
+
+Completed a cross-packet audit of Gate A Owner Resolution Batches 1–4 against the canonical register. The proposals form a coherent candidate set but none is promoted to an accepted rule. Corrected Batch 2 GA-16 status wording in v0.1.1: canonical status is Proposed; closure work remains open. Batch 2 v0.1.0 remains as historical and is superseded. A minor Batch 3 numbering defect is recorded.
+
+The audit preserves the key semantic boundaries: SymbolId is snapshot-local under the proposed P1-01 option and cannot be treated as globally persistent; namespace equality is distinct from lexical/Unicode rules; GA-06 parameter-only vs nested-call argument forms remain owner alternatives; the non-empty parameter/argument restriction is not approved; and acyclicity plus one return does not prove general termination without complete body, callee, Place and Cleanup evidence.
+
+Conformance Fixture Matrix v0.1.8 has 132 unique proposed scenarios, all Blocked. Gate A/B remain Open; AUTH-01 Path B selected; ICP-1 Option A direction Accepted; detailed GA-05 Open/blocking. No source frontend implementation authorized. **Compiler implementation progress remains 1/10 (10%).**
