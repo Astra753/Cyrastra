@@ -286,3 +286,25 @@ No total pass order is selected. Cycles require explicit iteration, convergence 
 The [Semantic Producer Closure Package](Cyrastra_P1_01_Semantic_Producer_Closure_Package_2026-12-22.md) provides the required decision sequence and producer contract template before VLU APIs are designed. It makes GA-05, call/effect/termination and Place/ownership applicability hard semantic prerequisites, and requires complete typed evidence, dependency freshness and per-fact lowering dispositions.
 
 The package does not select VLU-OD-01…11 or authorize implementation. VLU remains Proposed / unimplemented; GA-05 remains blocking.
+
+
+## 15. Owner decision resolution — 2026-12-25
+
+The project technical authority exercised the explicit delegation to independently approve bounded technical decisions. The following VLU-OD decisions are now Accepted by [CYR-DEC-0088 VLU Owner Decision Addendum](../decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.1.0.md):
+
+- **VLU-OD-01:** one function per VLU, with a separately validated immutable module-validation context.
+- **VLU-OD-02:** read-only Typed-AST-backed view for P1-01; no duplicate Frontend IR solely for VLU.
+- **VLU-OD-03:** separate Candidate / Accepted / Rejected / Stale lifecycle; only immutable Accepted capability is consumable.
+- **VLU-OD-04:** canonical CYR-DOC-0086 snapshot identity; VLU-specific artifact/fact/dependency references do not replace it.
+- **VLU-OD-05:** complete transitive dependency closure; producer-owned direct dependencies and validator completeness checks.
+- **VLU-OD-06:** retained immutable snapshot/artifact lifetime token or equivalent owning handle.
+- **VLU-OD-07:** atomic acceptance against one pinned snapshot; no partial Accepted capability.
+- **VLU-OD-08:** explicit immutable module-validation context for module-scoped premises.
+- **VLU-OD-09:** target-independent VLU payload and logical mapping; ABI/physical decisions remain downstream.
+- **VLU-OD-10:** explicit per-fact Preserve / Recompute / Invalidate disposition.
+- **VLU-OD-11:** conservative default: rejected/stale VLU never produces verified IR; independent units proceed only when dependency closure proves independence. Full partial-build policy remains deferred.
+
+These are architectural decisions for P1-01, not source-language semantic decisions. Exact APIs, schemas, storage/concurrency mechanisms, type mapping, Place/Cleanup non-applicability proof producers, call/effect/termination semantics, PPP-vs-ABI-only and SP-031 remain open. No implementation is authorized by this decision record.
+
+Conformance Matrix v0.2.4 adds P1-VER-029…035. The total is 152 unique fixtures, all Blocked.
+
