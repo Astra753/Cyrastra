@@ -629,3 +629,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GA05-TRANSFER-OWNERSHIP-BOUNDARY-AUDIT | P1-01 GA-05 D06–D09 Parameter, Argument, Result & Ownership Boundary Audit | 0.1.0 | Cross-specification engineering audit / Proposed; non-normative | `docs/Cyrastra_P1_01_GA05_D06_D09_Parameter_Argument_Result_Ownership_Boundary_Audit_2026-12-25.md` | 2026-12-25 | Separates logical by-value semantics from physical ABI transport; reviews parameter binding, call argument mapping, result provenance, PlaceNonApplicability and CleanupNonApplicability. No owner decision or implementation authorized. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.6 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.6.md` | 2026-12-25 | Retains all 110 prior IDs and adds P1-SEM-025, P1-IR-019/020, P1-PLC-011/012 and P1-VER-015. Total 116; none implemented or passing. |
+
+
+## Integrated GA-06/07/08/09/13 owner-resolution packet — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-3 | P1-01 Gate A Owner Resolution Packet, Batch 3 — Integrated Call/Declaration/Recursion/Exit Profile | 0.1.0 | Owner review packet / Proposed; no decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_3_v0.1.0.md` | 2026-12-25 | Defines three coherent option bundles for GA-06/07/08/09/13, conditional normal-return proof premises and closure evidence. Canonical Gate A register remains sole decision authority. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.7 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.7.md` | 2026-12-25 | Retains all 116 prior IDs and adds eight call/recursion/return/effect scenarios. Total 124; none implemented or passing. |
