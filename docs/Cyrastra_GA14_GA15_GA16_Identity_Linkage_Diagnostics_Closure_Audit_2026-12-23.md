@@ -223,3 +223,9 @@ The findings in §§1–9 are historical audit evidence. Their former dispositio
 - GA-16 minimum is Accepted within ICP-1: structured category/phase/span/snapshot provenance, deterministic ordering, half-open UTF-8 byte spans, Error-only severity, invalid/recovery isolation, separation of internal failures and fail-closed COFF gating.
 
 GA-16 public code allocation, localization/rendering, invalid-encoding and external coordinate conversion, grammar-dependent parser recovery/budgets, cycle grouping/primary-edge policy, independent-error precedence and CYR-DOC-0008 reconciliation remain Open. Concrete grammar/lexical policy, Gate A and Gate B remain Open. No source frontend implementation is claimed.
+
+## 11. Current GA-16 subcontract reconciliation — 2026-12-25
+
+The historical Open statements in §§5/7 are superseded in part by CYR-DEC-GA16-DIAGNOSTIC-CODES-001 and GA14/15/16 decision v0.2.0. ICP-1 now has accepted public code strings and additive compatibility, 1-based line/byte-column presentation, one deterministic diagnostic per cyclic SCC, and no lexical/parser recovery. The accepted grammar's parser fail-fast rule and lexical first-unsupported-byte rule govern; generic recovery language in earlier proposals does not apply to ICP-1.
+
+Remaining Open: localized message catalogue/parameters, renderer/source excerpts, display columns/tab expansion, external UTF-16/LSP conversion, independent-error precedence, duplicate-event suppression identity and historical CYR-DOC-0008 recovery/replacement. GA-14/15 remain Accepted within ICP-1. D11/D12 bounded decisions are Accepted. Gate A/B remain Open; compiler progress remains 1/10 (10%).
