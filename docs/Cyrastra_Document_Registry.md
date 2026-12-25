@@ -683,3 +683,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | Document ID | Document | Version | Status | Path | Date | Notes |
 |---|---|---|---|---|---|---|
 | CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.1.0 | Decision-preparation / Proposed; non-authoritative; no owner decisions approved | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.1.0.md` | 2026-12-25 | Consolidates GA-01…GA-16 and LEX dependencies into ordered review sessions; maps recommended options, alternatives, closure evidence and decision-record protocol. Canonical Gate A register remains sole status authority. |
+
+
+## Gate A Closure Simulation and vertical-slice fixture matrix — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-A-CLOSURE-SIMULATION | Gate A Closure Simulation and Source-to-COFF Vertical-Slice Audit | 0.1.0 | Engineering simulation / Proposed — non-normative; no owner decisions approved | `docs/audits/Cyrastra_P1_01_Gate_A_Closure_Simulation_and_Source_to_COFF_Vertical_Slice_Audit_v0.1.0.md` | 2026-12-25 | Simulates the dependency-oriented path from source bytes to Windows x64 COFF; identifies empty-list impossibility, inductive normal-return conditions, source result provenance/ABI separation, snapshot invalidation and object-only boundary. No implementation authorization. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.0 | Test-design proposal / Proposed; non-executable; all 137 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.0.md` | 2026-12-25 | Retains all 133 prior IDs and adds P1-E2E-001…004 for minimal source-to-COFF path, acyclic call-chain provenance, unknown/stale normal-return evidence and empty-list contradiction. |
