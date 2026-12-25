@@ -1429,3 +1429,10 @@ Extended the SESSION/FRONT reconciliation audit to v0.1.1, added P1-VER-040, pub
 Accepted CYR-DEC-SESSION-001-IDENTITY-001: CompilerContextId denotes one logical context instance, CompilationSessionId one logical compilation request/lifecycle, and SnapshotId one immutable admitted-input binding. Context compatibility, session attribution and snapshot-based reuse are separate concerns; none is inferred from ID equality alone. Concrete formats/encoding/allocation/persistence remain Open, as do SESSION-002/007/008.
 
 Published CYR-DOC-0086 v0.3, Snapshot Identity Owner Packet v0.1.2, audit v0.1.2, source authority v0.26.0, Conformance Matrix v0.2.31 (307 unique blocked scenarios), agenda v0.3.5 and registry updates. Corrected stale D11/D12 and GA-01…04 summary states in the agenda. No compiler implementation authorization; Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+## 63. SESSION-002 ICP-1 compilation-unit identity — 25 December 2026
+
+Accepted CYR-DEC-SESSION-002-UNIT-001: one physical source file per ICP-1 invocation is exactly one compilation unit. The canonical 0086 identity domain is CompilationUnitId, distinct from SourceFile identity, SourceRevision and SnapshotId, opaque and snapshot-scoped within ICP-1. Older SourceUnitId wording is descriptive, not a parallel canonical type. Concrete allocation/encoding and source revision semantics remain Open.
+
+Published CYR-DOC-0086 v0.4, Snapshot Identity Packet v0.1.3, cross-contract audit v0.1.3, source authority v0.27.0, Conformance Matrix v0.2.32 (311 unique blocked scenarios), agenda v0.3.6 and registry. SESSION-002 remains partial; D09 proof issuance remains blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
