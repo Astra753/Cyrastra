@@ -713,3 +713,12 @@ Conformance Matrix v0.2.4 adds P1-VER-029…035; total 152 unique scenarios, all
 Accepted CYR-DEC-TYPE-MAP-001's bounded architecture: source type meaning remains with source semantic authorities; 0084 carries references; 0088 owns the explicit, versioned source-to-logical-IR mapping and preservation obligations; 0089/0094 own logical IR type entities; 0095 owns ABI classification. SourceTypeId, LogicalIRTypeId, LLVM type identity and ABI class are distinct. Mapping is semantics-preserving, has no implicit conversions, requires proof for non-injective sharing, is target-independent and fails closed when absent/ambiguous/stale.
 
 Concrete source/IR inventories, Type ID schema, exact Int64 mapping, LLVM carrier and ABI class remain Open because GA-05/source semantic contracts are not closed. Conformance Matrix v0.2.5 adds P1-IR-021…024; total 156 unique scenarios, all Blocked. No implementation milestone earned. Gate A/B remain Open. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## ICP-1 type core partial decision — 2026-12-25
+
+Accepted CYR-DEC-GA05-TYPE-CORE-001 for D01/D02/D03/D04/D10 within ICP-1 after checking the canonical Gate A register, Path B authority, GA-05 decision packet and proof matrix, source identity/value-preservation audit, and Gate B type/mapping contracts.
+
+The accepted core is: exact canonical Int64 spelling and profile-generation-scoped source identity; signed fixed-width 64-bit mathematical domain −2^63…2^63−1; representation-independent value semantics with no source-visible physical representation guarantee; empty ICP-1 source alias set; exact canonical identity compatibility with no conversions. These decisions do not close D05–D09/D11–D12, GA-05, Gate A or Gate B. No frontend/lowering implementation is authorized.
+
+CYR-SPEC-P1-01 v0.2.0 and Conformance Fixture Matrix v0.2.6 are registered; matrix contains 161 unique scenarios, all Blocked. Compiler implementation progress remains **1/10 (10%)**.
