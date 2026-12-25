@@ -1,7 +1,7 @@
 # Cyrastra P1-01 Bounded Source Language Specification
 
 **Document ID:** CYR-SPEC-P1-01  
-**Version:** 0.7.0  
+**Version:** 0.8.0  
 **Status:** Owner-authorized bounded authority; ICP-1 D01–D05/D06–D08/D10 and GA-06/07/08/09/13 call/return/effect profile accepted within bounded scope; D09 function-level proofs and concrete D11/D12 entries/routes remain open; remaining clauses retain their individual statuses  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
@@ -56,10 +56,10 @@ The following boundary is the recommended profile and remains Proposed until the
 | P1-SCOPE-01 | One source file per compilation unit | Proposed (GA-02) |
 | P1-SCOPE-02 | Ordinary, non-generic functions only | Proposed (GA-03) |
 | P1-SCOPE-03 | Explicit parameter and result type annotations | Proposed (GA-04) |
-| P1-SCOPE-04 | Direct calls to statically resolved functions only | Proposed (GA-06) |
-| P1-SCOPE-05 | Exact argument arity and canonical source-type identity | Proposed (GA-06/GA-05) |
-| P1-SCOPE-06 | Straight-line function bodies with a single return | Proposed (GA-09/GA-13) |
-| P1-SCOPE-07 | No local declarations, operators, literals as returned values, branching, loops, exceptions or implicit conversions | Proposed (GA-09…GA-13) |
+| P1-SCOPE-04 | Direct same-unit calls to statically resolved functions only | Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 |
+| P1-SCOPE-05 | Exact argument arity/type; ordered ParameterReference-only arguments | Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 |
+| P1-SCOPE-06 | Exactly one return as the only executable body operation; non-empty parameter list | Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 |
+| P1-SCOPE-07 | No local declarations, operators, literals, branching, loops, source exceptions or implicit conversions; empty source-effect set | Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 and existing GA-05 decisions |
 | P1-SCOPE-08 | No process entry point, runtime startup, executable linking or runtime-dependent facilities | Proposed (GA-01) |
 | P1-SCOPE-09 | No imports, modules, packages, cross-file resolution, FFI, closures, methods, async, traits, generics or dynamic dispatch | Proposed (GA-02/GA-03 and related exclusions) |
 
@@ -101,7 +101,7 @@ The archive example `function identity<T>(value: T) returns T { return value }` 
 
 **Accepted direction:** ICP-1 Option A — the first compiler profile is intentionally restricted to one canonical signed 64-bit source type, with immutable logical by-value parameter/result semantics and explicit exclusions.
 
-This acceptance does not close detailed GA-05.
+This acceptance does not close the remaining detailed GA-05 obligations.
 
 ### 4.2 Accepted ICP-1 type core — D01, D02, D03, D04 and D10
 
@@ -138,13 +138,13 @@ LLVM `i64` is a backend representation candidate, not the definition of a Cyrast
 
 CYR-DEC-GA05-TRANSFER-001 accepts the following ICP-1 invariants:
 
-**D06 — Parameter binding:** each parameter introduces an immutable logical binding to the accepted argument value. Source code cannot reassign/rebind it or obtain, compare, mutate, retain or export its address/storage identity. A parameter reference, once admitted by the still-open grammar and D05 expression inventory, denotes the logical value, not a source Place. ParameterId is declaration identity scoped to its function and compatible compilation snapshot, never a physical register/stack identity. Backend spills and materialization remain permitted when unobservable and semantics-preserving.
+**D06 — Parameter binding:** each parameter introduces an immutable logical binding to the accepted argument value. Source code cannot reassign/rebind it or obtain, compare, mutate, retain or export its address/storage identity. An admitted parameter reference denotes the logical value, not a source Place; its concrete grammar remains open. ParameterId is declaration identity scoped to its function and compatible compilation snapshot, never a physical register/stack identity. Backend spills and materialization remain permitted when unobservable and semantics-preserving.
 
 **D07 — Argument transfer:** the only source transfer mode for an admitted function argument is logical by-value. The callee receives a logical value, not a source borrow/reference/pointer/Place or caller-storage capability. Value forwarding to another eligible call remains value transfer. This does not require a physical byte copy; ABI registers, stack slots, indirect transport and materialization are allowed if they preserve semantics. This rule does not imply purity, no I/O, no divergence, exception/cancellation freedom or normal return.
 
 **D08 — Result:** every admitted return produces a logical by-value result of the declared source result type, without a source-visible reference/borrow/Place/caller-storage/retained-reference capability. Result provenance identifies the exact admitted source expression and logical source type independently of physical return location. Observable reference/borrow aliasing is excluded; unobservable physical sharing, coalescing, rematerialization and storage reuse remain permitted. Ordinary call-result extraction and callee result placement belong to ABI lowering, not SP-031.
 
-The following remain conditional/open: concrete grammar and placement of the D05 node kinds; eligible calls, callee resolution, forward declarations, recursion, evaluation order and argument mapping (GA-06/07/08); return placement, fallthrough and non-normal exits (GA-09/13); D09 proof-family coverage/schema/validator; D11 mapping schemas; D12 ABI/Smart Passing route. No parser, type-checker, ownership, lowering or ABI implementation is authorized by these semantic dispositions.
+The following remain conditional/open: concrete grammar and placement of the D05 node kinds; detailed name/declaration identity rules (GA-14); result-category and local/expression policy decisions (GA-10/11/12); visibility/linkage (GA-15); diagnostics and error precedence (GA-16); D09 proof-family coverage/schema/validator; D11 mapping schemas; D12 ABI/Smart Passing route. The call/return/effect semantic profile is accepted in §5.1. No parser, type-checker, ownership, lowering or ABI implementation is authorized by these semantic dispositions.
 
 
 ### 4.6 Accepted ICP-1 Int64 type-level ownership/Drop property — partial D09
@@ -164,7 +164,7 @@ CYR-DEC-GA05-D05-001 accepts D05 within ICP-1/P1-01 only.
 
 **Value-expression node kinds:** the closed semantic inventory contains only (1) a resolved ParameterReference to an immutable parameter value binding and (2) a DirectCallResult, meaning the logical result of one statically resolved direct call. The inventory is not concrete grammar and does not by itself authorize a node in every syntactic context.
 
-A DirectCallResult is not permission for nested calls in argument positions. GA-06 owns call argument forms/order and call eligibility; GA-07/08 own declaration ordering and recursion; GA-09/13 own return placement, fallthrough, effects and normal-return guarantees. Literals, arithmetic/comparison/boolean/bitwise/unary operations, casts/conversions, local reads, assignment, aggregates, field/index operations, pointers/references/address operations, dereference, conditional/match/loop/block-tail expressions, closures, function values, indirect calls and nested call results as arguments are excluded from ICP-1.
+A DirectCallResult is not permission for nested calls in argument positions. CYR-DEC-GA-CALL-RETURN-001 assigns call argument forms/order and call eligibility to GA-06, declaration ordering to GA-07, cycle exclusion to GA-08, return shape to GA-09, and source effects/normal-return proof to GA-13. Literals, arithmetic/comparison/boolean/bitwise/unary operations, casts/conversions, local reads, assignment, aggregates, field/index operations, pointers/references/address operations, dereference, conditional/match/loop/block-tail expressions, closures, function values, indirect calls and nested call results as arguments are excluded from ICP-1.
 
 These are P1-01 profile exclusions, not full-language design decisions. Concrete grammar remains Open. D05 acceptance does not close GA-05, Gate A or Gate B and does not authorize implementation.
 
@@ -269,6 +269,8 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 ## 13. Changelog
 
 - **0.7.0 — 2026-12-25:** Records CYR-DEC-GA-CALL-RETURN-001 as Accepted within ICP-1 for GA-06/07/08/09/13: parameter-reference-only ordered arguments, whole-unit declaration collection/forward calls, complete call-graph acyclicity, one-return bodies, non-empty parameter lists, empty source effects and fail-closed compositional normal-return evidence. Concrete grammar, schemas and Gate A/B remain open; no implementation authorized.
+
+- **0.8.0 — 2026-12-25:** Reconciles the accepted GA-06/07/08/09/13 profile across the earlier scope table, D06–D08 dependency notes and D05 context boundary. No new semantic choice beyond CYR-DEC-GA-CALL-RETURN-001; concrete grammar, D09 proofs, D11/D12 and Gate A/B remain open.
 
 - **0.6.0 — 2026-12-25:** Records CYR-DEC-GA05-D05-001 as Accepted within ICP-1: annotations only on ordinary function parameters/results and value-expression node kinds limited to ParameterReference/DirectCallResult. Call argument contexts, concrete grammar, return placement, effects and normal-return evidence remain separately owned and open. GA-05 and Gate A/B remain Open; no frontend/lowering implementation authorized.
 
