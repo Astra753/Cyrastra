@@ -376,3 +376,10 @@ Each function has one source return path, no branch/loop/early-return/fallthroug
 Both results bind to the exact compatible snapshot, source unit, profile generation, complete typed subject, producer version and dependency closure. Unknown mutation impact invalidates. Missing/Unknown/Unsupported/Invalid/Stale/Cancelled/InternalFailure/Conflicting/partial states fail closed.
 
 The decision does not define serialization schemas, IDs, cache keys, CFG encoding, validator APIs, VLU representation, preservation records or implementation. No proof instance exists and no implementation is authorized. Gate A/B remain Open.
+
+
+## 17. D09 evidence schema proposal reconciliation — 2026-12-25
+
+The accepted subject/applicability boundary in §16 is now accompanied by the non-normative [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md). The proposal defines a common immutable evidence envelope, separate Place and cleanup payloads, complete role manifests, explicit result states, dependency closure/invalidation and independent VLU validation.
+
+This is a schema proposal only. It deliberately delegates identity encodings/dependency records to CYR-DOC-0085/0086 and VLU capability/atomic acceptance/preservation to CYR-DOC-0088. It does not create proof instances, select cache keys or APIs, close general PLACE decisions, or authorize implementation. D09 proof issuance remains Open.
