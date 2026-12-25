@@ -472,3 +472,10 @@ All decisions below remain Open:
 ## 25. Changelog and recovery record
 
 - **v0.2 — 2026-12-19:** New edition authored from surviving registry and integration summaries. Original v0.1 remains Lost — Owner Declared. Adds logical/physical signature separation, call-site model, parameter/result classification boundaries, hidden parameters, caller/callee responsibilities, variadic/FFI/tail-call/unwind constraints, Smart Passing integration, ABI validation, cache validity, conformance categories, and ABI-001…ABI-034. This is not a reconstruction of the lost original.
+
+
+## 26. Bounded ICP-1 D12 ABI profile decision — 2026-12-25
+
+For ICP-1/P1-01 only, [CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001](../decisions/CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001_ICP1_Windows_x64_ABI_and_ABI_only_Route_v0.1.0.md) selects project ABI profile cyrastra.windows-x86_64.microsoft-x64.int64.v1 for x86_64-pc-windows-msvc/COFF. It accepts positional integer parameter classification (RCX/RDX/R8/R9, then stack), 32-byte shadow space, 16-byte stack alignment, RAX scalar Int64 result, register preservation and required platform unwind metadata. The logical signed-64 IR type uses LLVM i64 as backend carrier without erasing source/logical signedness identity.
+
+The explicitly selected route for this exact profile is ABI-only; no PPP is required for the trivial Int64 argument/result boundary, while ABI classification and compiler-owned validation remain mandatory. This is a profile-scoped decision and does not resolve the general CYR-DOC-0095 ABI schema, other target profiles, FFI, exception propagation or Smart Passing SP-031. The draft's general ABI decisions remain Open; implementation and source-generated conformance are not established.
