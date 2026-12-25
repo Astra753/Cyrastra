@@ -4,7 +4,7 @@
 **Date:** 2026-12-25  
 **Authority:** Project technical decision under the owner's explicit delegation to accept verified, bounded engineering decisions  
 **Scope:** Exact canonical built-in ICP-1 Int64 type only  
-**Status:** Accepted for the Int64 type property; D09 profile-wide proof, PlaceNonApplicability producer, OwnershipCleanupNonApplicability proof and all cleanup/exit contracts remain Open; GA-05 remains Open/blocking  
+**Status:** Int64 type property Accepted; EA-10/EA-11 producer authorities selected by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001; function-level proof scope/coverage/schema/validator and cleanup/exit contracts remain Open; GA-05 remains Open/blocking  
 **Branch:** develop
 
 ## 1. Review basis
@@ -32,7 +32,7 @@ This is **not** a proof that Place/ownership analysis is globally inapplicable t
 
 It does not:
 - decide whether a parameter binding has a semantic Place root for any future admitted operation;
-- choose the PlaceNonApplicability producer (Profile Conformance vs Place/Ownership Analysis);
+- use the selected Frontend Profile Conformance Analysis producer for profile-scoped PlaceNonApplicability under CYR-DEC-GATEB-PLACE-NA-001;
 - establish that the complete source type/operation inventory is closed;
 - establish that every admitted callee belongs to the same closed profile;
 - establish absence of borrow/escape until all call forms and argument rules are closed;
@@ -54,13 +54,13 @@ Before a function-level OwnershipCleanupNonApplicability result can be accepted,
 7. compiler-owned, fail-closed, snapshot-bound evidence with producer identity, schema version, subject set, dependency closure and invalidation;
 8. independent consumer validation; missing, Unknown, Unsupported, Stale, Invalid, Conflicting or partial evidence never becomes success.
 
-The producer authority for the function-level proof and the proof's exact API/schema remain Open. The proof must not certify exceptional/runtime cleanup absence or normal return.
+The producer authority is selected as Source Ownership/Drop Cleanup Analysis under CYR-DEC-GATEB-CLEANUP-NA-001. The proof's exact subject/exit coverage, API/schema and independent validator remain Open. The proof must not certify exceptional/runtime cleanup absence or normal return.
 
 ## 5. Place and cleanup proof families remain separate
 
-- **PlaceNonApplicability** concerns whether Place, initialization, Move/Copy and borrow facts are required by the admitted source constructs. Its producer remains unresolved.
+- **PlaceNonApplicability** concerns whether Place, initialization, Move/Copy and borrow facts are required by the admitted source constructs. Its profile-scoped producer is Frontend Profile Conformance Analysis under CYR-DEC-GATEB-PLACE-NA-001; exact proof inventory and issuance remain Open.
 - **Int64NoDropTypeProperty** is the accepted type-level property in this decision.
-- **OwnershipCleanupNonApplicability** concerns whether any admitted function operation/exit can create or consume source ownership/Drop cleanup obligations. It is not inferred from the type property alone and remains Open.
+- **OwnershipCleanupNonApplicability** concerns whether any admitted function operation/exit can create or consume source ownership/Drop cleanup obligations. Its producer is Source Ownership/Drop Cleanup Analysis under CYR-DEC-GATEB-CLEANUP-NA-001; exact proof coverage and issuance remain Open. It is not inferred from the type property alone.
 - **RuntimeExceptionalCleanup / NormalReturn / CallEffects** are separate control-flow/effect/runtime contracts and are not discharged by this decision.
 
 A validator must not widen the accepted Int64 type property into any of the other proof families.
@@ -75,4 +75,5 @@ Reopen if the exact built-in Int64 source type gains an embedded reference/resou
 
 ## 8. Changelog
 
+- **0.2.0 — 2026-12-25:** Reconciles the D09 type-property decision with CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001. Producer authorities are selected; exact proof coverage, schemas, validators and issuance remain Open. Runtime exceptional cleanup, effects and normal-return contracts remain separate. No analysis omission or implementation authorized.
 - **0.1.0 — 2026-12-25:** Accepts the exact built-in ICP-1 Int64 type-level absence of ownership-bearing payload and user Drop. Keeps PlaceNonApplicability and function-level ownership-cleanup proof routes, exceptional cleanup, effects and normal-return contracts open. No analysis omission or implementation authorized.
