@@ -487,7 +487,7 @@ Accepted CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001. ICP-1 now has a versioned 
 
 ## 19. D09 evidence schema and validation proposal — 2026-12-25
 
-The accepted D09 applicability and proof subjects remain defined by CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The proposed Gate B evidence contract is recorded in [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.2](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md). It proposes distinct immutable evidence envelopes for PlaceNonApplicability and OwnershipCleanupNonApplicability, family-specific coverage manifests, fail-closed result states, snapshot/dependency binding, independent coverage validation and separate VLU acceptance.
+The accepted D09 applicability and proof subjects remain defined by CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The proposed Gate B evidence contract is recorded in [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.2](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.2.md). It proposes distinct immutable evidence envelopes for PlaceNonApplicability and OwnershipCleanupNonApplicability, family-specific coverage manifests, fail-closed result states, snapshot/dependency binding, independent coverage validation and separate VLU acceptance.
 
 This is a non-normative engineering proposal, not an accepted owner decision. It does not choose ID encodings, cache keys, serialization, pass APIs or VLU capability representation; those remain CYR-DOC-0085/0086/0088-owned. D09 proof issuance remains Open. No proof instance, compiler implementation or implementation authorization is claimed. GA-05 and Gate A/B remain Open.
 
