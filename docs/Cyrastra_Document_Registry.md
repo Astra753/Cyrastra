@@ -722,3 +722,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-GATE-B-FRONTEND-FACT-LIFECYCLE-OWNER-PACKET | Gate B Frontend Fact Lifecycle Owner Resolution Packet | 0.1.0 | Owner-resolution packet / Proposed — non-normative; all FRONT decisions Open | `docs/specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.0.md` | 2026-12-25 | Proposes pass descriptor/result contracts, dependency invalidation, atomic publication, generation consistency, concurrency isolation, stage barriers, cycle protocol, recovery and diagnostic boundaries. No API or implementation approved. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.3 | Test-design proposal / Proposed; non-executable; all 145 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.3.md` | 2026-12-25 | Adds P1-VER-025…028 for incomplete pass descriptors, conflicting concurrent access, stage-barrier completeness/freshness and failed/cancelled candidate publication; retains all 141 prior IDs. |
+
+
+## VLU Owner Decision Addendum — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-DEC-0088-VLU-001 | VLU Owner Decision Addendum | 0.1.0 | Selected VLU architecture decisions Accepted; dependent semantic contracts and implementation remain blocked | `docs/decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.1.0.md` | 2026-12-25 | Accepts VLU-OD-01…10; sets conservative default for OD-11. No source semantic decisions, API schema or implementation authorization. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.4 | Test-design proposal / Proposed; non-executable; all 152 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.4.md` | 2026-12-25 | Adds P1-VER-029…035 for accepted VLU architecture decisions; retains all 145 prior IDs. |
