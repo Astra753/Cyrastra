@@ -1334,3 +1334,10 @@ Accepted [CYR-DEC-P1-01-GRAMMAR-001](decisions/CYR-DEC-P1-01-GRAMMAR-001_ICP1_Co
 Published CYR-P1-01-CONCRETE-GRAMMAR v0.1.0 and CYR-SPEC-P1-01 v0.13.0; superseded the former grammar candidate with v0.1.6; updated the canonical register, agenda v0.2.2, Conformance Matrix v0.2.18 and Registry/Roadmap. Added P1-PAR-010…018; matrix contains 236 unique scenarios, all Blocked as executable tests.
 
 Grammar design is closed only within ICP-1. GA-05 D09/D11/D12, GA-16 presentation details and Gate B remain open. No Lexer/Parser implementation is authorized; compiler implementation progress remains 1/10 (10%).
+
+
+## 50. ICP-1 D09 applicability and proof-subject scope — 25 December 2026
+
+Accepted CYR-DEC-P1-01-D09-PROOF-SCOPE-001. The complete ICP-1 typed source construct inventory and exact subjects are fixed for the two independent D09 proof families. PlaceNonApplicability covers every declaration, binding, reference, call, argument, result and return role with explicit applicability dispositions while preserving source identity. OwnershipCleanupNonApplicability independently covers every parameter/reference/argument/result/return value, transitive same-unit callee and the single normal source exit per function. The accepted Int64 no-Drop property is necessary but insufficient; GA-13 normal-return evidence remains independent, and runtime exceptional cleanup is outside D09.
+
+Published CYR-SPEC-P1-01 v0.14.0, Conformance Matrix v0.2.19 with 14 new blocked scenarios (246 unique fixture IDs), and Agenda v0.2.3; updated the canonical Gate A register, sequencing matrix, D09 audit and Registry. Evidence schemas, validators, proof issuance and implementation remain open; GA-05 D11/D12, GA-16 subcontracts and Gate A/B remain open. No proof instance or implementation is claimed; compiler progress remains 1/10 (10%).
