@@ -722,3 +722,10 @@ Accepted CYR-DEC-GA05-TYPE-CORE-001 for D01/D02/D03/D04/D10 within ICP-1 after c
 The accepted core is: exact canonical Int64 spelling and profile-generation-scoped source identity; signed fixed-width 64-bit mathematical domain −2^63…2^63−1; representation-independent value semantics with no source-visible physical representation guarantee; empty ICP-1 source alias set; exact canonical identity compatibility with no conversions. These decisions do not close D05–D09/D11–D12, GA-05, Gate A or Gate B. No frontend/lowering implementation is authorized.
 
 CYR-SPEC-P1-01 v0.2.0 and Conformance Fixture Matrix v0.2.6 are registered; matrix contains 161 unique scenarios, all Blocked. Compiler implementation progress remains **1/10 (10%)**.
+
+
+## ICP-1 logical transfer semantics — 2026-12-25
+
+Accepted CYR-DEC-GA05-TRANSFER-001 for bounded D06/D07/D08 logical semantics after reviewing the transfer/ownership audit, GA-05 proof matrix, canonical Gate A register and Gate B evidence/ABI authorities. The accepted invariants are immutable logical parameter bindings without source-observable storage identity, logical by-value argument transfer without source borrow/reference/Place/caller-storage capability, and logical by-value results with expression provenance distinct from physical ABI return transport. No mandatory physical copy is imposed; backend materialization and unobservable storage sharing remain permitted. Ordinary call-result extraction/placement belongs to ABI lowering, not SP-031.
+
+CYR-SPEC-P1-01 v0.3.0 and Conformance Fixture Matrix v0.2.7 are registered. Matrix total: 164 unique scenarios, all Blocked. D05, D09, D11/D12 and coupled GA-06/07/08/09/13 remain open; GA-05/Gate A/Gate B remain Open. No compiler implementation milestone changes; progress remains **1/10 (10%)**.
