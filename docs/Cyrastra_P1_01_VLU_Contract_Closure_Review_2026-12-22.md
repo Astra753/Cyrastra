@@ -341,3 +341,8 @@ D09 proofs remain scoped to the complete typed source unit. A function VLU valid
 
 The prior D09 field `SourceUnitId` is not established by CYR-DOC-0086 v0.2, whose identity list names Compilation Unit ID and leaves SESSION-001 open. D09 proposal v0.1.3 therefore uses an opaque `source_unit_identity_ref` that must resolve through 0086's canonical identity contract; it creates no competing identity. Exact mapping remains Open.
 
+
+
+## 16. D09 identity reference terminology correction — 2026-12-25
+
+The current D09 evidence schema is v0.1.4. It does not assert that CYR-DOC-0086 already defines SourceUnitId; it carries an opaque `source_unit_identity_ref` that must resolve through the canonical 0086 compilation-unit/source-unit identity contract. Exact mapping and encoding remain Open under SESSION-001. This is a terminology/authority correction only and does not change accepted VLU-OD-01/08.
