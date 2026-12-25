@@ -1147,3 +1147,12 @@ Added [Gate A Owner Resolution Packet, Batch 4](specifications/Cyrastra_P1_01_Ga
 The GA-16 section compares UTF-8 byte, Unicode scalar, UTF-16 and dual coordinate models; proposes canonical byte ranges with explicit presentation conversion; and defines closure evidence for stable diagnostic identity, producer/phase/snapshot provenance, deterministic ordering, recovery barriers and object-emission gating. CYR-DOC-0008 was not recovered/authenticated and no public diagnostic codes or severity taxonomy were selected.
 
 Conformance Fixture Matrix v0.1.8 retains 124 IDs and adds eight blocked cases: P1-SEM-027/028/029, P1-LEX-009 and P1-VER-017/018/019/020. Total 132; none implemented or passing. GA-14/16 remain Proposed; GA-07 Open; GA-15 Proposed; GA-05 Open/blocking; Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
+
+
+## 28. Gate A owner-packet cross-reconciliation — 25 December 2026
+
+Completed the [Gate A Owner Packets Batch 1–4 Cross-Packet Reconciliation Audit](audits/Cyrastra_P1_01_Gate_A_Owner_Packets_Batch_1_to_4_Cross_Reconciliation_Audit_v0.1.0.md). It checked all four owner packets against the canonical Gate A register, Path B authority selection, CYR-SPEC-P1-01 v0.1.0 and Conformance Fixture Matrix v0.1.8. The packets are coherent as non-binding recommendations; no owner decision or gate status was changed.
+
+One documentary status inconsistency was found: Batch 2 v0.1.0 said GA-16 was Open while the canonical register says Proposed. Published Batch 2 v0.1.1 correcting both references; the original is retained unchanged and superseded. Also recorded Batch 3's missing item number 7 as a minor editorial defect. The audit clarifies snapshot-local SymbolId scope, separates namespace rules from lexical/Unicode equality, keeps the empty-parameter rule unapproved, and prevents overgeneralizing the conditional normal-return proof.
+
+Fixture Matrix v0.1.8 remains 132 unique scenarios, all Blocked; no executable source conformance or passing result exists. AUTH-01 Path B selected; ICP-1 Option A direction Accepted; detailed GA-05 Open/blocking; Gate A/B Open; compiler implementation progress remains 1/10 (10%).
