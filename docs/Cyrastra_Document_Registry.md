@@ -706,3 +706,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | Document ID | Document | Version | Status | Path | Date | Notes |
 |---|---|---|---|---|---|---|
 | CYR-GATE-B-SOURCE-TO-COFF-READINESS | Gate B Source-to-COFF Contract Readiness Audit | 0.1.0 | Cross-contract engineering audit / Proposed — non-normative; no owner decisions approved | `docs/audits/Cyrastra_Gate_B_Source_to_COFF_Contract_Readiness_Audit_v0.1.0.md` | 2026-12-25 | Reconciles CYR-DOC-0085/0086/0088/0092/0095 and related IR/CFG/type/Place/Smart Passing authorities against the P1-01 source-to-COFF slice. Identifies seven hard closure areas, invariant set, fixture coverage and dependency-ordered Gate B sequence. No implementation authorization. |
+
+
+## Snapshot Identity Owner Resolution Packet — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-GATE-B-SNAPSHOT-IDENTITY-OWNER-PACKET | Gate B Snapshot Identity and Compatibility Owner Resolution Packet | 0.1.0 | Owner-resolution packet / Proposed — non-normative; all SESSION decisions Open | `docs/specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.0.md` | 2026-12-25 | Proposes distinct source-semantic, target-context, compilation-snapshot and producer-result identities; dependency-scoped compatibility; target-only invalidation and cross-session reuse rules. No hash/schema/implementation approved. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.2 | Test-design proposal / Proposed; non-executable; all 141 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.2.md` | 2026-12-25 | Adds P1-VER-021…024 for cross-target source fact reuse, cross-session compatibility, environment/toolchain dependencies and producer/schema version compatibility; retains all 137 prior IDs. |
