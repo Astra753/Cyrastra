@@ -374,3 +374,16 @@ Section 8 establishes the current authority-path status and takes precedence ove
 Both statements described the state when written. **Current status: Path B selected; CYR-SPEC-P1-01 v0.1.0 is the new bounded authority track; historical source records remain Unverified and are not recovered.** The substantive dependency findings in those two crosswalks remain applicable. This targeted note changes no GA, IR, TYPE, CFG, PLACE, ABI, SP or VLU decision status. Detailed GA-05 remains Open / blocking; Gate A and Gate B remain Open; no conforming implementation is authorized.
 
 See [CYR-P1-01 Canonical Decision Register Reconciliation](audits/Cyrastra_P1_01_Canonical_Decision_Register_Reconciliation_v0.1.0.md).
+
+
+## 30. P1-01 non-applicability producer authority decisions — 2026-12-25
+
+The owner-delegated engineering decisions CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001 resolve the producer-authority choices previously left open in the evidence producer authority matrix.
+
+- **EA-10 PlaceNonApplicability:** the sole producer is Frontend Profile Conformance Analysis under CYR-DOC-0085. It proves exact profile membership and Place non-applicability only for a complete typed subject and an explicit, approved operation/type applicability catalog. Positive Place, initialization, Move, borrow/reborrow and ownership facts remain with the source Place/ownership analyses under CYR-DOC-0027/0083. A syntax-only allowlist, scalar carrier or missing Place record is not proof.
+- **EA-11 OwnershipCleanupNonApplicability:** the sole producer is Source Ownership/Drop Cleanup Analysis as a distinct result in the source ownership/Drop analysis domain under CYR-DOC-0027/0083, coordinated by CYR-DOC-0085. It must cover the complete typed value/type/operation/call subject and the exits required by the approved ownership contract. It cannot be inferred by Profile Conformance or substituted by PlaceNonApplicability.
+- **CYR-DOC-0086** remains the owner of compilation snapshot/session identity and compatibility. **CYR-DOC-0085** coordinates frontend scheduling and invalidation but does not create semantic truth. **CYR-DOC-0088/VLU** validates the boundary and consumes evidence but does not produce either semantic proof. CYR-DOC-0092 remains post-IR lifecycle authority.
+- OwnershipCleanupNonApplicability is limited to source ownership/Drop cleanup. It does not prove no panic, throw, unwind, abort, cancellation, runtime cleanup, side effects, divergence or normal return. Those remain separate runtime, CFG and call-effect contracts.
+
+The decisions select producer authority only. Exact profile/operation inventory, proof subjects, exit coverage, schemas, validators, conformance closure and implementation remain Open. Gate A and Gate B remain Open; GA-05 remains Open/blocking; no compiler implementation milestone is earned.
+
