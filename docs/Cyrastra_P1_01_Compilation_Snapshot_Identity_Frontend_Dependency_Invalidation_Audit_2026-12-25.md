@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — Compilation Snapshot Identity & Frontend Dependency Invalidation Audit
 
 **Document ID:** CYR-P1-01-SNAPSHOT-FRONTEND-INVALIDATION-AUDIT  
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Date:** 2026-12-25  
 **Status:** Cross-specification engineering audit / Proposed — non-normative; no owner decisions recorded  
 **Branch:** `develop`  
@@ -212,3 +212,14 @@ The invalidation table in §3 is now an accepted conceptual default under these 
 SESSION-007/008 remain partial: concrete ID schema/encoding, hashing, canonical serialization, toolchain inventory, source rename/move semantics, dependency graph identity and environment admission remain Open. No implementation or cache design is authorized.
 
 - **0.1.1 — 2026-12-25:** Records SESSION-007/008 decisions and resolves the source-snapshot/target-context/complete-snapshot separation.
+
+
+## 9. SESSION-009 environment and external-tool input boundary — 2026-12-25
+
+Accepted CYR-DEC-SESSION-009-ENV-INPUT-001 establishes default-deny admission for environment and external-tool state. Every input capable of affecting a reusable result must be explicitly admitted and appear in that result's dependency closure. Undeclared influence makes the affected result non-reusable. Invalidation is dependency-scoped; unknown impact is conservative.
+
+Sensitive values must not be stored in ordinary descriptors, diagnostics, logs or cache metadata. Secret-dependent results are non-reusable across sessions/processes absent a future secure protocol. External-tool results require exact tool/version, invocation/configuration, input and consumed-output provenance. Target/toolchain components remain under SESSION-008 where relevant.
+
+This closes no sandbox or cache implementation question. Concrete dependency schema, allowlist, secure secret handling, external-tool trust and reproducibility remain Open.
+
+- **0.1.2 — 2026-12-25:** Records SESSION-009 accepted conceptual admission and non-reuse boundary.
