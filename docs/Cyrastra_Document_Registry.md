@@ -776,9 +776,3 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-DEC-GATEB-PLACE-NA-001 | P1-01 PlaceNonApplicability Producer Authority | 0.1.0 | Producer-authority architecture Accepted; proof inventory/schema/validator/issuance remain Open | `docs/decisions/CYR-DEC-GATEB-PLACE-NA-001_P1_01_Place_NonApplicability_Producer_v0.1.0.md` | 2026-12-25 | Selects Frontend Profile Conformance Analysis as sole producer for profile-scoped PlaceNonApplicability; positive Place facts remain with Place/ownership analysis. |
 | CYR-DEC-GATEB-CLEANUP-NA-001 | P1-01 OwnershipCleanupNonApplicability Producer Authority | 0.1.0 | Producer-authority architecture Accepted; proof scope/exit coverage/schema/validator remain Open | `docs/decisions/CYR-DEC-GATEB-CLEANUP-NA-001_P1_01_Ownership_Cleanup_NonApplicability_Producer_v0.1.0.md` | 2026-12-25 | Selects Source Ownership/Drop Cleanup Analysis as sole producer; proof is independent from Place and excludes runtime exceptional cleanup/effects/normal return. |
-
-## GA-05 D09 producer authority reconciliation — 2026-12-25
-
-| Document ID | Document | Version | Status | Path | Date | Notes |
-|---|---|---|---|---|---|---|
-
