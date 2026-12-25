@@ -1,8 +1,8 @@
 # Cyrastra P1-01 Bounded Source Language Specification
 
 **Document ID:** CYR-SPEC-P1-01  
-**Version:** 0.6.0  
-**Status:** Owner-authorized bounded authority; ICP-1 D01–D05/D06–D08/D10 and the ICP-1 Int64 type-level no-ownership-payload/no-Drop property accepted within bounded scope; D09 function-level proofs and concrete D11/D12 entries/routes remain open; remaining clauses retain their individual statuses  
+**Version:** 0.7.0  
+**Status:** Owner-authorized bounded authority; ICP-1 D01–D05/D06–D08/D10 and GA-06/07/08/09/13 call/return/effect profile accepted within bounded scope; D09 function-level proofs and concrete D11/D12 entries/routes remain open; remaining clauses retain their individual statuses  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
 **Branch:** `develop`  
@@ -113,7 +113,7 @@ The following bounded decisions are **Accepted** by CYR-DEC-GA05-TYPE-CORE-001 (
 4. **D04 — Aliases:** the ICP-1 source alias set is empty. Only exact Int64 is accepted; Int, Long, case variants and unlisted spellings are rejected. This restriction does not prohibit aliases in later profiles or the full language.
 5. **D10 — Equality/conversions:** compatibility is exact canonical source-type identity. No promotion, implicit conversion, cast, reinterpretation or overload conversion is admitted. Width, value domain, LLVM carrier, ABI class or layout equality never imply source-type equality. Any future conversion requires a separate source rule and explicit logical-IR operation.
 
-D05 is now Accepted within ICP-1 by CYR-DEC-GA05-D05-001, with exact positions and node-kind boundaries recorded in §4.7. D09 function-level proofs, concrete D11/D12 entries/routes remain open. D06–D08 are separately accepted only within the bounded logical semantics recorded in §4.5; their call-eligibility and return-expression placement dependencies remain open. Place/ownership/Drop/Cleanup proof, concrete Type ID schemas, source-to-IR mapping entries and ABI/Smart Passing route remain open. GA-05 therefore remains Open / blocking.
+D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (§4.7). GA-06/07/08/09/13 are Accepted within ICP-1 by CYR-DEC-GA-CALL-RETURN-001 (§5.1). D09 function-level proofs and concrete D11/D12 entries/routes remain open. D06–D08 remain accepted only within their bounded logical semantics in §4.5. Place/ownership/Drop/Cleanup proof, concrete Type ID schemas, source-to-IR mapping entries and ABI/Smart Passing route remain open. GA-05 therefore remains Open / blocking.
 
 ### 4.3 Remaining GA-05 contract and proof obligations
 
