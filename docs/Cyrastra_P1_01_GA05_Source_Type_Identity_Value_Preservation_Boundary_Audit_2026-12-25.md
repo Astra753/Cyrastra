@@ -237,3 +237,12 @@ All 110 scenarios remain Blocked. These are test-design proposals only; no test 
 ## 10. Changelog
 
 - **2026-12-25:** Added focused GA-05 source identity/value-preservation boundary reconciliation and six blocked conformance scenarios. No owner decision or implementation status changed.
+
+
+## Current D12 disposition — 2026-12-25
+
+CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 accepts the bounded project ABI profile cyrastra.windows-x86_64.microsoft-x64.int64.v1 for x86_64-pc-windows-msvc/COFF. It fixes LLVM i64 as the backend carrier for the signed-64 logical type without collapsing SourceTypeId/LogicalIRTypeId, positional RCX/RDX/R8/R9 and stack argument classification, 32-byte shadow space, 16-byte stack alignment, RAX scalar result, register preservation and required platform unwind metadata.
+
+The route is explicitly ABI-only for ICP-1 direct calls and ordinary call results. No PPP is required for this trivial scalar profile; ABI classification and compiler validation remain mandatory. The no-call route is rejected because direct calls are admitted. Smart Passing remains a separate shipped package for future nontrivial strategy choices; SP-031 remains open globally.
+
+This accepts D12's bounded profile/route design only. ABI classifier implementation, LLVM lowering, COFF frame/unwind emission, caller/callee validation and source-generated conformance remain Open. GA-05 and Gate A/B remain Open.
