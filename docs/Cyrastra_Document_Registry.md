@@ -1006,3 +1006,16 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Bounded Source Language Specification v0.25.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.25.0.md) | Bounded normative source authority | Owner-authorized; hosting identity/publication subcontracts Open | Records Stage 0 source-handle boundary and implementation/test non-claims. |
 | [P1-01 Conformance Fixture Matrix v0.2.30](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.30.md) | Test-design proposal | Proposed / non-executable; 303 scenarios, all Blocked | Adds P1-VER-040 for process-local identity misuse. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.4](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.4.md) | Decision-preparation aid | Proposed / non-authoritative | Records durable identity mapping as a future 0086-owned contract. |
+
+
+## SESSION-001 conceptual identity decision — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [CYR-DEC-SESSION-001-IDENTITY-001 v0.1.0](decisions/CYR-DEC-SESSION-001-IDENTITY-001_Compiler_Context_Session_Snapshot_Identity_v0.1.0.md) | Gate B owner decision | Accepted — conceptual identity semantics only | Separates CompilerContextId, CompilationSessionId and SnapshotId; concrete formats and encoding remain Open. |
+| [CYR-DOC-0086 v0.3](specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.3.md) | Compiler context/session/snapshot specification | Draft / Proposed; partial SESSION-001 accepted | Records accepted conceptual identity semantics without closing representation or dependent decisions. |
+| [Snapshot Identity Owner Resolution Packet v0.1.2](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.2.md) | Owner-resolution packet | Proposed / non-normative | Records partial SESSION-001 disposition and keeps SESSION-002/007/008 open. |
+| [SESSION-001 / FRONT-005 / FRONT-018 Identity/Publication Audit v0.1.2](Cyrastra_Gate_B_SESSION001_FRONT005_FRONT018_Identity_Publication_Reconciliation_Audit_2026-12-25.md) | Cross-specification audit | Proposed / non-normative | Records decision impact and remaining hosting blockers. |
+| [P1-01 Source Specification v0.26.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.26.0.md) | Bounded source authority | Owner-authorized | Cross-links partial Gate B identity decision; source semantics unchanged. |
+| [P1-01 Conformance Matrix v0.2.31](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.31.md) | Test-design proposal | Proposed / non-executable; 307 scenarios, all Blocked | Adds P1-VER-041…044. |
+| [Consolidated Gate A Owner Decision Agenda v0.3.5](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.5.md) | Decision-preparation aid | Proposed / non-authoritative | Reconciles stale D11/D12 summary and records SESSION-001 partial disposition. |
