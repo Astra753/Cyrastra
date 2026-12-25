@@ -714,3 +714,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-GATE-B-SNAPSHOT-IDENTITY-OWNER-PACKET | Gate B Snapshot Identity and Compatibility Owner Resolution Packet | 0.1.0 | Owner-resolution packet / Proposed — non-normative; all SESSION decisions Open | `docs/specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.0.md` | 2026-12-25 | Proposes distinct source-semantic, target-context, compilation-snapshot and producer-result identities; dependency-scoped compatibility; target-only invalidation and cross-session reuse rules. No hash/schema/implementation approved. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.2 | Test-design proposal / Proposed; non-executable; all 141 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.2.md` | 2026-12-25 | Adds P1-VER-021…024 for cross-target source fact reuse, cross-session compatibility, environment/toolchain dependencies and producer/schema version compatibility; retains all 137 prior IDs. |
+
+
+## Frontend Fact Lifecycle Owner Resolution Packet — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-GATE-B-FRONTEND-FACT-LIFECYCLE-OWNER-PACKET | Gate B Frontend Fact Lifecycle Owner Resolution Packet | 0.1.0 | Owner-resolution packet / Proposed — non-normative; all FRONT decisions Open | `docs/specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.0.md` | 2026-12-25 | Proposes pass descriptor/result contracts, dependency invalidation, atomic publication, generation consistency, concurrency isolation, stage barriers, cycle protocol, recovery and diagnostic boundaries. No API or implementation approved. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.3 | Test-design proposal / Proposed; non-executable; all 145 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.3.md` | 2026-12-25 | Adds P1-VER-025…028 for incomplete pass descriptors, conflicting concurrent access, stage-barrier completeness/freshness and failed/cancelled candidate publication; retains all 141 prior IDs. |
