@@ -637,3 +637,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-3 | P1-01 Gate A Owner Resolution Packet, Batch 3 — Integrated Call/Declaration/Recursion/Exit Profile | 0.1.0 | Owner review packet / Proposed; no decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_3_v0.1.0.md` | 2026-12-25 | Defines three coherent option bundles for GA-06/07/08/09/13, conditional normal-return proof premises and closure evidence. Canonical Gate A register remains sole decision authority. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.7 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.7.md` | 2026-12-25 | Retains all 116 prior IDs and adds eight call/recursion/return/effect scenarios. Total 124; none implemented or passing. |
+
+
+## GA-14 / GA-16 identity and diagnostics owner packet — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-4 | P1-01 Gate A Owner Resolution Packet, Batch 4 — GA-14 Identity and GA-16 Diagnostics | 0.1.0 | Owner review packet / Proposed; no decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_4_v0.1.0.md` | 2026-12-25 | Separates identifier spelling, occurrence, AST identity, SymbolId, snapshot identity and backend symbols; compares SymbolId lifetime and diagnostic coordinate/ordering options. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.8 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.8.md` | 2026-12-25 | Retains all 124 prior IDs and adds eight identity/diagnostic scenarios. Total 132; none implemented or passing. |
