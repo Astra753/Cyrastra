@@ -1217,3 +1217,10 @@ Added P1-VER-021…024; matrix now has 141 unique scenarios, all Blocked. SESSIO
 Published [Gate B Frontend Fact Lifecycle Owner Resolution Packet](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.0.md) and Conformance Fixture Matrix v0.2.3. The packet prepares FRONT-001…025 decisions across pass descriptors, producer-result provenance, dependency invalidation, atomic publication, concurrent access isolation, stage barriers, cycle convergence, recovery/cancellation and diagnostics. It preserves the separation between frontend lifecycle coordination, snapshot compatibility, semantic fact authorities, VLU/lowering and post-IR analysis lifecycle.
 
 Added P1-VER-025…028; matrix now has 145 unique scenarios, all Blocked. No owner decision or implementation authorization changed; Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+## 38. VLU architecture decisions accepted — 25 December 2026
+
+Using the explicit delegation of technical decision authority, accepted VLU-OD-01…10 and set a conservative default for OD-11 in [CYR-DEC-0088 VLU Owner Decision Addendum](decisions/CYR-DEC-0088_VLU_Owner_Decision_Addendum_v0.1.0.md). The first compiler profile will use a function-level VLU backed by an immutable module-validation context and a read-only Typed AST view; canonical snapshot identity, transitive dependency closure, retained immutable lifetime, atomic acceptance, target-independent semantic payload and per-fact lowering dispositions are mandatory. No duplicate Frontend IR is created solely for VLU.
+
+Conformance Matrix v0.2.4 adds P1-VER-029…035; total 152 unique scenarios, all Blocked. Source semantic decisions and implementation authorization remain separate and open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
