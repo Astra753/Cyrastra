@@ -318,7 +318,7 @@ The unresolved producer-authority statement in §4/VLU-07 is superseded for the 
 - CYR-DEC-GATEB-CLEANUP-NA-001 selects Source Ownership/Drop Cleanup Analysis as the sole producer of the independent OwnershipCleanupNonApplicability result.
 - CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the complete ICP-1 subject/applicability inventory and source normal-exit coverage.
 
-The non-normative CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.1 now proposes the separate immutable proof payloads, complete role coverage, producer outcome/validator verdict/freshness separation, snapshot/dependency binding and independent validation. The proposal does not close VLU-03/04/05/09/10, the CYR-DOC-0088 capability/preservation contract, or the CYR-DOC-0085/0086 hosting schemas.
+The non-normative CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.2 now proposes the separate immutable proof payloads, complete role coverage, producer outcome/validator verdict/freshness separation, snapshot/dependency binding and independent validation. The proposal does not close VLU-03/04/05/09/10, the CYR-DOC-0088 capability/preservation contract, or the CYR-DOC-0085/0086 hosting schemas.
 
 For the bounded ICP-1 lowering gate, VLU must consume two distinct proof-family validation verdicts when both D09 facts are required. The proof subject remains the complete typed source unit; any narrower lowering unit must retain the exact SourceUnitId and module/source-unit context and demonstrate that its function/operation scope is covered by the unit-level proof. It must not reinterpret a source-unit proof as a new function-local proof. The exact lowering-unit granularity remains open under VLU-01.
 
