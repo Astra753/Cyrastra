@@ -1490,3 +1490,8 @@ Published non-normative integration audit, source authority v0.33.0, Conformance
 ## 71. Conformance fixture ID uniqueness correction — 25 December 2026
 
 A post-publication uniqueness audit found two new D12 integration fixtures duplicated existing P1-ABI-020/021 identifiers. Renamed the new fixtures to P1-ABI-022/023 and published Conformance Matrix v0.2.40 with 341 unique IDs, all Blocked. Updated source authority v0.34.0, agenda v0.4.4 and registry. No source/ABI semantics changed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 72. Final D12 fixture ID collision resolution — 25 December 2026
+
+A second uniqueness pass found P1-ABI-022/023 were also pre-existing IDs. Kept all prior P1-ABI-020…023 unchanged and assigned the new D12 integration cases P1-ABI-024/025. Published Conformance Matrix v0.2.41 (341 unique IDs, all Blocked), source authority v0.35.0, agenda v0.4.5 and registry. No source or ABI semantics changed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
