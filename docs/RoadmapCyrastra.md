@@ -1831,3 +1831,8 @@ Completed a non-normative dependency-oriented simulation from source bytes throu
 Key finding: the candidate EBNF permits empty parameter/argument lists, but the candidate return operand has no terminal producer other than a parameter reference or direct call. Under finite acyclic calls and exact arity, a zero-parameter call chain has no possible leaf return. Owner must explicitly select non-empty lists or add a terminal producer. Also clarified that acyclicity alone does not prove normal return; an inductive proof requires complete current callee summaries and a closed no-hidden-exit contract. Source result provenance is distinct from physical ABI return transport; PlaceNonApplicability and CleanupNonApplicability remain separate; target-only changes should invalidate ABI-dependent facts, not source semantics.
 
 Added P1-E2E-001…004 to Conformance Fixture Matrix v0.2.0. Matrix now has 137 unique scenarios, all Blocked. Gate A/B remain Open, CYR-SPEC-P1-01 remains v0.1.0, no normative v0.2.0 was published, no source frontend/source-to-IR implementation is authorized. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.26 Fixture and simulation version-history reconciliation — 2026-12-25
+
+Issued Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit v0.1.1 to correct document-version traceability after the four P1-E2E scenarios were added. Matrix v0.2.1 explicitly records both v0.2.0's addition and the 0.2.1 reconciliation; the total is 137 unique scenarios, all Blocked. Audit v0.1.1 points to the reconciled matrix. No technical finding, owner decision, Gate A/B status or implementation authorization changed. Compiler implementation progress remains 1/10 (10%).
