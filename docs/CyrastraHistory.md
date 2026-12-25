@@ -1196,3 +1196,10 @@ Added four composition fixtures P1-E2E-001…004; matrix v0.2.0 contains 137 uni
 ## 34. Fixture matrix and simulation version-history reconciliation — 25 December 2026
 
 Published Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit v0.1.1. This is a version-history/traceability correction: v0.2.1 explicitly records the four P1-E2E scenarios and 137 total blocked fixtures; audit v0.1.1 references that matrix. The original v0.2.0 and audit v0.1.0 remain preserved. No owner decision or technical disposition changed; Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+## 35. Gate B source-to-COFF contract readiness audit — 25 December 2026
+
+Published [Gate B Source-to-COFF Contract Readiness Audit](audits/Cyrastra_Gate_B_Source_to_COFF_Contract_Readiness_Audit_v0.1.0.md). The audit reconciles the current frontend orchestration, session/snapshot, lowering/VLU, logical IR, CFG, type/layout, post-IR analysis, ABI and Smart Passing drafts against the P1-01 source-to-COFF vertical slice.
+
+Seven hard closure areas were recorded: snapshot compatibility, frontend fact lifecycle, operational VLU acceptance, per-fact lowering preservation, layered IR verifier acceptance, concrete Windows x64 ABI classification and explicit Smart Passing route. Existing 137 fixture IDs were mapped; no duplicate scenarios were added. All remain Blocked. No owner decision or implementation authorization changed; Gate A/B remain Open and compiler progress remains 1/10 (10%).
