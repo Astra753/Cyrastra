@@ -228,3 +228,17 @@ The focused Place/Ownership Non-Applicability Audit §14 refines the candidate p
 - CleanupNonApplicabilityProof must be scoped to source ownership/Drop cleanup only (candidate name OwnershipCleanupNonApplicabilityProof). It cannot prove normal return or absence of panic/unwind/abort/cancellation/runtime cleanup; those remain CallEffectSummary / NormalReturnProof and runtime/IR obligations.
 
 No proof producer or validator is implemented or authorized. GA-05 and applicable PLACE decisions remain Open.
+
+
+## 10. Current ICP-1 D09 producer and evidence schema reconciliation — 2026-12-25
+
+The earlier open status of EA-10/EA-11 producer selection in this matrix is superseded within ICP-1 by accepted decisions:
+
+| Fact family | Current sole producer | Independent validation / consumer | Current status |
+|---|---|---|---|
+| PlaceNonApplicability | Frontend Profile Conformance Analysis under CYR-DEC-GATEB-PLACE-NA-001 | Separate Place-proof validator; VLU consumes the accepted verdict | Producer authority and ICP-1 subject/applicability Accepted; evidence schema proposal v0.1.1 Proposed; validation and issuance Open |
+| OwnershipCleanupNonApplicability | Source Ownership/Drop Cleanup Analysis under CYR-DEC-GATEB-CLEANUP-NA-001 | Separate cleanup-proof validator; VLU consumes the accepted verdict | Producer authority and ICP-1 subject/exit coverage Accepted; evidence schema proposal v0.1.1 Proposed; validation and issuance Open |
+
+The two proofs are independent. PlaceConformance cannot produce cleanup facts; cleanup analysis cannot establish that Place facts are unnecessary. CYR-DEC-P1-01-D09-PROOF-SCOPE-001 fixes the complete typed source-unit subject and role inventory. The proposal CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.1 supplies candidate typed payloads, explicit producer outcomes, separate validator verdicts, external freshness and exact snapshot/dependency closure.
+
+CYR-DOC-0085 remains owner of frontend producer lifecycle/dependency coordination; CYR-DOC-0086 owns canonical snapshot/source-unit/dependency identities; CYR-DOC-0088 owns VLU atomic acceptance and lowering preservation. This matrix does not define or supersede those schemas. No proof instance, validator, VLU implementation or executable conformance is claimed.
