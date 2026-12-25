@@ -1046,3 +1046,16 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.28.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.28.0.md) | Bounded source authority | Owner-authorized | Cross-links hosting identity boundaries; source syntax/semantics unchanged. |
 | [P1-01 Conformance Matrix v0.2.33](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.33.md) | Test-design proposal | Proposed / non-executable; 318 scenarios, all Blocked | Adds P1-VER-049…055. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.7](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.7.md) | Decision-preparation aid | Proposed / non-authoritative | Records partial SESSION-007/008 dispositions and updated baseline. |
+
+
+## SESSION-009 environment and external-tool input decision — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [CYR-DEC-SESSION-009-ENV-INPUT-001 v0.1.0](decisions/CYR-DEC-SESSION-009-ENV-INPUT-001_Environment_and_External_Tool_Input_Semantics_v0.1.0.md) | Gate B owner decision | Accepted — conceptual admission/reuse semantics only | Default-deny environment admission; explicit dependency closure; secret non-reuse; external-tool provenance. |
+| [CYR-DOC-0086 v0.6](specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.6.md) | Compiler context/session/snapshot specification | Draft / Proposed; SESSION-001/002/007/008/009 partial decisions recorded | Adds environment/external-tool input admission and corrects open-decision status summary. |
+| [Snapshot Identity Owner Packet v0.1.5](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.5.md) | Owner-resolution packet | Proposed / non-normative | Records SESSION-009 default-deny input and secret handling boundary. |
+| [Snapshot/Dependency Invalidation Audit v0.1.2](Cyrastra_P1_01_Compilation_Snapshot_Identity_Frontend_Dependency_Invalidation_Audit_2026-12-25.md) | Cross-specification audit | Proposed / non-normative | Records SESSION-009 dependency and reuse boundary. |
+| [P1-01 Source Specification v0.29.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.29.0.md) | Bounded source authority | Owner-authorized | Cross-links environment/build hosting boundary; source semantics unchanged. |
+| [P1-01 Conformance Matrix v0.2.34](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.34.md) | Test-design proposal | Proposed / non-executable; 325 scenarios, all Blocked | Adds P1-VER-056…062. |
+| [Consolidated Gate A Owner Decision Agenda v0.3.8](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.8.md) | Decision-preparation aid | Proposed / non-authoritative | Records partial SESSION-009 disposition and updated baseline. |
