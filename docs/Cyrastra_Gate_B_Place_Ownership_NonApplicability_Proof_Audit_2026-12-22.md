@@ -355,3 +355,24 @@ The producer-authority alternatives discussed in §§4.4, 14.4 and 14.8 are reso
 
 This resolves only producer selection. It does not close PLACE-001…025, the complete P1-01 grammar/type/operation/call inventory, proof schema, exit taxonomy, validator, or any proof instance. A Place-dependent operation remains unsupported by the narrow profile unless separately admitted with positive Place/ownership facts. Ownership cleanup proof does not establish absence of runtime exceptional cleanup, effects, divergence or non-normal return. Gate A/B remain Open and no implementation is authorized.
 
+
+
+## 16. Accepted ICP-1 D09 applicability and proof-subject boundary — 2026-12-25
+
+CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the complete ICP-1 construct inventory and exact subjects for both proof families. This supersedes the earlier audit's open status on *applicability inventory/subject selection only*; it does not supersede any open schema, validator or proof-issuance obligation.
+
+### 16.1 PlaceNonApplicability
+
+The complete typed source unit is the proof subject. The producer must cover function/signature declarations, parameter bindings and annotations, every ParameterReference, direct-call target and call edge, ordered argument/formal mapping, DirectCallResult, return operand, source provenance and snapshot dependencies. D06 explicitly makes a parameter reference a logical value read, not a source Place. All other Place-dependent forms are excluded from ICP-1. Every admitted role requires an explicit applicability disposition; binding/declaration identity and exact SourceTypeId remain required. This is not a positive Place proof and does not erase source identity.
+
+### 16.2 OwnershipCleanupNonApplicability
+
+The independent subject covers every parameter value at entry, each reference occurrence, every argument transfer, each direct-call result, each returned value, all transitive same-unit callees and every required source ownership exit. The accepted Int64 no-Drop/no-ownership-payload property is necessary but insufficient: the analysis must also account for the complete operation and transfer inventory.
+
+### 16.3 Exit boundary and non-substitution
+
+Each function has one source return path, no branch/loop/early-return/fallthrough, and a complete acyclic same-unit call graph. GA-13 compositional normal-return evidence is an independent required dependency. The cleanup proof covers the single normal source exit; it does not prove absence of host failures, panic/unwind/abort/cancellation or runtime cleanup. Place and cleanup results remain independent and neither substitutes for the other.
+
+Both results bind to the exact compatible snapshot, source unit, profile generation, complete typed subject, producer version and dependency closure. Unknown mutation impact invalidates. Missing/Unknown/Unsupported/Invalid/Stale/Cancelled/InternalFailure/Conflicting/partial states fail closed.
+
+The decision does not define serialization schemas, IDs, cache keys, CFG encoding, validator APIs, VLU representation, preservation records or implementation. No proof instance exists and no implementation is authorized. Gate A/B remain Open.
