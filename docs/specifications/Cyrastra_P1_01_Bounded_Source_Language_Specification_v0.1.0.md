@@ -1,7 +1,7 @@
 # Cyrastra P1-01 Bounded Source Language Specification
 
 **Document ID:** CYR-SPEC-P1-01  
-**Version:** 0.4.0  
+**Version:** 0.5.0  
 **Status:** Owner-authorized bounded authority; ICP-1 D01/D02/D03/D04/D10 and bounded D06/D07/D08 logical transfer semantics plus the ICP-1 Int64 type-level no-ownership-payload/no-Drop property accepted; remaining clauses retain their individual statuses  
 **Authority path:** Path B — new versioned normative authority  
 **Created:** 2026-12-24  
@@ -117,7 +117,7 @@ These decisions do not close D05, D09, D11 or D12. D06–D08 are separately acce
 
 ### 4.3 Remaining GA-05 contract and proof obligations
 
-**Open / blocking:** legal type positions and expression forms (D05); exact parameter/argument/result syntax and admissible operations; call eligibility and evaluation order; complete Place/ownership/Drop/Cleanup proof and producer authority (D09); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12).
+**Open / blocking:** legal type positions and expression forms (D05); exact parameter/argument/result syntax and admissible operations; call eligibility and evaluation order; complete Place/ownership/Drop/Cleanup proof scope, coverage and validator (D09; producer authorities selected by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001); concrete source/IR identity schemas and mapping entries (D11); target ABI/Smart Passing route (D12).
 
 D06–D08 now have bounded logical semantic dispositions in CYR-DEC-GA05-TRANSFER-001, recorded in §4.5 below. Their grammar, call-eligibility and return-expression dependencies remain open. The accepted type/value domain and transfer rules do not prove normal return, purity, no-Drop, PlaceNonApplicability or CleanupNonApplicability.
 
@@ -144,7 +144,7 @@ CYR-DEC-GA05-TRANSFER-001 accepts the following ICP-1 invariants:
 
 **D08 — Result:** every admitted return produces a logical by-value result of the declared source result type, without a source-visible reference/borrow/Place/caller-storage/retained-reference capability. Result provenance identifies the exact admitted source expression and logical source type independently of physical return location. Observable reference/borrow aliasing is excluded; unobservable physical sharing, coalescing, rematerialization and storage reuse remain permitted. Ordinary call-result extraction and callee result placement belong to ABI lowering, not SP-031.
 
-The following remain conditional/open: concrete grammar and expression inventory (D05); eligible calls, callee resolution, forward declarations, recursion, evaluation order and argument mapping (GA-06/07/08); admitted return expressions, direct-call result use, fallthrough and non-normal exits (GA-09/13); D09 proof families and producers; D11 mapping schemas; D12 ABI/Smart Passing route. No parser, type-checker, ownership, lowering or ABI implementation is authorized by these semantic dispositions.
+The following remain conditional/open: concrete grammar and expression inventory (D05); eligible calls, callee resolution, forward declarations, recursion, evaluation order and argument mapping (GA-06/07/08); admitted return expressions, direct-call result use, fallthrough and non-normal exits (GA-09/13); D09 proof-family coverage/schema/validator; D11 mapping schemas; D12 ABI/Smart Passing route. No parser, type-checker, ownership, lowering or ABI implementation is authorized by these semantic dispositions.
 
 
 ### 4.6 Accepted ICP-1 Int64 type-level ownership/Drop property — partial D09
@@ -153,7 +153,7 @@ CYR-DEC-GA05-DROP-001 accepts the following property for the exact canonical bui
 
 This is a property of the exact built-in source Type identity and compatible profile generation, not an inference from LLVM carrier, byte width or machine representation. It does not apply to wrappers, aggregates, handles or other types that happen to share a backend carrier.
 
-**D09 remains Open at function/profile level.** This type property does not prove PlaceNonApplicability, complete profile closure, no-borrow/no-escape for unresolved call forms, or function-level OwnershipCleanupNonApplicability. PlaceNonApplicability producer authority remains unresolved between Profile Conformance and Place/Ownership Analysis. OwnershipCleanupNonApplicability remains a separate proof family whose subject must cover the complete admitted type/operation/call/exit set. Runtime exceptional cleanup, panic, throw, unwind, abort, cancellation, effects and normal return remain independent contracts. No Place/ownership analysis may be omitted and no cleanup proof API or implementation is authorized by this type-level decision.
+**D09 remains Open at function/profile level.** This type property does not prove PlaceNonApplicability, complete profile closure, no-borrow/no-escape for unresolved call forms, or function-level OwnershipCleanupNonApplicability. PlaceNonApplicability producer authority is selected as Frontend Profile Conformance Analysis by CYR-DEC-GATEB-PLACE-NA-001; its exact applicability catalog and proof issuance remain open. OwnershipCleanupNonApplicability is independently produced by Source Ownership/Drop Cleanup Analysis under CYR-DEC-GATEB-CLEANUP-NA-001 and must cover the complete admitted type/operation/call/required-exit set; its schema and proof issuance remain open. Runtime exceptional cleanup, panic, throw, unwind, abort, cancellation, effects and normal return remain independent contracts. No Place/ownership analysis may be omitted and no cleanup proof API or implementation is authorized by this type-level decision.
 
 
 ## 5. Function, name and call semantics
@@ -223,6 +223,7 @@ Independent Stage 0 infrastructure, CI, toolchain reproducibility, LLVM/COFF mec
 | 2026-12-25 | ICP-1 GA-05 D01/D02/D03/D04/D10 | Accepted — CYR-DEC-GA05-TYPE-CORE-001 | Canonical Int64 spelling/identity, signed mathematical domain, representation opacity, empty ICP-1 alias set and exact-identity/no-conversion policy; D05/D09/D11/D12 remain open |
 | 2026-12-25 | ICP-1 GA-05 D06/D07/D08 | Accepted — CYR-DEC-GA05-TRANSFER-001 | Immutable logical parameter binding, logical by-value argument transfer and logical by-value result/provenance; grammar/call/return dependencies remain open |
 | 2026-12-25 | ICP-1 GA-05 D09 Int64 type property | Accepted — CYR-DEC-GA05-DROP-001 | Exact built-in Int64 has no ownership-bearing payload, embedded reference or user Drop; function-level Place/Cleanup proof remains Open |
+| 2026-12-25 | Gate B D09 producer authority | Accepted — CYR-DEC-GATEB-PLACE-NA-001 / CYR-DEC-GATEB-CLEANUP-NA-001 | Profile Conformance produces profile-scoped PlaceNonApplicability; Source Ownership/Drop Cleanup Analysis produces independent OwnershipCleanupNonApplicability; proof contracts remain Open |
 
 ## 11. Change control
 
@@ -251,7 +252,7 @@ No concrete Cyrastra fixture is authorized by version 0.1.0 alone.
 
 ## 13. Changelog
 
-- **0.4.0 — 2026-12-25:** Records CYR-DEC-GA05-DROP-001 as Accepted for the exact ICP-1 Int64 type-level absence of ownership-bearing payload, embedded references and user Drop. Function-level D09 proof, PlaceNonApplicability producer, OwnershipCleanupNonApplicability, exceptional cleanup, effects and normal-return contracts remain Open; no analysis omission or implementation authorized.
+- **0.4.0 — 2026-12-25:** Records CYR-DEC-GA05-DROP-001 as Accepted for the exact ICP-1 Int64 type-level absence of ownership-bearing payload, embedded references and user Drop. Function-level D09 proof scope/coverage/schema/validator, exceptional cleanup, effects and normal-return contracts remain Open. Place/Cleanup producer authorities are selected by CYR-DEC-GATEB-PLACE-NA-001 and CYR-DEC-GATEB-CLEANUP-NA-001; no proof is yet issued and no analysis omission or implementation is authorized.
 - **0.3.0 — 2026-12-25:** Records CYR-DEC-GA05-TRANSFER-001 as Accepted for bounded D06/D07/D08 logical binding/transfer/result semantics; separates semantic invariants from unresolved grammar, call/return eligibility and D09 proof. Corrects §4 subsection numbering. D05, D09, D11/D12, Gate A/B remain Open; no frontend/lowering implementation authorized.
 - **0.2.0 — 2026-12-25:** Records CYR-DEC-GA05-TYPE-CORE-001 as Accepted for D01/D02/D03/D04/D10 within ICP-1; rewrites §4 to distinguish accepted type-core clauses from remaining D05/D09/D11/D12 blockers. Gate A/B remain Open; no frontend/lowering implementation authorized.
 - **0.1.0 — 2026-12-24:** Initial new-authority document created under owner-selected Path B. Establishes authority provenance, status vocabulary, bounded scope candidate, grammar/type/call/diagnostic blockers and gate exit criteria. No proposed semantic clause is silently promoted to Accepted.
