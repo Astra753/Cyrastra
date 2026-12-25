@@ -395,7 +395,7 @@ The profile/route design is accepted only. ABI classifier/backend implementation
 
 ## 33. D09 evidence schema and validation proposal — 2026-12-25
 
-Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
+Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.2](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.1.md) as a non-normative Gate B proposal. It defines separate Place and OwnershipCleanup evidence envelopes, exact typed subject-role coverage, fail-closed result states, snapshot/source-unit/provenance/dependency binding, independent completeness validation, conservative invalidation and separate VLU acceptance.
 
 The proposal does not alter accepted D09 applicability/subject decisions or producer authorities. It does not close proof issuance, CYR-DOC-0085/0086/0088 hosting contracts, validator implementation, serialization, identity encoding or cache/API decisions. GA-05 remains Open; Gate A/B remain Open. No proof instance or implementation is claimed.
 
