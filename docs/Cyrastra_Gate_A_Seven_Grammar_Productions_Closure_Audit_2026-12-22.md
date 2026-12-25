@@ -226,3 +226,10 @@ No path is selected by this audit. No source rule, scalar type, syntax or diagno
 ## 11. Changelog
 
 - **2026-12-22:** Initial seven-production closure audit; reconciles evidence strength, abstract grammar limits, lexical dependencies and required authority package. No owner decision or implementation status changed.
+
+
+## 12. Current lexical disposition reconciliation — 2026-12-25
+
+The historical conclusion that no lexical clause had been accepted is superseded for the bounded ICP-1 profile by CYR-DEC-P1-01-LEX-001 and CYR-SPEC-P1-01 v0.12.0 §5.6. The ASCII source-byte repertoire, BOM rejection, LF/CRLF policy, identifier/keyword rules, whitespace/comment policy, punctuation inventory, excluded token families, fail-fast lexical error and implicit EOF are now Accepted within ICP-1.
+
+This closes the minimum lexical decision inventory for the first profile, not the seven concrete parser productions. The EBNF remains Proposed. Empty-source validity, user-facing coordinates, tab expansion, parser recovery and public diagnostic code/localization policy remain Open. The audit's evidence classifications (5 partial, 2 unresolved) are historical grammar-evidence findings, not the current lexical decision status. Gate A/B remain Open; no Lexer/Parser implementation is authorized.
