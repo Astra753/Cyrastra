@@ -53,8 +53,8 @@ This candidate has no semicolon terminator because the admitted block contains e
 
 The following lexical clauses are Accepted within ICP-1 by CYR-DEC-P1-01-LEX-001. Their scope is limited to ICP-1; full-language UTF-8/Unicode behavior and user-facing coordinate presentation remain Open.
 
-| Item | Candidate rule |
-|---|---|
+| Item | Accepted ICP-1 lexical rule | Status |
+|---|---|---|
 | Identifier | ASCII byte pattern `[A-Za-z_][A-Za-z0-9_]*`; exact, case-sensitive equality | Accepted within ICP-1 |
 | Keyword matching | Exact full-token match after maximal identifier scan; case-sensitive | Accepted within ICP-1 |
 | Reserved words | Exactly `function`, `returns`, `return`, `Int64` | Accepted within ICP-1 |
