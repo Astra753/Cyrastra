@@ -676,3 +676,10 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.9 | Test-design proposal / Proposed; non-executable; all 133 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.9.md` | 2026-12-25 | Retains all 132 prior IDs and adds P1-SEM-030 for GA-15 source-level visibility/linkage. No test implementation or owner decision. |
 | CYR-P1-01-NORMATIVE-CHANGE-PACKAGE | P1-01 Normative Change Package for Owner Review | 0.1.1 | Draft / Proposed — non-normative; supersedes 0.1.0 | `docs/specifications/Cyrastra_P1_01_Normative_Change_Package_v0.1.1.md` | 2026-12-25 | Reconciles fixture mapping to v0.1.9 / 133 Blocked scenarios; maps GA-15 to P1-SEM-030. Does not publish CYR-SPEC-P1-01 v0.2.0. |
+
+
+## Consolidated Gate A Owner Decision Agenda — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-OWNER-DECISION-AGENDA | Consolidated Gate A Owner Decision Agenda | 0.1.0 | Decision-preparation / Proposed; non-authoritative; no owner decisions approved | `docs/specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.1.0.md` | 2026-12-25 | Consolidates GA-01…GA-16 and LEX dependencies into ordered review sessions; maps recommended options, alternatives, closure evidence and decision-record protocol. Canonical Gate A register remains sole status authority. |
