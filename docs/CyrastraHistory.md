@@ -1415,3 +1415,10 @@ Published source spec v0.23.0, D09 schema v0.1.6, Conformance Matrix v0.2.28 (29
 Audited CYR-DOC-0085/0086/0088 against the snapshot and frontend fact lifecycle owner packets. Found that candidate SourceSnapshotId/CompilationSnapshotId names were being treated too much like canonical 0086 fields; SESSION-001 and SESSION-002 had been conflated for source-unit identity; producer-result identity and publication generation needed a stricter 0085/0086 ownership split; and FRONT-018 had a scope mismatch between transactional pass mutation and transactional result publication.
 
 Created a cross-specification audit and clarified both owner-resolution packets in v0.1.1. Added four blocked conformance fixtures, bringing the matrix to 302 unique scenarios. Published source authority v0.24.0, matrix v0.2.29 and agenda v0.3.3; fixed the D09 v0.1.6 link target. All SESSION/FRONT decisions remain Open, D09 proof issuance remains blocked, Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+## 61. Stage 0 process-local identity boundary — 25 December 2026
+
+Inspected CompilationSession, FrontendInvocation, SourceManager, SourceId and their unit/integration tests. SourceManager uses a process-local atomic identity; SourceId is a manager-qualified local file index. These are valid in-memory ownership handles, not durable session/snapshot/source/unit identities or cache keys. Existing tests establish local isolation, foreign-handle rejection, span membership, AST/name-table ownership and diagnostic integration, but not snapshot/dependency/producer publication readiness.
+
+Extended the SESSION/FRONT reconciliation audit to v0.1.1, added P1-VER-040, published source authority v0.25.0, Conformance Matrix v0.2.30 (303 unique blocked scenarios) and Agenda v0.3.4. No code change or implementation authorization; SESSION-001/002/007/008 and FRONT-005/018 remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
