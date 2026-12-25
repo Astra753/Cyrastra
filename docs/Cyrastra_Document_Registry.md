@@ -1097,3 +1097,14 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | Document | Type | Status | Scope |
 |---|---|---|---|
 | [D09 Frontend/Snapshot/VLU Cross-Spec Integration Audit v0.1.0](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_2026-12-25.md) | Cross-specification integration audit | Non-normative; D09 schema and all lifecycle implementations remain Open | Reconciles D09 v0.2.0 with 0085 producer lifecycle, 0086 identity/dependency ownership and 0088/VLU acceptance; records residual blockers. |
+
+
+## D11 / IR entity / ABI integration — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [CYR-DOC-0088 v0.3](specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.3.md) | Frontend-to-IR lowering contract | Draft / Proposed | Corrects mapping authority: 0088 owns mapping relation and preservation; 0094 owns logical IR entities and semantics. Separates stable LogicalIRTypeId from the unresolved IR Type entity handle. |
+| [D11 Type Identity / IR Entity / ABI Integration Audit v0.1.0](Cyrastra_P1_01_D11_Type_Identity_IR_Entity_ABI_Integration_Audit_2026-12-25.md) | Cross-specification integration audit | Non-normative | Records D11/0094 identity bridge, stale 0088 mapping ownership and bounded D12 versus general 0095 scope. |
+| [P1-01 Source Specification v0.33.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.33.0.md) | Bounded source authority | Owner-authorized | Cross-links the D11 integration audit; no source syntax/semantics changed. |
+| [P1-01 Conformance Matrix v0.2.39](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.39.md) | Test-design proposal | Proposed / non-executable; 341 unique scenarios, all Blocked | Adds P1-SEM-083…085 and P1-ABI-020…021. |
+| [Consolidated Gate A Owner Decision Agenda v0.4.3](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.3.md) | Decision-preparation aid | Proposed / non-authoritative | Records D11/IR entity and D12/0095 integration boundaries. |
