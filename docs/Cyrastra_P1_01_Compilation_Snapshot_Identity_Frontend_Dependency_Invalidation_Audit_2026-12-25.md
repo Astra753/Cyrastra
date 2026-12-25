@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — Compilation Snapshot Identity & Frontend Dependency Invalidation Audit
 
 **Document ID:** CYR-P1-01-SNAPSHOT-FRONTEND-INVALIDATION-AUDIT  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Date:** 2026-12-25  
 **Status:** Cross-specification engineering audit / Proposed — non-normative; no owner decisions recorded  
 **Branch:** `develop`  
@@ -197,3 +197,18 @@ A further schema pass found that D09 v0.1.4 still assumed `CompilationSnapshotId
 - `publication_generation_ref` — immutable publication generation owned by 0085 and bound to 0086 context.
 
 These are typed references, not new ID domains. SESSION-001 and FRONT-005/018 remain Open.
+
+
+## 8. SESSION-007/008 owner decisions and contradiction resolution — 2026-12-25
+
+Accepted:
+- CYR-DEC-SESSION-007-SOURCE-SNAPSHOT-001: SourceFileId, SourceRevision, SourceSnapshotId and complete SnapshotId are distinct. SourceRevision is exact admitted bytes; source paths are locators; generated source retains generator/version/input provenance. SourceSnapshotId is source-semantic; SESSION-001 SnapshotId is the complete compilation-input view. CompilationSnapshotId is not a separate canonical ID.
+- CYR-DEC-SESSION-008-TARGET-CONTEXT-001: TargetContextId is an immutable versioned target/ABI/backend context; source-semantic configuration and target configuration are separate dimensions. Target-only changes invalidate target-dependent ABI/physical results but do not automatically invalidate source facts whose full dependency closure excludes target dimensions.
+
+This resolves the former apparent 0086/VLU contradiction by distinguishing three things: source-semantic input identity (SourceSnapshotId), target context identity (TargetContextId), and complete compilation input binding (SnapshotId). A target-independent VLU payload may remain semantically independent, but its acceptance capability remains governed by CYR-DOC-0088; no cross-target acceptance reuse is authorized.
+
+The invalidation table in §3 is now an accepted conceptual default under these owner decisions, subject to complete per-result dependency declarations and conservative handling of unknown dependencies. This does not make the audit a normative replacement for CYR-DOC-0085/0088/0095.
+
+SESSION-007/008 remain partial: concrete ID schema/encoding, hashing, canonical serialization, toolchain inventory, source rename/move semantics, dependency graph identity and environment admission remain Open. No implementation or cache design is authorized.
+
+- **0.1.1 — 2026-12-25:** Records SESSION-007/008 decisions and resolves the source-snapshot/target-context/complete-snapshot separation.
