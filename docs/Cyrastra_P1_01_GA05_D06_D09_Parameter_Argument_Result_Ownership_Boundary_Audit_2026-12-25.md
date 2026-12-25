@@ -315,6 +315,11 @@ The decisions select producer authority, not proof schemas or executable analyse
 
 ## D09 evidence schema proposal — 2026-12-25
 
-The accepted D09 subject boundary and producer authority decisions are now supported by the non-normative [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md). The proposal preserves independent Place and cleanup results, exact complete role coverage, typed snapshot/source-unit identity, direct/transitive dependency closure, fail-closed result states and VLU validation. It does not make the type-level no-Drop property sufficient for function-level cleanup proof, and it keeps GA-13 normal-return evidence independent.
+The accepted D09 subject boundary and producer authority decisions are now supported by the non-normative [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.1](Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.1.0.md). The proposal preserves independent Place and cleanup results, exact complete role coverage, typed snapshot/source-unit identity, direct/transitive dependency closure, fail-closed result states and VLU validation. It does not make the type-level no-Drop property sufficient for function-level cleanup proof, and it keeps GA-13 normal-return evidence independent.
 
 The proposal does not approve serialization, ID encoding, cache keys, APIs, producer algorithms, validators or proof issuance. CYR-DOC-0085/0086/0088 own the hosting contracts. D09 proof issuance, GA-05 and Gate A/B remain Open.
+
+
+## D09 immutable evidence state clarification — 2026-12-25
+
+Schema v0.1.1 separates immutable producer outcome, independent validator verdict and external freshness lookup. Place and cleanup validation contracts are distinct. A stale dependency does not mutate a published proof; it produces a separate stale validation result and invalidates dependent VLU acceptance. This remains a proposal, not proof issuance.
