@@ -2190,3 +2190,8 @@ Identified a separate unresolved identity bridge: D11's stable, snapshot-indepen
 Confirmed D12's accepted ICP-1 Windows x64 ABI-only profile does not close the general CYR-DOC-0095 ABI schema. Mandatory ABI classification remains required; ABI-only only means no PPP for this bounded scalar call route. SP-031 remains Open.
 
 Published non-normative integration audit, source authority v0.33.0, matrix v0.2.39 (341 unique scenarios, all Blocked), agenda v0.4.3 and registry updates. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.64 Conformance fixture ID uniqueness correction — 2026-12-25
+
+The post-publication matrix audit found that the newly introduced D12 integration rows reused P1-ABI-020 and P1-ABI-021, which already existed. Renamed only the new rows to P1-ABI-022 and P1-ABI-023. Matrix v0.2.40 now has 341 unique fixture IDs (all Blocked), with no duplicate identifiers. Published source authority v0.34.0 and agenda v0.4.4. This is a traceability correction only; no semantic decision changed. Gate A/B remain Open; compiler progress remains 1/10 (10%).
