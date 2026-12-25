@@ -142,3 +142,9 @@ CYR-DEC-P1-01-LEX-001 and CYR-SPEC-P1-01 v0.12.0 §5.6 now accept for ICP-1:
 This does not change the audited Stage 0 implementation observations: line indexing is LF-based, CRLF works through its LF byte, and CR remains in the preceding raw line range. The accepted language contract treats CRLF as one logical line break; future line/column presentation must honor that without rewriting bytes or changing canonical spans.
 
 User-facing line/column conversion, tab expansion, editor/terminal display width, source excerpts, Unicode/full UTF-8 support and diagnostic rendering remain Open. No source-coordinate implementation change or Lexer/Parser authorization is claimed.
+
+## 9. Current GA-16 source line/byte-column presentation reconciliation — 2026-12-25
+
+The canonical SourceSpan remains a half-open byte range into the immutable original buffer. CYR-DEC-GA16-DIAGNOSTIC-CODES-001 now accepts derived 1-based logical line and 1-based source-byte column for ICP-1. LF and CRLF each advance one logical line; CRLF's next line begins after LF. Tabs count as one source byte column. EOF maps to the insertion position after the last source byte on the final logical line.
+
+Terminal/editor display columns, tab-stop expansion, source excerpts/carets, Unicode columns and external UTF-16/LSP conversion remain Open. This is a presentation-coordinate contract only; the audited Stage 0 byte-span and LF-based line-index implementation has not thereby been extended or declared conforming to the new presentation policy. No renderer implementation is claimed.
