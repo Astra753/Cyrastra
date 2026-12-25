@@ -1196,3 +1196,13 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [Gate B Evidence Producer Authority Matrix v0.2.9](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.9.md) | Cross-specification engineering analysis | Proposed / non-normative | Current EA-10/EA-11 producer, proof-scope and VLU status. |
 | [Evidence Producer Conformance Coverage Audit v0.2.0](Cyrastra_P1_01_Evidence_Producer_Authority_Conformance_Fixture_Coverage_Audit_2026-12-25.md) | Conformance coverage audit | Non-normative | Reconciles historical producer status with accepted D09 decisions and current fixtures. |
 | [P1-01 Conformance Matrix v0.2.47](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.47.md) | Test-design proposal | Proposed / non-executable; 376 unique scenarios, all Blocked | Adds P1-D09-001…014 and updates P1-PLC-007/008 and P1-VER-009. |
+
+
+## D09 final schema-field and current fixture baseline — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [D09 Evidence Schema and Validation Contract v0.2.3](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.2.3.md) | Evidence schema proposal | Proposed / non-normative | Current opaque unit reference is compilation_unit_identity_ref → conceptual CompilationUnitId; no wire format/implementation approved. |
+| [P1-01 Conformance Matrix v0.2.48](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.48.md) | Test-design proposal | Proposed / non-executable; 376 unique scenarios, all Blocked | Updates D09 schema references; no fixture IDs changed from v0.2.47. |
+| [D09 Frontend/Snapshot/VLU Integration Audit v0.2.2](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.2.md) | Cross-specification integration audit | Non-normative | Current D09 schema-field, identity and fixture baseline. |
+| [Gate B Evidence Producer Authority Matrix v0.2.11](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.11.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 cross-specification baseline. |
