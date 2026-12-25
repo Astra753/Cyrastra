@@ -1485,3 +1485,8 @@ Published non-normative integration audit and registry update. D09 schema remain
 Audited accepted D11/D12 decisions against CYR-DOC-0088/0094/0095. Corrected stale proposed authority wording in CYR-DOC-0088 v0.2 by publishing v0.3: 0088 owns the source-to-logical-IR mapping relation and preservation; 0094 owns logical IR type entities/references and type semantics. Identified but did not prematurely close the bridge between stable LogicalIRTypeId and the context/module-scoped IR Type ID handle; TYPE-001/002 and 0089/0094 must define that mapping and handle lifecycle. Confirmed bounded D12 acceptance does not close general 0095 or SP-031.
 
 Published non-normative integration audit, source authority v0.33.0, Conformance Matrix v0.2.39 (341 unique blocked scenarios), agenda v0.4.3 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 71. Conformance fixture ID uniqueness correction — 25 December 2026
+
+A post-publication uniqueness audit found two new D12 integration fixtures duplicated existing P1-ABI-020/021 identifiers. Renamed the new fixtures to P1-ABI-022/023 and published Conformance Matrix v0.2.40 with 341 unique IDs, all Blocked. Updated source authority v0.34.0, agenda v0.4.4 and registry. No source/ABI semantics changed; Gate A/B remain Open; compiler progress remains 1/10 (10%).
