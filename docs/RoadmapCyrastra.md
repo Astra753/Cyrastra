@@ -1993,7 +1993,7 @@ The ICP-1 lexical contract now defines:
 - LF and CRLF accepted; CRLF is one logical line break; standalone CR rejected.
 - Canonical half-open byte spans; SP/HT/LF/CRLF whitespace; tab display width and editor coordinates remain open.
 - ASCII identifiers `[A-Za-z_][A-Za-z0-9_]*`; exact case-sensitive reserved words `function`, `returns`, `return`, `Int64`; maximal identifier scan before keyword classification.
-- No comments; punctuation exactly `(){} ,:` (without a semicolon token); no literals or operators.
+- No comments; punctuation exactly `(){},:` (without a semicolon token); no literals or operators.
 - First unsupported byte emits one structured lexical error and terminates lexing; parser is not invoked. EOF is implicit at `[N,N)`.
 
 Updated CYR-SPEC-P1-01 to v0.12.0, Grammar Candidate v0.1.5, canonical Gate A register, Owner Decision Agenda v0.2.1, Conformance Matrix v0.2.17, sequencing matrix, seven-production audit, SourceSpan audit, Registry and History. Added P1-LEX-010…020; matrix now contains 227 unique scenarios, all Blocked.
