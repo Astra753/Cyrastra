@@ -2240,3 +2240,10 @@ Reconciled the earlier GA14/15/16 decision to v0.2.0. Remaining Open: localized 
 Reconciled the current GA-16 decisions with the historical identity/linkage/diagnostic audit, frontend diagnostics proposal, SourceSpan boundary audit and Stage 0 diagnostic implementation audit. Updated each with an explicit current-status addendum so earlier candidate/Open statements do not override the accepted ICP-1 diagnostic code, cycle grouping and fail-fast decisions.
 
 Clarified presentation coordinates: 1-based logical line and 1-based source-byte column, derived from canonical byte spans; LF/CRLF each advance one logical line; tabs count as one source byte column. Display columns, tab-stop expansion, source excerpts/carets and external UTF-16/LSP conversion remain Open. Published source authority v0.40.0, matrix v0.2.46 (362 unique scenarios, all Blocked), agenda v0.5.0 and registry. Diagnostic storage/renderer implementation remains incomplete. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.72 Canonical Gate A register and historical readiness matrix reconciliation — 2026-12-25
+
+Updated the canonical Gate A owner register §3 and current reconciliations to reflect D11, the module-local IR Type entity decision, D12 and GA-16 diagnostic-code/coordinate/SCC acceptance. Corrected GA14/15/16 decision v0.2.1 to remove stale parser-recovery and Open-status statements. The 2026-12-23 unified readiness matrix now has an explicit historical-status addendum pointing to the canonical register rather than presenting its old Proposed table as current.
+
+Current remaining Gate A blockers include D09 proof issuance/validation, GA-16 message/renderer/display/external-coordinate/independent-error precedence and duplicate-event identity subcontracts, plus implementation/conformance evidence. Gate A/B remain Open; compiler progress remains 1/10 (10%).
