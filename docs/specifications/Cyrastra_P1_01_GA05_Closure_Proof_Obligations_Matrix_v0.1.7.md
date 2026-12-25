@@ -4,7 +4,7 @@
 **Version:** 0.1.7  
 **Date:** 2026-12-25  
 **Status:** Engineering proof-obligation matrix / Proposed — not normative; reconciles accepted bounded D01–D05/D06–D10 decisions and accepted D11/D12 mapping architecture; concrete D11/D12 entries/routes remain Open  
-**Authority:** CYR-SPEC-P1-01 v0.5.0; CYR-DEC-GA05-TYPE-CORE-001; CYR-DEC-GA05-TRANSFER-001; CYR-DEC-GA05-DROP-001; CYR-DEC-TYPE-MAP-001; and the canonical Gate A owner decision register  
+**Authority:** CYR-SPEC-P1-01 v0.6.0; CYR-DEC-GA05-TYPE-CORE-001; CYR-DEC-GA05-TRANSFER-001; CYR-DEC-GA05-DROP-001; CYR-DEC-TYPE-MAP-001; and the canonical Gate A owner decision register  
 **Branch:** `develop`  
 **Gate status:** GA-05 Open / blocking; Gate A Open; dependent Gate B contracts Open
 
