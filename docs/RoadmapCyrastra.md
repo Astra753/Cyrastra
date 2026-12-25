@@ -2233,3 +2233,10 @@ Updated the 2026-12-25 GA-05 source identity/value-preservation boundary audit w
 Accepted CYR-DEC-GA16-DIAGNOSTIC-CODES-001 for ICP-1. It fixes stable public code strings and additive compatibility, 1-based line/byte-column presentation over the accepted ASCII/LF/CRLF source profile, one diagnostic per cyclic SCC with deterministic primary/related edge ordering, and exact fail-fast/no-recovery alignment with the accepted lexer/parser contracts. Internal compiler failures remain distinct from user-source diagnostics; any source error or failed required proof suppresses COFF emission.
 
 Reconciled the earlier GA14/15/16 decision to v0.2.0. Remaining Open: localized message catalogue/parameters, renderer/source excerpts, display columns/tab expansion, external UTF-16/LSP conversion, independent-error precedence, exact duplicate-event suppression identity and historical CYR-DOC-0008 recovery/replacement. Published source authority v0.39.0, matrix v0.2.45 (362 unique scenarios, all Blocked), agenda v0.4.9 and registry. GA-16 is partially closed within ICP-1; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.71 GA-16 presentation-coordinate clarification and audit reconciliation — 2026-12-25
+
+Reconciled the current GA-16 decisions with the historical identity/linkage/diagnostic audit, frontend diagnostics proposal, SourceSpan boundary audit and Stage 0 diagnostic implementation audit. Updated each with an explicit current-status addendum so earlier candidate/Open statements do not override the accepted ICP-1 diagnostic code, cycle grouping and fail-fast decisions.
+
+Clarified presentation coordinates: 1-based logical line and 1-based source-byte column, derived from canonical byte spans; LF/CRLF each advance one logical line; tabs count as one source byte column. Display columns, tab-stop expansion, source excerpts/carets and external UTF-16/LSP conversion remain Open. Published source authority v0.40.0, matrix v0.2.46 (362 unique scenarios, all Blocked), agenda v0.5.0 and registry. Diagnostic storage/renderer implementation remains incomplete. Gate A/B remain Open; compiler progress remains 1/10 (10%).
