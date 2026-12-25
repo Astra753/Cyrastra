@@ -1,7 +1,7 @@
 # Cyrastra Gate B — SESSION-001, FRONT-005 and FRONT-018 Identity/Publication Reconciliation Audit
 
 **Document ID:** CYR-GATE-B-SESSION-FRONT-IDENTITY-PUBLICATION-AUDIT  
-**Version:** 0.1.2  
+**Version:** 0.1.3  
 **Date:** 2026-12-25  
 **Status:** Cross-specification engineering audit / Proposed; no owner decision approved  
 **Branch:** `develop`  
@@ -25,7 +25,7 @@ No implementation or proof issuance is authorized by this audit.
 | Concern | Canonical owner | Current state |
 |---|---|---|
 | Compiler context/session/snapshot identity and compatibility | CYR-DOC-0086 | SESSION-001 conceptual semantics Accepted; concrete formats Open |
-| Compilation-unit granularity and identity mapping | CYR-DOC-0086 | SESSION-002 Open |
+| Compilation-unit granularity and identity mapping | CYR-DOC-0086 | ICP-1 granularity/identity semantics Accepted; allocation/encoding Open |
 | Snapshot contents/source revision inputs | CYR-DOC-0086 | SESSION-007 Open |
 | Target/configuration identity | CYR-DOC-0086 | SESSION-008 Open |
 | Producer-result handle and producer registry | CYR-DOC-0085 | FRONT-005 Open |
@@ -183,3 +183,14 @@ CYR-DOC-0086 v0.3 records this partial disposition. SESSION-001 concrete width/r
 The existing SourceManager identity/SourceId remains an in-memory ownership handle only. The new decision neither replaces nor promotes it to a durable identity.
 
 - **0.1.2 — 2026-12-25:** Records partial acceptance of SESSION-001 conceptual identity semantics; retains the concrete format and dependent identity decisions as Open.
+
+
+## 14. SESSION-002 partial acceptance — 2026-12-25
+
+Accepted CYR-DEC-SESSION-002-UNIT-001 resolves ICP-1 compilation-unit granularity: one physical source file is exactly one compilation unit per invocation. The canonical 0086 domain is CompilationUnitId, distinct from SourceFile identity, SourceRevision and SnapshotId, opaque and snapshot-scoped within ICP-1.
+
+This partially resolves the earlier D09 source-unit reference concern: `source_unit_identity_ref` must resolve through the 0086 CompilationUnitId domain. It does not become issuable merely because the conceptual domain is selected; concrete allocation/encoding, the actual resolver, snapshot binding and proof validation remain required. The older P1-01 `SourceUnitId` wording is descriptive only and does not create a second ID domain.
+
+SESSION-002 remains Open for concrete ID representation/allocation and future multi-file/module profiles. SESSION-007 remains Open for source file/revision identity and canonical input contents. D09 proof issuance remains blocked.
+
+- **0.1.3 — 2026-12-25:** Records partial SESSION-002 acceptance for ICP-1 granularity and CompilationUnitId semantics; concrete identity resolution remains Open.
