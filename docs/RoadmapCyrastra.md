@@ -1910,3 +1910,16 @@ Accepted two bounded producer-authority decisions under the owner's delegation:
 The two proofs are independent. CYR-DOC-0085 coordinates frontend scheduling/invalidation; CYR-DOC-0086 owns snapshot identity/compatibility; CYR-DOC-0088/VLU validates and consumes the handoff but does not produce semantic facts. Ownership cleanup proof does not establish absence of runtime exceptional cleanup, effects, divergence or normal return.
 
 Updated Gate B Evidence Producer Authority Matrix to v0.2.0, GA-05 Closure Proof Obligations Matrix to v0.1.5, CYR-SPEC-P1-01 to v0.5.0, VLU Owner Decision Addendum to v0.2.0, Evidence Lifecycle Proposal to v0.2.0 and Conformance Fixture Matrix to v0.2.9. The conformance matrix now has 170 unique scenarios, all Blocked. Exact profile inventory, exit coverage, evidence schemas, validators and proof issuance remain Open. D09 producer authorities are selected, not proof instances. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+## 2026-12-25 — Gate A / GA-05 status reconciliation
+
+Reconciled the current Gate A register and supporting review artifacts after accepting the bounded source-to-logical-IR mapping architecture in CYR-DEC-TYPE-MAP-001.
+
+- D01/D02/D03/D04/D10 remain Accepted within ICP-1 under CYR-DEC-GA05-TYPE-CORE-001.
+- D06/D07/D08 remain Accepted within their bounded logical transfer semantics under CYR-DEC-GA05-TRANSFER-001.
+- D09's exact Int64 type-level no-ownership-payload/no-user-Drop property is Accepted; function/profile-level PlaceNonApplicability and OwnershipCleanupNonApplicability proofs remain Open. Their producer authorities are selected independently; schemas, full subject/exit coverage, validators and proof issuance remain Open.
+- D11 identity separation and explicit versioned source-to-logical-IR mapping architecture are Accepted; concrete SourceTypeId/LogicalIRTypeId schemas and ICP-1 mapping entries remain Open.
+- D12 target-independent source-to-logical-IR mapping architecture is Accepted; physical ABI classification and PPP-vs-ABI-only/no-call route remain Open.
+- D05 remains Open. GA-05 remains Open/blocking; Gate A and Gate B remain Open.
+
+Updated the canonical Gate A register, GA-05 proof matrix to v0.1.6 and Consolidated Gate A Owner Decision Agenda to v0.1.1. Registry and project history record this reconciliation. Conformance Matrix remains v0.2.9 with 170 unique scenarios, all Blocked. No source frontend, VLU, Place/Drop analysis, lowering or PPP implementation is claimed. Compiler implementation progress remains 1/10 (10%).
