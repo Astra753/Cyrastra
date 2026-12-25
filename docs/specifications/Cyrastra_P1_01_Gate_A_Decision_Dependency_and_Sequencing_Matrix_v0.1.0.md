@@ -180,3 +180,12 @@ This sequencing matrix is an engineering analysis and remains non-authoritative.
 - Concrete grammar and LEX-01…LEX-11 remain Proposed/Open; no Lexer/Parser implementation is authorized.
 - Gate A and Gate B remain Open. The decisions do not close logical IR/CFG/effect/VLU/Place/ABI/Smart Passing/verifier contracts or authorize source-to-object implementation.
 
+
+
+## 11. Current lexical decision reconciliation — 2026-12-25
+
+CYR-DEC-P1-01-LEX-001 accepts the bounded ICP-1 lexical policy and CYR-SPEC-P1-01 v0.12.0 §5.6 records it. LEX-01/02/03/06/07/08/09/10 and minimum LEX-11 are accepted within ICP-1; LEX-04 canonical byte spans and LEX-05 HT acceptance are accepted, while display/editor coordinates and tab expansion remain open.
+
+The accepted profile is ASCII-only; rejects BOM/non-ASCII bytes; accepts LF/CRLF and rejects standalone CR; uses exact ASCII identifiers and four exact case-sensitive reserved words; admits SP/HT/LF/CRLF whitespace and six punctuation tokens; excludes comments, semicolons, literals and operators; fails fast on the first unsupported byte and uses implicit EOF at [N,N).
+
+The sequencing matrix remains non-authoritative. The seven parser productions, parser recovery, empty-source validity, GA-16 presentation/recovery subcontracts, GA-05 D09/D11/D12 and Gate B remain open. No Lexer/Parser implementation is authorized.
