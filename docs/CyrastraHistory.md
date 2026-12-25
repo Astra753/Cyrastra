@@ -1450,3 +1450,10 @@ Published CYR-DOC-0086 v0.5, Snapshot Identity Packet v0.1.4, snapshot/dependenc
 Accepted CYR-DEC-SESSION-009-ENV-INPUT-001: environment and external-tool state is default-deny for reusable results; affecting inputs require explicit admission and dependency declaration. Undeclared influence makes affected results non-reusable. Secret values are excluded from ordinary metadata; secret-dependent results are non-reusable across sessions/processes without a future secure protocol. External-tool outputs require exact tool/version, invocation, input and consumed-output provenance.
 
 Published CYR-DOC-0086 v0.6, Snapshot Identity Packet v0.1.5, snapshot/dependency audit v0.1.2, source authority v0.29.0, Conformance Matrix v0.2.34 (325 unique blocked scenarios), agenda v0.3.8 and registry. SESSION-009 remains partial; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 66. SESSION-006 dependency-graph taxonomy and authority blockers — 25 December 2026
+
+Completed a non-normative audit distinguishing workspace membership, package/project dependency, source module/import, build task, frontend fact, IR analysis, declaration/name-resolution and call graphs. CYR-DOC-0007 and CYR-DOC-0063 originals remain Unverified/not found as standalone sources. No ProjectId/PackageId/WorkspaceId schema, generic graph revision or cycle policy was accepted; SESSION-006 remains Open.
+
+Published CYR-DOC-0086 v0.7, SESSION-006 taxonomy audit v0.1.0, Snapshot Identity Packet v0.1.6, Conformance Matrix v0.2.35 (329 unique blocked scenarios), agenda v0.3.9 and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
