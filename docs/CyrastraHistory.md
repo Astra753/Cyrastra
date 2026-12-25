@@ -1203,3 +1203,10 @@ Published Conformance Fixture Matrix v0.2.1 and Gate A Closure Simulation Audit 
 Published [Gate B Source-to-COFF Contract Readiness Audit](audits/Cyrastra_Gate_B_Source_to_COFF_Contract_Readiness_Audit_v0.1.0.md). The audit reconciles the current frontend orchestration, session/snapshot, lowering/VLU, logical IR, CFG, type/layout, post-IR analysis, ABI and Smart Passing drafts against the P1-01 source-to-COFF vertical slice.
 
 Seven hard closure areas were recorded: snapshot compatibility, frontend fact lifecycle, operational VLU acceptance, per-fact lowering preservation, layered IR verifier acceptance, concrete Windows x64 ABI classification and explicit Smart Passing route. Existing 137 fixture IDs were mapped; no duplicate scenarios were added. All remain Blocked. No owner decision or implementation authorization changed; Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+## 36. Snapshot identity and compatibility owner packet — 25 December 2026
+
+Published [Gate B Snapshot Identity and Compatibility Owner Resolution Packet](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.0.md) and Conformance Fixture Matrix v0.2.2. The packet proposes a typed separation of source-semantic, target-context, compilation-operation and producer-result identities, plus dependency-scoped compatibility, target-only invalidation, environment/toolchain dependency rules and cross-session reuse conditions. No canonical identity/hash schema or owner decision was approved.
+
+Added P1-VER-021…024; matrix now has 141 unique scenarios, all Blocked. SESSION-001/007/008/009/010/012/013/023/027/028 remain Open. Gate A/B remain Open and compiler implementation progress remains 1/10 (10%).
