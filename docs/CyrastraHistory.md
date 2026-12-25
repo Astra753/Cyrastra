@@ -1378,3 +1378,12 @@ Published CYR-SPEC-P1-01 v0.18.0, GA-05 Proof Matrix v0.1.10, Conformance Matrix
 Refined the proposed D09 evidence schema to v0.1.2 after cross-checking the VLU closure review and CYR-DOC-0088. Both D09 proofs remain scoped to the complete typed source unit. If VLU later uses function-level lowering units, a function VLU must retain parent SourceUnitId/module context and validate membership in full source-unit proof coverage; it cannot narrow or reissue the proof. VLU-01 remains Open.
 
 Reconciled the VLU review, Frontend Semantic Fact Producer Matrix, CYR-DOC-0088, GA-05 boundary audit and owner register. Published CYR-SPEC-P1-01 v0.19.0, GA-05 Proof Matrix v0.1.11, Conformance Matrix v0.2.24 (292 unique blocked fixtures), Evidence Producer Authority Matrix v0.2.3 and Agenda v0.2.8. D09 proof issuance, VLU contracts, CYR-DOC-0085/0086/0088 hosting schemas and implementation remain Open; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 56. D09 / function-VLU module-context and identity reconciliation — 25 December 2026
+
+Corrected the stale VLU-01 status in the closure review: CYR-DEC-0088-VLU-001 v0.2.0 already accepts one function per VLU plus a separately validated immutable module-validation context (VLU-OD-01/08). D09 proofs remain complete source-unit scoped; each function VLU verifies exact coverage membership and separately consumes module context.
+
+Found that D09 schema v0.1.2 named SourceUnitId although CYR-DOC-0086 v0.2 does not establish that ID and leaves SESSION-001 open. D09 v0.1.3 now uses an opaque unit-identity reference resolved by the canonical 0086 contract; no competing ID or alias is introduced.
+
+Published CYR-SPEC-P1-01 v0.20.0, D09 schema v0.1.3, Conformance Matrix v0.2.25 (295 unique blocked fixtures), GA-05 Proof Matrix v0.1.12, Evidence Producer Authority Matrix v0.2.4 and Agenda v0.2.9. Reconciled VLU closure review, snapshot/fact invalidation audit and CYR-DOC-0088. SESSION-001 and FRONT-001…025 remain Open; proof issuance and implementation remain blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
