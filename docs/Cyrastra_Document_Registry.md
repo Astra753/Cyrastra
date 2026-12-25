@@ -996,3 +996,13 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Bounded Source Language Specification v0.24.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.24.0.md) | Bounded normative source authority | Owner-authorized; hosting identity/publication subcontracts Open | Records cross-specification hosting blockers and fixes D09 v0.1.6 link target. |
 | [P1-01 Conformance Fixture Matrix v0.2.29](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.29.md) | Test-design proposal | Proposed / non-executable; 302 scenarios, all Blocked | Adds four identity and transactional-boundary fixtures. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.3](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.3.md) | Decision-preparation aid | Proposed / non-authoritative | Orders SESSION-001/002/007/008 and FRONT-005/018 resolution. |
+
+
+## Current Stage 0 identity boundary and FRONT transactional reconciliation — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [SESSION-001 / FRONT-005 / FRONT-018 Identity/Publication Reconciliation Audit v0.1.1](Cyrastra_Gate_B_SESSION001_FRONT005_FRONT018_Identity_Publication_Reconciliation_Audit_2026-12-25.md) | Cross-specification engineering and code audit | Proposed / non-normative; SESSION/FRONT decisions Open | Adds source-level proof that SourceManager/SourceId are process-local handles only, not durable identity domains. |
+| [P1-01 Bounded Source Language Specification v0.25.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.25.0.md) | Bounded normative source authority | Owner-authorized; hosting identity/publication subcontracts Open | Records Stage 0 source-handle boundary and implementation/test non-claims. |
+| [P1-01 Conformance Fixture Matrix v0.2.30](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.30.md) | Test-design proposal | Proposed / non-executable; 303 scenarios, all Blocked | Adds P1-VER-040 for process-local identity misuse. |
+| [Consolidated Gate A Owner Decision Agenda v0.3.4](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.4.md) | Decision-preparation aid | Proposed / non-authoritative | Records durable identity mapping as a future 0086-owned contract. |
