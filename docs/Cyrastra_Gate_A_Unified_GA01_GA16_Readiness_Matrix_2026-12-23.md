@@ -111,3 +111,18 @@ Do not implement the source Lexer/Parser, name resolver, source type checker, ca
 ## 8. Changelog
 
 - **2026-12-23:** Created unified GA-01…GA-16 readiness matrix. No owner option selected, no source authority promoted, no normative contract frozen, no implementation authorized and no gate status changed. ICP-1 Option A direction remains the sole explicit owner acceptance within the GA register; detailed GA-05 remains Open / blocking. Gate A/B remain Open. Compiler progress remains 1/10 (10%).
+
+
+## 9. Current disposition reconciliation — 2026-12-25
+
+This readiness matrix is a historical planning artifact. Its original tables describe the state on 2026-12-23 and are superseded by the canonical Gate A owner register §3 and its current reconciliations §§26–42.
+
+Current bounded ICP-1 status:
+- GA-01…GA-15 have accepted bounded decisions as recorded in the canonical register; GA-05 still has open proof issuance/validation and implementation/conformance evidence.
+- GA-16 minimum contract is Accepted. Public code strings/additive compatibility, 1-based line/byte-column, one deterministic diagnostic per SCC and no lexical/parser recovery are additionally Accepted.
+- Remaining GA-16 Open items: localized messages/parameters, renderer/source excerpts, display columns/tab expansion, external UTF-16/LSP conversion, independent-error precedence, duplicate-event suppression identity and historical CYR-DOC-0008 recovery/replacement.
+- D11 SourceTypeId/LogicalIRTypeId and Int64 mapping are Accepted. The bounded module-local TypeId entity relation is also Accepted; representation/allocation/serialization and implementation remain Open.
+- D12 Windows x64 ABI profile and ABI-only direct-call route are Accepted; general ABI/classifier/backend implementation and conformance remain Open.
+- D09 proof issuance/validation remains Open; Gate A and Gate B remain Open; compiler implementation progress remains 1/10 (10%).
+
+The matrix does not authorize implementation and does not override the canonical register.
