@@ -1166,7 +1166,7 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | Document | Type | Status | Scope |
 |---|---|---|---|
 | [GA-16 Diagnostic Codes / Byte Coordinates / Cycle Grouping Decision v0.1.0](decisions/CYR-DEC-GA16-DIAGNOSTIC-CODES-001_ICP1_Public_Codes_Byte_Coordinates_and_Cycle_Grouping_v0.1.0.md) | Owner technical decision | Accepted, ICP-1 only | Stable public code registry, additive compatibility, 1-based line/byte-column presentation, one diagnostic per SCC and no-recovery alignment. |
-| [GA-14/15/16 Decision v0.2.0](decisions/CYR-DEC-GA14-GA15-GA16-001_ICP1_Identity_Linkage_Diagnostics_v0.2.0.md) | Owner decision reconciliation | Accepted, ICP-1 only; remaining GA-16 subcontracts Open | Updates GA-16 status and reconciles D11/D12/grammar/lexer decisions. |
+| [GA-14/15/16 Decision v0.2.1](decisions/CYR-DEC-GA14-GA15-GA16-001_ICP1_Identity_Linkage_Diagnostics_v0.2.1.md) | Owner decision reconciliation | Accepted, ICP-1 only; remaining GA-16 subcontracts Open | Updates GA-16 status and reconciles D11/D12/grammar/lexer decisions. |
 | [P1-01 Source Specification v0.39.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.39.0.md) | Bounded source authority | Owner-authorized | Records accepted GA-16 diagnostic code and cycle policy. |
 | [P1-01 Conformance Matrix v0.2.45](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.45.md) | Test-design proposal | Proposed / non-executable; 362 unique scenarios, all Blocked | Adds P1-DIAG-001…011. |
 | [Consolidated Gate A Owner Decision Agenda v0.4.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.4.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records partial GA-16 closure. |
@@ -1179,3 +1179,8 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Source Specification v0.40.0](specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.40.0.md) | Bounded source authority | Owner-authorized | Clarifies accepted 1-based logical line and source-byte column. |
 | [P1-01 Conformance Matrix v0.2.46](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.46.md) | Test-design proposal | Proposed / non-executable; 362 unique scenarios, all Blocked | Updates source baseline; fixture IDs unchanged. |
 | [Consolidated Gate A Owner Decision Agenda v0.5.0](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.5.0.md) | Decision-preparation aid | Proposed / non-authoritative | Current GA-16 presentation-coordinate baseline. |
+
+
+## Canonical Gate A register — current GA-05/GA-16 reconciliation — 2026-12-25
+
+The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md) now reflects the accepted bounded D11/IR Type entity/D12 decisions and GA-16 code/coordinate/SCC decisions. Its §3 is the current GA-01…GA-16 disposition table; later sections 41–42 summarize GA-16 remaining Open work and the D11/D12 implementation boundary. GA-14/15/16 decision v0.2.1 corrects stale no-recovery and status wording from v0.2.0.
