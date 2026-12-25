@@ -1536,3 +1536,12 @@ Reconciled historical GA-16 audits/proposals with the accepted public code regis
 ## 79. Canonical Gate A register and historical readiness matrix reconciliation — 25 December 2026
 
 Updated the canonical Gate A owner register §3/current sections to reflect accepted D11, module-local IR Type entity, D12 and GA-16 code/coordinate/SCC decisions. Published GA14/15/16 decision v0.2.1 to correct stale no-recovery and status wording. Added a current-status reconciliation to the historical unified readiness matrix so its 2026-12-23 Proposed rows are not mistaken for current dispositions. Gate A/B remain Open; D09 proof issuance/validation and implementation/conformance remain blockers; compiler progress remains 1/10 (10%).
+
+
+## 80. D09 proof-scope and evidence-lifecycle reconciliation — 25 December 2026
+
+Reconciled the D09 proof boundary with the current source, identity and VLU decisions. Published D09 proof-scope decision v0.2.0: the complete typed source-unit Place applicability inventory and the independent cleanup value/transfer/single-normal-exit coverage are Accepted for ICP-1. Place and cleanup proofs remain separate and non-substitutable.
+
+Published D09 evidence schema v0.2.2 as a Proposed logical contract, correcting stale source baseline and CompilationUnitId wording without inventing identity domains. Published integration audit v0.2.1 and Evidence Producer Authority Matrix v0.2.9; updated the producer conformance coverage audit and registry. Conformance Matrix v0.2.47 has 376 unique blocked scenarios, including 14 dedicated D09 cases.
+
+Proof issuance, independent validators, concrete 0085/0086/0088 hosting interfaces and executable conformance remain Open. Gate A/B remain Open; no compiler implementation was added; progress remains 1/10 (10%).
