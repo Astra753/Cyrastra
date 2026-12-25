@@ -1238,3 +1238,10 @@ Concrete type inventories and mapping entries remain Open; GA-05 and exact Int64
 Using the owner's delegated authority for verified technical decisions, accepted CYR-DEC-GA05-TYPE-CORE-001 for D01/D02/D03/D04/D10 within ICP-1: canonical case-sensitive Int64 spelling and profile-scoped identity; signed fixed-width 64-bit mathematical domain; representation-independent value semantics; no source aliases in ICP-1; exact identity compatibility with no conversions. The decision was checked against the Path B authority, GA-05 D01–D12 material, proof obligations and Gate B type/mapping contracts.
 
 Updated CYR-SPEC-P1-01 to v0.2.0 and the canonical Gate A register. Added P1-SEM-031…035 to Conformance Fixture Matrix v0.2.6; total 161 unique scenarios, all Blocked. D05–D09 and D11–D12 remain open; GA-05 and both gates remain open. No frontend or lowering implementation authorized; compiler progress remains 1/10 (10%).
+
+
+## 41. ICP-1 logical transfer decision — 25 December 2026
+
+Accepted CYR-DEC-GA05-TRANSFER-001 for bounded D06/D07/D08 semantics: immutable logical parameter binding without source-observable storage identity; logical by-value argument transfer without source borrow/reference/Place/caller-storage capability; logical by-value result with expression provenance distinct from physical ABI return transport. The decision preserves backend freedom: physical byte copies are not mandated, and unobservable spills/materialization/storage sharing remain legal. Ordinary call-result extraction and placement belong to ABI lowering, not SP-031.
+
+Updated CYR-SPEC-P1-01 to v0.3.0, canonical Gate A register, Registry and Roadmap. Added P1-SEM-036…038 to Conformance Fixture Matrix v0.2.7; total 164 unique scenarios, all Blocked. D05/D09/D11/D12 and coupled call/return decisions remain open; GA-05 and both gates remain open. No implementation authorized; compiler progress remains 1/10 (10%).
