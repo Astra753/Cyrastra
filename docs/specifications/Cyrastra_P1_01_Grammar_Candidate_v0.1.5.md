@@ -2,7 +2,7 @@
 
 **Document ID:** CYR-P1-01-GRAMMAR-CANDIDATE  
 **Version:** 0.1.5  
-**Status:** Proposed — review candidate only; not normative; reflects accepted ICP-1 semantic boundaries; supersedes v0.1.1  
+**Status:** Proposed parser grammar only — not normative; reflects accepted ICP-1 semantic and lexical boundaries; supersedes v0.1.1  
 **Authority parent:** CYR-SPEC-P1-01 v0.12.0  
 **Created:** 2026-12-24  
 **Supersedes:** v0.1.0 (historical candidate retained)  
