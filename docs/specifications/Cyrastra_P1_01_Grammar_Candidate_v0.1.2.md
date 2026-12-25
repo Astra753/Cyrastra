@@ -1,0 +1,154 @@
+# Cyrastra P1-01 Grammar Candidate
+
+**Document ID:** CYR-P1-01-GRAMMAR-CANDIDATE  
+**Version:** 0.1.2  
+**Status:** Proposed — review candidate only; not normative; reflects accepted ICP-1 semantic boundaries; supersedes v0.1.1  
+**Authority parent:** CYR-SPEC-P1-01 v0.9.0  
+**Created:** 2026-12-24  
+**Supersedes:** v0.1.0 (historical candidate retained)  
+**Gate:** A Open
+
+## 1. Purpose
+
+This document turns the Path B decision into a concrete, deliberately narrow grammar candidate for review. It is a new design proposal, not recovered historical grammar. No lexer/parser implementation or positive source fixture is authorized until the owner approves the relevant grammar and semantic decisions and Gate A closes.
+
+The candidate is intentionally restricted to the proposed P1-01 vertical slice: ordinary functions, one candidate scalar type, parameter references, direct calls and a single return.
+
+## 2. Candidate grammar (EBNF)
+
+The following productions are Proposed:
+
+```ebnf
+SourceFile        = { FunctionDeclaration } ;
+
+FunctionDeclaration
+                  = "function" , Identifier , "(" , ParameterList , ")" ,
+                    "returns" , Type , Block ;
+
+ParameterList     = Parameter , { "," , Parameter } ;
+
+Parameter         = Identifier , ":" , Type ;
+
+Block             = "{" , ReturnStatement , "}" ;
+
+ReturnStatement   = "return" , ReturnOperand ;
+
+ReturnOperand     = ParameterReference | DirectCall ;
+
+DirectCall        = Identifier , "(" , ArgumentList , ")" ;
+
+ArgumentList      = Argument , { "," , Argument } ;
+
+Argument          = ParameterReference ;
+
+ParameterReference
+                  = Identifier ;
+
+Type              = "Int64" ;
+```
+
+This candidate has no semicolon terminator because the admitted block contains exactly one return statement and the closing brace terminates it. This is a P1-01 restriction, not a decision about statement termination in the full language.
+
+## 3. Candidate lexical profile
+
+All clauses in this section are Proposed:
+
+| Item | Candidate rule |
+|---|---|
+| Identifier | ASCII letter or underscore, followed by ASCII letters, digits or underscores |
+| Keyword matching | Exact, case-sensitive spelling |
+| Reserved words | `function`, `returns`, `return`, `Int64` |
+| Whitespace | Space, horizontal tab, CR and LF separate tokens and are otherwise insignificant |
+| Comments | Not admitted in P1-01; comment introducers are rejected |
+| Punctuation | `(`, `)`, `{`, `}`, `,`, `:` |
+| Integer literals | Not admitted |
+| Operators | Not admitted |
+| String/character literals | Not admitted |
+
+The ASCII identifier restriction is a bounded-profile choice only. It does not define the full language's Unicode identifier policy.
+
+## 4. Candidate semantic restrictions
+
+The following bounded semantic decisions are now Accepted within ICP-1/P1-01 and are reflected here as constraints. The concrete productions and lexical rules in this candidate remain Proposed and are not an implementation grammar.
+
+1. GA-06 Accepted by CYR-DEC-GA-CALL-RETURN-001: only direct same-unit calls with exact arity/type; arguments are resolved ParameterReferences in positional order; nested calls in argument positions are rejected.
+2. GA-07 Accepted: collect all function declarations in the source unit before body/call resolution; forward calls to later declarations in the same unit are permitted.
+3. GA-08 Accepted: reject every cycle in the complete resolved same-unit call graph; recursion is excluded.
+4. GA-09 Accepted: every function has exactly one return as its only executable body operation; its operand is a same-function ParameterReference or one admitted DirectCallResult; no fallthrough; every function has at least one parameter.
+5. GA-10 Accepted by CYR-DEC-GA-EXPR-BOUNDARY-001: every function has an explicit exact canonical Int64 result; Unit/Void/Never/inferred/omitted results are excluded.
+6. GA-11 Accepted: no source local declarations or source local storage. Backend-only temporaries/spills remain permitted when unobservable and semantics-preserving.
+7. GA-12 Accepted: ParameterReference is permitted only as a call argument or sole return operand; DirectCallResult only as sole return operand; all other value-expression families are excluded.
+8. GA-13 Accepted by CYR-DEC-GA-CALL-RETURN-001: empty source-effect set and compositional, snapshot-bound normal-return evidence; missing/unknown/stale/foreign/contradictory evidence fails closed.
+9. D05 remains Accepted: only parameter/result annotations with exact canonical Int64; value node kinds remain ParameterReference and DirectCallResult.
+10. GA-14 namespace/lookup details, GA-15 source visibility/linkage, GA-16 diagnostics/recovery, and the exact lexical policy remain Open.
+
+The non-empty parameter/argument requirement resolves the zero-parameter terminal-producer contradiction without admitting literals. It is an ICP-1 restriction only; zero-argument functions remain possible future-language work with a separately approved terminal producer or return model.
+
+Acyclicity alone is not used as a normal-return proof. Every direct-call result requires a current accepted callee summary, and the complete call graph/effect evidence must be snapshot-bound and fail-closed. Independent D09 Place/Cleanup proofs remain mandatory.
+
+## 5. Conditional rejection requirements
+
+The following are candidate rejection families, **not yet normative compiler requirements**. They become conformance requirements only if the corresponding owner decisions are approved, exact clauses are published in a new CYR-SPEC-P1-01 version, and Gate A closes:
+
+- malformed declarations, parameter lists, type annotations or blocks, under an approved grammar;
+- duplicate function or parameter names, under approved namespace and uniqueness rules;
+- unknown identifiers and unresolved call targets, under approved name-resolution rules;
+- wrong call arity or non-identical argument/result types, under approved call/type contracts;
+- non-parameter call arguments, only if the parameter-reference-only GA-06 option is approved;
+- more than one statement or a missing return, only if the one-return GA-09/GA-13 profile is approved;
+- unsupported type names, aliases, literals, operators and control-flow constructs, under the approved profile inventory;
+- recursion or any cycle in the resolved call graph, only if GA-08 cycle prohibition is approved;
+- comments and lexical forms outside the candidate token inventory, under an approved lexical contract.
+
+Diagnostic codes, source-coordinate units, recovery synchronization and error precedence remain Open under GA-16 and the diagnostics authority work. No implementation may treat this list as an authorization or as a substitute for the canonical decision register.
+
+## 6. Deliberately unresolved
+
+This candidate does not decide:
+- the exact concrete grammar, tokenization, punctuation, statement syntax or recovery behavior;
+- whether an empty source file is valid (GR-AUD-007);
+- function/parameter namespace collision policy, exact lookup and declaration identity details (GA-14);
+- source visibility/export/linkage policy (GA-15);
+- lexical encoding, Unicode, newline, comments, EOF and source-coordinate behavior;
+- diagnostic codes, precedence, recovery and output gating (GA-16);
+- complete D09 Place/Cleanup proof schemas, coverage, validators and issuance;
+- concrete D11 source/IR Type ID schemas/mapping entries and D12 ABI/Smart Passing route;
+- Gate B CFG/effect/IR/VLU schemas or implementation authorization.
+
+The candidate's non-empty parameter and argument productions reflect the accepted semantic restriction, but the grammar itself remains Proposed. The accepted semantic decisions do not make this file normative or authorize Lexer/Parser implementation.
+
+## 7. Decision mapping
+
+| Candidate area | Canonical decision |
+|---|---|
+| Function and source-unit scope | GA-01…GA-04 |
+| Int64 spelling/identity/value contract | GA-05 |
+| Direct-call and argument grammar/domain | GA-06 |
+| Whole-file declaration collection | GA-07 |
+| Recursion/cycle rejection | GA-08 |
+| Return form | GA-09 |
+| Unit/void/never exclusion | GA-10 |
+| Local declarations | GA-11 |
+| Operators and literals | GA-12 |
+| Straight-line body | GA-13 |
+| Name resolution | GA-14 |
+| Visibility/linkage | GA-15 |
+| Diagnostics/recovery | GA-16 |
+
+## 8. Review and approval protocol
+
+The owner may approve, edit, reject or defer each candidate rule. The canonical GA register must record the decision and the approved specification version. After approval, the grammar must be incorporated into a new CYR-SPEC-P1-01 version, with a changelog and positive/negative fixture plan.
+
+Until then:
+- this document remains Proposed;
+- the parent specification is CYR-SPEC-P1-01 v0.9.0, which accepts the bounded semantic profile but not this concrete grammar;
+- Gate A remains Open;
+- no conforming lexer/parser is implemented;
+- compiler progress remains 1/10 (10%).
+
+## 9. Changelog
+
+- **0.1.2 — 2026-12-25:** Reconciles the grammar candidate with accepted CYR-DEC-GA-CALL-RETURN-001 and CYR-DEC-GA-EXPR-BOUNDARY-001. Makes parameter and argument lists non-empty in the candidate EBNF; updates GA-06/07/08/09/10/11/12/13 and D05 semantic status. Concrete grammar/lexical rules remain Proposed; no parser implementation authorized.
+
+- **0.1.1 — 2026-12-24:** Clarifies that semantic restrictions and rejection families are conditional proposals, explicitly aligns GA-06/07/08/09/13 with their open canonical status, and records the empty-list consistency issue. No owner decision or grammar clause approved.
+- **0.1.0 — 2026-12-24:** Initial bounded EBNF and lexical/semantic candidate following owner selection of Path B. No clause approved.
