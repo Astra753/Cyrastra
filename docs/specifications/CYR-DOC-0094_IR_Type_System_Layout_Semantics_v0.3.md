@@ -54,7 +54,9 @@ These remain owned by the related specifications listed above.
 
 **IR Type** — a typed entity referenced by IR values, operands, globals, function signatures, and operations.
 
-**LogicalIRTypeId** — the stable, backend-independent semantic/catalog identity of a logical IR type under its type-contract generation; defined for the bounded ICP-1 Int64 by CYR-DEC-P1-01-D11-TYPE-IDENTITY-001.\n\n**Type ID (TypeId)** — an opaque handle for a concrete IR type entity within one live IRModule instance. It is not a SourceTypeId, LogicalIRTypeId, source symbol ID or SSA Value ID. The bounded ICP-1 relationship is defined by CYR-DEC-P1-01-IR-TYPE-ENTITY-001.
+**LogicalIRTypeId** — the stable, backend-independent semantic/catalog identity of a logical IR type under its type-contract generation; defined for the bounded ICP-1 Int64 by CYR-DEC-P1-01-D11-TYPE-IDENTITY-001.
+
+**Type ID (TypeId)** — an opaque handle for a concrete IR type entity within one live IRModule instance. It is not a SourceTypeId, LogicalIRTypeId, source symbol ID or SSA Value ID. The bounded ICP-1 relationship is defined by CYR-DEC-P1-01-IR-TYPE-ENTITY-001.
 
 **Type Constructor** — a rule that forms a type from component types and parameters, such as pointer, array, tuple, or function.
 
@@ -303,7 +305,7 @@ Reviewed against the available v0.2 drafts and repository records for CYR-DOC-00
 
 ## 20. Open decisions
 
-All decisions below remain Open:
+The following decision statuses apply:
 
 - **TYPE-001:** Partially resolved for ICP-1 by CYR-DEC-P1-01-IR-TYPE-ENTITY-001: stable LogicalIRTypeId is distinct from an opaque TypeId handle scoped to one live IRModule; one exact signed-64 entity descriptor is fixed. Numeric handle representation, allocation, IRModule identity, storage/serialization and all other type entities remain Open.
 - **TYPE-002:** Partially resolved for ICP-1: each live IRModule owns its own type table and TypeId namespace. Context-global/hybrid ownership and future cross-module sharing remain Open.
