@@ -1967,3 +1967,18 @@ Accepted [CYR-DEC-GA14-GA15-GA16-001](decisions/CYR-DEC-GA14-GA15-GA16-001_ICP1_
 **GA-16 minimum:** structured stable diagnostic categories, producer phase, primary/related spans and snapshot/unit provenance; canonical half-open UTF-8 byte spans; deterministic ordering independent of scheduling/hash order/localized text; Error-only severity; invalid/recovery isolation; internal-failure separation; and no COFF object emission after frontend errors or failed required proofs. Public code allocation, localization, invalid-encoding/display conversion, grammar-dependent parser recovery, cycle grouping/edge policy, independent-error precedence and CYR-DOC-0008 reconciliation remain Open.
 
 Updated CYR-SPEC-P1-01 to v0.10.0, canonical Gate A register, decision agenda v0.1.9, grammar candidate v0.1.3, Conformance Matrix v0.2.15, GA-14/15/16 audit, diagnostics proposal, Document Registry and project history. Added P1-SEM-053…064; matrix now contains 208 unique scenarios, all Blocked. Concrete grammar/lexical rules remain Proposed/Open. GA-05 D09 function proofs and concrete D11/D12 contracts remain open; Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
+
+
+## 7.40 ICP-1 milestone, source-unit, function and annotation boundaries accepted — 2026-12-25
+
+Accepted [CYR-DEC-GA01-GA04-001](decisions/CYR-DEC-GA01-GA04-001_ICP1_Object_Unit_Function_and_Annotation_Boundary_v0.1.0.md) under delegated technical-decision authority after cross-checking Owner Resolution Packet Batch 2 v0.1.1, the Gate A sequencing matrix, canonical register and current P1-01/GA-05…GA-16 contracts.
+
+**GA-01:** P1-01 promises a Windows x86-64 MSVC/COFF object only; it does not promise executable linking, process entry, startup/runtime initialization, runtime packaging or deployment. Object emission remains gated by frontend and required Gate B proof success.
+
+**GA-02:** one physical source file is one compilation unit per invocation. Multi-file units, imports, modules, packages, dependency graphs and cross-unit references are excluded.
+
+**GA-03:** ordinary free functions only. Generic functions, methods/receivers, closures/captures, function values/indirect calls, overloads, async/coroutines, variadics, traits/operator overloads and nested functions are excluded from ICP-1.
+
+**GA-04:** every parameter and function result requires an explicit annotation. Exact canonical source Type identity only; no inference, promotion, implicit conversion, casts, reinterpretation or conversion ranking. Int64 remains the only admitted source type under GA-05.
+
+Updated CYR-SPEC-P1-01 to v0.11.0, canonical Gate A register, decision agenda v0.2.0, grammar candidate v0.1.4, Conformance Matrix v0.2.16, sequencing matrix reconciliation, Registry and History. Added P1-SEM-065…072; matrix now contains 216 unique scenarios, all Blocked. Concrete grammar/lexical rules remain Proposed/Open. GA-05 D09 function proofs and concrete D11/D12 contracts remain open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
