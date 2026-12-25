@@ -2247,3 +2247,14 @@ Clarified presentation coordinates: 1-based logical line and 1-based source-byte
 Updated the canonical Gate A owner register §3 and current reconciliations to reflect D11, the module-local IR Type entity decision, D12 and GA-16 diagnostic-code/coordinate/SCC acceptance. Corrected GA14/15/16 decision v0.2.1 to remove stale parser-recovery and Open-status statements. The 2026-12-23 unified readiness matrix now has an explicit historical-status addendum pointing to the canonical register rather than presenting its old Proposed table as current.
 
 Current remaining Gate A blockers include D09 proof issuance/validation, GA-16 message/renderer/display/external-coordinate/independent-error precedence and duplicate-event identity subcontracts, plus implementation/conformance evidence. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.73 D09 proof-scope and evidence-lifecycle reconciliation — 2026-12-25
+
+Completed a current cross-document reconciliation of D09. Published D09 proof-scope decision v0.2.0, updating the admitted source authority to CYR-SPEC-P1-01 v0.40.0 and aligning its identity references with the accepted CompilationUnitId/SnapshotId concepts. The exact proof subjects remain Accepted: PlaceNonApplicability covers every admitted typed source-unit role; OwnershipCleanupNonApplicability independently covers every parameter/value/reference/argument/call-result/return transfer, all transitive callees and the single normal source exit per function. The two proof families cannot substitute for one another.
+
+Updated the Proposed D09 evidence schema to v0.2.2, correcting historical source-baseline and unit-identity wording. It remains a logical schema proposal, not a wire format. Reconciled the D09 frontend/snapshot/VLU integration audit to v0.2.1 and the Gate B Evidence Producer Authority Matrix to v0.2.9. Updated the producer coverage audit and registered all current artifacts.
+
+Conformance Matrix v0.2.47 now contains 376 unique scenarios, all Blocked. It adds 14 dedicated D09 cases for complete coverage, unsupported roles, source identity preservation, canonical type identity, cleanup coverage/exit rules, non-substitution, GA-13 dependency, immutable proof snapshot compatibility, target-only reuse, environment admission, function/module VLU context, invalidation and atomic publication.
+
+Remaining Gate B blockers: concrete 0085 producer/fact lifecycle interfaces; 0086 identity/dependency/compatibility schemas; 0088 VLU capability, atomic publication and lowering-preservation interfaces; independent proof-family validators; proof issuance and executable conformance. Gate A/B remain Open. No compiler implementation was added; progress remains 1/10 (10%).
