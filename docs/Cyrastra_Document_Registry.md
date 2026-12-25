@@ -1206,3 +1206,12 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [P1-01 Conformance Matrix v0.2.48](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.48.md) | Test-design proposal | Proposed / non-executable; 376 unique scenarios, all Blocked | Updates D09 schema references; no fixture IDs changed from v0.2.47. |
 | [D09 Frontend/Snapshot/VLU Integration Audit v0.2.2](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.2.md) | Cross-specification integration audit | Non-normative | Current D09 schema-field, identity and fixture baseline. |
 | [Gate B Evidence Producer Authority Matrix v0.2.11](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.11.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 cross-specification baseline. |
+
+
+## D09 final historical-status reconciliation — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [P1-01 Conformance Matrix v0.2.49](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.49.md) | Test-design proposal | Proposed / non-executable; 376 unique scenarios, all Blocked | Clarifies historical D09 producer-status note; no fixture IDs changed. |
+| [D09 Frontend/Snapshot/VLU Integration Audit v0.2.3](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.3.md) | Cross-specification integration audit | Non-normative | Current D09 matrix baseline and historical-status correction. |
+| [Gate B Evidence Producer Authority Matrix v0.2.12](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.12.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 authority/fixture reconciliation. |
