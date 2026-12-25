@@ -1364,3 +1364,10 @@ Published CYR-SPEC-P1-01 v0.16.0, GA-05 Proof Matrix v0.1.8, Conformance Matrix 
 Published CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.0 as a non-normative proposal. It defines a common immutable evidence envelope and separate PlaceNonApplicability and OwnershipCleanupNonApplicability payloads, exact typed subject-role coverage, explicit fail-closed result states, snapshot/dependency binding, conservative invalidation, independent completeness validation and separate VLU acceptance. Place and cleanup cannot substitute for each other; GA-13 normal-return evidence remains a separate cleanup dependency. LLVM carrier and ABI metadata are not D09 proof.
 
 Published CYR-SPEC-P1-01 v0.17.0, GA-05 Proof Matrix v0.1.9, Conformance Matrix v0.2.22 with 15 new blocked scenarios (290 unique fixture IDs), Evidence Producer Authority Matrix v0.2.1 and Agenda v0.2.6; reconciled D09 proof audit, sequencing matrix and Registry. The schema remains Proposed/non-normative. CYR-DOC-0085/0086/0088 hosting contracts, validators and proof issuance remain Open. No implementation or proof instance is claimed; GA-05/Gate A/B remain open and compiler progress remains 1/10 (10%).
+
+
+## 54. D09 evidence immutability and validator-state refinement — 25 December 2026
+
+Refined the proposed CYR-P1-01-D09-EVIDENCE-SCHEMA from v0.1.0 to v0.1.1 after schema review. Published proof records are immutable and carry a producer outcome; independent Place and cleanup validators issue separate verdicts; freshness is resolved externally and never mutates a proof. NotRun/Missing are lookup states, Stale is a validation state, and the two proof-family validation contracts remain distinct.
+
+Published CYR-SPEC-P1-01 v0.18.0, GA-05 Proof Matrix v0.1.10, Conformance Matrix v0.2.23 with one additional blocked fixture (291 unique fixture IDs), Evidence Producer Authority Matrix v0.2.2 and Agenda v0.2.7. Reconciled the owner register, D09 proof audit, GA-05 boundary audit and Registry. The schema remains Proposed/non-normative; proof issuance, CYR-DOC-0085/0086/0088 hosting contracts and implementation remain Open. GA-05/Gate A/B remain Open; compiler progress remains 1/10 (10%).
