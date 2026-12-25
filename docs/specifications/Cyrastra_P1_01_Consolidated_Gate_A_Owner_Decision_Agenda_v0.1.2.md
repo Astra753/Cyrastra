@@ -151,7 +151,7 @@ LEX-01…LEX-11 must settle at least:
 
 ## 6. Session 2 — GA-05 source Type contract (hard blocker)
 
-ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/D10 and D06–D08 are Accepted within ICP-1; D09's exact Int64 type property is Accepted while function-level proofs remain Open. CYR-DEC-TYPE-MAP-001 accepts D11 identity separation/explicit mapping architecture and D12 target-independent mapping architecture. The concrete schemas, mapping entry and physical ABI/Smart Passing route remain Open. D05 remains Open and GA-05 remains blocking.
+ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/D10 and D06–D08 are Accepted within ICP-1; D09's exact Int64 type property is Accepted while function-level proofs remain Open. CYR-DEC-TYPE-MAP-001 accepts D11 identity separation/explicit mapping architecture and D12 target-independent mapping architecture. The concrete schemas, mapping entry and physical ABI/Smart Passing route remain Open. D05 is Accepted within ICP-1 by CYR-DEC-GA05-D05-001 (parameter/result annotations only; ParameterReference and DirectCallResult node kinds); GA-05 remains blocking for D09 function-level proofs and concrete D11/D12 entries/routes.
 
 | Item | Owner must decide | Current recommendation / boundary |
 |---|---|---|
@@ -159,7 +159,7 @@ ICP-1 Option A is now partially closed by explicit bounded decisions. D01–D04/
 | D02 | Signedness, width and exact mathematical value domain | Accepted: signed fixed-width 64-bit mathematical domain −2^63…2^63−1, independent of host/backend |
 | D03 | Mathematical value semantics vs bit representation | Accepted: representation-independent mathematical values; physical representation is not source-observable; no implied bitwise/two's-complement guarantee |
 | D04 | Alias set and canonicalization | Accepted: empty alias set for ICP-1; only exact `Int64` spelling is admitted |
-| D05 | Legal type positions and expression forms | Closed positive allowlist plus closed exclusions |
+| D05 | Legal type positions and expression forms | Accepted within ICP-1 by CYR-DEC-GA05-D05-001: parameter/result annotations; ParameterReference and DirectCallResult node kinds. Context placement and call argument rules remain GA-06/09. |
 | D06 | Parameter immutability and observable storage/address identity | Immutable logical by-value binding; no address/borrow observation unless explicitly added |
 | D07 | Argument transfer, borrow, retention and escape | Logical by-value; exact call applicability depends on GA-06/13 |
 | D08 | Result transfer and result provenance | Logical by-value result; ABI owns physical call-result extraction/placement |
