@@ -1357,3 +1357,10 @@ Accepted CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001. The bounded profile cyrast
 The explicit route is ABI-only for ICP-1 direct calls/results; PPP is not required for this trivial scalar boundary and no-call is rejected because direct calls are admitted. Smart Passing remains a separate shipped package for future nontrivial strategy choices; SP-031 remains open globally. ABI-only is not an implicit fallback.
 
 Published CYR-SPEC-P1-01 v0.16.0, GA-05 Proof Matrix v0.1.8, Conformance Matrix v0.2.21 with 15 new blocked scenarios (275 unique fixture IDs), and Agenda v0.2.5; reconciled the canonical register, sequencing matrix, Windows ABI proposal, Smart Passing proposal, CYR-DOC-0074/0095, GA-05 audit and Registry. D09 proof issuance, D11 registry/mapping implementation, D12 ABI/backend implementation and source-generated conformance remain open. GA-05 and Gate A/B remain open; compiler progress remains 1/10 (10%).
+
+
+## 53. ICP-1 D09 proof evidence schema proposal — 25 December 2026
+
+Published CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.0 as a non-normative proposal. It defines a common immutable evidence envelope and separate PlaceNonApplicability and OwnershipCleanupNonApplicability payloads, exact typed subject-role coverage, explicit fail-closed result states, snapshot/dependency binding, conservative invalidation, independent completeness validation and separate VLU acceptance. Place and cleanup cannot substitute for each other; GA-13 normal-return evidence remains a separate cleanup dependency. LLVM carrier and ABI metadata are not D09 proof.
+
+Published CYR-SPEC-P1-01 v0.17.0, GA-05 Proof Matrix v0.1.9, Conformance Matrix v0.2.22 with 15 new blocked scenarios (290 unique fixture IDs), Evidence Producer Authority Matrix v0.2.1 and Agenda v0.2.6; reconciled D09 proof audit, sequencing matrix and Registry. The schema remains Proposed/non-normative. CYR-DOC-0085/0086/0088 hosting contracts, validators and proof issuance remain Open. No implementation or proof instance is claimed; GA-05/Gate A/B remain open and compiler progress remains 1/10 (10%).
