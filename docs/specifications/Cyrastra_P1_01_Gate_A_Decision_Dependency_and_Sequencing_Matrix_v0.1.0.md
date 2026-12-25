@@ -196,3 +196,8 @@ The sequencing matrix remains non-authoritative. The seven parser productions, p
 CYR-DEC-P1-01-GRAMMAR-001 accepts the seven concrete parser production areas for ICP-1. The authoritative EBNF is CYR-SPEC-P1-01 v0.13.0 §§3.4–3.5 and CYR-P1-01-CONCRETE-GRAMMAR v0.1.0. Empty source is rejected; one or more function declarations are required; parameter/argument lists are non-empty; one-return blocks and bare same-unit calls are defined; parser is fail-fast with no recovery or partial AST publication.
 
 The grammar and lexical inventory are accepted within ICP-1, but this does not close Gate A. GA-05 D09 Place/Cleanup proof issuance and D11 concrete type mapping/D12 ABI-Smart Passing route remain open; GA-16 public code catalogue, localization, display coordinates and independent-error precedence remain open. Gate B remains open for CFG/effects/IR/VLU/verifier/ABI/Smart Passing. No Lexer/Parser or source-to-object implementation is authorized.
+
+
+## 13. Current D09 proof-scope reconciliation — 2026-12-25
+
+CYR-DEC-P1-01-D09-PROOF-SCOPE-001 accepts the ICP-1 applicability inventory and proof subjects. PlaceNonApplicability and OwnershipCleanupNonApplicability remain independent; their producer authorities were previously selected separately. The former covers every typed source role and requires explicit applicability dispositions; the latter covers every parameter/reference/argument/result/return value, transitive callee and the single normal source exit. GA-13 normal-return evidence is independent; runtime exceptional cleanup is not discharged. Proof schemas, validators, proof issuance and implementation remain open. GA-05 D11/D12 and GA-16 subcontracts remain open; Gate A/B remain open.
