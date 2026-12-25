@@ -1889,3 +1889,12 @@ Accepted [CYR-DEC-GA05-TRANSFER-001](decisions/CYR-DEC-GA05-TRANSFER-001_ICP1_Lo
 Within ICP-1: D06 establishes immutable logical parameter bindings without source-observable storage identity; D07 establishes logical by-value argument transfer without source borrow/reference/Place/caller-storage capabilities; D08 establishes logical by-value results with expression provenance separate from physical ABI return transport. Physical copies are not mandated; unobservable backend spills, materialization and storage sharing remain permitted. Ordinary call-result extraction/placement belongs to ABI lowering, not SP-031.
 
 CYR-SPEC-P1-01 advanced to v0.3.0; GA-05 Closure Proof Obligations Matrix v0.1.2 reconciles the accepted D06–D08 semantics while preserving D09 as Open. P1-SEM-036…038 added in Conformance Fixture Matrix v0.2.7; total 164 unique scenarios, all Blocked. D05, D09, D11/D12 and coupled GA-06/07/08/09/13 remain open. GA-05, Gate A and Gate B remain Open. No frontend/lowering implementation authorized; compiler progress remains 1/10 (10%).
+
+
+## 7.34 ICP-1 Int64 type-level no-Drop property — 2026-12-25
+
+Accepted [CYR-DEC-GA05-DROP-001](decisions/CYR-DEC-GA05-DROP-001_ICP1_Int64_Ownership_and_Drop_Property_v0.1.0.md) for the exact canonical built-in ICP-1 Int64 type: its source-semantic payload is only the abstract mathematical integer value; it contains no embedded reference/ownership-bearing payload and has no user Drop or per-value source ownership destruction obligation. This is derived from the exact built-in source type semantics, not from LLVM i64, machine width or ABI class.
+
+D09 remains Open at function/profile level. PlaceNonApplicability and OwnershipCleanupNonApplicability are independent proof families; both require complete, compiler-owned, snapshot-bound evidence and consumer validation. PlaceNonApplicability producer (Profile Conformance vs Place/Ownership Analysis) and OwnershipCleanupNonApplicability producer/coverage remain unresolved. Exceptional/runtime cleanup, effects and normal return are not discharged. No Place/ownership analysis omission is authorized.
+
+CYR-SPEC-P1-01 advanced to v0.4.0. GA-05 Closure Proof Obligations Matrix v0.1.3 records the partial D09 status. P1-PLC-013/014 added in Conformance Fixture Matrix v0.2.8; total 166 unique scenarios, all Blocked. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
