@@ -1138,3 +1138,12 @@ Added [Gate A Owner Resolution Packet, Batch 3](specifications/Cyrastra_P1_01_Ga
 The packet states the required dependency order: declaration visibility and stable identity before graph construction; recursion policy before cycle validation; call/argument domain before return typing; return/body contract before effect/exit closure. It gives a conditional structural normal-return proof by induction over a complete acyclic graph, but explicitly requires owner-approved body/argument restrictions, exact internal call resolution/signatures, current evidence and independent Place/ownership/cleanup proofs. Acyclicity or a single return alone is not sufficient. Zero-parameter functions remain unresolved because the candidate expression inventory has no terminal value producer.
 
 Conformance Fixture Matrix v0.1.7 retains 116 IDs and adds eight blocked scenarios: P1-CALL-001/002/003, P1-SEM-026, P1-CFG-014/015/016 and P1-VER-016. Total 124; none implemented or passing. GA-06/07/08/09/13, GA-05, Gate A and Gate B remain open. Compiler implementation progress remains 1/10 (10%).
+
+
+## 27. GA-14 identity and GA-16 diagnostic protocol — 25 December 2026
+
+Added [Gate A Owner Resolution Packet, Batch 4](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_4_v0.1.0.md). The packet separates source spelling, occurrence provenance, AST node identity, SymbolId, snapshot identity and backend symbol representation. It compares snapshot-local, session-stable and globally persistent declaration identity, recommending snapshot-local IDs for P1-01 only as a proposal. It preserves the proposed function/parameter namespace bundle without approving it.
+
+The GA-16 section compares UTF-8 byte, Unicode scalar, UTF-16 and dual coordinate models; proposes canonical byte ranges with explicit presentation conversion; and defines closure evidence for stable diagnostic identity, producer/phase/snapshot provenance, deterministic ordering, recovery barriers and object-emission gating. CYR-DOC-0008 was not recovered/authenticated and no public diagnostic codes or severity taxonomy were selected.
+
+Conformance Fixture Matrix v0.1.8 retains 124 IDs and adds eight blocked cases: P1-SEM-027/028/029, P1-LEX-009 and P1-VER-017/018/019/020. Total 132; none implemented or passing. GA-14/16 remain Proposed; GA-07 Open; GA-15 Proposed; GA-05 Open/blocking; Gate A/B remain Open. Compiler implementation progress remains 1/10 (10%).
