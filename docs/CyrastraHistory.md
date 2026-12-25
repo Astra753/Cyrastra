@@ -1401,3 +1401,10 @@ Published source spec v0.21.0, D09 schema v0.1.4, Conformance Matrix v0.2.26 (29
 A line-by-line schema review found assumed canonical field names `CompilationSnapshotId`, `EvidenceId` and `issued_at_revision` that are not approved by the current 0085/0086 drafts. D09 v0.1.5 uses opaque owner-resolved references for canonical snapshot identity (0086), producer-result identity (0085) and publication generation (0085/0086 context). Source revision, snapshot, producer result and publication generation remain distinct; no new identity domain or encoding is created.
 
 Published source spec v0.22.0, D09 schema v0.1.5, Conformance Matrix v0.2.27 (298 unique blocked scenarios), GA-05 Matrix v0.1.14, Evidence Producer Authority Matrix v0.2.6 and Agenda v0.3.1. Reconciled VLU review, snapshot identity audit and CYR-DOC-0088. SESSION-001 and FRONT-005/018 remain Open; proof issuance and implementation remain blocked; Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 59. D09 final canonical identity-reference reconciliation — 25 December 2026
+
+D09 v0.1.5 retained active prose assuming canonical CompilationSnapshotId and finalized source-unit identity fields. D09 v0.1.6 now uses opaque owner-resolved references only: snapshot/unit identity through 0086; producer-result/publication generation through 0085 bound to 0086 context. No new identity domain, canonical field name or encoding is created. SESSION-001 and FRONT-005/018 remain Open.
+
+Published source spec v0.23.0, D09 schema v0.1.6, Conformance Matrix v0.2.28 (298 unique blocked scenarios), GA-05 Matrix v0.1.15, Evidence Producer Authority Matrix v0.2.7 and Agenda v0.3.2. Updated VLU review, snapshot audit and CYR-DOC-0088. Gate A/B remain Open; compiler progress remains 1/10 (10%).
