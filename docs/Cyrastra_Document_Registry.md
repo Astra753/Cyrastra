@@ -747,3 +747,12 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 | CYR-DEC-GA05-TYPE-CORE-001 | ICP-1 Detailed Source Type Decisions D01–D04 and D10 | 0.1.0 | Accepted within ICP-1; D05–D09 and D11–D12 remain open; GA-05 remains Open/blocking | `docs/decisions/CYR-DEC-GA05-TYPE-CORE-001_ICP1_Type_Core_Decisions_v0.1.0.md` | 2026-12-25 | Accepts canonical Int64 spelling/profile identity, signed 64-bit mathematical domain, representation-independent value semantics, empty ICP-1 alias set and exact-identity/no-conversion policy. |
 | CYR-SPEC-P1-01 | P1-01 Bounded Source Language Specification | 0.2.0 | Owner-authorized authority; selected type-core clauses Accepted; remaining clauses individually Proposed/Open | `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md` | 2026-12-25 | §4.2 records D01/D02/D03/D04/D10. This is a new bounded authority, not recovered historical text. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.6 | Test-design proposal / non-executable; all 161 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.6.md` | 2026-12-25 | Adds P1-SEM-031…035 for the five accepted type-core decisions; retains all 156 previous IDs. |
+
+
+## ICP-1 Logical Transfer Semantics — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-DEC-GA05-TRANSFER-001 | ICP-1 Logical Parameter, Argument and Result Semantics | 0.1.0 | Accepted within bounded D06/D07/D08 scope; D05/D09 and coupled call/return decisions remain open | `docs/decisions/CYR-DEC-GA05-TRANSFER-001_ICP1_Logical_Transfer_Semantics_v0.1.0.md` | 2026-12-25 | Accepts immutable logical parameter binding, logical by-value argument transfer and logical by-value result/provenance; separates physical ABI transport and SP-031. |
+| CYR-SPEC-P1-01 | P1-01 Bounded Source Language Specification | 0.3.0 | Owner-authorized authority; D01–D04/D10 and bounded D06–D08 semantics Accepted; remaining clauses individually Open/Proposed | `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.1.0.md` | 2026-12-25 | §4.5 records logical transfer semantics; GA-05 remains Open. |
+| CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.2.7 | Test-design proposal / non-executable; all 164 scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.7.md` | 2026-12-25 | Adds P1-SEM-036…038 for D06/D07/D08; retains all prior fixture IDs. |
