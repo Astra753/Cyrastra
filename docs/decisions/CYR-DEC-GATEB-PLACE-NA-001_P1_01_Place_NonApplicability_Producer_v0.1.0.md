@@ -25,6 +25,10 @@ CYR-DOC-0027 remains the source ownership/lifetime semantic authority. CYR-DOC-0
 
 The Place/ownership analysis remains the sole producer of positive Place, initialization, Move, borrow/reborrow and ownership facts wherever those facts are applicable.
 
+## 2.1 Distinction from frontend test conformance
+
+The term **Frontend Profile Conformance Analysis** here means a production semantic analysis that checks whether the complete typed source subject belongs to the owner-approved P1-01 language profile and its operation/type applicability catalog. It is not the test/conformance harness owned by CYR-DOC-0087, and it is not CI validation. CYR-DOC-0087 may test the behavior of this producer, but it does not produce the semantic PlaceNonApplicability result.
+
 ## 3. Mandatory proof subject and completeness
 
 A future result may be issued only for an exact, closed subject and must cover, at minimum:
