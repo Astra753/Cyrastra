@@ -1184,3 +1184,15 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 ## Canonical Gate A register — current GA-05/GA-16 reconciliation — 2026-12-25
 
 The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Source_Subset_Owner_Decision_Proposal_2026-12-22.md) now reflects the accepted bounded D11/IR Type entity/D12 decisions and GA-16 code/coordinate/SCC decisions. Its §3 is the current GA-01…GA-16 disposition table; later sections 41–42 summarize GA-16 remaining Open work and the D11/D12 implementation boundary. GA-14/15/16 decision v0.2.1 corrects stale no-recovery and status wording from v0.2.0.
+
+
+## D09 Place/Cleanup proof-scope, evidence schema and VLU integration — 2026-12-25
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [D09 Proof Scope Decision v0.2.0](decisions/CYR-DEC-P1-01-D09-PROOF-SCOPE-001_ICP1_Place_and_Cleanup_Proof_Scope_v0.2.0.md) | Owner technical decision | Accepted, ICP-1 only | Complete source-unit subject, Place applicability roles, independent cleanup value/transfer coverage and one normal source exit per function. Evidence schema/validators/issuance remain Open. |
+| [D09 Evidence Schema and Validation Contract v0.2.2](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.2.2.md) | Evidence schema proposal | Proposed / non-normative | Separate immutable Place and cleanup proof payloads, result states, dependencies, invalidation and VLU consumption. No wire format or implementation authorization. |
+| [D09 Frontend/Snapshot/VLU Integration Audit v0.2.1](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_2026-12-25.md) | Cross-specification integration audit | Non-normative | Aligns D09 with 0085/0086/0088 and accepted VLU-OD decisions; identifies remaining hosting-interface blockers. |
+| [Gate B Evidence Producer Authority Matrix v0.2.9](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.9.md) | Cross-specification engineering analysis | Proposed / non-normative | Current EA-10/EA-11 producer, proof-scope and VLU status. |
+| [Evidence Producer Conformance Coverage Audit v0.2.0](Cyrastra_P1_01_Evidence_Producer_Authority_Conformance_Fixture_Coverage_Audit_2026-12-25.md) | Conformance coverage audit | Non-normative | Reconciles historical producer status with accepted D09 decisions and current fixtures. |
+| [P1-01 Conformance Matrix v0.2.47](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.47.md) | Test-design proposal | Proposed / non-executable; 376 unique scenarios, all Blocked | Adds P1-D09-001…014 and updates P1-PLC-007/008 and P1-VER-009. |
