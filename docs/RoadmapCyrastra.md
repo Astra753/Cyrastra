@@ -1898,3 +1898,15 @@ Accepted [CYR-DEC-GA05-DROP-001](decisions/CYR-DEC-GA05-DROP-001_ICP1_Int64_Owne
 D09 remains Open at function/profile level. PlaceNonApplicability and OwnershipCleanupNonApplicability are independent proof families; both require complete, compiler-owned, snapshot-bound evidence and consumer validation. PlaceNonApplicability producer (Profile Conformance vs Place/Ownership Analysis) and OwnershipCleanupNonApplicability producer/coverage remain unresolved. Exceptional/runtime cleanup, effects and normal return are not discharged. No Place/ownership analysis omission is authorized.
 
 CYR-SPEC-P1-01 advanced to v0.4.0. GA-05 Closure Proof Obligations Matrix v0.1.4 records the corrected partial D09 proof obligations. P1-PLC-013/014 added in Conformance Fixture Matrix v0.2.8; total 166 unique scenarios, all Blocked. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 7.35 Gate B Place/Cleanup producer authority — 2026-12-25
+
+Accepted two bounded producer-authority decisions under the owner's delegation:
+
+- [CYR-DEC-GATEB-PLACE-NA-001](decisions/CYR-DEC-GATEB-PLACE-NA-001_P1_01_Place_NonApplicability_Producer_v0.1.0.md): Frontend Profile Conformance Analysis under CYR-DOC-0085 is the sole producer of profile-scoped PlaceNonApplicability. Positive Place/ownership facts remain with the source Place/ownership analyses under CYR-DOC-0027/0083.
+- [CYR-DEC-GATEB-CLEANUP-NA-001](decisions/CYR-DEC-GATEB-CLEANUP-NA-001_P1_01_Ownership_Cleanup_NonApplicability_Producer_v0.1.0.md): Source Ownership/Drop Cleanup Analysis under CYR-DOC-0027/0083 is the sole producer of OwnershipCleanupNonApplicability, as a distinct source ownership/Drop analysis result.
+
+The two proofs are independent. CYR-DOC-0085 coordinates frontend scheduling/invalidation; CYR-DOC-0086 owns snapshot identity/compatibility; CYR-DOC-0088/VLU validates and consumes the handoff but does not produce semantic facts. Ownership cleanup proof does not establish absence of runtime exceptional cleanup, effects, divergence or normal return.
+
+Updated Gate B Evidence Producer Authority Matrix to v0.2.0 and Conformance Fixture Matrix to v0.2.9. The conformance matrix now has 170 unique scenarios, all Blocked. Exact profile inventory, exit coverage, evidence schemas, validators and proof issuance remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
