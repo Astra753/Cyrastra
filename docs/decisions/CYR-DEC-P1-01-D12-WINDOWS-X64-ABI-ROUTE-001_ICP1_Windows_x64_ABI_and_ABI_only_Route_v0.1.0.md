@@ -99,7 +99,7 @@ No PPP is required or produced for this bounded Int64 route. The ABI classifier 
 
 ### 7.2 Why PPP is not required for ICP-1
 
-The accepted D06–D08 semantics establish immutable logical by-value parameter/result behavior. The exact D09 proofs establish the bounded Place/cleanup applicability subject, and D11 fixes one source-to-logical-IR mapping. For this profile, the remaining physical choice is fully determined by the selected target ABI: direct integer-class transport in the ABI-defined register/stack positions and direct RAX result.
+The accepted D06–D08 semantics establish immutable logical by-value parameter/result behavior. The accepted D09 decision fixes the bounded Place/cleanup proof subjects; actual proof instances still require issuance and validation. D11 fixes one source-to-logical-IR mapping. For this profile, the remaining physical choice is fully determined by the selected target ABI: direct integer-class transport in the ABI-defined register/stack positions and direct RAX result.
 
 A DirectValueIdentity PPP would add a no-op strategy artifact and a second acceptance layer without selecting a distinct legal physical strategy or improving the ABI result. Requiring it would add package/API/validator dependencies before trivial scalar calls while duplicating the mandatory ABI boundary. The ABI-only route is therefore the narrower and more direct implementation for ICP-1.
 
