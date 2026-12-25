@@ -2226,3 +2226,10 @@ CYR-DOC-0094 v0.3 partially resolves TYPE-001/002 for ICP-1; 0089 v0.4 records t
 ## 7.69 GA-05 historical audit status reconciliation — 2026-12-25
 
 Updated the 2026-12-25 GA-05 source identity/value-preservation boundary audit with a current-status addendum so its historical Open statements are not mistaken for current authority. The addendum records accepted D11 identity/mapping, the 0088 mapping versus 0094 entity authority split, the bounded module-local TypeId decision and accepted D12 Windows x64 ABI-only profile. GA-05 remains Open pending D09 proof issuance/validation, implementation evidence and remaining source/diagnostic contracts. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.70 GA-16 public diagnostic codes, coordinates and cycle grouping — 2026-12-25
+
+Accepted CYR-DEC-GA16-DIAGNOSTIC-CODES-001 for ICP-1. It fixes stable public code strings and additive compatibility, 1-based line/byte-column presentation over the accepted ASCII/LF/CRLF source profile, one diagnostic per cyclic SCC with deterministic primary/related edge ordering, and exact fail-fast/no-recovery alignment with the accepted lexer/parser contracts. Internal compiler failures remain distinct from user-source diagnostics; any source error or failed required proof suppresses COFF emission.
+
+Reconciled the earlier GA14/15/16 decision to v0.2.0. Remaining Open: localized message catalogue/parameters, renderer/source excerpts, display columns/tab expansion, external UTF-16/LSP conversion, independent-error precedence, exact duplicate-event suppression identity and historical CYR-DOC-0008 recovery/replacement. Published source authority v0.39.0, matrix v0.2.45 (362 unique scenarios, all Blocked), agenda v0.4.9 and registry. GA-16 is partially closed within ICP-1; Gate A/B remain Open; compiler progress remains 1/10 (10%).
