@@ -247,3 +247,14 @@ This is a bounded ABI profile proposal. It does not change the accepted Windows-
 ## 15. Smart Passing minimal contract follow-up
 
 The bounded PPP candidate is specified in `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. Smart Passing may propose only the semantic-to-carrier identity mapping after approved by-value/plain-scalar semantics and authoritative non-applicability evidence. It does not select RCX/RDX/R8/R9, stack offsets, shadow space or RAX; the independent ABI classifier owns those physical classifications. The compiler validator owns acceptance. PPP use versus an ABI-only path, fallback policy, and result/return scope remain Open.
+
+
+## 16. D12 owner decision reconciliation — 2026-12-25
+
+The bounded profile and route alternatives in this proposal are resolved for ICP-1 by [CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001](decisions/CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001_ICP1_Windows_x64_ABI_and_ABI_only_Route_v0.1.0.md).
+
+Accepted profile: cyrastra.windows-x86_64.microsoft-x64.int64.v1, target x86_64-pc-windows-msvc, COFF, fixed-prototype same-unit native functions with exact signed-64 logical parameters/results. The profile uses positional RCX/RDX/R8/R9 for arguments 1–4, stack arguments from position 5, 32-byte shadow space, 16-byte stack alignment, RAX scalar result, Microsoft x64 register preservation and required platform unwind metadata. LLVM i64 is the backend carrier while source/logical signedness identity remains separate.
+
+**Option B — ABI-only — is selected for ICP-1.** No PPP is required for the plain Int64 argument/result boundary; ABI classification is mandatory. The no-call route is rejected because same-unit direct calls are part of the accepted profile. Smart Passing remains a separate shipped package for future profiles where a genuine physical strategy choice exists. This does not close SP-031 globally.
+
+This proposal remains non-normative. ABI classifier/backend implementation, COFF frame/unwind emission, caller/callee validation and generated-source conformance remain Open. No ABI implementation is claimed.
