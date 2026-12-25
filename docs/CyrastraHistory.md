@@ -1557,3 +1557,10 @@ Published Conformance Matrix v0.2.49 with 376 unique blocked scenarios, D09 inte
 ## 82. D09 historical-status and fixture-baseline correction — 25 December 2026
 
 Corrected the historical Conformance Matrix note that D09 producer authority remained unresolved. Matrix v0.2.49 now identifies that statement as superseded by accepted Place/Cleanup producer decisions and the accepted D09 proof-scope decision. Updated integration audit v0.2.3, Evidence Producer Authority Matrix v0.2.12, coverage audit and registry. The suite remains 376 unique blocked scenarios; schema v0.2.3 is Proposed; proof issuance and independent validators remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 83. D09 logical evidence schema accepted — 25 December 2026
+
+Accepted CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 and normative logical schema v0.3.0 for ICP-1. The decision accepts the shared immutable envelope, independent Place/Cleanup payloads, complete typed coverage, separate producer and validator states, owner-resolved identity references, dependency/invalidation rules, VLU consumption and lowering-preservation obligations. It does not accept wire encoding, APIs or implementation.
+
+Published Conformance Matrix v0.2.50 with 380 unique blocked scenarios, D09 integration audit v0.2.4 and Evidence Producer Authority Matrix v0.2.13. Updated coverage audit, canonical Gate A register and registry. Concrete 0085/0086/0088 interfaces, proof issuance, independent validators and executable conformance remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
