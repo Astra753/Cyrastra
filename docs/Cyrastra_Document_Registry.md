@@ -645,3 +645,11 @@ Version 0.1.1 clarifies that GA-06/07/08/09/13 semantic restrictions and rejecti
 |---|---|---|---|---|---|---|
 | CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-4 | P1-01 Gate A Owner Resolution Packet, Batch 4 — GA-14 Identity and GA-16 Diagnostics | 0.1.0 | Owner review packet / Proposed; no decisions approved | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_4_v0.1.0.md` | 2026-12-25 | Separates identifier spelling, occurrence, AST identity, SymbolId, snapshot identity and backend symbols; compares SymbolId lifetime and diagnostic coordinate/ordering options. |
 | CYR-P1-01-CONFORMANCE-FIXTURE-MATRIX | P1-01 Conformance Fixture Matrix | 0.1.8 | Test-design proposal / Proposed; non-executable; all scenarios Blocked | `docs/specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.1.8.md` | 2026-12-25 | Retains all 124 prior IDs and adds eight identity/diagnostic scenarios. Total 132; none implemented or passing. |
+
+
+## Gate A owner-packet cross-reconciliation — 2026-12-25
+
+| Document ID | Document | Version | Status | Path | Date | Notes |
+|---|---|---|---|---|---|---|
+| CYR-P1-01-GATE-A-OWNER-RESOLUTION-BATCH-2 | P1-01 Gate A Owner Resolution Packet, Batch 2 | 0.1.1 | Owner review packet / Proposed; supersedes 0.1.0 | `docs/specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_2_v0.1.1.md` | 2026-12-25 | Corrects GA-16 status wording to match the canonical register (Proposed); no recommendation or owner disposition changed. |
+| CYR-P1-01-GATE-A-PACKET-CROSS-RECONCILIATION | Gate A Owner Packets Batch 1–4 Cross-Packet Reconciliation Audit | 0.1.0 | Audit complete / Non-normative | `docs/audits/Cyrastra_P1_01_Gate_A_Owner_Packets_Batch_1_to_4_Cross_Reconciliation_Audit_v0.1.0.md` | 2026-12-25 | Reconciles all four owner packets against the canonical register, Path B and fixture matrix; records one corrected status inconsistency and five further documentary/interpretation findings. No owner decision approved. |
