@@ -1129,3 +1129,12 @@ Added the non-normative [GA-05 D06–D09 Parameter, Argument, Result & Ownership
 The audit preserves all open boundaries: call eligibility and argument mapping remain coupled to GA-06/07/08; result and exit semantics remain coupled to GA-09/13; PlaceNonApplicability producer selection remains unresolved; CleanupNonApplicability requires a separate proof authority and exit-coverage contract. ParameterId is not a physical location. Backend storage sharing/materialization is not a source-visible alias contract. SP-031 does not own ordinary ABI call-result extraction/placement.
 
 Conformance Fixture Matrix v0.1.6 retains 110 prior IDs and adds six blocked scenarios: P1-SEM-025, P1-IR-019/020, P1-PLC-011/012 and P1-VER-015. Total 116; none implemented or passing. D06–D09, Gate A and Gate B remain Open. Compiler implementation progress remains 1/10 (10%).
+
+
+## 26. Integrated GA-06/07/08/09/13 owner-resolution packet — 25 December 2026
+
+Added [Gate A Owner Resolution Packet, Batch 3](specifications/Cyrastra_P1_01_Gate_A_Owner_Resolution_Packet_Batch_3_v0.1.0.md), an owner-review packet for the coupled call/declaration/recursion/return/effect profile. It presents three coherent bundles: narrow acyclic normal-return-only; nested call arguments with explicit sequencing; and recursion/broader control flow with explicit effect/exit semantics. It preserves the canonical Gate A register as the sole authority and approves no option.
+
+The packet states the required dependency order: declaration visibility and stable identity before graph construction; recursion policy before cycle validation; call/argument domain before return typing; return/body contract before effect/exit closure. It gives a conditional structural normal-return proof by induction over a complete acyclic graph, but explicitly requires owner-approved body/argument restrictions, exact internal call resolution/signatures, current evidence and independent Place/ownership/cleanup proofs. Acyclicity or a single return alone is not sufficient. Zero-parameter functions remain unresolved because the candidate expression inventory has no terminal value producer.
+
+Conformance Fixture Matrix v0.1.7 retains 116 IDs and adds eight blocked scenarios: P1-CALL-001/002/003, P1-SEM-026, P1-CFG-014/015/016 and P1-VER-016. Total 124; none implemented or passing. GA-06/07/08/09/13, GA-05, Gate A and Gate B remain open. Compiler implementation progress remains 1/10 (10%).
