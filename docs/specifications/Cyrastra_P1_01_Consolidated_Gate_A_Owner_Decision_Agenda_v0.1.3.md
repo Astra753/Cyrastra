@@ -1,7 +1,7 @@
 # Cyrastra P1-01 — Consolidated Gate A Owner Decision Agenda
 
 **Document ID:** CYR-P1-01-OWNER-DECISION-AGENDA  
-**Version:** 0.1.2  
+**Version:** 0.1.3  
 **Date:** 2026-12-25  
 **Status:** Decision-preparation / Proposed — no owner decisions approved by this agenda  
 **Branch:** `develop`  
@@ -20,7 +20,7 @@ It is **not** a new decision register. It does not change any canonical status, 
 |---|---|
 | AUTH-01 | Path B Selected; CYR-SPEC-P1-01 is a new bounded authority, currently v0.5.0; historical originals remain Unverified |
 | ICP-1 Option A | High-level initial compiler profile direction Accepted |
-| GA-05 D01–D04/D06–D10 | Bounded ICP-1 decisions Accepted; D05 and function-level D09 proof remain Open / blocking |
+| GA-05 D01–D10 | Bounded ICP-1 decisions Accepted in part; D09 function-level proofs and concrete D11/D12 mapping/ABI details remain Open / blocking |
 | GA-05 D11/D12 | Mapping architecture Accepted by CYR-DEC-TYPE-MAP-001; concrete Type ID schemas/entries and physical ABI/Smart Passing route remain Open |
 | GA-01…GA-04 | Proposed |
 | GA-06 | Proposed |
