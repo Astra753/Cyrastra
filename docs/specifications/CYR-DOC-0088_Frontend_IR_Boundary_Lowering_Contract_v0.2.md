@@ -485,6 +485,11 @@ The binding owner addendum CYR-DEC-0088-VLU-001 v0.2.0 has accepted VLU-OD-01 an
 
 For ICP-1, D09 Place and Cleanup proofs remain complete typed source-unit scoped. Each function VLU validates that its exact function and consumed operations are covered by those unit-level proofs and separately consumes the Accepted module context. The proofs do not become function-local proofs and do not replace module context.
 
-CYR-DOC-0086 owns canonical snapshot and compilation-unit identity. Until SESSION-001 resolves the unit identity mapping, consumers must use an opaque reference resolved by 0086; neither VLU nor D09 may mint a competing SourceUnitId. The D09 schema proposal v0.1.3 records this boundary.
+CYR-DOC-0086 owns canonical snapshot and compilation-unit identity. Until SESSION-001 resolves the unit identity mapping, consumers must use an opaque reference resolved by 0086; neither VLU nor D09 may mint a competing SourceUnitId. The D09 schema proposal v0.1.4 records this boundary.
 
 This section reconciles already accepted VLU architecture; it does not close LOWER-001/014, SESSION-001, FRONT-001…025, D09 proof issuance or implementation.
+
+
+## 26. D09 canonical unit identity reference — 2026-12-25
+
+The D09 proposal v0.1.4 requires an opaque unit-identity reference resolved by CYR-DOC-0086. It does not assume that a SourceUnitId field or encoding already exists in the current 0086 v0.2 draft. SESSION-001 remains the authority for exact canonical identity mapping. Function VLU continues to use the accepted VLU-OD-01/08 architecture and the complete unit-level D09 proof coverage.
