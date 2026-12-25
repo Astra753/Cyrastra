@@ -461,3 +461,10 @@ Smart Passing may be called implemented only when a package implementation, comp
 See `Cyrastra_Gate_B_Smart_Passing_Minimal_Int64_Contract_Proposal_2026-12-22.md`. This is a conditional application proposal, not an amendment that closes SP decisions. It requires explicit approval of the source type's plain by-value/no-Drop/no-reference semantics and authoritative evidence for the exact call/snapshot. The candidate `DirectValueIdentity` plan introduces no address, temporary, copy, move, borrow, split, coercion or storage reuse. It does not assign physical registers/stack slots; the ABI classifier owns those facts independently.
 
 The proposal distinguishes the package's untrusted plan proposal from compiler-owned validation/acceptance, specifies evidence scope and invalidation, and fails closed on unknown/stale facts. A direct ABI-only fallback is not implicitly authorized. Initial result/return transfer scope remains open under SP-031; the conservative candidate is argument-only. SP-008/009/010/011/013/014/015/020/031 remain Open.
+
+
+## 23. Bounded ICP-1 ABI-only route decision — 2026-12-25
+
+For the exact ICP-1 Int64 by-value call/result profile, CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001 explicitly selects ABI-only classification. No PPP is required or produced because the profile presents no additional physical strategy choice after source/logical semantics and ABI classification are fixed. The ABI classifier remains mandatory; ABI-only is not an implicit fallback from a rejected PPP.
+
+The accepted Smart Passing package architecture remains intact. The package remains a separate internal system package shipped with the compiler and is reserved for future profiles/operations with genuine physical strategy choices. This bounded decision does not close SP-001…SP-032 globally, does not approve a package API or PPP schema, and does not close SP-031 non-call transfer scope.
