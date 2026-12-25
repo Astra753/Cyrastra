@@ -2170,3 +2170,10 @@ Published D09 evidence schema proposal v0.1.8: it binds both complete snapshot i
 A consistency audit found that immutable D09 proof issuance under an earlier complete snapshot and SESSION-008 target-only compatibility could be misread as requiring byte-identical complete snapshot IDs at VLU consumption. Refined the non-normative D09 schema to v0.2.0: proof records retain their immutable issuing snapshot identity; the VLU binds to its current consuming snapshot; CYR-DOC-0086 independently validates source-semantic snapshot and complete declared dependency compatibility. Place/Cleanup proofs must cover the same typed source unit and source-semantic snapshot; complete snapshot references may differ only under an explicitly validated compatibility transition. No proof is mutated or reissued.
 
 Published source authority v0.32.0, matrix v0.2.38 (336 unique scenarios, all Blocked), agenda v0.4.2 and registry. D09 schema remains Proposed/non-normative; SESSION-001, proof issuance and implementation remain Open. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.62 D09 / frontend / snapshot / VLU integration audit — 2026-12-25
+
+Completed a cross-specification integration audit of D09 evidence schema v0.2.0 against CYR-DOC-0085 v0.2, CYR-DOC-0086 v0.7, CYR-DOC-0088 v0.2 and accepted VLU-OD-01…11. No direct architectural contradiction remains after separating immutable D09 issuing snapshots from the current VLU consuming snapshot and requiring explicit 0086 compatibility validation.
+
+Recorded residual blockers: 0085 FRONT-002/003/005/008/009 producer/fact/dependency lifecycle schemas; 0086 SESSION-001/002/007/008/009 concrete identity and dependency schemas plus cache/reuse policy; 0088 VLU handle, atomic acceptance, lifetime and per-fact preservation schemas. SESSION-009 default-deny input rules apply to D09 producers and validators. Published non-normative integration audit and updated registry. D09 schema remains Proposed, proof issuance/validators remain Open, Gate A/B remain Open, compiler progress remains 1/10 (10%).
