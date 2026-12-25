@@ -2050,3 +2050,18 @@ Published [P1-01 D09 Proof Evidence Schema and Validation Contract v0.1.0](speci
 Published CYR-SPEC-P1-01 v0.17.0, GA-05 proof matrix v0.1.9, conformance matrix v0.2.22 (15 new Blocked scenarios; 290 unique fixture IDs), Evidence Producer Authority Matrix v0.2.1 and Agenda v0.2.6. Updated the D09 proof audit, sequencing matrix and Registry.
 
 The schema proposal remains Proposed/non-normative. CYR-DOC-0085/0086/0088 still own pass lifecycle, identity/dependency records and VLU acceptance/preservation. Exact ID encodings, cache keys, serialization, APIs, validators and proof issuance remain Open. No proof instance or compiler implementation is claimed. GA-05 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.47 D09 evidence immutability and validator-state separation — 2026-12-25
+
+A schema review identified an important lifecycle ambiguity: an immutable proof record must not be mutated to Stale when one of its dependencies changes. Refined the D09 evidence proposal to v0.1.1:
+
+- immutable producer outcome is stored in the proof record;
+- independent Place and cleanup validators issue their own verdicts;
+- current freshness is resolved through the session/frontend lifecycle and does not mutate the proof;
+- NotRun/Missing are lookup states, while Stale is a validation state;
+- Place and cleanup validation contracts remain distinct, although internal validation utilities may be shared.
+
+Published CYR-SPEC-P1-01 v0.18.0, GA-05 proof matrix v0.1.10, Conformance Matrix v0.2.23 (one additional scenario; 291 unique fixtures, all Blocked), Evidence Producer Authority Matrix v0.2.2 and Agenda v0.2.7. Reconciled the owner register, D09 proof audit, GA-05 transfer/ownership audit and Registry.
+
+The refinement remains Proposed/non-normative. No proof issuance, compiler API, cache key, serialized ID, validator implementation or VLU implementation is claimed. CYR-DOC-0085/0086/0088 hosting contracts remain Open. GA-05 and Gate A/B remain Open; compiler progress remains 1/10 (10%).
