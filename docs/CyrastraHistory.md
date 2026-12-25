@@ -1287,3 +1287,12 @@ Accepted [CYR-DEC-GA-CALL-RETURN-001](decisions/CYR-DEC-GA-CALL-RETURN-001_ICP1_
 The non-empty parameter rule resolves the zero-parameter terminal-producer contradiction without reopening D05 or admitting literals. It remains a bounded first-profile restriction, not a permanent limitation on full Cyrastra. Host/environment failures are outside the source-level guarantee. The decision does not waive the independent D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs.
 
 Updated CYR-SPEC-P1-01 to v0.8.1, canonical Gate A register, agenda v0.1.6, Conformance Matrix v0.2.13, Registry and Roadmap. Added P1-CALL-004…015; the matrix contains 188 unique scenarios, all Blocked. Concrete grammar, diagnostics, Gate B effect/CFG/VLU schemas, D09 proof issuance, D11 mapping entries, D12 ABI/Smart Passing route and implementation authorization remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 45. ICP-1 result, local and expression boundaries — 25 December 2026
+
+Accepted [CYR-DEC-GA-EXPR-BOUNDARY-001](decisions/CYR-DEC-GA-EXPR-BOUNDARY-001_ICP1_Result_Local_and_Expression_Boundaries_v0.1.0.md) for GA-10/11/12 within ICP-1/P1-01. Every function must explicitly declare and return exact canonical Int64; Unit/Void/Never/inferred/omitted results are excluded. No source local declarations or source local storage are admitted. ParameterReference is permitted only as a call argument or sole return operand; DirectCallResult only as the sole return operand; all other value-expression families are excluded. Backend-only temporaries/spills remain allowed when unobservable and semantics-preserving.
+
+The decision formalizes boundaries already implied by the accepted D05 and call/return profile; it does not define concrete grammar or full-language semantics. Independent D09 Place/Cleanup proofs remain mandatory. GA-14/15/16, lexical policy, concrete grammar, D11/D12 and Gate B proof schemas remain open.
+
+Updated CYR-SPEC-P1-01 to v0.9.0, canonical Gate A register, agenda v0.1.8, Conformance Matrix v0.2.14, Grammar Candidate v0.1.2, Grammar Consistency Audit reconciliation, Registry and Roadmap. Added P1-SEM-045…052; the matrix contains 196 unique scenarios, all Blocked. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
