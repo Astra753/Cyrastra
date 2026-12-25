@@ -434,3 +434,8 @@ The current D09 frontend/snapshot/VLU integration audit is v0.2.2; the Gate B Ev
 Accepted CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001 and CYR-P1-01-D09-EVIDENCE-SCHEMA v0.3.0 as the normative logical evidence envelope and validation contract for ICP-1. It defines separate Place and OwnershipCleanup payloads, exact typed coverage, immutable producer outcomes, independent validator verdicts, dependency/freshness/invalidation rules, VLU consumption and lowering-preservation obligations.
 
 This is logical schema acceptance only. Concrete 0085/0086/0088 identity/fact/VLU interfaces, encodings, APIs, algorithms, proof issuance, independent validator implementation and executable conformance remain Open. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## 45. Current VLU/lowering reconciliation for accepted D09 schema — 2026-12-25
+
+Updated CYR-DEC-0088-VLU-001 to v0.3.1 and CYR-DOC-0088 to v0.4.0. They now explicitly reconcile with accepted D09 proof scope and logical evidence schema v0.3.0. Function VLU/module-context architecture, atomic acceptance and Preserve/Recompute/Invalidate obligations remain accepted; concrete capability/handle, publication/lifetime and preservation-record representations remain Open. D09 integration audit v0.2.5 and Evidence Producer Authority Matrix v0.2.14 record the current cross-spec state. Gate A/B remain Open; compiler progress remains 1/10 (10%).
