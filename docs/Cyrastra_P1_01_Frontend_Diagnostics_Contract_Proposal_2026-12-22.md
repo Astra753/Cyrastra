@@ -226,3 +226,10 @@ The diagnostic contract remains open on:
 - behavior when a malformed declaration prevents a reliable graph edge.
 
 No cycle diagnostic code, severity, wording or grouping policy is accepted here. CYR-DOC-0008 recovery or a new owner-approved diagnostic authority remains required. Do not invent stable codes from the category names in this proposal.
+
+
+## 15. Current GA-16 decision reconciliation — 2026-12-25
+
+CYR-DEC-GA14-GA15-GA16-001 and CYR-SPEC-P1-01 v0.10.0 accept the minimum P1-01 diagnostics contract within ICP-1: structured stable category, producer phase, primary/related spans, snapshot/unit provenance, deterministic ordering, half-open UTF-8 byte spans, Error-only severity, invalid/recovery isolation, internal-failure separation and no COFF object after frontend errors or failed required proofs.
+
+This acceptance does not promote the full proposal. The following remain Open: public code allocation/compatibility, localization/message catalogue/rendering, invalid-encoding/BOM/newline/tab behavior, external coordinate conversion, grammar-dependent recovery synchronization/budgets, cycle grouping/primary-edge policy, independent-error precedence/cascade rules and reconciliation/replacement of historical CYR-DOC-0008. This document remains non-normative for those subcontracts; no Lexer/Parser implementation is authorized.
