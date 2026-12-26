@@ -1,8 +1,8 @@
 # Cyrastra End-to-End Repository Audit
 
 **Audit date:** 2026-12-26  
-**Audited branch:** \`develop\`  
-**Audited HEAD:** \`ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0\`  
+**Audited branch:** `develop`  
+**Audited HEAD:** `ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0`  
 **Repository:** https://github.com/Astra753/Cyrastra  
 **Audit type:** repository-wide inventory, implementation/architecture consistency, source dependency review, documentation authority and navigation audit.
 
@@ -10,14 +10,14 @@
 
 The repository is active and contains substantial specification and decision work, but the compiler implementation remains at Stage 0 (1/10, 10%). The project has a strong separation between bounded language decisions and implementation evidence. The main operational risks are documentation discoverability, stale status summaries, dependency reproducibility, and a small number of Stage 0 API/include boundaries.
 
-The repository tree contained **498 tracked files**, of which **440 are under \`docs/\`**. Documentation is concentrated in 175 files directly under \`docs/\`, 224 under \`docs/specifications/\`, 31 under \`docs/decisions/\`, and 10 under \`docs/audits/\`. This is not a reason to delete history: multiple specification versions and audits preserve provenance. A navigational index and mandatory agent entry point are safer than a mass relocation that would break relative links.
+The repository tree contained **498 tracked files**, of which **440 are under `docs/`**. Documentation is concentrated in 175 files directly under `docs/`, 224 under `docs/specifications/`, 31 under `docs/decisions/`, and 10 under `docs/audits/`. This is not a reason to delete history: multiple specification versions and audits preserve provenance. A navigational index and mandatory agent entry point are safer than a mass relocation that would break relative links.
 
 ### Verified branch state
 
-- \`develop\` HEAD: \`ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0\`.
-- \`main\` HEAD: \`ddad7ff7db119be788a178318b68848ce66c38fa\`.
-- \`develop\` is 2,255 commits ahead of \`main\`, and 0 behind.
-- \`main\` is protected; \`develop\` is currently not protected.
+- `develop` HEAD: `ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0`.
+- `main` HEAD: `ddad7ff7db119be788a178318b68848ce66c38fa`.
+- `develop` is 2,255 commits ahead of `main`, and 0 behind.
+- `main` is protected; `develop` is currently not protected.
 - The latest documentation workflow for the audited HEAD passed: run [51844760490](https://github.com/Astra753/Cyrastra/actions/runs/51844760490).
 - The latest commit is documentation-only; a successful documentation workflow does not revalidate the C++ build.
 
@@ -75,7 +75,7 @@ The current P1-01 conformance matrix has 380 unique scenarios, all Blocked. They
 
 ## 4. Critical-path dependency graph
 
-\`\`\`text
+```text
 Accepted ICP-1 decisions and Gate A closure
   -> Lexer / Parser
   -> AST schema + declaration/name resolution
@@ -92,13 +92,13 @@ Accepted ICP-1 decisions and Gate A closure
   -> Incremental cache and reproducibility (P1-05/P1-10)
   -> Self-hosting
   -> Late-stage Cyrastra-first standalone IDE
-\`\`\`
+```
 
 Do not require the entire full-language architecture before the bounded slice. Do not skip the exact contracts required by the selected slice. P0-01B original-source provenance verification is a parallel workstream, not a blanket prerequisite for the bounded vertical slice.
 
 ## 5. Stage 0 code and test review
 
-The tracked production source surface is deliberately small. The C++ include graph is acyclic and separated into source management, names, AST, diagnostics, session, and driver layers. No third-party dependency is linked into \`cyrastra_support\` or the skeleton driver.
+The tracked production source surface is deliberately small. The C++ include graph is acyclic and separated into source management, names, AST, diagnostics, session, and driver layers. No third-party dependency is linked into `cyrastra_support` or the skeleton driver.
 
 Reviewed API boundaries:
 
@@ -118,13 +118,13 @@ Reviewed API boundaries:
 |---|---|---|---|
 | AUD-001 | Medium | Dependency reproducibility is incomplete: zlib/zstd and vcpkg tool/baseline are runner-controlled | Recorded in dependency audit; keep adoption open until independent-runner proof and owner acceptance |
 | AUD-002 | Medium | Manifest experiment compares two builds on one runner with a dynamically observed baseline | Do not describe it as cross-runner reproducibility |
-| AUD-003 | Low | \`src/source/source_file.cpp\` uses \`std::distance\` without direct \`<iterator>\` include | Fixed in this audit |
+| AUD-003 | Low | `src/source/source_file.cpp` uses `std::distance` without direct `<iterator>` include | Fixed in this audit |
 | AUD-004 | Low | Low-level DiagnosticEngine span overload accepts unvalidated spans | Keep as trusted low-level API or add a source-aware boundary before broad use |
 | AUD-005 | Low | Direct AstContext header creation validates span shape, not SourceManager membership/range | Production frontend must use FrontendInvocation boundary; add negative boundary tests if API changes |
 | AUD-006 | Low | Thread-confinement contract is explicit only on AstContext | Document session/source/name/diagnostic concurrency policy before parallel frontend work |
 | AUD-007 | Medium | README/Roadmap/Progress/History contain differing snapshot dates and stale summaries | Updated top-level entry points and current status references |
 | AUD-008 | Medium | 175 documents sit directly under docs root; older index has only a historical snapshot | Added a current navigation index; retained paths to avoid breaking links |
-| AUD-009 | Low | CI action refs use mutable tags such as \`actions/checkout@v4\` | Track immutable SHA pinning as a supply-chain hardening task |
+| AUD-009 | Low | CI action refs use mutable tags such as `actions/checkout@v4` | Track immutable SHA pinning as a supply-chain hardening task |
 | AUD-010 | Low | MSVC/SDK/CMake/vcpkg versions are recorded but not all enforced | Keep observed versions separate from approved toolchain pins |
 | AUD-011 | Low | Documentation workflow checks local file links, not external links, anchors or semantic consistency | Extend checks in a separate controlled task |
 
@@ -134,10 +134,10 @@ A mass directory migration was not performed. With 440 documentation files, 175 
 
 The safe organization layer is now:
 
-- Root \`AGENTS.md\`: mandatory universal AI-agent onboarding and operating contract.
-- \`docs/INDEX.md\`: main documentation navigation and current normative entry points.
-- \`docs/dependencies/\`: dependency/toolchain audit.
-- \`docs/audits/\`: end-to-end repository audit.
+- Root `AGENTS.md`: mandatory universal AI-agent onboarding and operating contract.
+- `docs/INDEX.md`: main documentation navigation and current normative entry points.
+- `docs/dependencies/`: dependency/toolchain audit.
+- `docs/audits/`: end-to-end repository audit.
 - README links to the agent entry point and documentation index.
 - Existing canonical filenames and historical version paths preserved.
 
@@ -147,7 +147,7 @@ This makes the corpus discoverable without rewriting historical references.
 
 ### Immediate
 
-1. Keep \`develop\` as the work branch; keep \`main\` untouched.
+1. Keep `develop` as the work branch; keep `main` untouched.
 2. Use ICP-1 v0.40.0 and current accepted decisions, not stale v0.12-era status notes.
 3. Finish the remaining Gate A/B implementation contracts and executable evidence before starting the lexer/parser.
 4. Keep P0-01B provenance verification running in parallel.
