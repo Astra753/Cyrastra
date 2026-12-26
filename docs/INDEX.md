@@ -49,12 +49,13 @@ Always verify decision status and current cross-reconciliation in the canonical 
 
 ## Documentation corpus snapshot
 
-The verified Git tree at the snapshot contained 498 tracked files, including 440 under `docs/`:
+The current verified Git tree contains 502 tracked files, including 443 under `docs/`:
 
-- 175 documents directly under `docs/`;
+- 176 documents directly under `docs/`;
 - 224 under `docs/specifications/`;
 - 31 under `docs/decisions/`;
-- 10 under `docs/audits/`.
+- 11 under `docs/audits/`;
+- 1 under `docs/dependencies/`.
 
 The large root-level document collection is retained for now because mass relocation would risk breaking hundreds of relative links, registry references and provenance records. Use this index and the Registry rather than browsing filenames manually. A later move must be automated, link-checked and performed as a dedicated migration.
 
