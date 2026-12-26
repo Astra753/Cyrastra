@@ -3,6 +3,7 @@
 **Purpose:** A compact, durable context file for project continuity across contributors and future work sessions.  
 **Current source branch:** `develop`  
 **Project stage:** Stage 0 C++20/CMake/LLVM bootstrap infrastructure is implemented and CI-verified on Windows x64. Stage 0 CI #116 and the later revalidation #118 passed 56/56 CTest cases, including LLVM C++ API link smoke and driver smoke checks. This is not Cyrastra source compilation: Lexer/Parser, semantic frontend, Cyrastra IR, source-to-COFF, Runtime and executable linking remain unimplemented.  
+**Current bounded source authority:** CYR-SPEC-P1-01 v0.40.0 (ICP-1 only; Gate A/B remain open). Mandatory AI-agent entry point: [root AGENTS.md](../AGENTS.md). Current navigation: [docs/INDEX.md](INDEX.md).  
 **Status:** Working project memory; it is not itself a normative language specification.
 
 ## 1. Project identity
@@ -655,3 +656,8 @@ Owner-decidable profile restrictions are distinguished from normative clauses an
 - Use Gate B Minimal Normative Change-Set Audit §§17–22 as the current existing edit ledger. Do not duplicate its cross-contract audits or create parallel normative authorities.
 - The 12–18 estimate is a working budget for normative document revisions/closure edits, not a required count of new files.
 - Compiler implementation progress remains 1/10 (10%). Stage 0 is verified; no Cyrastra source Lexer, Parser, typed frontend, IR, ABI classifier, source-to-COFF lowering or linked executable is implemented.
+
+
+## 13. Current repository audit checkpoint — 2026-12-26
+
+For current branch state, accepted ICP-1 profile, dependency policy and mandatory workflow, read [root AGENTS.md](../AGENTS.md). The latest repository navigation is [docs/INDEX.md](INDEX.md). The 2026-12-26 end-to-end audit is [here](audits/Cyrastra_End_to_End_Audit_2026-12-26.md); the line-by-line Stage 0 dependency/toolchain audit is [here](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md). The compiler remains at Stage 0 / 1 of 10 milestones (10%); no source compiler implementation is claimed. The accepted bounded source authority is CYR-SPEC-P1-01 v0.40.0, while Gate A/B remain open.
