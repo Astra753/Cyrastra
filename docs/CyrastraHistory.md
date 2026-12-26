@@ -1,7 +1,7 @@
 # CyrastraHistory.md
 
 **Назначение:** переносимый журнал контекста проекта Cyrastra для продолжения работы в другом чате, Codex или репозитории.  
-**Срез состояния:** 23 декабря 2026 (с историческими записями за 19–20 декабря).  
+**Срез состояния:** 26 декабря 2026 (исторические записи сохранены; актуальная контрольная точка добавлена в §85).  
 **Источник:** контекст предыдущего чата «Cyrastra», сохранённые проектные заметки и проверка доступной библиотеки файлов.
 
 ## 1. Идентичность проекта
@@ -1571,3 +1571,14 @@ Published Conformance Matrix v0.2.50 with 380 unique blocked scenarios, D09 inte
 Published VLU owner addendum v0.3.1 and CYR-DOC-0088 v0.4.0 reconciliation. Both now recognize the accepted D09 proof scope and logical evidence schema v0.3.0, as well as function VLU/module context, atomic acceptance, retained lifetime and per-fact lowering disposition. Concrete 0085/0086/0088 hosting interfaces, publication/reclamation, validator algorithms and proof issuance remain Open.
 
 Published D09 integration audit v0.2.5 and Evidence Producer Authority Matrix v0.2.14; updated coverage audit, canonical Gate A register and registry. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 85. Repository-wide audit, dependency review and agent onboarding — 26 December 2026
+
+Performed a repository-wide tree inventory and reviewed the current Stage 0 implementation, production headers/sources, unit-test translation units, CMake configuration, dependency declarations, CI workflows, Windows toolchain scripts, current ICP-1 authority, Registry, Roadmap and Progress dashboard. The audited tree contained 498 tracked files, including 440 documentation files. No mass relocation or deletion was performed because historical/versioned documents and relative links must retain provenance.
+
+Added root AGENTS.md as the mandatory universal AI-agent onboarding and operating contract, docs/INDEX.md as the current navigation entry point, a full end-to-end audit and a dedicated dependency/toolchain audit. README, Roadmap and Compiler Progress were reconciled with current ICP-1 v0.40.0 status and the open Gate A/B implementation gates.
+
+The dependency review found no need for a new external library. LLVM 23.1.7 and GoogleTest 1.15.2 are hash-pinned; zlib/zstd and the vcpkg executable/registry remain runner-controlled. The manifest experiment uses a dynamically observed baseline and compares two builds on one runner, so it does not prove cross-runner reproducibility. The direct <iterator> include required for std::distance was added to src/source/source_file.cpp.
+
+No compiler implementation milestone was credited. Stage 0 remains the only verified compiler milestone (1/10, 10%); no Cyrastra Lexer/Parser, typed frontend, IR lowering, source-to-COFF generation, runtime or executable linking was implemented. Gate A/B remain Open. The latest documentation workflow passed on the pre-audit documentation HEAD; the documentation-only audit commits do not constitute a fresh C++ build.
