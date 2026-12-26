@@ -2,7 +2,12 @@
 
 **Cyrastra** is a programming-language project focused on performance, safety, and modern language design.
 
-> **Implementation status (2026-12-22):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. Cyrastra source compilation is not implemented yet: there is no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
+> **Implementation status (2026-12-26):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. Cyrastra source compilation is not implemented yet: there is no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
+
+## Start here
+
+- [AI agent onboarding contract](AGENTS.md) — mandatory context and operating rules for any AI agent.
+- [Documentation index](docs/INDEX.md) — current navigation for specifications, decisions, audits and project status.
 
 ## Compiler progress
 
@@ -14,6 +19,9 @@ The completed milestone is bootstrap infrastructure only. It must not be interpr
 
 - [Compiler progress dashboard](docs/Cyrastra_Compiler_Progress.md) — verified progress line, current baseline, full remaining task list and milestone exit criteria.
 - [Project roadmap](docs/RoadmapCyrastra.md) — architecture, dependencies and long-term project phases.
+- [Project history](docs/CyrastraHistory.md) — chronological decisions and changes.
+- [End-to-end audit (2026-12-26)](docs/audits/Cyrastra_End_to_End_Audit_2026-12-26.md).
+- [Dependency audit (2026-12-26)](docs/dependencies/Cyrastra_Dependency_Audit_2026-12-26.md).
 
 ## Project goals
 
