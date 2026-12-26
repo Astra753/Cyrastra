@@ -1582,3 +1582,8 @@ Added root AGENTS.md as the mandatory universal AI-agent onboarding and operatin
 The dependency review found no need for a new external library. LLVM 23.1.7 and GoogleTest 1.15.2 are hash-pinned; zlib/zstd and the vcpkg executable/registry remain runner-controlled. The manifest experiment uses a dynamically observed baseline and compares two builds on one runner, so it does not prove cross-runner reproducibility. The direct <iterator> include required for std::distance was added to src/source/source_file.cpp.
 
 No compiler implementation milestone was credited. Stage 0 remains the only verified compiler milestone (1/10, 10%); no Cyrastra Lexer/Parser, typed frontend, IR lowering, source-to-COFF generation, runtime or executable linking was implemented. Gate A/B remain Open. The latest documentation workflow passed on the pre-audit documentation HEAD; the documentation-only audit commits do not constitute a fresh C++ build.
+
+
+## 86. Stage 0 CI revalidation after include-hygiene fix — 26 December 2026
+
+The direct <iterator> include correction in src/source/source_file.cpp was validated by Stage 0 workflow run #51926987602 on commit d5e8cf5d2733cac4e17749074470f5eadd80c0c8. LLVM archive hash and provenance verification, zlib/zstd installation, Windows toolchain inventory, CMake configure, test-option matrix, compiler/unit/LLVM smoke build, CTest and driver smoke all completed successfully. The C++ source state after this correction is therefore CI-verified. Later commits in the audit sequence update documentation only; they do not alter compiler source code. Compiler progress remains 1/10 (10%).
