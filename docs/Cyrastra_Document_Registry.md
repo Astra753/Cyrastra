@@ -1236,3 +1236,17 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [CYR-DOC-0088 v0.4.0](specifications/CYR-DOC-0088_Frontend_IR_Boundary_Lowering_Contract_v0.4.md) | Frontend–IR boundary specification | Draft / Proposed | Current D09 proof/VLU/lowering reconciliation; no implementation authorization. |
 | [D09 Frontend/Snapshot/VLU Integration Audit v0.2.5](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.5.md) | Cross-specification integration audit | Non-normative | Reconciles VLU addendum and 0088 current D09 state. |
 | [Gate B Evidence Producer Authority Matrix v0.2.14](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.14.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09/VLU/lowering status. |
+
+
+## Current operational navigation and audit documents — 2026-12-26
+
+These are repository-operational documents and audit records. They do not create or renumber Canonical Language Specification IDs:
+
+| Document | Purpose | Authority |
+|---|---|---|
+| [Root AGENTS.md](../AGENTS.md) | Mandatory AI-agent onboarding, branch rules, accepted bounded language context, dependency policy and engineering workflow | Operational instructions; not normative language semantics |
+| [Documentation Index](INDEX.md) | Current navigation entry point for the documentation corpus | Navigation only |
+| [End-to-End Repository Audit](audits/Cyrastra_End_to_End_Audit_2026-12-26.md) | Repository inventory, implementation truth, architecture dependencies and audit findings | Non-normative audit |
+| [Dependency and Toolchain Audit](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md) | CMake, LLVM, GoogleTest, vcpkg, Windows toolchain and C++ include graph | Non-normative audit |
+
+The canonical registry remains at 106 language/document Canonical IDs. Operational onboarding and audit records are indexed separately so that they do not silently alter historical source-row identity or provenance counts.
