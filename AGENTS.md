@@ -2,9 +2,9 @@
 
 **Last verified:** 2026-12-26  
 **Repository:** https://github.com/Astra753/Cyrastra  
-**Working branch:** \`develop\`  
-**Current baseline commit:** \`ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0\`  
-**Canonical bounded source specification:** \`docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.40.0.md\`
+**Working branch:** `develop`  
+**Audited pre-documentation baseline commit:** `ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0`  
+**Canonical bounded source specification:** `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.40.0.md`
 
 This file is the mandatory entry point for any AI coding agent, autonomous agent, reviewer, or human contributor. Read it before changing code or documentation. It is an operational guide, not a substitute for normative specifications or accepted owner decisions.
 
@@ -20,10 +20,10 @@ The current implementation is an early C++ bootstrap substrate. Cyrastra source 
 
 ## 2. Branch and change policy
 
-- Work on \`develop\` only.
-- Never commit, push, merge, or rewrite \`main\` unless the project owner explicitly asks.
-- \`main\` is protected. The current \`develop\` branch is not protected; do not change branch protection as part of ordinary engineering work.
-- At the verified baseline, \`develop\` is 2,255 commits ahead of \`main\` and 0 behind. Re-check before relying on this number.
+- Work on `develop` only.
+- Never commit, push, merge, or rewrite `main` unless the project owner explicitly asks.
+- `main` is protected. The current `develop` branch is not protected; do not change branch protection as part of ordinary engineering work.
+- At the verified baseline, `develop` is 2,255 commits ahead of `main` and 0 behind. Re-check before relying on this number.
 - Preserve commit history. Do not force-push or rewrite history.
 - Make focused commits with descriptive messages.
 - Do not mass-move documentation or rename canonical files without first mapping and updating all links, registry entries, provenance references, and history.
@@ -62,23 +62,23 @@ The first compiler slice is deliberately bounded. Its accepted profile is not th
 
 ### Accepted lexical profile
 
-See \`docs/decisions/CYR-DEC-P1-01-LEX-001_ICP1_Lexical_Profile_v0.1.0.md\`.
+See `docs/decisions/CYR-DEC-P1-01-LEX-001_ICP1_Lexical_Profile_v0.1.0.md`.
 
-- ASCII bytes only: \`0x00–0x7F\`, subject to the explicit lexical inventory and control-character rules.
-- Bytes \`0x80–0xFF\`, including UTF-8 BOM and all non-ASCII UTF-8, are rejected; input is not normalized or silently rewritten.
+- ASCII bytes only: `0x00–0x7F`, subject to the explicit lexical inventory and control-character rules.
+- Bytes `0x80–0xFF`, including UTF-8 BOM and all non-ASCII UTF-8, are rejected; input is not normalized or silently rewritten.
 - LF and CRLF are accepted; bare CR is rejected.
-- Canonical spans are half-open byte ranges \`[begin,end)\` into the original immutable source buffer.
+- Canonical spans are half-open byte ranges `[begin,end)` into the original immutable source buffer.
 - Horizontal tab is accepted whitespace; it counts as one source-byte column in the accepted ICP-1 diagnostic coordinate model.
-- Identifiers: \`[A-Za-z_][A-Za-z0-9_]*\`.
+- Identifiers: `[A-Za-z_][A-Za-z0-9_]*`.
 - Identifier matching is exact and case-sensitive.
-- Reserved words: \`function\`, \`returns\`, \`return\`, \`Int64\`.
-- Accepted punctuation: \`(\`, \`)\`, \`{\`, \`}\`, \`,\`, \`:\`.
+- Reserved words: `function`, `returns`, `return`, `Int64`.
+- Accepted punctuation: `(`, `)`, `{`, `}`, `,`, `:`.
 - No comments, semicolons, literals, operators, assignment, member/index syntax, generic delimiters, attributes, or visibility modifiers in ICP-1.
 - The first unsupported byte produces one lexical diagnostic and stops lexing.
 
 ### Accepted bounded grammar and source subset
 
-The concrete ICP-1 grammar is in §3.4 of the canonical specification. Its shape is ordinary non-generic functions with non-empty parameter and argument lists, explicit \`Int64\` annotations, one return statement, and a return operand that is either a parameter reference or a direct same-unit function call whose arguments are parameter references.
+The concrete ICP-1 grammar is in §3.4 of the canonical specification. Its shape is ordinary non-generic functions with non-empty parameter and argument lists, explicit `Int64` annotations, one return statement, and a return operand that is either a parameter reference or a direct same-unit function call whose arguments are parameter references.
 
 Important restrictions:
 
@@ -91,20 +91,20 @@ Important restrictions:
 
 A bounded example consistent with the accepted grammar is:
 
-\`\`\`cyrastra
+```cyrastra
 function identity(value: Int64) returns Int64 {
     return value
 }
-\`\`\`
+```
 
 Do not infer full-language syntax from this subset. In particular, exclusions from ICP-1 do not decide whether a feature will exist in the full language.
 
 ### Type and transfer model
 
-- \`Int64\` is an exact signed 64-bit source type for ICP-1.
+- `Int64` is an exact signed 64-bit source type for ICP-1.
 - No implicit conversions.
 - Logical parameter, argument, and result transfer is by value under the accepted bounded transfer decisions.
-- The exact \`Int64\` profile has no ownership payload and no user-defined Drop behavior.
+- The exact `Int64` profile has no ownership payload and no user-defined Drop behavior.
 - Do not infer that ownership, Place, Borrow, Move, or Drop are globally inapplicable to all future Cyrastra types.
 
 ## 6. Important accepted semantic/evidence boundaries
@@ -115,7 +115,7 @@ These are accepted within ICP-1 only; their implementation remains incomplete.
 - The accepted D09 proof subjects cover all admitted typed source-unit roles and all applicable parameter/value/reference/argument/call-result/return transfers, transitive callees, and the single normal source exit per function.
 - The D09 logical evidence schema v0.3.0 is accepted. It does not define wire encoding, concrete APIs, publication/reclamation implementation, independent validator algorithms, or proof issuance.
 - The VLU/lowering reconciliation recognizes function-level VLU and immutable module context, atomic acceptance, proof lifetime, and per-fact Preserve/Recompute/Invalidate obligations. Concrete hosting interfaces remain open.
-- **D11 type identity:** keep stable \`LogicalIRTypeId\` distinct from module-local IR \`TypeId\`. For ICP-1, source-to-logical mapping belongs to CYR-DOC-0088; logical IR type entities/references and module-local resolution belong to CYR-DOC-0094; typed SSA references consume the module-local handle under CYR-DOC-0089.
+- **D11 type identity:** keep stable `LogicalIRTypeId` distinct from module-local IR `TypeId`. For ICP-1, source-to-logical mapping belongs to CYR-DOC-0088; logical IR type entities/references and module-local resolution belong to CYR-DOC-0094; typed SSA references consume the module-local handle under CYR-DOC-0089.
 - **D12 ABI:** Windows x64 ABI-only route is accepted for the bounded ICP-1 scalar profile. This does not close the general CYR-DOC-0095 ABI schema or prove a Cyrastra backend implementation.
 - **GA-16 diagnostics:** accepted stable ICP-1 public codes, additive compatibility, 1-based logical line and 1-based source-byte column, LF/CRLF line behavior, deterministic one-diagnostic-per-cyclic-SCC grouping, and fail-fast behavior. Message localization/catalogue, rendering/source excerpts, visual tab expansion, UTF-16/LSP conversion, independent-error precedence, and duplicate-event identity remain open.
 - The latest recorded conformance matrix has 380 unique scenarios, all **Blocked**. They are not executable test results.
@@ -126,16 +126,16 @@ Gate A and Gate B remain **Open**. A bounded accepted grammar or decision does n
 
 First target:
 
-- Triple: \`x86_64-pc-windows-msvc\`
+- Triple: `x86_64-pc-windows-msvc`
 - Object format: AMD64 COFF
 - ABI family: Microsoft x64
 - LLVM: 23.1.7
 - Bootstrap implementation language: C++20
 - Build system: CMake (minimum 3.25)
-- CI runner currently declared: \`windows-2025\`
-- Current workflow generator string: \`Visual Studio 18 2026\`
+- CI runner currently declared: `windows-2025`
+- Current workflow generator string: `Visual Studio 18 2026`
 
-The exact MSVC toolset, Windows SDK servicing version, deployment baseline, linker choice, data-layout evidence, and full reproducibility policy are not all pinned/closed. Do not treat runner observations as approved toolchain pins. \`lld-link\` is a candidate; the linker decision remains open pending P1-03 evidence.
+The exact MSVC toolset, Windows SDK servicing version, deployment baseline, linker choice, data-layout evidence, and full reproducibility policy are not all pinned/closed. Do not treat runner observations as approved toolchain pins. `lld-link` is a candidate; the linker decision remains open pending P1-03 evidence.
 
 ## 8. Dependency policy and current dependency graph
 
@@ -152,15 +152,15 @@ Keep the compiler small and performance-oriented. Do not add a dependency merely
 | zlib | LLVM exported CMake dependency | Installed from runner-provided vcpkg in classic mode |
 | zstd | LLVM exported CMake dependency | Installed from runner-provided vcpkg in classic mode |
 | MSVC / Windows SDK | Host compiler, linker and target SDK | Detected/recorded by CI, not fully pinned |
-| GitHub Actions | CI execution | Workflows currently use \`actions/checkout@v4\`; action refs are tags, not immutable commit SHAs |
+| GitHub Actions | CI execution | Workflows currently use `actions/checkout@v4`; action refs are tags, not immutable commit SHAs |
 
-Current repository state has no root \`vcpkg.json\`, \`vcpkg-configuration.json\`, \`CMakePresets.json\`, or vcpkg lock/baseline file. Do not claim manifest-mode dependency pinning has been adopted.
+Current repository state has no root `vcpkg.json`, `vcpkg-configuration.json`, `CMakePresets.json`, or vcpkg lock/baseline file. Do not claim manifest-mode dependency pinning has been adopted.
 
-The optional LLVM link-smoke target uses \`find_package(ZLIB)\`, \`find_package(zstd CONFIG)\`, and exact \`find_package(LLVM 23.1.7)\`. A compatibility imported target bridges LLVM's \`zstd::libzstd_static\` expectation to vcpkg's \`zstd::libzstd\`. LLVM is not linked into the main \`cyrastra_support\` library or the skeleton driver.
+The optional LLVM link-smoke target uses `find_package(ZLIB)`, `find_package(zstd CONFIG)`, and exact `find_package(LLVM 23.1.7)`. A compatibility imported target bridges LLVM's `zstd::libzstd_static` expectation to vcpkg's `zstd::libzstd`. LLVM is not linked into the main `cyrastra_support` library or the skeleton driver.
 
-GoogleTest is fetched only when both \`CYRASTRA_BUILD_TESTS\` and CTest's \`BUILD_TESTING\` are enabled. The LLVM C++ link smoke is separately controlled by \`CYRASTRA_ENABLE_LLVM_LINK_SMOKE\` and is OFF by default in CMake.
+GoogleTest is fetched only when both `CYRASTRA_BUILD_TESTS` and CTest's `BUILD_TESTING` are enabled. The LLVM C++ link smoke is separately controlled by `CYRASTRA_ENABLE_LLVM_LINK_SMOKE` and is OFF by default in CMake.
 
-The manifest-mode workflow is an experiment: it creates a temporary manifest under \`.cyrastra/dev-build/\`, takes its baseline from the runner's current vcpkg checkout, runs twice on the same runner, and compares package inventories. It does not yet establish cross-runner reproducibility or an approved pinned baseline. See \`docs/Cyrastra_vcpkg_Manifest_Baseline_Adoption_Assessment_2026-12-24.md\`.
+The manifest-mode workflow is an experiment: it creates a temporary manifest under `.cyrastra/dev-build/`, takes its baseline from the runner's current vcpkg checkout, runs twice on the same runner, and compares package inventories. It does not yet establish cross-runner reproducibility or an approved pinned baseline. See `docs/Cyrastra_vcpkg_Manifest_Baseline_Adoption_Assessment_2026-12-24.md`.
 
 Do not add LLVM to vcpkg: current policy proposal acquires LLVM separately from its official release archive and verifies it independently.
 
@@ -168,19 +168,19 @@ Do not add LLVM to vcpkg: current policy proposal acquires LLVM separately from 
 
 The current support substrate is small and intentionally separate from language implementation:
 
-- \`SourceManager\` owns immutable \`SourceFile\` objects and manager-qualified \`SourceId\` values.
-- \`SourceSpan\` is a half-open byte range; it does not itself validate membership/range against a source file.
-- \`NameTable\` interns exact byte sequences; it is not an identifier lexer or Unicode policy implementation.
-- \`AstContext\` owns generic node headers and child edges in an arena. It validates IDs, graph edges and cycles, but it is not a Cyrastra AST schema or semantic verifier.
-- \`FrontendInvocation\` owns a separate AST context and name table and validates source membership/range before registering headers.
-- \`CompilationSession\` owns source storage, diagnostics and frontend invocations.
-- \`DiagnosticEngine\` stores structured diagnostics; the low-level span overload does not validate source membership/range. The session facade does.
-- \`Arena\` uses \`std::pmr::monotonic_buffer_resource\` and only accepts trivially destructible objects. It is compilation-lifetime metadata storage, not a Cyrastra runtime allocator or Drop implementation.
+- `SourceManager` owns immutable `SourceFile` objects and manager-qualified `SourceId` values.
+- `SourceSpan` is a half-open byte range; it does not itself validate membership/range against a source file.
+- `NameTable` interns exact byte sequences; it is not an identifier lexer or Unicode policy implementation.
+- `AstContext` owns generic node headers and child edges in an arena. It validates IDs, graph edges and cycles, but it is not a Cyrastra AST schema or semantic verifier.
+- `FrontendInvocation` owns a separate AST context and name table and validates source membership/range before registering headers.
+- `CompilationSession` owns source storage, diagnostics and frontend invocations.
+- `DiagnosticEngine` stores structured diagnostics; the low-level span overload does not validate source membership/range. The session facade does.
+- `Arena` uses `std::pmr::monotonic_buffer_resource` and only accepts trivially destructible objects. It is compilation-lifetime metadata storage, not a Cyrastra runtime allocator or Drop implementation.
 - The driver supports only help/version and explicitly reports that source compilation is not implemented.
 
 Current source-level dependency chain:
 
-\`\`\`text
+```text
 support/Arena, StrongId, version
 source/SourceId -> SourceSpan -> SourceFile -> SourceManager
 names/NameId -> NameTable
@@ -188,30 +188,30 @@ ast/AstNodeId -> AstNodeHeader -> AstContext -> Arena
 compiler/FrontendInvocation -> AstContext + NameTable + SourceManager
 compiler/CompilationSession -> FrontendInvocation + DiagnosticEngine + SourceManager
 driver/main -> support/version
-\`\`\`
+```
 
 The current AST substrate is a generic acyclic graph: shared children are permitted; cycles are rejected. A future language-specific AST schema must separately define legal node kinds and parent/child constraints.
 
 ## 10. Build and artifact layout
 
-User-facing build UX should resemble \`g++\`: keep the main compiler executable easy to find and avoid polluting the project root with intermediate files.
+User-facing build UX should resemble `g++`: keep the main compiler executable easy to find and avoid polluting the project root with intermediate files.
 
 Current Stage 0 layout:
 
-- Main executable: \`build/cyrastra.exe\` on Windows.
-- CMake build tree, downloaded test dependencies, generated metadata: \`.cyrastra/dev-build/\`.
-- Additional option-matrix build trees: \`.cyrastra/test-options/\`.
+- Main executable: `build/cyrastra.exe` on Windows.
+- CMake build tree, downloaded test dependencies, generated metadata: `.cyrastra/dev-build/`.
+- Additional option-matrix build trees: `.cyrastra/test-options/`.
 - CI-only COFF objects and extracted LLVM: runner temporary directory.
-- \`.gitignore\` excludes \`/build/\`, \`/.cyrastra/\`, and common generated files.
+- `.gitignore` excludes `/build/`, `/.cyrastra/`, and common generated files.
 
-Future compiler build contract is \`cyrastra\`, \`cyrastra.toml\`, \`cyrastra.lock\`, one primary executable in \`build/\`, and private internals/cache in \`.cyrastra/\`. Do not implement the full build CLI before its dependencies and artifact/target identity contracts are accepted.
+Future compiler build contract is `cyrastra`, `cyrastra.toml`, `cyrastra.lock`, one primary executable in `build/`, and private internals/cache in `.cyrastra/`. Do not implement the full build CLI before its dependencies and artifact/target identity contracts are accepted.
 
 ## 11. Required engineering workflow
 
 Before any non-trivial task:
 
-1. Read this file, \`docs/INDEX.md\`, the current Roadmap, Compiler Progress, and the relevant canonical decisions/specifications.
-2. Check the current \`develop\` head and working tree; verify that paths and versions still exist.
+1. Read this file, `docs/INDEX.md`, the current Roadmap, Compiler Progress, and the relevant canonical decisions/specifications.
+2. Check the current `develop` head and working tree; verify that paths and versions still exist.
 3. Trace the dependency graph in both directions: producers, consumers, invalidation, ABI/target inputs, tests, and docs.
 4. Separate normative authority from proposals, audits, historical snapshots, and implementation observations.
 5. Make the smallest safe change that resolves the demonstrated issue.
