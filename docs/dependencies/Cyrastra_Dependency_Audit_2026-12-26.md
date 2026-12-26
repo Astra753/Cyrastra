@@ -204,4 +204,4 @@ Do not move generated dependencies into the repository root or vendor LLVM. Futu
 
 This is a repository-state audit of the tracked Stage 0 CMake/build/workflow/dependency surface and all current Stage 0 production headers/sources and unit-test translation units. It is not a runtime benchmark, independent Windows build execution, license/legal audit, external dependency vulnerability scan, or proof that the compiler can compile Cyrastra programs.
 
-The current CI evidence remains authoritative for whether the existing workflows passed. This audit does not claim that a local build was executed in this session.
+The current CI evidence remains authoritative for whether the existing workflows passed. Stage 0 workflow run [51926987602](https://github.com/Astra753/Cyrastra/actions/runs/51926987602) on the source-fix commit completed successfully, including configure, build, CTest and driver smoke. This audit does not claim that a local build was executed in this session.
