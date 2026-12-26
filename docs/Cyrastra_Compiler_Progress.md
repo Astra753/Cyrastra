@@ -12,11 +12,13 @@ The line tracks the ten implementation milestones below. A milestone turns green
 
 `🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜` **1 / 10 milestones verified**
 
+> **Status precedence:** dated audit/update notes later in this file are historical records. If an older note says that grammar, lexical policy, or an owner decision was unresolved, use the current milestone table, CYR-SPEC-P1-01 v0.40.0, the latest accepted decisions, and the Registry. The accepted ICP-1 parser contract is fail-fast; parser recovery is not part of this bounded profile.
+
 | # | Milestone | Status | Evidence / exit criteria |
 |---:|---|---|---|
 | 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #124 passed for code commit `2d37c3888b1a3df4e215f5f59b5762ba20200692`; all 58 CTest cases passed, including the corrected extra-argument CLI test and LLVM C++ link smoke. This is infrastructure, not Cyrastra source compilation. |
 | 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Owner selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This is a profile direction, not closure of the detailed GA-05 source Type/value/alias/transfer contract. Path B remains the bounded authority track and the current CYR-SPEC-P1-01 edition is v0.40.0; this does not recover historical source originals, which remain Unverified. ICP-1 grammar/lexical profile, bounded call/return rules, D09 proof subjects and logical schema v0.3.0, D11 type identity, and the D12 ABI-only route are accepted within scope. Still open: Gate A/B closure; D05 legal positions/expressions; concrete 0085/0086/0088 hosting interfaces; D09 proof issuance and independent validators; D11 registry/mapping implementation; D12 backend ABI validation; GA-16 rendering/presentation subcontracts and SP-031. See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
-| 3 | Lexer and parser | **Not started** | Lexer/parser implementation, source spans, deterministic diagnostics, positive/negative grammar fixtures, recovery tests. |
+| 3 | Lexer and parser | **Not started** | Lexer/parser implementation for accepted ICP-1, source spans, deterministic fail-fast diagnostics, positive/negative grammar fixtures, no partial AST publication. |
 | 4 | Name resolution and typed frontend | **Not started** | Function and parameter scopes, declaration/reference resolution, type checking, call/argument/return validation, semantic diagnostics. |
 | 5 | Cyrastra IR and verifier | **Not started** | Accepted IR core contract, deterministic lowering, structural/type/effect verification, invalid-IR rejection, verifier tests. |
 | 6 | LLVM backend and COFF object emission | **Not started** | Lower accepted IR to LLVM, emit Windows x86-64 COFF objects, inspect symbols/relocations/data layout, test ABI conformance. |
@@ -70,7 +72,7 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 10. Add source-coordinate utilities and tests after the source-coordinate policy is accepted.
 11. Implement lexer tokens, trivia policy, source spans, malformed-token diagnostics and lexer tests.
 12. Implement parser and AST construction for only the accepted subset.
-13. Add parser recovery and deterministic syntax diagnostics.
+13. Add deterministic fail-fast syntax diagnostics; do not implement parser recovery or partial AST publication in ICP-1.
 14. Implement symbol scopes and declaration/reference resolution.
 15. Implement type checking for signatures, calls, parameters and returns.
 16. Add positive and negative source fixtures for every supported construct and boundary condition.
