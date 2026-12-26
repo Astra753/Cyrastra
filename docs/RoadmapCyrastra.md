@@ -1,9 +1,10 @@
 # RoadmapCyrastra.md
 
-**Срез:** 24 декабря 2026  
-**Текущая стадия:** Stage 0 bootstrap-инфраструктура компилятора реализована и повторно прошла Windows CI; полноценная компиляция исходного кода Cyrastra ещё не реализована. Lexer/Parser, typed frontend, Cyrastra IR lowering, COFF object emission, Runtime и executable linking остаются впереди.  
-**Оперативный план:** порядок архитектурных зависимостей — §7.3; полный implementation backlog и проверяемый прогресс — [Compiler Progress Dashboard](Cyrastra_Compiler_Progress.md). P0-01B ведётся параллельно с bounded compiler vertical slice.  
-**Границы доказательств:** Stage 0 push workflow run #134 (`51439869590`) на commit `b6b0f8d2baacddc69e6691d3c987ad4559412e79` завершился успешно: конфигурация CMake, инвентаризация MSVC/SDK, матрица опций тестирования, сборка, CTest и driver smoke-test прошли. Это подтверждает только bootstrap-инфраструктуру, а не компиляцию программ Cyrastra.
+**Срез:** 26 декабря 2026  
+**Текущая стадия:** Stage 0 bootstrap-инфраструктура реализована; компилятор остаётся на 1/10 (10%). Текущая bounded source authority — CYR-SPEC-P1-01 v0.40.0. В ICP-1 приняты лексический профиль и конкретная грамматика, а также ряд ограниченных семантических/evidence/ABI решений. Gate A и Gate B остаются открытыми; Lexer/Parser, typed frontend, Cyrastra IR, source-to-COFF lowering, runtime и executable linking не реализованы.  
+**Оперативный план:** порядок архитектурных зависимостей — §7.3; полный backlog и проверяемый прогресс — [Compiler Progress Dashboard](Cyrastra_Compiler_Progress.md). P0-01B остаётся параллельным provenance workstream и не блокирует bounded slice документами вне его scope.  
+**Навигация:** [AI Agent onboarding](../AGENTS.md), [Documentation Index](INDEX.md), [Project History](CyrastraHistory.md), [End-to-End Audit](audits/Cyrastra_End_to_End_Audit_2026-12-26.md), [Dependency Audit](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md).  
+**Границы доказательств:** успешный Stage 0 CI подтверждает только C++ bootstrap, unit tests и LLVM/toolchain smoke checks. LLVM IR/COFF fixtures не компилируют исходный код Cyrastra. Последняя проверка документации на аудируемом HEAD прошла; свежая C++ сборка после документационных изменений не заявляется.
 
 ## 1. Карта проекта
 
@@ -2290,3 +2291,13 @@ Conformance Matrix v0.2.50 now contains 380 unique scenarios, all Blocked; four 
 Reconciled the VLU owner addendum to v0.3.1 and CYR-DOC-0088 lowering specification to v0.4.0. Their current text now recognizes the accepted D09 proof subjects, separate Place/Cleanup producers and normative logical evidence schema v0.3.0. It also aligns the accepted one-function-VLU plus immutable module-context architecture, atomic acceptance, proof lifetime and per-fact Preserve/Recompute/Invalidate obligations.
 
 Remaining Open work is now more precisely bounded: concrete CYR-DOC-0085 producer/fact lifecycle interfaces; CYR-DOC-0086 identity/dependency/compatibility encodings; CYR-DOC-0088 VLU capability/handle, atomic publication/pinning, lifetime/reclamation and lowering-preservation record representations; proof producer/validator algorithms, proof issuance and executable conformance. Published D09 integration audit v0.2.5 and Evidence Producer Authority Matrix v0.2.14; updated coverage audit, register and registry. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%).
+
+
+## Current repository and dependency audit — 26 December 2026
+
+The current repository-wide audit is recorded in [Cyrastra_End_to_End_Audit_2026-12-26.md](audits/Cyrastra_End_to_End_Audit_2026-12-26.md), with detailed build/dependency findings in [Cyrastra_Dependency_Audit_2026-12-26.md](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md).
+
+- The audited Git tree contained 498 tracked files, including 440 documentation files. A new [documentation index](INDEX.md) and root [AGENTS.md](../AGENTS.md) provide a safe navigation layer. Historical paths and versioned specifications were retained to avoid breaking provenance and relative links.
+- Stage 0 dependencies remain intentionally small. LLVM 23.1.7 and GoogleTest 1.15.2 are hash-pinned; zlib/zstd and the vcpkg tool/registry remain runner-controlled. The manifest-mode experiment is not production adoption and does not prove cross-runner reproducibility.
+- The missing direct <iterator> include for std::distance in src/source/source_file.cpp was corrected. No new external dependency was added.
+- No language implementation milestone is credited by this audit. Compiler progress remains 1/10 (10%); Gate A/B remain open.
