@@ -1,6 +1,6 @@
 # Cyrastra — compiler implementation progress
 
-**Snapshot:** 2026-12-25 (evidence producer authority matrix update)  
+**Snapshot:** 2026-12-26 (repository and dependency audit)  
 **Branch:** `develop`  
 **North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
 
@@ -15,7 +15,7 @@ The line tracks the ten implementation milestones below. A milestone turns green
 | # | Milestone | Status | Evidence / exit criteria |
 |---:|---|---|---|
 | 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #124 passed for code commit `2d37c3888b1a3df4e215f5f59b5762ba20200692`; all 58 CTest cases passed, including the corrected extra-argument CLI test and LLVM C++ link smoke. This is infrastructure, not Cyrastra source compilation. |
-| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Owner selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This is a profile direction, not closure of the detailed GA-05 source Type/value/alias/transfer contract. Path B was selected on 2026-12-24 and CYR-SPEC-P1-01 v0.1.0 is the new authority track; this does not recover historical source originals, which remain Unverified. Exact grammar/lexical rules, call/effect/termination semantics, detailed GA-05, compiler-checkable Place/ownership proof, logical IR/verifier, ABI/Smart Passing and SP-031 remain open. See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
+| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Owner selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This is a profile direction, not closure of the detailed GA-05 source Type/value/alias/transfer contract. Path B remains the bounded authority track and the current CYR-SPEC-P1-01 edition is v0.40.0; this does not recover historical source originals, which remain Unverified. ICP-1 grammar/lexical profile, bounded call/return rules, D09 proof subjects and logical schema v0.3.0, D11 type identity, and the D12 ABI-only route are accepted within scope. Still open: Gate A/B closure; D05 legal positions/expressions; concrete 0085/0086/0088 hosting interfaces; D09 proof issuance and independent validators; D11 registry/mapping implementation; D12 backend ABI validation; GA-16 rendering/presentation subcontracts and SP-031. See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
 | 3 | Lexer and parser | **Not started** | Lexer/parser implementation, source spans, deterministic diagnostics, positive/negative grammar fixtures, recovery tests. |
 | 4 | Name resolution and typed frontend | **Not started** | Function and parameter scopes, declaration/reference resolution, type checking, call/argument/return validation, semantic diagnostics. |
 | 5 | Cyrastra IR and verifier | **Not started** | Accepted IR core contract, deterministic lowering, structural/type/effect verification, invalid-IR rejection, verifier tests. |
@@ -53,12 +53,12 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 
 ### A. Close the first-slice contracts (Gate A / Gate B)
 
-1. Reconcile authoritative grammar evidence for ordinary function declarations, parameters, blocks, calls and return statements. Do not invent source syntax.
+1. Preserve the accepted ICP-1 grammar and lexical profile as the source authority. Reconcile remaining call/effect/termination details and implementation gates; do not invent syntax outside the accepted subset.
 2. Close the remaining ICP-1 GA-05 source contract: D01/D02/D03/D04/D10 are Accepted; bounded D06/D07/D08 logical transfer semantics and the exact Int64 type-level no-ownership-payload/no-user-Drop property are also Accepted. Still open: D05 legal positions/expressions, function-level PlaceNonApplicability and OwnershipCleanupNonApplicability proofs/producers, D11 source-to-IR mapping schemas and D12 ABI/Smart Passing route. The Option A direction is not a substitute for these remaining contracts.
 3. Define function signature, parameter passing, return, direct-call and symbol/linkage semantics.
 4. Define expression and argument evaluation order.
 5. Define scope/name-resolution rules and whether local bindings are in the first subset.
-6. Decide source encoding and malformed-input handling; define BOM and LF/CRLF/CR behavior, byte offsets and displayed columns, including tab policy.
+6. Implement the accepted byte-level encoding, BOM, LF/CRLF/bare-CR and source-byte coordinate contract. Keep display columns, tab expansion, excerpts/carets and external UTF-16/LSP conversion open until their subcontracts are accepted.
 7. Complete the selected Windows x86-64 toolchain tuple: LLVM version policy, linker, Windows SDK, deployment baseline, data layout and CI image.
 8. Reconcile the selected subset with the typed AST, frontend-to-IR, IR core, verifier, target and ABI specifications.
 9. Record owner decisions with explicit Accepted status and decision IDs. Keep all unapproved proposals marked Proposed/Open.
