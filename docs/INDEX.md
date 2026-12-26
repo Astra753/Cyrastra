@@ -1,7 +1,7 @@
 # Cyrastra Documentation Index
 
 **Snapshot:** 2026-12-26  
-**Repository branch:** \`develop\`  
+**Repository branch:** `develop`  
 **Purpose:** one navigation point for contributors and AI agents. The canonical registry remains authoritative for document identity, provenance, and status.
 
 ## Start here
@@ -35,26 +35,26 @@ Always verify decision status and current cross-reconciliation in the canonical 
 
 | Path | Purpose |
 |---|---|
-| \`include/cyrastra/\` | C++ bootstrap interfaces |
-| \`src/\` | Implemented Stage 0 support code and skeleton driver |
-| \`tests/unit/\` | GoogleTest unit tests for bootstrap substrate |
-| \`tests/toolchain/\` | LLVM C++ link smoke and hand-authored LLVM IR / COFF fixtures |
-| \`tests/cmake/\` | CMake/Windows toolchain inventory and configuration checks |
-| \`.github/workflows/\` | Stage 0, COFF, documentation and dependency experiment workflows |
-| \`docs/specifications/\` | Versioned language, frontend, IR, ABI and other specifications |
-| \`docs/decisions/\` | Accepted owner decisions and decision addenda |
-| \`docs/audits/\` | Cross-spec and implementation audits |
-| \`docs/dependencies/\` | Dependency and toolchain audits |
-| \`docs/archive/\` | Reserved for explicitly historical material; do not move files here without provenance/link migration |
+| `include/cyrastra/` | C++ bootstrap interfaces |
+| `src/` | Implemented Stage 0 support code and skeleton driver |
+| `tests/unit/` | GoogleTest unit tests for bootstrap substrate |
+| `tests/toolchain/` | LLVM C++ link smoke and hand-authored LLVM IR / COFF fixtures |
+| `tests/cmake/` | CMake/Windows toolchain inventory and configuration checks |
+| `.github/workflows/` | Stage 0, COFF, documentation and dependency experiment workflows |
+| `docs/specifications/` | Versioned language, frontend, IR, ABI and other specifications |
+| `docs/decisions/` | Accepted owner decisions and decision addenda |
+| `docs/audits/` | Cross-spec and implementation audits |
+| `docs/dependencies/` | Dependency and toolchain audits |
+| `docs/archive/` | Reserved for explicitly historical material; do not move files here without provenance/link migration |
 
 ## Documentation corpus snapshot
 
-The verified Git tree at the snapshot contained 498 tracked files, including 440 under \`docs/\`:
+The verified Git tree at the snapshot contained 498 tracked files, including 440 under `docs/`:
 
-- 175 documents directly under \`docs/\`;
-- 224 under \`docs/specifications/\`;
-- 31 under \`docs/decisions/\`;
-- 10 under \`docs/audits/\`.
+- 175 documents directly under `docs/`;
+- 224 under `docs/specifications/`;
+- 31 under `docs/decisions/`;
+- 10 under `docs/audits/`.
 
 The large root-level document collection is retained for now because mass relocation would risk breaking hundreds of relative links, registry references and provenance records. Use this index and the Registry rather than browsing filenames manually. A later move must be automated, link-checked and performed as a dedicated migration.
 
