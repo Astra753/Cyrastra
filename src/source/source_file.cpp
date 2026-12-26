@@ -1,6 +1,7 @@
 #include "cyrastra/source/source_file.hpp"
 
 #include <algorithm>
+#include <iterator>
 #include <utility>
 
 namespace cyrastra::source {
