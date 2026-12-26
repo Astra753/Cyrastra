@@ -2,7 +2,7 @@
 
 **Cyrastra** is a programming-language project focused on performance, safety, and modern language design.
 
-> **Implementation status (2026-12-26):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. Cyrastra source compilation is not implemented yet: there is no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
+> **Implementation status (2026-12-26):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. The bounded ICP-1 lexical profile and grammar are accepted within their scope, but Gate A/B remain open and Cyrastra source compilation is not implemented yet: there is no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
 
 ## Start here
 
