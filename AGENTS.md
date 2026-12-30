@@ -171,6 +171,7 @@ The current support substrate is small and intentionally separate from language 
 - `SourceManager` owns immutable `SourceFile` objects and manager-qualified `SourceId` values.
 - `SourceSpan` is a half-open byte range; it does not itself validate membership/range against a source file.
 - `SourceFile::line_index()` exposes a zero-based line index; `SourceFile::location()` exposes one-based logical line and source-byte column for offsets through EOF. LF/CRLF are indexed as logical line breaks and tabs count as one source byte. This does not expand display tabs or validate lexical input.
+- Stage 0 CI run #139 (GitHub run `52705495471`) passed on source commit `a5faedb20ccac230cac86ed2a2399b46b96b4331`, including CMake configuration, compiler/unit/LLVM smoke build, CTest and driver smoke. This verifies bootstrap infrastructure only; no Cyrastra source compilation is implemented.
 - `NameTable` interns exact byte sequences; it is not an identifier lexer or Unicode policy implementation.
 - `AstContext` owns generic node headers and child edges in an arena. It validates IDs, graph edges and cycles, but it is not a Cyrastra AST schema or semantic verifier.
 - `FrontendInvocation` owns a separate AST context and name table and validates source membership/range before registering headers.
