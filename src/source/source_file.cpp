@@ -50,4 +50,14 @@ std::size_t SourceFile::line_index(std::size_t byte_offset) const noexcept {
     return static_cast<std::size_t>(std::distance(line_starts_.begin(), position) - 1);
 }
 
+std::optional<SourceLocation> SourceFile::location(std::size_t byte_offset) const noexcept {
+    const auto line = line_index(byte_offset);
+    if (line == static_cast<std::size_t>(-1)) {
+        return std::nullopt;
+    }
+
+    const auto line_start = line_starts_[line];
+    return SourceLocation{line + 1, byte_offset - line_start + 1};
+}
+
 } // namespace cyrastra::source
