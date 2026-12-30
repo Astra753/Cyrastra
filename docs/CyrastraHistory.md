@@ -1587,3 +1587,12 @@ No compiler implementation milestone was credited. Stage 0 remains the only veri
 ## 86. Stage 0 CI revalidation after include-hygiene fix — 26 December 2026
 
 The direct <iterator> include correction in src/source/source_file.cpp was validated by Stage 0 workflow run #51926987602 on commit d5e8cf5d2733cac4e17749074470f5eadd80c0c8. LLVM archive hash and provenance verification, zlib/zstd installation, Windows toolchain inventory, CMake configure, test-option matrix, compiler/unit/LLVM smoke build, CTest and driver smoke all completed successfully. The C++ source state after this correction is therefore CI-verified. Later commits in the audit sequence update documentation only; they do not alter compiler source code. Compiler progress remains 1/10 (10%).
+
+
+## 87. Gate A/B closure-readiness reconciliation and source-coordinate utility — 30 December 2026
+
+Re-audited the current owner-authorized CYR-SPEC-P1-01 v0.40.0, canonical Gate A register, accepted ICP-1 decisions, Gate B producer authority matrix, D09 logical evidence schema, SESSION/FRONT identity-publication reconciliation and current owner-resolution packets. The review distinguishes already accepted bounded decisions from the remaining Gate A/B blockers. Concrete grammar/lexical rules, D05, bounded call/return/effect semantics, D09 proof subjects/schema/producer authorities, D11 identity schemas/mapping entry and D12 Windows x64 ABI-only route are accepted within ICP-1. Gate A/B remain Open because concrete 0085/0086/0088 hosting contracts, D09 proof issuance and independent validators, D11/D12 implementation/conformance and GA-16 presentation subcontracts remain open.
+
+Added `SourceLocation` and `SourceFile::location()` to expose one-based logical line and source-byte column for offsets through EOF. The implementation uses the existing immutable source buffer and line-start index; LF/CRLF are one logical line break, and tabs count as one source byte. Added unit coverage for LF, CRLF, tab columns, EOF, empty source, trailing newline and out-of-range offsets. This utility does not normalize or lex source bytes and does not implement display/editor coordinate conversion. Compiler milestone progress remains 1/10 (10%); no Lexer/Parser or source-to-COFF implementation is claimed.
+
+The full readiness analysis is recorded in `docs/audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md`. Changes remain on `develop`; `main` was not modified.
