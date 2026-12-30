@@ -1,10 +1,10 @@
 # RoadmapCyrastra.md
 
-**Срез:** 26 декабря 2026  
-**Текущая стадия:** Stage 0 bootstrap-инфраструктура реализована; компилятор остаётся на 1/10 (10%). Текущая bounded source authority — CYR-SPEC-P1-01 v0.40.0. В ICP-1 приняты лексический профиль и конкретная грамматика, а также ряд ограниченных семантических/evidence/ABI решений. Gate A и Gate B остаются открытыми; Lexer/Parser, typed frontend, Cyrastra IR, source-to-COFF lowering, runtime и executable linking не реализованы.  
+**Срез:** 30 декабря 2026  
+**Текущая стадия:** Stage 0 bootstrap-инфраструктура реализована; компилятор остаётся на 1/10 (10%). Текущая bounded source authority — CYR-SPEC-P1-01 v0.40.0. В ICP-1 приняты лексический профиль и конкретная грамматика, а также ряд ограниченных семантических/evidence/ABI решений. Gate A и Gate B остаются открытыми, но основные ICP-1 source decisions (grammar/lexical, bounded types/calls, D09 scope/schema/producers, D11 identity/mapping entry and D12 ABI-only route) приняты в своём ограниченном scope. Остались 0085/0086/0088 hosting contracts, D09 proof issuance/independent validators, D11/D12 implementation/conformance and GA-16 presentation subcontracts. Lexer/Parser, typed frontend, Cyrastra IR, source-to-COFF lowering, runtime and executable linking are not implemented.  
 **Оперативный план:** порядок архитектурных зависимостей — §7.3; полный backlog и проверяемый прогресс — [Compiler Progress Dashboard](Cyrastra_Compiler_Progress.md). P0-01B остаётся параллельным provenance workstream и не блокирует bounded slice документами вне его scope.  
-**Навигация:** [AI Agent onboarding](../AGENTS.md), [Documentation Index](INDEX.md), [Project History](CyrastraHistory.md), [End-to-End Audit](audits/Cyrastra_End_to_End_Audit_2026-12-26.md), [Dependency Audit](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md).  
-**Границы доказательств:** успешный Stage 0 CI подтверждает только C++ bootstrap, unit tests и LLVM/toolchain smoke checks. LLVM IR/COFF fixtures не компилируют исходный код Cyrastra. Последняя проверка документации на аудируемом HEAD прошла; свежая C++ сборка после документационных изменений не заявляется.
+**Навигация:** [AI Agent onboarding](../AGENTS.md), [Documentation Index](INDEX.md), [Project History](CyrastraHistory.md), [End-to-End Audit](audits/Cyrastra_End_to_End_Audit_2026-12-26.md), [Dependency Audit](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md), [Gate A/B Closure Readiness Audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md).  
+**Границы доказательств:** успешный Stage 0 CI подтверждает только C++ bootstrap, unit tests и LLVM/toolchain smoke checks. LLVM IR/COFF fixtures не компилируют исходный код Cyrastra. Stage 0 source-coordinate slice is present in `SourceFile::location()` with unit coverage for LF/CRLF, tabs and EOF; its latest CI run is tracked separately. The source coordinate API is not a lexer and does not close Gate A/B.
 
 ## 1. Карта проекта
 
@@ -2301,3 +2301,10 @@ The current repository-wide audit is recorded in [Cyrastra_End_to_End_Audit_2026
 - Stage 0 dependencies remain intentionally small. LLVM 23.1.7 and GoogleTest 1.15.2 are hash-pinned; zlib/zstd and the vcpkg tool/registry remain runner-controlled. The manifest-mode experiment is not production adoption and does not prove cross-runner reproducibility.
 - The missing direct <iterator> include for std::distance in src/source/source_file.cpp was corrected. No new external dependency was added.
 - No language implementation milestone is credited by this audit. Compiler progress remains 1/10 (10%); Gate A/B remain open.
+
+
+## Gate A/B closure-readiness reconciliation — 30 December 2026
+
+The accepted ICP-1 decisions are now distinguished from the remaining Gate B implementation blockers. See [the full closure-readiness audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md). The next dependency order is 0086 identity/snapshot/dependency contracts → 0085 fact-result and transaction/publication contracts → 0088 VLU/preservation → D09 proof producers/validators → D11 mapping registry → D12 ABI backend/conformance → remaining GA-16 presentation contracts. Lexer/Parser implementation remains gated until the canonical Gate A/B criteria are evidenced and closed.
+
+The Stage 0 `SourceFile::location()` utility now provides one-based logical line and source-byte column for byte offsets through EOF. It does not normalize bytes, lex source, expand visual tabs or convert to editor coordinates. Compiler milestone progress remains 1/10 (10%).
