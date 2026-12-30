@@ -1632,3 +1632,12 @@ Created [Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Au
 It identifies that FRONT-005 must preserve distinct fact-family/schema, producer authority/version, subject/scope, ProducerResultId, SnapshotId, dependency closure, outcome/completeness and publication-generation domains. FRONT-018 contains two independent transactional guarantees: pass-local mutation isolation and atomic producer-result publication. The existing matrix covers publication more directly than mutation isolation, so P1-VER-078/079 were added for failed/cancelled pass mutations.
 
 Published Conformance Matrix v0.2.52 with 386 unique fixture IDs, all Blocked. Updated AGENTS.md, Compiler Progress, Roadmap, Project Memory, Document Registry and docs/INDEX.md. No FRONT owner decision was accepted; no API, schema, transaction primitive, scheduler or frontend implementation was selected. Gate A/B remain Open; compiler progress remains 1/10 (10%). All work remains on `develop`; `main` is untouched.
+
+
+## 92. ICP-1 semantic fact producer applicability refinement — 30 December 2026
+
+Audited the historical Frontend Semantic Fact Producer Matrix against the accepted CYR-SPEC-P1-01 v0.40.0 grammar, source type/transfer profile, GA-06…GA-13 call/effect rules, D09 proof scope and D11 identity/mapping decisions.
+
+Created the non-normative [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) and added §17 to the historical matrix. The first compiler slice does not need standalone general CFG, Move, Borrow/NLL, positive Place projection, Drop dataflow, overload/trait/conversion or project/package graph producers. It does require declaration/binding and exact type facts, same-unit call resolution, complete acyclic call graph, GA-13 compositional summaries, D11 mapping and both independent D09 proof families.
+
+Added P1-VER-080…083 in Conformance Matrix v0.2.53 (390 unique fixtures, all Blocked). Updated AGENTS.md, Progress, Roadmap, Project Memory, Registry and docs/INDEX.md. No producer API/pass ID was approved; FRONT-005 and FRONT-018 remain Open. No frontend implementation was added. Gate A/B remain Open; compiler progress remains 1/10 (10%). Work remains on `develop`; `main` is untouched.
