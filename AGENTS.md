@@ -263,3 +263,6 @@ The IDE is a late-stage product goal, not a near-term compiler milestone.
 - Never silently alter accepted syntax, semantics, ownership, type identity, ABI, or compatibility.
 - Never claim dependency reproducibility from version strings alone; record tool, registry baseline, triplet, compiler, SDK, flags, and artifact provenance.
 - Preserve the user's artifact-layout requirement: one primary visible output and private intermediate build state.
+
+
+For first-profile frontend work, consult the [ICP-1 Semantic Fact Producer Applicability Audit](docs/audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) before treating the historical broad producer matrix as an implementation checklist. ICP-1 does not require independent general CFG/Move/Borrow/NLL/Place-projection/Drop/overload/trait/module-graph producers. It still requires declaration/type/call facts, complete acyclic call-graph validation, compositional GA-13 summaries, the accepted D11 Int64 mapping, and both separate D09 non-applicability proof families. The audit is non-normative and does not approve pass IDs or APIs.
