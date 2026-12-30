@@ -1596,3 +1596,10 @@ Re-audited the current owner-authorized CYR-SPEC-P1-01 v0.40.0, canonical Gate A
 Added `SourceLocation` and `SourceFile::location()` to expose one-based logical line and source-byte column for offsets through EOF. The implementation uses the existing immutable source buffer and line-start index; LF/CRLF are one logical line break, and tabs count as one source byte. Added unit coverage for LF, CRLF, tab columns, EOF, empty source, trailing newline and out-of-range offsets. This utility does not normalize or lex source bytes and does not implement display/editor coordinate conversion. Compiler milestone progress remains 1/10 (10%); no Lexer/Parser or source-to-COFF implementation is claimed.
 
 The full readiness analysis is recorded in `docs/audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md`. Changes remain on `develop`; `main` was not modified.
+
+
+## 88. Stage 0 CI #139 verification and status-document reconciliation — 30 December 2026
+
+Refreshed the Stage 0 workflow evidence for source commit `a5faedb20ccac230cac86ed2a2399b46b96b4331`. GitHub Actions run #139 (`52705495471`) completed successfully: LLVM release verification, zlib installation, Windows toolchain inventory, CMake configuration and test-option checks, compiler/unit/LLVM smoke build, CTest and driver smoke all passed. This confirms the Stage 0 bootstrap and the source-coordinate change; it does not compile Cyrastra source. Compiler milestone progress remains 1/10 (10%).
+
+Reconciled the current Compiler Progress dashboard and Roadmap with the verified run. Corrected stale top-level status rows so the accepted ICP-1 concrete grammar, Int64/type-transfer subset and source-to-logical-IR identity decisions are distinguished from broader full-language work. Gate A/B remain Open; the 0085/0086/0088 hosting contracts, D09 proof issuance/independent validation, D11/D12 implementation/conformance and GA-16 presentation subcontracts remain blockers. Work remains on `develop`; `main` is unchanged.
