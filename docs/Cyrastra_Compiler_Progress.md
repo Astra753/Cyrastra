@@ -760,3 +760,10 @@ Updated Gate B Evidence Producer Authority Matrix v0.2.0, GA-05 Closure Proof Ob
 The new [FRONT-005/018 Producer-Result and Transactional Closure Audit](audits/Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Audit_2026-12-30.md) confirms that the proposed frontend lifecycle still lacks a concrete fact-handle/query schema, authoritative producer registry, producer-result identity and publication-generation contract. It explicitly preserves distinct subject, ProducerResultId, 0086 SnapshotId and publication-generation domains.
 
 FRONT-018 is split into two independent obligations: pass-local mutation isolation after failure/cancellation/rejection, and atomic publication of a complete immutable producer-result unit. Existing P1-VER-012/013/028 primarily cover publication; new P1-VER-078/079 cover mutation isolation. Conformance Matrix v0.2.52 now has 386 unique scenarios, all Blocked. The owner packet remains Proposed, no implementation primitive or API was selected, Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
+### 2026-12-30 — ICP-1 semantic producer applicability refinement
+
+Created the [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) after reconciling the historical broad producer matrix with CYR-SPEC-P1-01 v0.40.0. The first profile does not require standalone general CFG, Move, Borrow/NLL, Place-projection, Drop, overload, trait or project/package graph producers. It does require declaration/binding and exact Int64 typing, same-unit call resolution, complete acyclic call-graph validation, compositional GA-13 normal-return/effect summaries, the D11 mapping, and both independent D09 proof families.
+
+The audit distinguishes accepted semantic obligations from concrete FRONT-005 producer APIs and pass IDs, which remain Open. Added P1-VER-080…083 in Conformance Matrix v0.2.53; it now has 390 unique scenarios, all Blocked. Gate A/B remain Open; compiler progress remains 1/10 (10%).
