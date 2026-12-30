@@ -242,3 +242,12 @@ The earlier open status of EA-10/EA-11 producer selection in this matrix is supe
 The two proofs are independent. PlaceConformance cannot produce cleanup facts; cleanup analysis cannot establish that Place facts are unnecessary. CYR-DEC-P1-01-D09-PROOF-SCOPE-001 fixes the complete typed source-unit subject and role inventory. The proposal CYR-P1-01-D09-EVIDENCE-SCHEMA v0.1.2 supplies candidate typed payloads, explicit producer outcomes, separate validator verdicts, external freshness and exact snapshot/dependency closure.
 
 CYR-DOC-0085 remains owner of frontend producer lifecycle/dependency coordination; CYR-DOC-0086 owns canonical snapshot/source-unit/dependency identities; CYR-DOC-0088 owns VLU atomic acceptance and lowering preservation. This matrix does not define or supersede those schemas. No proof instance, validator, VLU implementation or executable conformance is claimed.
+
+
+## 17. ICP-1 applicability reconciliation — 2026-12-30
+
+The broad producer families in §§4/9 predate the accepted ICP-1 bounded grammar and semantic profile. They remain useful as a general-language domain inventory, but must not be interpreted as requiring a full CFG, Move, Borrow/NLL, Place projection, Drop, overload, trait, conversion or module-graph analysis before the first compiler.
+
+For current ICP-1 applicability, authority, minimum subject/prerequisites and remaining closure gaps, use the [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md). The accepted profile still requires declaration/binding identity, exact Int64 type/signature checks, same-unit direct-call resolution, complete acyclic call-graph validation, compositional GA-13 effect/normal-return summaries, the D11 Int64 mapping, and **both independent D09 non-applicability proof families**.
+
+This reconciliation narrows first-profile applicability only. It does not remove general-language semantic requirements or create a producer registry/pass API. The two D09 sole producer authorities are accepted; their evidence issuance, schemas, validators and executable conformance remain open. Other concrete producer interfaces remain open under FRONT-005. Gate A/B remain Open.
