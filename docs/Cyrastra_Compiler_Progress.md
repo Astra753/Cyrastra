@@ -1,6 +1,6 @@
 # Cyrastra — compiler implementation progress
 
-**Snapshot:** 2026-12-26 (repository and dependency audit)  
+**Snapshot:** 2026-12-30 (Gate A/B closure-readiness reconciliation and source-coordinate slice)  
 **Branch:** `develop`  
 **North star:** a reliable Cyrastra compiler that accepts Cyrastra source, diagnoses invalid programs, emits correct Windows x86-64 executables, and eventually supports self-hosting.
 
@@ -17,7 +17,7 @@ The line tracks the ten implementation milestones below. A milestone turns green
 | # | Milestone | Status | Evidence / exit criteria |
 |---:|---|---|---|
 | 1 | Bootstrap infrastructure and compiler development harness | **Verified** | C++20/CMake/LLVM bootstrap project, foundational source/name/AST/diagnostic/session components, unit/integration tests, compiler-driver infrastructure. Stage 0 CI #124 passed for code commit `2d37c3888b1a3df4e215f5f59b5762ba20200692`; all 58 CTest cases passed, including the corrected extra-argument CLI test and LLVM C++ link smoke. This is infrastructure, not Cyrastra source compilation. |
-| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Owner selected ICP-1 Option A (narrow immutable by-value Int64) for the first working compiler only. This is a profile direction, not closure of the detailed GA-05 source Type/value/alias/transfer contract. Path B remains the bounded authority track and the current CYR-SPEC-P1-01 edition is v0.40.0; this does not recover historical source originals, which remain Unverified. ICP-1 grammar/lexical profile, bounded call/return rules, D09 proof subjects and logical schema v0.3.0, D11 type identity, and the D12 ABI-only route are accepted within scope. Still open: Gate A/B closure; D05 legal positions/expressions; concrete 0085/0086/0088 hosting interfaces; D09 proof issuance and independent validators; D11 registry/mapping implementation; D12 backend ABI validation; GA-16 rendering/presentation subcontracts and SP-031. See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
+| 2 | Freeze the first language subset and target/toolchain contracts | **In progress / Open** | Path B remains the bounded authority track and CYR-SPEC-P1-01 v0.40.0 is the current owner-authorized bounded source authority; historical originals remain Unverified. Within ICP-1, the concrete grammar/lexical profile, D01–D08 and D10 source-type/transfer decisions, D05 type positions/value-node inventory, GA-06/07/08/09/13 call/return/effect profile, GA-10/11/12 expression boundaries, GA-14/15 source identity/linkage boundary, D09 proof subjects/schema/producer authorities, D11 identity schemas/mapping entry and D12 Windows x64 ABI-only route are accepted. Still open: Gate A/B closure; concrete CYR-DOC-0085/0086/0088 hosting contracts; D09 proof issuance and independent validators; D11 registry/mapping implementation and conformance; D12 backend ABI validation; GA-16 rendering/presentation/precedence subcontracts; and the general Smart Passing scope SP-031. See the [2026-12-30 Gate A/B closure-readiness audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md). See [ICP-1 decision](Cyrastra_Initial_Compiler_Profile_A_Decision_2026-12-22.md) and [Gate A audit](Cyrastra_Gate_A_Source_Grammar_and_Semantic_Authority_Audit_2026-12-22.md). |
 | 3 | Lexer and parser | **Not started** | Lexer/parser implementation for accepted ICP-1, source spans, deterministic fail-fast diagnostics, positive/negative grammar fixtures, no partial AST publication. |
 | 4 | Name resolution and typed frontend | **Not started** | Function and parameter scopes, declaration/reference resolution, type checking, call/argument/return validation, semantic diagnostics. |
 | 5 | Cyrastra IR and verifier | **Not started** | Accepted IR core contract, deterministic lowering, structural/type/effect verification, invalid-IR rejection, verifier tests. |
@@ -55,12 +55,12 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 
 ### A. Close the first-slice contracts (Gate A / Gate B)
 
-1. Preserve the accepted ICP-1 grammar and lexical profile as the source authority. Reconcile remaining call/effect/termination details and implementation gates; do not invent syntax outside the accepted subset.
-2. Close the remaining ICP-1 GA-05 source contract: D01/D02/D03/D04/D10 are Accepted; bounded D06/D07/D08 logical transfer semantics and the exact Int64 type-level no-ownership-payload/no-user-Drop property are also Accepted. Still open: D05 legal positions/expressions, function-level PlaceNonApplicability and OwnershipCleanupNonApplicability proofs/producers, D11 source-to-IR mapping schemas and D12 ABI/Smart Passing route. The Option A direction is not a substitute for these remaining contracts.
-3. Define function signature, parameter passing, return, direct-call and symbol/linkage semantics.
-4. Define expression and argument evaluation order.
-5. Define scope/name-resolution rules and whether local bindings are in the first subset.
-6. Implement the accepted byte-level encoding, BOM, LF/CRLF/bare-CR and source-byte coordinate contract. Keep display columns, tab expansion, excerpts/carets and external UTF-16/LSP conversion open until their subcontracts are accepted.
+1. Preserve the accepted ICP-1 grammar, lexical profile and bounded call/return/effect decisions as source authority. Do not invent syntax or reopen accepted decisions without new evidence.
+2. Complete Gate B obligations around GA-05: D01–D08/D10, D05, D09 proof subjects/schema/producer authorities, D11 identity schemas/mapping entry and D12 ABI-only route are accepted within ICP-1. Still open: concrete 0085/0086/0088 hosting interfaces; D09 proof issuance and independent validators; D11 registry/mapping implementation and conformance; D12 ABI classifier/backend validation. Do not describe accepted D05/D11/D12 decisions as undecided.
+3. Implement and validate the accepted function signature, parameter passing, return, direct-call, name-resolution and source-linkage semantics.
+4. Preserve ordered argument-to-parameter mapping. Parameter-reference reads have no source-visible evaluation side effects; no relative argument evaluation order is observable in ICP-1.
+5. Implement the accepted function/parameter namespaces and unique-name rules; keep concrete SymbolId representation/allocation explicit and fail-closed.
+6. The Stage 0 `SourceFile::location()` source-byte coordinate utility is implemented for one-based logical line/column, LF/CRLF, tabs and EOF. Still implement lexical byte validation in the lexer after gates close; keep display columns, tab expansion, excerpts/carets and external UTF-16/LSP conversion open until their subcontracts are accepted.
 7. Complete the selected Windows x86-64 toolchain tuple: LLVM version policy, linker, Windows SDK, deployment baseline, data layout and CI image.
 8. Reconcile the selected subset with the typed AST, frontend-to-IR, IR core, verifier, target and ABI specifications.
 9. Record owner decisions with explicit Accepted status and decision IDs. Keep all unapproved proposals marked Proposed/Open.
@@ -69,8 +69,8 @@ The following is the active ordered backlog. Work may proceed in parallel only w
 
 ### B. Implement the frontend
 
-10. Add source-coordinate utilities and tests after the source-coordinate policy is accepted.
-11. Implement lexer tokens, trivia policy, source spans, malformed-token diagnostics and lexer tests.
+10. **Partially implemented:** `SourceFile::location()` and unit tests cover one-based source-byte coordinates, LF/CRLF, tabs and EOF. Extend only when accepted coordinate subcontracts require it.
+11. After Gate A/B closure, implement ICP-1 lexer tokens, exact keyword classification, unsupported-byte rejection, source spans and fail-fast lexical diagnostics.
 12. Implement parser and AST construction for only the accepted subset.
 13. Add deterministic fail-fast syntax diagnostics; do not implement parser recovery or partial AST publication in ICP-1.
 14. Implement symbol scopes and declaration/reference resolution.
