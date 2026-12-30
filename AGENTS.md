@@ -1,9 +1,9 @@
 # Cyrastra — AI Agent Onboarding and Operating Contract
 
-**Last verified:** 2026-12-26  
+**Last verified:** 2026-12-30  
 **Repository:** https://github.com/Astra753/Cyrastra  
 **Working branch:** `develop`  
-**Audited pre-documentation baseline commit:** `ed0b1ab6bbbe30e7fa4b5c99af54117ac8bbdae0`  
+**Current audited source baseline commit:** `a5faedb20ccac230cac86ed2a2399b46b96b4331`  
 **Canonical bounded source specification:** `docs/specifications/Cyrastra_P1_01_Bounded_Source_Language_Specification_v0.40.0.md`
 
 This file is the mandatory entry point for any AI coding agent, autonomous agent, reviewer, or human contributor. Read it before changing code or documentation. It is an operational guide, not a substitute for normative specifications or accepted owner decisions.
@@ -23,7 +23,7 @@ The current implementation is an early C++ bootstrap substrate. Cyrastra source 
 - Work on `develop` only.
 - Never commit, push, merge, or rewrite `main` unless the project owner explicitly asks.
 - `main` is protected. The current `develop` branch is not protected; do not change branch protection as part of ordinary engineering work.
-- At the verified baseline, `develop` is 2,255 commits ahead of `main` and 0 behind. Re-check before relying on this number.
+- At the 2026-12-30 audit, `develop` is 2,276 commits ahead of `main` and 0 behind. Re-check before relying on this number.
 - Preserve commit history. Do not force-push or rewrite history.
 - Make focused commits with descriptive messages.
 - Do not mass-move documentation or rename canonical files without first mapping and updating all links, registry entries, provenance references, and history.
@@ -113,14 +113,14 @@ These are accepted within ICP-1 only; their implementation remains incomplete.
 
 - **PlaceNonApplicability** and **OwnershipCleanupNonApplicability** are separate proof families with separate producer authority. Neither substitutes for the other.
 - The accepted D09 proof subjects cover all admitted typed source-unit roles and all applicable parameter/value/reference/argument/call-result/return transfers, transitive callees, and the single normal source exit per function.
-- The D09 logical evidence schema v0.3.0 is accepted. It does not define wire encoding, concrete APIs, publication/reclamation implementation, independent validator algorithms, or proof issuance.
+- The D09 logical evidence schema v0.3.0 is accepted. It does not define concrete hosting interfaces, publication/reclamation implementation, independent validator algorithms, or proof issuance. The two proof families have distinct accepted producer authorities and complete accepted proof subjects.
 - The VLU/lowering reconciliation recognizes function-level VLU and immutable module context, atomic acceptance, proof lifetime, and per-fact Preserve/Recompute/Invalidate obligations. Concrete hosting interfaces remain open.
-- **D11 type identity:** keep stable `LogicalIRTypeId` distinct from module-local IR `TypeId`. For ICP-1, source-to-logical mapping belongs to CYR-DOC-0088; logical IR type entities/references and module-local resolution belong to CYR-DOC-0094; typed SSA references consume the module-local handle under CYR-DOC-0089.
-- **D12 ABI:** Windows x64 ABI-only route is accepted for the bounded ICP-1 scalar profile. This does not close the general CYR-DOC-0095 ABI schema or prove a Cyrastra backend implementation.
-- **GA-16 diagnostics:** accepted stable ICP-1 public codes, additive compatibility, 1-based logical line and 1-based source-byte column, LF/CRLF line behavior, deterministic one-diagnostic-per-cyclic-SCC grouping, and fail-fast behavior. Message localization/catalogue, rendering/source excerpts, visual tab expansion, UTF-16/LSP conversion, independent-error precedence, and duplicate-event identity remain open.
+- **D11 type identity:** concrete `SourceTypeId` and `LogicalIRTypeId` schemas and the sole ICP-1 Int64 mapping entry are accepted. Keep both distinct from module-local IR `TypeId`; mapping/registry implementation and cross-layer conformance remain open.
+- **D12 ABI:** the Windows x64 ABI-only route and positional Int64 classification are accepted for the bounded ICP-1 scalar profile. The LLVM backend classifier/lowering, COFF frame/unwind handling and caller/callee conformance remain open.
+- **GA-16 diagnostics:** accepted stable ICP-1 public codes, additive compatibility, 1-based logical line and 1-based source-byte column, LF/CRLF line behavior, deterministic one-diagnostic-per-cyclic-SCC grouping, and fail-fast behavior. `SourceFile::location()` now implements the accepted logical-line/source-byte-column mapping. Message localization/catalogue, rendering/source excerpts, visual tab expansion, UTF-16/LSP conversion, independent-error precedence, and duplicate-event identity remain open.
 - The latest recorded conformance matrix has 380 unique scenarios, all **Blocked**. They are not executable test results.
 
-Gate A and Gate B remain **Open**. A bounded accepted grammar or decision does not itself authorize implementation. Check the latest owner register and canonical specification before changing the implementation gate.
+Gate A and Gate B remain **Open**. Do not treat accepted grammar/type/call/ABI decisions as gate closure: the 0085/0086/0088 hosting contracts, D09 proof issuance and independent validators, D11/D12 implementation/conformance and remaining GA-16 presentation subcontracts are still blocking. See [the 2026-12-30 Gate A/B closure-readiness audit](docs/audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md). Do not begin Lexer/Parser implementation until the canonical implementation gates close.
 
 ## 7. Target and toolchain
 
@@ -170,6 +170,7 @@ The current support substrate is small and intentionally separate from language 
 
 - `SourceManager` owns immutable `SourceFile` objects and manager-qualified `SourceId` values.
 - `SourceSpan` is a half-open byte range; it does not itself validate membership/range against a source file.
+- `SourceFile::line_index()` exposes a zero-based line index; `SourceFile::location()` exposes one-based logical line and source-byte column for offsets through EOF. LF/CRLF are indexed as logical line breaks and tabs count as one source byte. This does not expand display tabs or validate lexical input.
 - `NameTable` interns exact byte sequences; it is not an identifier lexer or Unicode policy implementation.
 - `AstContext` owns generic node headers and child edges in an arena. It validates IDs, graph edges and cycles, but it is not a Cyrastra AST schema or semantic verifier.
 - `FrontendInvocation` owns a separate AST context and name table and validates source membership/range before registering headers.
