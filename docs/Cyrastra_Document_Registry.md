@@ -1073,6 +1073,7 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [P1-01 Conformance Matrix v0.2.35](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.35.md) | Test-design proposal | Proposed / non-executable; 329 scenarios, all Blocked | Adds P1-VER-063…066 graph-family safeguards. |
 | [P1-01 Conformance Matrix v0.2.51](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.51.md) | Test-design proposal | Proposed / non-executable; 384 unique scenarios, all Blocked | Adds P1-VER-074…077 for ICP-1 project/package graph non-applicability and continued frontend fact dependency closure. |
 | [P1-01 Conformance Matrix v0.2.52](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.52.md) | Test-design proposal | Proposed / non-executable; 386 unique scenarios, all Blocked | Adds P1-VER-078/079 for independent FRONT-018 pass-local mutation isolation on failure/cancellation. |
+| [P1-01 Conformance Matrix v0.2.53](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.53.md) | Test-design proposal | Proposed / non-executable; 390 unique scenarios, all Blocked | Adds P1-VER-080…083 for forward calls, complete call-graph cycle rejection, GA-13 compositional summaries and independent D09 proof-family coverage. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records SESSION-006 authority blockers and updated baseline. |
 
 
@@ -1266,3 +1267,12 @@ The canonical registry remains at 106 language/document Canonical IDs. Operation
 | [Frontend Fact Lifecycle Owner Resolution Packet v0.1.1](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.1.md) | Owner-resolution packet | Proposed / non-normative | Candidate FL-01…FL-10 recommendations remain unapproved; no frontend API or transaction primitive selected. |
 | [CYR-DOC-0085 v0.2](specifications/CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md) | Frontend pass-manager specification | Draft / Proposed; FRONT-005/018 remain Open | Canonical frontend lifecycle owner; semantic producer authority remains with source/type/CFG/ownership owners. |
 | [P1-01 Conformance Matrix v0.2.52](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.52.md) | Test-design proposal | Proposed / non-executable; 386 unique scenarios, all Blocked | Adds P1-VER-078/079 for mutation isolation independently of publication atomicity. |
+
+
+## ICP-1 semantic producer applicability audit — 2026-12-30
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [ICP-1 Semantic Fact Producer Applicability Audit v0.1.0](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) | Non-normative profile applicability audit | No producer API/pass ID approved | Narrows the historical broad producer matrix to accepted ICP-1 obligations; preserves declaration/type/call/GA-13 facts and both independent D09 proof families. |
+| [Historical Frontend Semantic Fact Producer Matrix](Cyrastra_P1_01_Frontend_Semantic_Fact_Producer_Matrix_2026-12-22.md) | Cross-specification producer/authority audit | Proposed / non-normative; §17 reconciles ICP-1 scope | Broad general-language domain inventory; use the 2026-12-30 applicability audit for first-profile requirements. |
+| [P1-01 Conformance Matrix v0.2.53](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.53.md) | Test-design proposal | Proposed / non-executable; 390 unique scenarios, all Blocked | Adds ICP-1 call graph, GA-13 and D09 independence fixtures. |
