@@ -1238,7 +1238,7 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [Gate B Evidence Producer Authority Matrix v0.2.14](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.14.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09/VLU/lowering status. |
 
 
-## Current operational navigation and audit documents — 2026-12-26
+## Current operational navigation and audit documents — 2026-12-30
 
 These are repository-operational documents and audit records. They do not create or renumber Canonical Language Specification IDs:
 
@@ -1248,5 +1248,6 @@ These are repository-operational documents and audit records. They do not create
 | [Documentation Index](INDEX.md) | Current navigation entry point for the documentation corpus | Navigation only |
 | [End-to-End Repository Audit](audits/Cyrastra_End_to_End_Audit_2026-12-26.md) | Repository inventory, implementation truth, architecture dependencies and audit findings | Non-normative audit |
 | [Dependency and Toolchain Audit](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md) | CMake, LLVM, GoogleTest, vcpkg, Windows toolchain and C++ include graph | Non-normative audit |
+| [Gate A/B Closure Readiness Audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md) | Reconciles accepted ICP-1 decisions with remaining Gate B evidence and implementation blockers | Non-normative audit |
 
 The canonical registry remains at 106 language/document Canonical IDs. Operational onboarding and audit records are indexed separately so that they do not silently alter historical source-row identity or provenance counts.
