@@ -2315,3 +2315,12 @@ The Stage 0 `SourceFile::location()` utility now provides one-based logical line
 Accepted CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001: an ICP-1 invocation admits one physical source file and one CompilationUnitId, excludes imports/modules/packages/cross-unit references, and therefore does not require a project/package dependency graph revision. This removes a non-applicable project-graph premise from the bounded ICP-1 session contract without inventing a graph schema.
 
 The decision does not waive complete frontend semantic-fact dependency closure for VLU acceptance, and it does not conflate source call, build-task or IR-analysis graphs. General SESSION-006 remains Open because CYR-DOC-0007 and CYR-DOC-0063 remain Unverified and broader project/workspace/package identity, dependency edges, resolution and cycle rules are not established. CYR-DOC-0086 v0.8 and Conformance Matrix v0.2.51 record the decision and four blocked conformance scenarios (384 unique scenarios total). Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 7.79 FRONT-005 / FRONT-018 transactional closure audit — 30 December 2026
+
+Completed a non-normative closure-readiness audit of CYR-DOC-0085. FRONT-005 still requires an owner-approved typed fact handle/query schema and authoritative producer registry. The contract must keep fact family/schema, producer authority/version, subject/scope, ProducerResultId, canonical 0086 SnapshotId, complete prerequisite/dependency closure, outcome/completeness and publication generation distinct.
+
+FRONT-018 has two independent obligations: (1) pass-local mutation isolation, so failed/cancelled/rejected passes cannot expose partially applied AST/Typed AST/Frontend IR changes; and (2) atomic publication of a complete immutable producer-result unit, so consumers cannot observe partial bundles or mixed/stale generations. No storage, rollback, lock-free, copy-on-write, MVCC or other implementation primitive was selected.
+
+Added P1-VER-078/079 to Conformance Matrix v0.2.52. It now contains 386 unique fixture IDs, all Blocked. FRONT-005/018 remain Open; the lifecycle owner packet remains Proposed; no frontend code or Gate A/B closure is claimed. Compiler progress remains 1/10 (10%).
