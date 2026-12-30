@@ -51,23 +51,25 @@ The full language remains broader than ICP-1. Exclusion from this first slice is
 
 ### 4.1 Identity and snapshot authority — CYR-DOC-0086
 
-Accepted conceptual decisions establish distinct compiler-context, compilation-session, snapshot, source-revision, compilation-unit and target-context identity domains. The current implementation's SourceManager/SourceId remains an in-memory ownership handle, not a durable snapshot/cache identity.
+The current CYR-DOC-0086 authority is v0.7. The following bounded conceptual decisions are Accepted: SESSION-001 separates CompilerContextId, CompilationSessionId and SnapshotId; SESSION-002 fixes one physical source file as one ICP-1 CompilationUnitId; SESSION-007 separates source-semantic SourceSnapshotId/source revision from the complete SnapshotId; SESSION-008 defines TargetContextId and target-only invalidation boundaries; SESSION-009 establishes default-deny environment admission and external-tool provenance. These are conceptual semantics, not concrete identity encodings. The current Stage 0 SourceManager/SourceId remains an in-memory ownership handle, not a durable snapshot/cache identity.
 
-Still open: exact representation/allocation/collision policy where required; SESSION-006 dependency-graph revision; remaining SESSION-007/008/009 concrete schemas and admitted inputs; complete dependency-closure and compatibility implementation. The snapshot owner-resolution packet is Proposed, not a canonical schema.
+Still open: concrete identity schemas/allocation/collision/serialization/persistence where required; SESSION-006 dependency-graph identity/revision and graph-family semantics; concrete source/target/environment descriptors; dependency-closure and compatibility validation; and cache/reuse implementation. The snapshot owner-resolution packet remains Proposed and is not a canonical schema.
 
 ### 4.2 Frontend fact lifecycle — CYR-DOC-0085
 
-FRONT-005 and FRONT-018 remain Proposed/Open in the owner-resolution packet. Their closure must preserve separate identities for subject, producer result, publication generation and snapshot.
+The current CYR-DOC-0085 v0.2 keeps FRONT-005 (semantic fact handle/query schema and authoritative producer registry) and FRONT-018 (pass failure recovery and transactional mutation behavior) Open. The v0.1.1 owner-resolution packet is Proposed, not accepted. Closure must preserve separate identities for semantic subject, producer result, publication generation and canonical snapshot.
 
 FRONT-018 has two independently testable obligations:
 1. pass-local mutation isolation after failure/cancellation/rejection;
 2. atomic publication of a complete immutable producer-result unit only after authority, subject, schema, prerequisite, dependency and snapshot checks.
 
-Neither obligation can be inferred from the other. The exact publication unit and implementation primitive remain open.
+Neither obligation can be inferred from the other. The exact publication unit, result/generation schemas and implementation primitive remain open.
 
 ### 4.3 Lowering-ready acceptance and preservation — CYR-DOC-0088
 
-The accepted logical D09 schema requires atomic VLU acceptance, complete compatible source-unit proof coverage, immutable module-validation context and per-fact Preserve/Recompute/Invalidate dispositions. The concrete VLU schema/API, validator and preservation records remain open.
+CYR-DEC-0088-VLU-001 v0.3.1 has already Accepted VLU-OD-01…10 for P1-01: one read-only Typed-AST-backed VLU per source function; a separate immutable module-validation context; distinct candidate/verdict/accepted capability states; canonical 0086 snapshot binding; complete transitive dependency closure; retained immutable lifetime; atomic acceptance against one pinned snapshot; target-independent semantic payload/mapping; and an explicit Preserve/Recompute/Invalidate disposition for every consumed fact. VLU-OD-11 uses a conservative partial-output default while broader partial-build policy remains deferred. The accepted D09 logical schema and proof subjects remain separate prerequisites.
+
+Still open: concrete VLU candidate/capability/result schemas and API, module-context producer interface, atomic dependency pinning/publication algorithm, handle lifetime/reclamation representation, per-fact preservation record encoding and validator implementation. The VLU decisions establish architecture, not executable VLU or lowering code.
 
 ### 4.4 D09 proof production
 
@@ -97,7 +99,7 @@ This is source-coordinate infrastructure only. It is not a lexer, parser, semant
 
 1. Reconcile and accept the remaining concrete CYR-DOC-0086 identity/snapshot/dependency contracts needed by ICP-1; do not invent durable IDs from Stage 0 handles.
 2. Resolve the 0085 FRONT-005 fact/result contract and both FRONT-018 transactional obligations, with separate executable fixtures.
-3. Resolve the 0088 VLU atomic acceptance and per-fact preservation contract against the accepted D09 logical schema.
+3. Turn the accepted 0088 VLU architecture into concrete, owner-consistent hosting schemas/API, pinning/publication and preservation records; validate it against the accepted D09 logical schema.
 4. Implement and independently validate the two D09 proof producers and complete coverage manifests.
 5. Implement D11's type registry and mapping adapter, preserving all identity domains and generation checks.
 6. Implement D12's ABI classifier/backend path and COFF/unwind/caller-callee conformance.
@@ -116,4 +118,4 @@ This is an engineering sequence, not a new normative decision. Significant owner
 
 ## 8. Changelog
 
-- **2026-12-30:** Reconciles accepted ICP-1 decisions with current Gate A/B blockers; records the Stage 0 source-coordinate implementation slice; keeps implementation progress and all open gate statuses evidence-based.
+- **2026-12-30:** Reconciles accepted ICP-1 decisions with current Gate A/B blockers; records the Stage 0 source-coordinate implementation slice; distinguishes accepted SESSION-001/002/007/008/009 and VLU-OD-01…10 architecture from remaining 0085/0086/0088 hosting schemas and implementation; keeps implementation progress and gate statuses evidence-based.
