@@ -2,7 +2,7 @@
 
 **Cyrastra** is a programming-language project focused on performance, safety, and modern language design.
 
-> **Implementation status (2026-12-26):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. The bounded ICP-1 lexical profile and grammar are accepted within their scope, but Gate A/B remain open and Cyrastra source compilation is not implemented yet: there is no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
+> **Implementation status (2026-12-30):** the C++20/CMake/LLVM bootstrap infrastructure and foundational compiler-support components are implemented and pass Stage 0 CI. The bounded ICP-1 lexical profile and grammar are accepted within their scope, but Gate A/B remain open and Cyrastra source compilation is not implemented yet: the Stage 0 source manager now exposes accepted one-based source-byte coordinates, but there is still no Lexer/Parser, typed source frontend, Cyrastra IR lowering, or native executable pipeline.
 
 ## Start here
 
@@ -22,6 +22,7 @@ The completed milestone is bootstrap infrastructure only. It must not be interpr
 - [Project history](docs/CyrastraHistory.md) — chronological decisions and changes.
 - [End-to-end audit (2026-12-26)](docs/audits/Cyrastra_End_to_End_Audit_2026-12-26.md).
 - [Dependency audit (2026-12-26)](docs/dependencies/Cyrastra_Dependency_Audit_2026-12-26.md).
+- [Gate A/B closure-readiness audit (2026-12-30)](docs/audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md).
 
 ## Project goals
 
@@ -60,7 +61,7 @@ Cyrastra/
 
 - C++20 and CMake bootstrap project.
 - LLVM 23.1.7 integration and C++ link smoke test.
-- Source manager, source identities and source-span validation.
+- Source manager, source identities, source-span validation and one-based source-byte coordinate lookup.
 - Name interning and identity isolation.
 - AST context, node identity epochs, child edges and graph verification.
 - Frontend invocation/session ownership foundations.
