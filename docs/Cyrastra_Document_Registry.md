@@ -1071,7 +1071,7 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [Snapshot Identity Owner Packet v0.1.7](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.7.md) | Owner-resolution packet | Proposed / non-normative | Reconciles accepted ICP-1 project/package graph non-applicability; general SESSION-006 remains Open. |
 | [Snapshot Identity Owner Packet v0.1.6](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.6.md) | Owner-resolution packet | Proposed / non-normative | Records SESSION-006 blockers; no graph schema accepted. |
 | [P1-01 Conformance Matrix v0.2.35](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.35.md) | Test-design proposal | Proposed / non-executable; 329 scenarios, all Blocked | Adds P1-VER-063…066 graph-family safeguards. |
-| [P1-01 Conformance Matrix v0.2.51](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.51.md) | Test-design proposal | Proposed / non-executable; 384 unique scenarios, all Blocked | Adds P1-VER-067…070 for ICP-1 project/package graph non-applicability and continued frontend fact dependency closure. |
+| [P1-01 Conformance Matrix v0.2.51](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.51.md) | Test-design proposal | Proposed / non-executable; 384 unique scenarios, all Blocked | Adds P1-VER-074…077 for ICP-1 project/package graph non-applicability and continued frontend fact dependency closure. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records SESSION-006 authority blockers and updated baseline. |
 
 
