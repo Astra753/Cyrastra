@@ -661,3 +661,10 @@ Owner-decidable profile restrictions are distinguished from normative clauses an
 ## 13. Current repository audit checkpoint — 2026-12-26
 
 For current branch state, accepted ICP-1 profile, dependency policy and mandatory workflow, read [root AGENTS.md](../AGENTS.md). The latest repository navigation is [docs/INDEX.md](INDEX.md). The 2026-12-26 end-to-end audit is [here](audits/Cyrastra_End_to_End_Audit_2026-12-26.md); the line-by-line Stage 0 dependency/toolchain audit is [here](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md). The compiler remains at Stage 0 / 1 of 10 milestones (10%); no source compiler implementation is claimed. The accepted bounded source authority is CYR-SPEC-P1-01 v0.40.0, while Gate A/B remain open.
+
+
+## 14. Gate A/B closure and source-coordinate checkpoint — 2026-12-30
+
+The accepted ICP-1 grammar/lexical, bounded source type/transfer/call/effect, D09 scope/schema/producer-authority, D11 identity/mapping-entry and D12 Windows x64 ABI-only decisions are accepted within their stated profile. Gate A/B remain Open due concrete 0085/0086/0088 hosting contracts, D09 proof issuance and independent validators, D11/D12 implementation/conformance and GA-16 presentation subcontracts. See [Gate A/B Closure Readiness Audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md).
+
+Stage 0 now includes `SourceLocation` and `SourceFile::location()` for one-based logical line/source-byte column through EOF, with LF/CRLF and one-byte tab-column behavior. Unit tests cover the accepted coordinate model. This does not implement lexical validation, Lexer/Parser, typed frontend or source-to-COFF compilation. Compiler milestone remains 1/10 (10%).
