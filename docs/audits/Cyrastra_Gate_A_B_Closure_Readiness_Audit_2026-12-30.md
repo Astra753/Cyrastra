@@ -51,9 +51,9 @@ The full language remains broader than ICP-1. Exclusion from this first slice is
 
 ### 4.1 Identity and snapshot authority — CYR-DOC-0086
 
-The current CYR-DOC-0086 authority is v0.7. The following bounded conceptual decisions are Accepted: SESSION-001 separates CompilerContextId, CompilationSessionId and SnapshotId; SESSION-002 fixes one physical source file as one ICP-1 CompilationUnitId; SESSION-007 separates source-semantic SourceSnapshotId/source revision from the complete SnapshotId; SESSION-008 defines TargetContextId and target-only invalidation boundaries; SESSION-009 establishes default-deny environment admission and external-tool provenance. These are conceptual semantics, not concrete identity encodings. The current Stage 0 SourceManager/SourceId remains an in-memory ownership handle, not a durable snapshot/cache identity.
+The current CYR-DOC-0086 authority is v0.8. The following bounded decisions are Accepted: SESSION-001 separates CompilerContextId, CompilationSessionId and SnapshotId; SESSION-002 fixes one physical source file as one ICP-1 CompilationUnitId; SESSION-007 separates source-semantic SourceSnapshotId/source revision from the complete SnapshotId; SESSION-008 defines TargetContextId and target-only invalidation boundaries; SESSION-009 establishes default-deny environment admission and external-tool provenance; SESSION-006 excludes project/package dependency graph inputs from ICP-1 because that profile admits one file and no imports/modules/packages/cross-unit references. These are scoped semantics, not concrete identity encodings or a general graph schema. The Stage 0 SourceManager/SourceId remains an in-memory ownership handle, not a durable snapshot/cache identity.
 
-Still open: concrete identity schemas/allocation/collision/serialization/persistence where required; SESSION-006 dependency-graph identity/revision and graph-family semantics; concrete source/target/environment descriptors; dependency-closure and compatibility validation; and cache/reuse implementation. The snapshot owner-resolution packet remains Proposed and is not a canonical schema.
+Still open: concrete identity schemas/allocation/collision/serialization/persistence where required; general SESSION-006 workspace/project/package graph identity, edges, resolution, cycle policy and revisioning; concrete source/target/environment descriptors; frontend fact dependency closure and compatibility implementation; and cache/reuse implementation. The snapshot owner-resolution packet remains Proposed and is not a canonical schema.
 
 ### 4.2 Frontend fact lifecycle — CYR-DOC-0085
 
@@ -97,7 +97,7 @@ This is source-coordinate infrastructure only. It is not a lexer, parser, semant
 
 ## 6. Required closure order
 
-1. Reconcile and accept the remaining concrete CYR-DOC-0086 identity/snapshot/dependency contracts needed by ICP-1; do not invent durable IDs from Stage 0 handles.
+1. Implement the remaining concrete CYR-DOC-0086 identity/snapshot/compatibility contracts needed by ICP-1; do not invent durable IDs from Stage 0 handles or require a non-applicable project/package graph. Keep broader SESSION-006 graph semantics Open until their owners are verified.
 2. Resolve the 0085 FRONT-005 fact/result contract and both FRONT-018 transactional obligations, with separate executable fixtures.
 3. Turn the accepted 0088 VLU architecture into concrete, owner-consistent hosting schemas/API, pinning/publication and preservation records; validate it against the accepted D09 logical schema.
 4. Implement and independently validate the two D09 proof producers and complete coverage manifests.
@@ -119,3 +119,6 @@ This is an engineering sequence, not a new normative decision. Significant owner
 ## 8. Changelog
 
 - **2026-12-30:** Reconciles accepted ICP-1 decisions with current Gate A/B blockers; records the Stage 0 source-coordinate implementation slice; distinguishes accepted SESSION-001/002/007/008/009 and VLU-OD-01…10 architecture from remaining 0085/0086/0088 hosting schemas and implementation; keeps implementation progress and gate statuses evidence-based.
+
+
+- **2026-12-30 follow-up:** Added CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001 and updated the 0086 authority baseline to v0.8. ICP-1 project/package graph non-applicability is Accepted; frontend fact dependency closure remains mandatory and general SESSION-006 remains Open.
