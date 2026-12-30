@@ -678,6 +678,6 @@ Current documents:
 - CYR-DOC-0086 v0.8 — bounded SESSION-006 graph non-applicability recorded; general workspace/project/package graph semantics remain Open.
 - SESSION-006 taxonomy audit v0.1.1 — graph-family separation and remaining CYR-DOC-0007/0063 source-verification blockers.
 - Snapshot Identity Owner Packet v0.1.7 — reconciles prior recommendations with the accepted bounded decision; remains Proposed/non-normative.
-- Conformance Matrix v0.2.51 — 384 unique scenarios, all Blocked; P1-VER-067…070 cover the new graph-scope boundary.
+- Conformance Matrix v0.2.51 — 384 unique scenarios, all Blocked; P1-VER-074…077 cover the new graph-scope boundary.
 
 Gate A/B remain Open. No frontend or compiler implementation was added; progress remains 1/10 (10%). Work remains on `develop`; `main` is untouched.
