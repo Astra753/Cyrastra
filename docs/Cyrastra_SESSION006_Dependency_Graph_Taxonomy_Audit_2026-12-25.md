@@ -1,6 +1,6 @@
-# Cyrastra SESSION-006 Dependency-Graph Taxonomy and Authority Audit — 2026-12-25
+# Cyrastra SESSION-006 Dependency-Graph Taxonomy and Authority Audit — 2026-12-30
 
-**Status:** Non-normative cross-specification audit; SESSION-006 remains Open  
+**Status:** Non-normative cross-specification audit; SESSION-006 remains Open generally and is partially disposed within ICP-1  
 **Branch:** `develop`  
 **Scope:** CYR-DOC-0086 §8.1 and graph identity/revision boundaries  
 **Evidence limitation:** CYR-DOC-0007 (Package Manager & Build System Specification) and CYR-DOC-0063 (Workspace & Monorepo Management Specification) remain Source Verification Unverified; their standalone originals were not found in the inspected `develop` tree.
@@ -38,7 +38,7 @@ This table is a taxonomy, not a normative graph schema. The "candidate/known aut
 
 ## 4. SESSION-006 disposition
 
-SESSION-006 remains Open. The following prerequisites are not satisfied:
+SESSION-006 remains Open for the general multi-project model. The bounded ICP-1 project/package graph non-applicability decision is now Accepted; the following general-profile prerequisites are still not satisfied:
 - authenticated CYR-DOC-0007 package/build specification or explicit owner authorization for a new edition;
 - authenticated CYR-DOC-0063 workspace specification or explicit owner authorization for a new edition;
 - canonical ProjectId/PackageId and workspace membership semantics;
@@ -60,7 +60,7 @@ The existing CYR-DOC-0086 §8.1 is therefore a high-level proposed coordination 
 
 ## 6. Consequences
 
-- No SESSION-006 owner decision is accepted by this audit.
+- This audit itself accepts no owner decision. CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001 separately accepts project/package graph non-applicability within ICP-1 only; general SESSION-006 remains Open.
 - No ProjectId, PackageId, WorkspaceId or generic DependencyGraphRevision schema is created.
 - No module/import/build graph API or implementation is authorized.
 - Gate A and Gate B remain Open.
@@ -69,3 +69,13 @@ The existing CYR-DOC-0086 §8.1 is therefore a high-level proposed coordination 
 ## 7. Changelog
 
 - **0.1.0 — 2026-12-25:** Audits graph-family conflation, records source-verification blockers and preserves SESSION-006 as Open.
+- **0.1.1 — 2026-12-30:** Reconciles the audit with the accepted ICP-1-only project/package graph non-applicability decision; keeps general workspace/project/package graph semantics Open.
+
+
+## 8. ICP-1 bounded graph non-applicability reconciliation — 2026-12-30
+
+[CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001](decisions/CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001_P1-01_Graph_NonApplicability_v0.1.0.md) now accepts that an ICP-1 invocation does not admit a project/package dependency graph: it has exactly one physical source file and one CompilationUnitId, excludes imports/modules/packages/cross-unit references, and permits only same-unit direct calls. Consequently, a project/package graph revision is not required for this bounded profile.
+
+This does not waive VLU's complete frontend semantic-fact dependency closure. Nor does it conflate the source call graph, frontend fact dependency graph, build task graph or IR analysis graph. The separate graph-family taxonomy in §§2–3 remains in force.
+
+The accepted decision does not define a general project/package graph. CYR-DOC-0007 and CYR-DOC-0063 remain Unverified and absent as standalone verified sources. Workspace/project/package identities, edge schemas, resolution, interface selection, graph revisioning, cycle rules and multi-project isolation remain Open for broader profiles. No generic DependencyGraphRevision is created, and no compiler implementation or Gate A/B closure is claimed.
