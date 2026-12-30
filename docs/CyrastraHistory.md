@@ -1623,3 +1623,12 @@ Accepted CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001 under delegated technical deci
 The decision explicitly preserves other graph families: frontend semantic-fact dependencies remain mandatory under CYR-DOC-0085 and VLU-OD-05; same-unit source call graph remains governed by the accepted call/effect profile; build-task graph remains a build concern; IR analysis dependencies remain under CYR-DOC-0092. No generic DependencyGraphRevision or project/package graph schema was created.
 
 Published CYR-DOC-0086 v0.8, updated the SESSION-006 taxonomy audit to v0.1.1 and added P1-VER-074…077 in Conformance Matrix v0.2.51 (384 unique scenarios, all Blocked). Updated the document registry, AGENTS.md, Compiler Progress and Roadmap. General SESSION-006 remains Open because CYR-DOC-0007/0063 source verification, project/workspace/package identity, dependency resolution, graph revisioning and cycle policy remain unresolved. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%). All changes are on `develop`; `main` remains untouched.
+
+
+## 91. FRONT-005 / FRONT-018 producer-result and transactional closure audit — 30 December 2026
+
+Created [Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Audit_2026-12-30.md](audits/Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Audit_2026-12-30.md). The audit reconciles CYR-DOC-0085 v0.2 with the Frontend Fact Lifecycle Owner Resolution Packet v0.1.1, CYR-DOC-0086, VLU decisions and D09 opaque references.
+
+It identifies that FRONT-005 must preserve distinct fact-family/schema, producer authority/version, subject/scope, ProducerResultId, SnapshotId, dependency closure, outcome/completeness and publication-generation domains. FRONT-018 contains two independent transactional guarantees: pass-local mutation isolation and atomic producer-result publication. The existing matrix covers publication more directly than mutation isolation, so P1-VER-078/079 were added for failed/cancelled pass mutations.
+
+Published Conformance Matrix v0.2.52 with 386 unique fixture IDs, all Blocked. Updated AGENTS.md, Compiler Progress, Roadmap, Project Memory, Document Registry and docs/INDEX.md. No FRONT owner decision was accepted; no API, schema, transaction primitive, scheduler or frontend implementation was selected. Gate A/B remain Open; compiler progress remains 1/10 (10%). All work remains on `develop`; `main` is untouched.
