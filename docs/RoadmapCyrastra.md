@@ -2345,3 +2345,8 @@ Reconciled the historical broad Frontend Semantic Fact Producer Matrix with the 
 General overload/trait/conversion, branch/merge CFG, Move, Borrow/NLL, positive Place projection, Drop dataflow and module/package graph producers are not independent ICP-1 prerequisites. This does not remove general-language obligations from later profiles. Crucially, the D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs remain mandatory, separate and non-substitutable.
 
 Published the non-normative [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md), reconciled the historical matrix §17 and added P1-VER-080…083 to Conformance Matrix v0.2.53 (390 unique fixtures, all Blocked). FRONT-005 concrete producer interfaces remain Open; no producer API/pass ID or frontend implementation was approved. Gate A/B remain Open; progress remains 1/10 (10%).
+
+
+## 7.83 Producer registry identity clarification — 2026-12-30
+
+Reconciled the FRONT-005 registry candidate against CYR-DOC-0085, CYR-DOC-0092 and the accepted D09 v0.3.0 envelope. Packet v0.1.4 clarifies that the registry tuple is a conflict/lookup key, not producer identity; semantic-authority version and producer implementation version must remain distinct; schema version does not implicitly replace ProducerId. An immutable built-in compiler-core registry is a Proposed performance-oriented candidate only. No concrete descriptor schema, API, runtime plugin ABI, or implementation is authorized. All conformance fixtures remain Blocked; Gate A/B remain Open.
