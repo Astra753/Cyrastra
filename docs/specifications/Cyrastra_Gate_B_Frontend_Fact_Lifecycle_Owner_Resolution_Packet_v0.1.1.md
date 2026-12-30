@@ -1,9 +1,9 @@
 # Cyrastra Gate B — Frontend Fact Lifecycle Owner Resolution Packet
 
 **Document ID:** CYR-GATE-B-FRONTEND-FACT-LIFECYCLE-OWNER-PACKET  
-**Version:** 0.1.1  
-**Date:** 2026-12-25  
-**Status:** Owner-resolution packet / Proposed — non-normative; no FRONT decision approved  
+**Version:** 0.1.2  
+**Date:** 2026-12-30  
+**Status:** Owner-resolution packet / Proposed — non-normative; no FRONT decision approved; concrete contract candidate added for owner review  
 **Canonical owner:** CYR-DOC-0085  
 **Related owners:** CYR-DOC-0086, CYR-DOC-0087, CYR-DOC-0088, CYR-DOC-0092 and source semantic authorities  
 **Branch:** `develop`
@@ -274,3 +274,125 @@ Passing one obligation is not evidence that the other passes. A pass can correct
 Producer-result identity, publication-generation identity, subject identity and snapshot identity remain distinct. The exact result/generation schemas and publication unit remain Open. This clarification does not approve FRONT-018 or authorize implementation.
 
 - **0.1.1 — 2026-12-25:** Clarifies FRONT-018 as separate pass-local mutation and immutable result-publication obligations after finding a mismatch between CYR-DOC-0085 §18 and the earlier packet summary. No FRONT decision approved.
+
+
+## 16. FRONT-005 concrete contract candidate — 2026-12-30
+
+This section turns the earlier recommendations into a typed, reviewable conceptual contract. It remains a proposal: names below are **domain labels**, not approved C++ types, serialized field names, public APIs or pass IDs. Owners may rename or partition them while preserving the invariants.
+
+### 16.1 Identity domains
+
+| Domain label | Meaning | Owner | Must not be substituted with |
+|---|---|---|---|
+| FactFamilyId | Semantic category of a fact | Semantic owner / 0085 registry | schema version, producer ID |
+| FactSchemaId + FactSchemaVersion | Shape and interpretation of one fact payload | Fact semantic owner | producer implementation version |
+| ProducerId | Stable logical identity of the authoritative producer | 0085 registry, subject to owner authority | pass execution ID, result ID |
+| ProducerAuthorityVersion | Version of the semantic authority/contract under which the result is valid | Semantic owner | compiler build/version |
+| ProducerImplementationVersion | Version of the implementation that computed the result | Producer implementation metadata | semantic authority version |
+| FactSubjectRef | Typed reference to the exact semantic subject and declared scope | Representation/domain owner; unit/snapshot resolution by 0086 | ProducerResultId |
+| SnapshotId | Immutable compilation-input view | 0086 | source revision, unit identity, result ID |
+| ProducerResultId | Identity of one immutable producer result | 0085 lifecycle | subject, snapshot or publication generation |
+| PublicationGenerationId | Identity of the atomic visibility generation containing a publication unit | 0085 lifecycle | ProducerResultId or SnapshotId |
+| DependencyRef | Typed reference to an exact prerequisite result or owner-defined input revision | 0085 coordinates; source owner defines meaning | untyped string/hash alone |
+
+A subject reference must resolve to one canonical CompilationUnitId and SnapshotId through 0086. The subject's domain-specific identity (for example, function, parameter, call or source-unit proof subject) remains distinct. ICP-1 must not require a project/package graph revision; it must still carry the complete frontend semantic-fact dependency closure.
+
+### 16.2 Producer registry candidate
+
+A registry entry is conceptually keyed by (FactFamilyId, FactSchemaId, FactSchemaVersion, subject-scope kind, ProducerAuthorityVersion). It declares exactly one authoritative ProducerId for that tuple, plus implementation version metadata and the producer's direct prerequisite contract.
+
+Candidate invariants:
+
+1. Registration is rejected if the authority, schema, supported scope, prerequisite contract or result-state contract is incomplete.
+2. Two active producers claiming the same authoritative tuple are a conflict. Registration order, priority, “last writer wins” and silent fallback are prohibited.
+3. Replacing a producer requires an explicit registry revision and compatibility/invalidation decision; it must not rewrite the identity of already published results.
+4. A producer may emit only fact families and subject scopes explicitly declared by its registry entry.
+5. The registry records semantic authority, but does not confer authority on the implementation or permit it to invent payload semantics.
+6. Unsupported profile/scope is an explicit outcome, not absence of a producer and not an empty successful result.
+
+**Open owner choice:** whether registry conflict/replacement is represented as a global registry revision, a scoped registry snapshot, or another immutable registration view. No storage format is selected.
+
+### 16.3 Typed query and handle candidate
+
+A consumer query conceptually supplies:
+
+- exact FactFamilyId and accepted FactSchemaId/version (or an owner-approved compatibility range);
+- exact subject reference and scope;
+- pinned SnapshotId;
+- required ProducerId/authority version, where the semantic owner requires an exact producer;
+- required dependency/publication view and freshness policy.
+
+The returned typed handle conceptually carries ProducerResultId, family/schema identity, producer/authority identity, subject/scope, SnapshotId, PublicationGenerationId, outcome/completeness and immutable payload/provenance references.
+
+A query must fail closed if any required identity cannot be resolved, if multiple incompatible results match, or if the result is stale, incomplete, foreign to the pinned snapshot, or produced under an unaccepted schema/authority version. A handle is not a capability to mutate producer storage. The consumer may retain it only for the lifetime guaranteed by the owning 0085/0086 contracts.
+
+**Open owner choice:** exact typed-handle lifetime, reclamation and query error encoding. Do not select pointer/reference-count/arena/epoch mechanisms here.
+
+### 16.4 Result state is multidimensional
+
+Do not compress all semantics into a boolean. At minimum, the proposed result model separates:
+
+- **Outcome:** Established, NotApplicable, Unsupported, Error, Unknown.
+- **Completeness:** Complete, Partial, NotProduced.
+- **Freshness:** Current, Stale, Unverifiable.
+- **Validation:** NotValidated, Accepted, Rejected, Conflicting.
+
+These are candidate semantic dimensions, not approved enum names. Combinations must be constrained by the owning fact schema. For example, Partial + Accepted cannot satisfy a consumer requiring complete evidence; Stale + Established cannot be consumed as current; Unsupported is not NotApplicable; Error is not a semantic negative fact. Independent validator verdicts remain separate from producer outcome.
+
+### 16.5 Dependency closure and freshness
+
+Each result declares a complete set of direct typed dependencies. The coordinator validates that each dependency resolves to an exact result/input revision and derives or independently checks transitive closure. The producer may not omit dependencies merely because it considers them implementation details.
+
+For ICP-1, the minimum semantic chain is source/snapshot → parsed complete declarations → declaration/parameter identities and exact types → resolved calls/ordered argument bindings → complete acyclic call graph → GA-13 summaries → both D09 proof families → D11 mapping/VLU prerequisites. This is a logical dependency order, not a mandatory pass decomposition.
+
+A result is stale if any dependency in its validated closure changes, its producer authority/schema becomes incompatible, its subject is no longer covered, or its pinned snapshot is incompatible. An owner-approved Preserve disposition may retain a result only when its proof explicitly establishes that all relevant dependencies are unchanged. Unknown impact means invalidate/recompute.
+
+### 16.6 Atomic D09 publication boundary
+
+The two accepted sole producer authorities remain separate:
+
+- Frontend Profile Conformance Analysis produces PlaceNonApplicability.
+- Source Ownership/Drop Cleanup Analysis produces OwnershipCleanupNonApplicability.
+
+Each proof result has its own family/schema, producer authority, complete source-unit subject, ProducerResultId, dependency closure, validator verdict and freshness. A D09-consuming VLU must resolve and validate both independently against one pinned compatible snapshot/publication view. One proof cannot satisfy, repair, narrow, clone or reissue the other.
+
+The exact D09 issuance and validator payload schemas remain owned by their accepted decisions and 0088 integration. This packet does not replace them. The 0085 publication contract only ensures complete immutable visibility and identity/lifecycle coordination.
+
+### 16.7 FRONT-018 boundary remains separate
+
+FRONT-005 result publication does not solve pass-local representation mutation. FRONT-018(a) still requires failed/cancelled/rejected pass candidate mutations to remain invisible as accepted AST/Typed AST/Frontend IR state. FRONT-018(b) requires the entire declared producer result publication unit to appear atomically under one PublicationGenerationId. Each has an independent oracle and neither can serve as evidence for the other.
+
+## 17. Proposed focused conformance additions
+
+The following IDs are proposed for the next matrix edition. All remain Blocked until owners accept the corresponding contracts and executable producers/validators exist.
+
+| Fixture ID | Scenario | Expected outcome |
+|---|---|---|
+| P1-VER-084 | Two active producers claim the same fact family/schema/scope/authority tuple | Reject the conflicting registry state; do not resolve by registration order or last-writer-wins |
+| P1-VER-085 | A typed query requests a fact with a foreign subject, mismatched schema/authority version or incompatible pinned SnapshotId | Reject the handle/query; do not coerce identities or infer compatibility |
+| P1-VER-086 | A producer result omits a direct prerequisite or its transitive closure contains an unresolved/foreign result reference | Reject as incomplete/unverifiable; no VLU-valid capability is published |
+| P1-VER-087 | A result has Established outcome but Partial completeness, Stale freshness or a non-Accepted required validator verdict | Reject consumption; producer outcome alone cannot satisfy complete/current validated evidence |
+| P1-VER-088 | A source/profile/producer-schema/prerequisite revision changes after publication | Invalidate dependent results transitively unless an explicit owner-approved Preserve proof validates the exact closure |
+| P1-VER-089 | A producer emits multiple required facts but one member or cross-reference fails validation before commit | Publish none of the declared atomic result unit; no partial PublicationGenerationId becomes visible |
+| P1-VER-090 | D09 Place and cleanup results are published under different incompatible snapshots or publication views | Reject VLU acceptance; each proof remains separately validated and both must bind to one compatible pinned view |
+
+These fixtures supplement, rather than replace, P1-VER-078/079 (pass mutation isolation), P1-VER-012/013/028 (publication/stale/cancellation), and P1-VER-083 (D09 family non-substitution).
+
+## 18. Owner questions required for closure
+
+1. **Registry authority:** what exact tuple uniquely selects an authoritative producer, and how are scoped replacement and conflicts versioned?
+2. **Subject typing:** which stable typed subject handles are owned by 0084 versus semantic domains, and how are they resolved against 0086 CompilationUnitId/SnapshotId?
+3. **Schema compatibility:** is compatibility exact-version only, or may a fact owner publish explicit compatibility relations? How are required semantics distinguished from additive optional fields?
+4. **Dependency closure:** which component declares direct dependencies, which independently validates transitive closure, and what is the canonical identity of the closure view?
+5. **Publication unit:** is the atomic unit one producer result, a fact bundle, a pass output set, or a separately declared scope? Which cross-producer bundles require a shared publication barrier?
+6. **State model:** which outcome/completeness/freshness/validation dimensions are normative, and which combinations are legal for each fact family?
+7. **Lifetime:** what guarantees keep a typed handle and its immutable payload valid while VLU/consumers retain it, and how is reclamation coordinated?
+8. **Invalidation:** what exact owner-approved evidence can establish Preserve after source/profile/schema/dependency changes, and who validates it?
+9. **D09 integration:** how do the separate proof producers and validators publish independent results while allowing VLU to pin one compatible view without merging proof families?
+10. **Failure precedence:** how are Missing, Ambiguous, Stale, Unsupported, Conflicting, Invalid and InternalFailure prioritized and diagnosed deterministically?
+
+No owner question is silently resolved by this packet. A resolution requires an explicit owner decision and reconciliation into CYR-DOC-0085/0086/0088 and CYR-DOC-0087 fixtures.
+
+## 19. Changelog
+
+- **0.1.2 — 2026-12-30:** Adds a concrete conceptual FRONT-005 contract candidate covering identity domains, producer registry, typed query/handle, multidimensional result state, dependency closure/freshness and atomic D09 publication. Adds P1-VER-084…090 as blocked fixture proposals. Remains non-normative and Proposed; no API, serialization, enum, registry implementation or transaction primitive is approved.
