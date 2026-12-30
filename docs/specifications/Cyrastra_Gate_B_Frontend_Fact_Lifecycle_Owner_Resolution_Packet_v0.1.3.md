@@ -1,7 +1,7 @@
 # Cyrastra Gate B — Frontend Fact Lifecycle Owner Resolution Packet
 
 **Document ID:** CYR-GATE-B-FRONTEND-FACT-LIFECYCLE-OWNER-PACKET  
-**Version:** 0.1.4  
+**Version:** 0.1.3  
 **Date:** 2026-12-30  
 **Status:** Owner-resolution packet / Proposed — non-normative; reconciled against accepted SESSION/D09/VLU decisions; no concrete FRONT-005 hosting API approved  
 **Canonical owner:** CYR-DOC-0085  
@@ -312,25 +312,6 @@ Candidate invariants:
 
 **Open owner choice:** whether registry conflict/replacement is represented as a global registry revision, a scoped registry snapshot, or another immutable registration view. No storage format is selected.
 
-### 16.2.1 Identity and lookup clarification — proposed
-
-The tuple in §16.2 is a **claim-conflict key**, not a replacement for the individual identity domains and not the identity of a producer implementation. Its dimensions must be interpreted as follows:
-
-- `FactFamilyId` identifies the semantic result family; it is not a schema or producer identity.
-- `FactSchemaId` and `FactSchemaVersion` identify the payload contract and its exact interpretation. Schema versions remain independently owned by the fact-family authority; a new schema version does not silently rename the producer.
-- The subject-scope kind constrains where the producer may issue results. It does not identify a particular subject instance; the typed subject reference and its owner remain separate.
-- The authority dimension identifies the exact semantic authority/contract under which the fact is admissible. It must not be conflated with the producer's implementation version.
-- `ProducerId` is the stable logical identity of the selected producer. `ProducerImplementationVersion` identifies the implementation/version that computed a result. Neither is `ProducerResultId` or `PublicationGenerationId`.
-
-For clarity, the proposed label `ProducerAuthorityVersion` in the identity inventory (§16.1) is ambiguous: it can be read as either a semantic-authority version or a producer implementation version. Do not use that label as a canonical field. The next revision should use separately named semantic-authority identity/version and producer identity/implementation-version dimensions, then reconcile those names with the accepted D09 envelope fields (`producer_authority_id`, `producer_version`, and `semantic_authority_refs`). D09's accepted field meanings take precedence; this packet must not reinterpret them.
-
-The registry should resolve an exact accepted tuple to one stable `ProducerId`, then validate schema compatibility and implementation-version acceptance as separate checks. It must not use a schema-version bump as an implicit producer replacement, nor treat implementation-version equality as proof of semantic-authority compatibility. Multiple schema versions may coexist only where the owning fact authority explicitly supports them and each exact tuple has an unambiguous producer binding.
-
-**Implementation-shape recommendation (Proposed):** use an immutable built-in registry view for compiler-core producers, with descriptors available before pass scheduling. This fits ICP-1's bounded producer set, avoids runtime registration mutation and lookup-order dependence, and permits deterministic conflict checks. It is a recommendation, not an accepted architecture decision: generated descriptors or a future controlled extension mechanism remain possible, but no runtime plugin ABI, dynamic registration, or third-party authority delegation is implied. The registry must not add per-fact runtime overhead to the compiler's hot path; resolve producer descriptors at pipeline construction and pass stable references into execution.
-
-This clarification does not close registry revision, schema compatibility, registration API, or publication questions and does not authorize implementation.
-
-
 ### 16.3 Typed query and handle candidate
 
 A consumer query conceptually supplies:
@@ -471,6 +452,3 @@ The ICP-1 exclusion of a project/package dependency graph remains unchanged. The
 ### 20.5 Changelog
 
 - **0.1.3 — 2026-12-30:** Reconciles FRONT-005 questions against accepted SESSION-001/002/007/008/009, D09 logical evidence schema v0.3.0 and VLU-OD decisions. Corrects the generic result-state proposal to preserve the accepted D09 producer-outcome / independent-validator / external-freshness model. Distinguishes settled D09/VLU obligations from still-open generic 0085 producer hosting, registry, publication-unit, handle lifetime and invalidation interfaces. No implementation API or primitive is approved.
-
-
-- **0.1.4 — 2026-12-30:** Clarifies registry identity dimensions and records a non-normative immutable built-in registry recommendation. No API or implementation is approved.
