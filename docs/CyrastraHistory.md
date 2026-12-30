@@ -1653,3 +1653,8 @@ Audited the historical Frontend Semantic Fact Producer Matrix against the accept
 Created the non-normative [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) and added §17 to the historical matrix. The first compiler slice does not need standalone general CFG, Move, Borrow/NLL, positive Place projection, Drop dataflow, overload/trait/conversion or project/package graph producers. It does require declaration/binding and exact type facts, same-unit call resolution, complete acyclic call graph, GA-13 compositional summaries, D11 mapping and both independent D09 proof families.
 
 Added P1-VER-080…083 in Conformance Matrix v0.2.53 (390 unique fixtures, all Blocked). Updated AGENTS.md, Progress, Roadmap, Project Memory, Registry and docs/INDEX.md. No producer API/pass ID was approved; FRONT-005 and FRONT-018 remain Open. No frontend implementation was added. Gate A/B remain Open; compiler progress remains 1/10 (10%). Work remains on `develop`; `main` is untouched.
+
+
+## 95. Producer registry identity clarification — 2026-12-30
+
+Published Frontend Fact Lifecycle Owner Resolution Packet v0.1.4 on `develop`. It reconciles the proposed FRONT-005 registry key with D09's accepted producer envelope and separates FactFamily/schema identity, semantic authority, stable ProducerId, implementation version, subject/scope, ProducerResultId and PublicationGenerationId. It records an immutable built-in compiler-core registry as a non-normative candidate, without approving a schema/API/plugin ABI or implementation. The prior v0.1.3 packet remains preserved as a historical version.
