@@ -61,6 +61,46 @@ TEST(SourceManagerTest, ComputesZeroBasedLineIndicesFromByteOffsets) {
     EXPECT_EQ(file->line_index(9), static_cast<std::size_t>(-1));
 }
 
+
+TEST(SourceManagerTest, ComputesOneBasedByteLocationsForLfAndCrLf) {
+    SourceManager sources;
+    const auto lf_id = sources.add_source("lf.cy", "one\ntwo");
+    const auto* lf = sources.get(lf_id);
+    ASSERT_NE(lf, nullptr);
+
+    ASSERT_TRUE(lf->location(0).has_value());
+    EXPECT_EQ(lf->location(0)->line, 1U);
+    EXPECT_EQ(lf->location(0)->column, 1U);
+    EXPECT_EQ(lf->location(3)->line, 1U);
+    EXPECT_EQ(lf->location(3)->column, 4U);
+    EXPECT_EQ(lf->location(4)->line, 2U);
+    EXPECT_EQ(lf->location(4)->column, 1U);
+    EXPECT_EQ(lf->location(7)->line, 2U);
+    EXPECT_EQ(lf->location(7)->column, 4U);
+    EXPECT_FALSE(lf->location(8).has_value());
+
+    const auto crlf_id = sources.add_source("crlf.cy", "a\r\nb");
+    const auto* crlf = sources.get(crlf_id);
+    ASSERT_NE(crlf, nullptr);
+    EXPECT_EQ(crlf->location(1)->line, 1U);
+    EXPECT_EQ(crlf->location(1)->column, 2U);
+    EXPECT_EQ(crlf->location(2)->line, 1U);
+    EXPECT_EQ(crlf->location(2)->column, 3U);
+    EXPECT_EQ(crlf->location(3)->line, 2U);
+    EXPECT_EQ(crlf->location(3)->column, 1U);
+}
+
+TEST(SourceManagerTest, CountsHorizontalTabAsOneSourceByteColumn) {
+    SourceManager sources;
+    const auto id = sources.add_source("tab.cy", "a\tb");
+    const auto* file = sources.get(id);
+    ASSERT_NE(file, nullptr);
+
+    EXPECT_EQ(file->location(1)->column, 2U);
+    EXPECT_EQ(file->location(2)->column, 3U);
+    EXPECT_EQ(file->location(3)->column, 4U);
+}
+
 TEST(SourceManagerTest, KeepsSourceTextStableWhenMoreFilesAreAdded) {
     SourceManager sources;
     const auto first = sources.add_source("first.cy", "first source");
