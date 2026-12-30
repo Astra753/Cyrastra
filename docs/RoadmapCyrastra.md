@@ -2326,6 +2326,13 @@ FRONT-018 has two independent obligations: (1) pass-local mutation isolation, so
 Added P1-VER-078/079 to Conformance Matrix v0.2.52. It now contains 386 unique fixture IDs, all Blocked. FRONT-005/018 remain Open; the lifecycle owner packet remains Proposed; no frontend code or Gate A/B closure is claimed. Compiler progress remains 1/10 (10%).
 
 
+## 7.81 FRONT-005 producer contract candidate — 30 December 2026
+
+Expanded the frontend lifecycle owner packet to v0.1.2 with a typed conceptual contract for producer registration, fact query/handles, identity domains, result-state dimensions, complete dependency closure, freshness/invalidation and atomic publication. Kept ProducerResultId, SnapshotId, FactSubjectRef and PublicationGenerationId distinct. Added P1-VER-084…090 in Conformance Matrix v0.2.54 (397 unique fixtures, all Blocked), including registry conflict, foreign/mismatched query, incomplete closure, stale/partial result, invalidation, atomic bundle failure and D09 cross-snapshot rejection.
+
+This remains a Proposed owner-review packet. It does not approve concrete API/serialized schema/enums, publication unit, handle lifetime or transaction primitive. FRONT-005/018 and Gate A/B remain Open; no frontend implementation is claimed; compiler progress remains 1/10 (10%).
+
+
 ## 7.80 ICP-1 semantic producer applicability — 30 December 2026
 
 Reconciled the historical broad Frontend Semantic Fact Producer Matrix with the accepted P1-01 v0.40.0 profile. ICP-1 requires a narrow set of semantic facts: declaration/binding identity, exact Int64 source-type/signature validation, same-unit direct-call resolution and ordered argument binding, complete acyclic call-graph validation (including unreachable declarations), compositional GA-13 effect/normal-return summaries, D11's exact Int64 mapping, provenance/snapshot identity, and two independent D09 non-applicability proofs.
