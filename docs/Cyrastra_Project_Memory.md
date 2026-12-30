@@ -668,3 +668,16 @@ For current branch state, accepted ICP-1 profile, dependency policy and mandator
 The accepted ICP-1 grammar/lexical, bounded source type/transfer/call/effect, D09 scope/schema/producer-authority, D11 identity/mapping-entry and D12 Windows x64 ABI-only decisions are accepted within their stated profile. Gate A/B remain Open due concrete 0085/0086/0088 hosting contracts, D09 proof issuance and independent validators, D11/D12 implementation/conformance and GA-16 presentation subcontracts. See [Gate A/B Closure Readiness Audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md).
 
 Stage 0 now includes `SourceLocation` and `SourceFile::location()` for one-based logical line/source-byte column through EOF, with LF/CRLF and one-byte tab-column behavior. Unit tests cover the accepted coordinate model. This does not implement lexical validation, Lexer/Parser, typed frontend or source-to-COFF compilation. Compiler milestone remains 1/10 (10%).
+
+
+## 15. SESSION-006 ICP-1 graph scope checkpoint — 30 December 2026
+
+Accepted CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001: ICP-1 admits one physical source file and one CompilationUnitId, excludes imports/modules/packages/cross-unit references and therefore does not require a project/package dependency graph or its revision. Same-unit direct calls remain source call-graph edges. Complete frontend semantic-fact dependency closure remains mandatory for VLU acceptance.
+
+Current documents:
+- CYR-DOC-0086 v0.8 — bounded SESSION-006 graph non-applicability recorded; general workspace/project/package graph semantics remain Open.
+- SESSION-006 taxonomy audit v0.1.1 — graph-family separation and remaining CYR-DOC-0007/0063 source-verification blockers.
+- Snapshot Identity Owner Packet v0.1.7 — reconciles prior recommendations with the accepted bounded decision; remains Proposed/non-normative.
+- Conformance Matrix v0.2.51 — 384 unique scenarios, all Blocked; P1-VER-067…070 cover the new graph-scope boundary.
+
+Gate A/B remain Open. No frontend or compiler implementation was added; progress remains 1/10 (10%). Work remains on `develop`; `main` is untouched.
