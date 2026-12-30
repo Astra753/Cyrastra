@@ -1071,6 +1071,7 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [Snapshot Identity Owner Packet v0.1.7](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.7.md) | Owner-resolution packet | Proposed / non-normative | Reconciles accepted ICP-1 project/package graph non-applicability; general SESSION-006 remains Open. |
 | [Snapshot Identity Owner Packet v0.1.6](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.6.md) | Owner-resolution packet | Proposed / non-normative | Records SESSION-006 blockers; no graph schema accepted. |
 | [P1-01 Conformance Matrix v0.2.35](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.35.md) | Test-design proposal | Proposed / non-executable; 329 scenarios, all Blocked | Adds P1-VER-063…066 graph-family safeguards. |
+| [P1-01 Conformance Matrix v0.2.51](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.51.md) | Test-design proposal | Proposed / non-executable; 384 unique scenarios, all Blocked | Adds P1-VER-067…070 for ICP-1 project/package graph non-applicability and continued frontend fact dependency closure. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records SESSION-006 authority blockers and updated baseline. |
 
 
@@ -1226,7 +1227,7 @@ The canonical [Gate A Source Subset Owner Decision Register](Cyrastra_Gate_A_Sou
 | [D09 Logical Evidence Schema Decision v0.1.0](decisions/CYR-DEC-P1-01-D09-EVIDENCE-SCHEMA-001_ICP1_D09_Logical_Evidence_Schema_and_Validation_Contract_v0.1.0.md) | Owner technical decision | Accepted, ICP-1 only | Accepts logical proof envelope, independent Place/Cleanup payloads, result/validator states, invalidation, VLU consumption and lowering-preservation obligations. |
 | [D09 Evidence Schema and Validation Contract v0.3.0](specifications/Cyrastra_P1_01_D09_Proof_Evidence_Schema_and_Validation_Contract_v0.3.0.md) | Normative logical schema | Owner-authorized, ICP-1 only | Logical fields and validation obligations; concrete encodings, APIs and implementation remain Open. |
 | [P1-01 Conformance Matrix v0.2.50](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.50.md) | Test-design proposal | Proposed / non-executable; 380 unique scenarios, all Blocked | Adds P1-D09-015…018 for schema versioning, independent validation state, identity ownership and lowering preservation. |
-| [P1-01 Conformance Matrix v0.2.51](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.51.md) | Test-design proposal | Proposed / non-executable; 384 unique scenarios, all Blocked | Adds P1-VER-067…070 for ICP-1 project/package graph non-applicability and continued frontend fact dependency closure. |
+
 | [D09 Frontend/Snapshot/VLU Integration Audit v0.2.4](Cyrastra_P1_01_D09_Frontend_Snapshot_VLU_CrossSpec_Integration_Audit_v0.2.4.md) | Cross-specification integration audit | Non-normative | Records accepted logical schema and remaining 0085/0086/0088 blockers. |
 | [Gate B Evidence Producer Authority Matrix v0.2.13](Cyrastra_Gate_B_Evidence_Producer_Authority_Matrix_v0.2.13.md) | Cross-specification engineering analysis | Proposed / non-normative | Current D09 logical schema and producer authority baseline. |
 
