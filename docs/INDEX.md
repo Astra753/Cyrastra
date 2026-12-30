@@ -30,6 +30,7 @@
 | D12 target ABI | [Windows x64 ABI route](decisions/CYR-DEC-P1-01-D12-WINDOWS-X64-ABI-ROUTE-001_ICP1_Windows_x64_ABI_and_ABI_only_Route_v0.1.0.md) | Bounded ICP-1 ABI-only route; not full ABI closure |
 | GA-16 diagnostics | [Diagnostic codes/coordinates decision](decisions/CYR-DEC-GA16-DIAGNOSTIC-CODES-001_ICP1_Public_Codes_Byte_Coordinates_and_Cycle_Grouping_v0.1.0.md) | ICP-1 public code and coordinate rules; presentation subcontracts remain open |
 | Compiler session / graph scope | [CYR-DOC-0086 v0.8](specifications/CYR-DOC-0086_Compiler_Context_Compilation_Session_Multi_Project_Compilation_v0.8.md) and [SESSION-006 ICP-1 decision](decisions/CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001_P1-01_Graph_NonApplicability_v0.1.0.md) | Single-file ICP-1 needs no project/package graph; frontend fact dependency closure remains mandatory; general multi-project graph model remains open |
+| Frontend fact lifecycle | [FRONT-005/018 closure audit](audits/Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Audit_2026-12-30.md) and [Conformance Matrix v0.2.52](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.52.md) | Producer-result and publication-generation identities remain distinct; pass mutation isolation and result publication are independent obligations; both remain Open |
 
 Always verify decision status and current cross-reconciliation in the canonical specification, Registry and latest History before implementation.
 
@@ -51,12 +52,12 @@ Always verify decision status and current cross-reconciliation in the canonical 
 
 ## Documentation corpus snapshot
 
-The current verified Git tree contains 507 tracked files, including 448 under `docs/`:
+The current verified Git tree contains 509 tracked files, including 450 under `docs/`:
 
 - 176 documents directly under `docs/`;
-- 227 under `docs/specifications/`;
+- 228 under `docs/specifications/`;
 - 32 under `docs/decisions/`;
-- 12 under `docs/audits/`;
+- 13 under `docs/audits/`;
 - 1 under `docs/dependencies/`.
 
 The large root-level document collection is retained for now because mass relocation would risk breaking hundreds of relative links, registry references and provenance records. Use this index and the Registry rather than browsing filenames manually. A later move must be automated, link-checked and performed as a dedicated migration.
