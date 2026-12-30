@@ -2324,3 +2324,12 @@ Completed a non-normative closure-readiness audit of CYR-DOC-0085. FRONT-005 sti
 FRONT-018 has two independent obligations: (1) pass-local mutation isolation, so failed/cancelled/rejected passes cannot expose partially applied AST/Typed AST/Frontend IR changes; and (2) atomic publication of a complete immutable producer-result unit, so consumers cannot observe partial bundles or mixed/stale generations. No storage, rollback, lock-free, copy-on-write, MVCC or other implementation primitive was selected.
 
 Added P1-VER-078/079 to Conformance Matrix v0.2.52. It now contains 386 unique fixture IDs, all Blocked. FRONT-005/018 remain Open; the lifecycle owner packet remains Proposed; no frontend code or Gate A/B closure is claimed. Compiler progress remains 1/10 (10%).
+
+
+## 7.80 ICP-1 semantic producer applicability — 30 December 2026
+
+Reconciled the historical broad Frontend Semantic Fact Producer Matrix with the accepted P1-01 v0.40.0 profile. ICP-1 requires a narrow set of semantic facts: declaration/binding identity, exact Int64 source-type/signature validation, same-unit direct-call resolution and ordered argument binding, complete acyclic call-graph validation (including unreachable declarations), compositional GA-13 effect/normal-return summaries, D11's exact Int64 mapping, provenance/snapshot identity, and two independent D09 non-applicability proofs.
+
+General overload/trait/conversion, branch/merge CFG, Move, Borrow/NLL, positive Place projection, Drop dataflow and module/package graph producers are not independent ICP-1 prerequisites. This does not remove general-language obligations from later profiles. Crucially, the D09 PlaceNonApplicability and OwnershipCleanupNonApplicability proofs remain mandatory, separate and non-substitutable.
+
+Published the non-normative [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md), reconciled the historical matrix §17 and added P1-VER-080…083 to Conformance Matrix v0.2.53 (390 unique fixtures, all Blocked). FRONT-005 concrete producer interfaces remain Open; no producer API/pass ID or frontend implementation was approved. Gate A/B remain Open; progress remains 1/10 (10%).
