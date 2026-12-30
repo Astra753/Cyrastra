@@ -1614,3 +1614,12 @@ Completed a version-aware review of the current CYR-DOC-0085 v0.2, CYR-DOC-0086 
 - **0088:** VLU-OD-01…10 are Accepted for P1-01, including function-scoped read-only Typed-AST-backed VLU, immutable module context, snapshot/dependency binding, retained lifetime, atomic acceptance, target independence and per-fact Preserve/Recompute/Invalidate. VLU-OD-11 has a conservative partial-output default. Concrete schemas/APIs, publication/pinning algorithm, reclamation and executable validators remain Open.
 
 Updated the 2026-12-30 Gate A/B audit, AGENTS.md and Compiler Progress dashboard to reflect these distinctions. No Proposed owner packet was promoted, no source-language semantics changed, and no frontend implementation was started. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 90. SESSION-006 ICP-1 project/package graph non-applicability — 30 December 2026
+
+Accepted CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001 under delegated technical decision authority. The accepted ICP-1 profile admits exactly one physical source file and one CompilationUnitId, excludes imports/modules/packages/cross-unit references and restricts direct calls to the same source unit. Therefore no project/package dependency graph is admitted or required for an ICP-1 source-compilation invocation.
+
+The decision explicitly preserves other graph families: frontend semantic-fact dependencies remain mandatory under CYR-DOC-0085 and VLU-OD-05; same-unit source call graph remains governed by the accepted call/effect profile; build-task graph remains a build concern; IR analysis dependencies remain under CYR-DOC-0092. No generic DependencyGraphRevision or project/package graph schema was created.
+
+Published CYR-DOC-0086 v0.8, updated the SESSION-006 taxonomy audit to v0.1.1 and added P1-VER-067…070 in Conformance Matrix v0.2.51 (384 unique scenarios, all Blocked). Updated the document registry, AGENTS.md, Compiler Progress and Roadmap. General SESSION-006 remains Open because CYR-DOC-0007/0063 source verification, project/workspace/package identity, dependency resolution, graph revisioning and cycle policy remain unresolved. Gate A/B remain Open; compiler implementation progress remains 1/10 (10%). All changes are on `develop`; `main` remains untouched.
