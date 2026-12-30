@@ -101,6 +101,24 @@ TEST(SourceManagerTest, CountsHorizontalTabAsOneSourceByteColumn) {
     EXPECT_EQ(file->location(3)->column, 4U);
 }
 
+
+TEST(SourceManagerTest, MapsEmptySourceAndTrailingNewlineEof) {
+    SourceManager sources;
+    const auto empty_id = sources.add_source("empty.cy", "");
+    const auto* empty = sources.get(empty_id);
+    ASSERT_NE(empty, nullptr);
+    ASSERT_TRUE(empty->location(0).has_value());
+    EXPECT_EQ(empty->location(0)->line, 1U);
+    EXPECT_EQ(empty->location(0)->column, 1U);
+
+    const auto trailing_id = sources.add_source("trailing.cy", "x\n");
+    const auto* trailing = sources.get(trailing_id);
+    ASSERT_NE(trailing, nullptr);
+    ASSERT_TRUE(trailing->location(2).has_value());
+    EXPECT_EQ(trailing->location(2)->line, 2U);
+    EXPECT_EQ(trailing->location(2)->column, 1U);
+}
+
 TEST(SourceManagerTest, KeepsSourceTextStableWhenMoreFilesAreAdded) {
     SourceManager sources;
     const auto first = sources.add_source("first.cy", "first source");
