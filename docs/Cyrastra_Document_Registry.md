@@ -1279,3 +1279,10 @@ The canonical registry remains at 106 language/document Canonical IDs. Operation
 | [P1-01 Conformance Matrix v0.2.53](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.53.md) | Test-design proposal | Superseded snapshot | 390 scenarios; retained as historical version. |
 | [P1-01 Conformance Matrix v0.2.54](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.54.md) | Test-design proposal | Superseded snapshot | 397 scenarios; retained as historical version. |
 | [P1-01 Conformance Matrix v0.2.55](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.55.md) | Test-design proposal | Proposed / non-executable; 397 unique scenarios, all Blocked | Aligns P1-VER-087 with accepted D09 outcome/validator/freshness model and owner packet v0.1.3. |
+
+
+## Frontend producer registry owner packet — 2026-12-30
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [Frontend Fact Lifecycle Owner Resolution Packet v0.1.4](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.4.md) | Owner-resolution packet | Proposed / non-normative | Clarifies registry conflict-key dimensions versus stable producer identity, separates semantic-authority version from implementation version, aligns terminology with accepted D09 fields, and recommends an immutable built-in compiler-core registry as a non-normative candidate. No API, plugin ABI, or implementation is approved. |
