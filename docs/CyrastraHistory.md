@@ -1603,3 +1603,14 @@ The full readiness analysis is recorded in `docs/audits/Cyrastra_Gate_A_B_Closur
 Refreshed the Stage 0 workflow evidence for source commit `a5faedb20ccac230cac86ed2a2399b46b96b4331`. GitHub Actions run #139 (`52705495471`) completed successfully: LLVM release verification, zlib installation, Windows toolchain inventory, CMake configuration and test-option checks, compiler/unit/LLVM smoke build, CTest and driver smoke all passed. This confirms the Stage 0 bootstrap and the source-coordinate change; it does not compile Cyrastra source. Compiler milestone progress remains 1/10 (10%).
 
 Reconciled the current Compiler Progress dashboard and Roadmap with the verified run. Corrected stale top-level status rows so the accepted ICP-1 concrete grammar, Int64/type-transfer subset and source-to-logical-IR identity decisions are distinguished from broader full-language work. Gate A/B remain Open; the 0085/0086/0088 hosting contracts, D09 proof issuance/independent validation, D11/D12 implementation/conformance and GA-16 presentation subcontracts remain blockers. Work remains on `develop`; `main` is unchanged.
+
+
+## 89. Gate B dependency status refinement — 30 December 2026
+
+Completed a version-aware review of the current CYR-DOC-0085 v0.2, CYR-DOC-0086 v0.7, CYR-DOC-0088 v0.4 and their owner-decision addenda. The review separates accepted architecture from unresolved hosting details:
+
+- **0086:** SESSION-001/002/007/008/009 conceptual identity and admitted-input decisions are Accepted within their stated scopes. SESSION-006 graph authority remains Open; concrete identity/descriptor schemas, allocation/encoding, dependency compatibility and implementation remain Open.
+- **0085:** FRONT-005 and FRONT-018 remain Proposed/Open. FRONT-018 requires two independent guarantees: pass-local mutation isolation and atomic publication of a complete immutable producer-result unit.
+- **0088:** VLU-OD-01…10 are Accepted for P1-01, including function-scoped read-only Typed-AST-backed VLU, immutable module context, snapshot/dependency binding, retained lifetime, atomic acceptance, target independence and per-fact Preserve/Recompute/Invalidate. VLU-OD-11 has a conservative partial-output default. Concrete schemas/APIs, publication/pinning algorithm, reclamation and executable validators remain Open.
+
+Updated the 2026-12-30 Gate A/B audit, AGENTS.md and Compiler Progress dashboard to reflect these distinctions. No Proposed owner packet was promoted, no source-language semantics changed, and no frontend implementation was started. Gate A/B remain Open; compiler progress remains 1/10 (10%).
