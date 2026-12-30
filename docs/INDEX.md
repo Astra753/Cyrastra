@@ -1,6 +1,6 @@
 # Cyrastra Documentation Index
 
-**Snapshot:** 2026-12-26  
+**Snapshot:** 2026-12-30  
 **Repository branch:** `develop`  
 **Purpose:** one navigation point for contributors and AI agents. The canonical registry remains authoritative for document identity, provenance, and status.
 
@@ -15,6 +15,7 @@
 7. [Source Verification Matrix](Cyrastra_Source_Verification_Matrix.md) — original-source completeness and provenance status.
 8. [Full Project Audit](audits/Cyrastra_End_to_End_Audit_2026-12-26.md) — repository, architecture, implementation and documentation audit.
 9. [Dependency Audit](dependencies/Cyrastra_Dependency_Audit_2026-12-26.md) — line-by-line build, toolchain and code dependency review.
+10. [Gate A/B Closure Readiness Audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md) — accepted ICP-1 decisions versus remaining implementation/evidence blockers.
 
 ## Current normative and decision authority
 
@@ -49,12 +50,12 @@ Always verify decision status and current cross-reconciliation in the canonical 
 
 ## Documentation corpus snapshot
 
-The current verified Git tree contains 502 tracked files, including 443 under `docs/`:
+The current verified Git tree contains 503 tracked files, including 444 under `docs/`:
 
 - 176 documents directly under `docs/`;
 - 224 under `docs/specifications/`;
 - 31 under `docs/decisions/`;
-- 11 under `docs/audits/`;
+- 12 under `docs/audits/`;
 - 1 under `docs/dependencies/`.
 
 The large root-level document collection is retained for now because mass relocation would risk breaking hundreds of relative links, registry references and provenance records. Use this index and the Registry rather than browsing filenames manually. A later move must be automated, link-checked and performed as a dedicated migration.
