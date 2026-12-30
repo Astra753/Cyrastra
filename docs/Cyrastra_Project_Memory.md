@@ -694,6 +694,13 @@ The two FRONT-018 guarantees are independently testable and cannot substitute fo
 Conformance Matrix v0.2.52 contains 386 unique scenarios, all Blocked; P1-VER-078/079 cover pass-local mutation isolation. The owner-resolution packet remains Proposed. No frontend pass manager, producer registry, transaction mechanism or VLU host is implemented. Gate A/B remain Open; compiler progress remains 1/10 (10%).
 
 
+## 18. FRONT-005 producer contract candidate — 30 December 2026
+
+Current owner-review artifact: [Frontend Fact Lifecycle Owner Resolution Packet v0.1.2](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.2.md). It proposes typed producer registry/query/result boundaries, distinct fact/producer/subject/snapshot/result/publication identities, multidimensional result validity, complete dependency closure, invalidation and atomic D09 result publication. It is Proposed/non-normative; no implementation API or primitive is approved.
+
+Conformance Matrix v0.2.54 contains 397 unique scenarios, all Blocked; P1-VER-084…090 cover registry conflicts, typed query identity, closure completeness, state validity, invalidation, atomic publication and D09 snapshot consistency. FRONT-005/018 remain Open, no frontend implementation is claimed, Gate A/B remain Open and compiler progress remains 1/10 (10%).
+
+
 ## 17. ICP-1 semantic producer applicability checkpoint — 30 December 2026
 
 The [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) reconciles the 2026-12-22 broad producer matrix with CYR-SPEC-P1-01 v0.40.0. ICP-1 requires declaration/binding identity, exact Int64 type/signature validation, same-unit call resolution and ordered argument binding, complete acyclic call graph, compositional GA-13 effect/normal-return summaries, D11 mapping, source provenance/snapshot identity, and both independent D09 proofs.
