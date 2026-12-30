@@ -53,7 +53,7 @@ Always verify decision status and current cross-reconciliation in the canonical 
 
 ## Documentation corpus snapshot
 
-The current verified Git tree contains 514 tracked files, including 455 under `docs/`:
+The current verified Git tree contains 515 tracked files, including 455 under `docs/`:
 
 - 176 documents directly under `docs/`;
 - 232 under `docs/specifications/`;
@@ -78,3 +78,6 @@ The older [Project Document Index (2026-12-22)](Cyrastra_Project_Document_Index_
 ## Working order
 
 Read [AGENTS.md](../AGENTS.md), then the current Roadmap and Progress dashboard. For a language change, inspect the relevant accepted decision and current ICP-1 specification. For a compiler implementation change, trace source, IR, ABI, target, dependency, test and invalidation contracts before editing code. Update the Registry, Roadmap and History when the change affects canonical authority or project status.
+
+
+- [Frontend Fact Lifecycle Owner Resolution Packet v0.1.4](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.4.md) — proposed registry identity and implementation-shape clarification.
