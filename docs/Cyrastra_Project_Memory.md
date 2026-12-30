@@ -692,3 +692,12 @@ The non-normative [FRONT-005/018 Producer-Result and Transactional Closure Audit
 The two FRONT-018 guarantees are independently testable and cannot substitute for one another.
 
 Conformance Matrix v0.2.52 contains 386 unique scenarios, all Blocked; P1-VER-078/079 cover pass-local mutation isolation. The owner-resolution packet remains Proposed. No frontend pass manager, producer registry, transaction mechanism or VLU host is implemented. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 17. ICP-1 semantic producer applicability checkpoint — 30 December 2026
+
+The [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Semantic_Fact_Producer_Applicability_Audit_2026-12-30.md) reconciles the 2026-12-22 broad producer matrix with CYR-SPEC-P1-01 v0.40.0. ICP-1 requires declaration/binding identity, exact Int64 type/signature validation, same-unit call resolution and ordered argument binding, complete acyclic call graph, compositional GA-13 effect/normal-return summaries, D11 mapping, source provenance/snapshot identity, and both independent D09 proofs.
+
+General CFG/Move/Borrow/NLL/Place projection/Drop/overload/trait and project/package graph producers are not standalone ICP-1 prerequisites. D09 PlaceNonApplicability and OwnershipCleanupNonApplicability remain mandatory independent proof families. Concrete producer registry/API/pass IDs remain Open under FRONT-005.
+
+Conformance Matrix v0.2.53 contains 390 unique fixtures, all Blocked; P1-VER-080…083 cover forward calls, unreachable cycles, compositional normal-return summaries and D09 proof-family independence. Gate A/B remain Open; compiler progress remains 1/10 (10%).
