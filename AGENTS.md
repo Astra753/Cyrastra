@@ -23,7 +23,7 @@ The current implementation is an early C++ bootstrap substrate. Cyrastra source 
 - Work on `develop` only.
 - Never commit, push, merge, or rewrite `main` unless the project owner explicitly asks.
 - `main` is protected. The current `develop` branch is not protected; do not change branch protection as part of ordinary engineering work.
-- At the 2026-12-30 audit, `develop` is 2,276 commits ahead of `main` and 0 behind. Re-check before relying on this number.
+- `develop` is substantially ahead of `main`; exact ahead/behind counts are volatile and must be re-checked before relying on them.
 - Preserve commit history. Do not force-push or rewrite history.
 - Make focused commits with descriptive messages.
 - Do not mass-move documentation or rename canonical files without first mapping and updating all links, registry entries, provenance references, and history.
