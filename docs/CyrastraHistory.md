@@ -1634,6 +1634,13 @@ It identifies that FRONT-005 must preserve distinct fact-family/schema, producer
 Published Conformance Matrix v0.2.52 with 386 unique fixture IDs, all Blocked. Updated AGENTS.md, Compiler Progress, Roadmap, Project Memory, Document Registry and docs/INDEX.md. No FRONT owner decision was accepted; no API, schema, transaction primitive, scheduler or frontend implementation was selected. Gate A/B remain Open; compiler progress remains 1/10 (10%). All work remains on `develop`; `main` is untouched.
 
 
+## 93. FRONT-005 typed producer contract candidate — 30 December 2026
+
+Expanded the non-normative Frontend Fact Lifecycle Owner Resolution Packet to v0.1.2. The candidate contract separates FactFamily/schema, producer authority and implementation versions, typed subject scope, canonical SnapshotId, ProducerResultId, DependencyRef and PublicationGenerationId. It proposes typed queries/immutable handles, distinct outcome/completeness/freshness/validation dimensions, complete transitive dependency validation and conservative invalidation. It preserves independent D09 Place and cleanup producer/validator results while requiring compatible pinned consumption.
+
+Added P1-VER-084…090 in Conformance Matrix v0.2.54 (397 unique fixtures, all Blocked). The packet and fixtures are Proposed/non-normative: no concrete API, serialization, enum, publication granularity, handle-lifetime mechanism or transaction primitive is approved. FRONT-005/018 remain Open; Gate A/B remain Open; no frontend implementation was added; compiler progress remains 1/10 (10%). All changes are on `develop`; `main` remains untouched.
+
+
 ## 92. ICP-1 semantic fact producer applicability refinement — 30 December 2026
 
 Audited the historical Frontend Semantic Fact Producer Matrix against the accepted CYR-SPEC-P1-01 v0.40.0 grammar, source type/transfer profile, GA-06…GA-13 call/effect rules, D09 proof scope and D11 identity/mapping decisions.
