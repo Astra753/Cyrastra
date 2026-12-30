@@ -2308,3 +2308,10 @@ The current repository-wide audit is recorded in [Cyrastra_End_to_End_Audit_2026
 The accepted ICP-1 decisions are now distinguished from the remaining Gate B implementation blockers. See [the full closure-readiness audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md). The next dependency order is 0086 identity/snapshot/dependency contracts → 0085 fact-result and transaction/publication contracts → 0088 VLU/preservation → D09 proof producers/validators → D11 mapping registry → D12 ABI backend/conformance → remaining GA-16 presentation contracts. Lexer/Parser implementation remains gated until the canonical Gate A/B criteria are evidenced and closed.
 
 The Stage 0 `SourceFile::location()` utility now provides one-based logical line and source-byte column for byte offsets through EOF. It does not normalize bytes, lex source, expand visual tabs or convert to editor coordinates. Compiler milestone progress remains 1/10 (10%).
+
+
+## 7.78 SESSION-006 bounded ICP-1 graph non-applicability — 30 December 2026
+
+Accepted CYR-DEC-SESSION-006-ICP1-GRAPH-SCOPE-001: an ICP-1 invocation admits one physical source file and one CompilationUnitId, excludes imports/modules/packages/cross-unit references, and therefore does not require a project/package dependency graph revision. This removes a non-applicable project-graph premise from the bounded ICP-1 session contract without inventing a graph schema.
+
+The decision does not waive complete frontend semantic-fact dependency closure for VLU acceptance, and it does not conflate source call, build-task or IR-analysis graphs. General SESSION-006 remains Open because CYR-DOC-0007 and CYR-DOC-0063 remain Unverified and broader project/workspace/package identity, dependency edges, resolution and cycle rules are not established. CYR-DOC-0086 v0.8 and Conformance Matrix v0.2.51 record the decision and four blocked conformance scenarios (384 unique scenarios total). Gate A/B remain Open; compiler progress remains 1/10 (10%).
