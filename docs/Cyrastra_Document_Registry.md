@@ -1072,6 +1072,7 @@ CYR-DEC-TYPE-MAP-001 v0.1.0 remains the accepted authority for mapping architect
 | [Snapshot Identity Owner Packet v0.1.6](specifications/Cyrastra_Gate_B_Snapshot_Identity_Owner_Resolution_Packet_v0.1.6.md) | Owner-resolution packet | Proposed / non-normative | Records SESSION-006 blockers; no graph schema accepted. |
 | [P1-01 Conformance Matrix v0.2.35](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.35.md) | Test-design proposal | Proposed / non-executable; 329 scenarios, all Blocked | Adds P1-VER-063…066 graph-family safeguards. |
 | [P1-01 Conformance Matrix v0.2.51](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.51.md) | Test-design proposal | Proposed / non-executable; 384 unique scenarios, all Blocked | Adds P1-VER-074…077 for ICP-1 project/package graph non-applicability and continued frontend fact dependency closure. |
+| [P1-01 Conformance Matrix v0.2.52](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.52.md) | Test-design proposal | Proposed / non-executable; 386 unique scenarios, all Blocked | Adds P1-VER-078/079 for independent FRONT-018 pass-local mutation isolation on failure/cancellation. |
 | [Consolidated Gate A Owner Decision Agenda v0.3.9](specifications/Cyrastra_P1_01_Consolidated_Gate_A_Owner_Decision_Agenda_v0.3.9.md) | Decision-preparation aid | Proposed / non-authoritative | Records SESSION-006 authority blockers and updated baseline. |
 
 
@@ -1255,3 +1256,13 @@ These are repository-operational documents and audit records. They do not create
 | [Gate A/B Closure Readiness Audit](audits/Cyrastra_Gate_A_B_Closure_Readiness_Audit_2026-12-30.md) | Reconciles accepted ICP-1 decisions with remaining Gate B evidence and implementation blockers | Non-normative audit |
 
 The canonical registry remains at 106 language/document Canonical IDs. Operational onboarding and audit records are indexed separately so that they do not silently alter historical source-row identity or provenance counts.
+
+
+## FRONT-005 / FRONT-018 producer-result and transactional closure audit — 2026-12-30
+
+| Document | Type | Status | Scope |
+|---|---|---|---|
+| [FRONT-005 / FRONT-018 Producer-Result and Transactional Closure Audit v0.1.0](audits/Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Audit_2026-12-30.md) | Cross-specification closure-readiness audit | Non-normative; FRONT-005/018 remain Open | Separates subject, producer-result, snapshot and publication-generation identities; distinguishes pass-local mutation isolation from atomic producer-result publication; adds two blocked conformance fixtures. |
+| [Frontend Fact Lifecycle Owner Resolution Packet v0.1.1](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.1.md) | Owner-resolution packet | Proposed / non-normative | Candidate FL-01…FL-10 recommendations remain unapproved; no frontend API or transaction primitive selected. |
+| [CYR-DOC-0085 v0.2](specifications/CYR-DOC-0085_Frontend_Pass_Manager_Semantic_Pipeline_v0.2.md) | Frontend pass-manager specification | Draft / Proposed; FRONT-005/018 remain Open | Canonical frontend lifecycle owner; semantic producer authority remains with source/type/CFG/ownership owners. |
+| [P1-01 Conformance Matrix v0.2.52](specifications/Cyrastra_P1_01_Conformance_Fixture_Matrix_v0.2.52.md) | Test-design proposal | Proposed / non-executable; 386 unique scenarios, all Blocked | Adds P1-VER-078/079 for mutation isolation independently of publication atomicity. |
