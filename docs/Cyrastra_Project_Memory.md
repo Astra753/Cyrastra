@@ -715,3 +715,8 @@ The [ICP-1 Semantic Fact Producer Applicability Audit](audits/Cyrastra_ICP1_Sema
 General CFG/Move/Borrow/NLL/Place projection/Drop/overload/trait and project/package graph producers are not standalone ICP-1 prerequisites. D09 PlaceNonApplicability and OwnershipCleanupNonApplicability remain mandatory independent proof families. Concrete producer registry/API/pass IDs remain Open under FRONT-005.
 
 Conformance Matrix v0.2.53 contains 390 unique fixtures, all Blocked; P1-VER-080…083 cover forward calls, unreachable cycles, compositional normal-return summaries and D09 proof-family independence. Gate A/B remain Open; compiler progress remains 1/10 (10%).
+
+
+## 20. Producer registry clarification — 2026-12-30
+
+Current owner packet: [Frontend Fact Lifecycle Owner Resolution Packet v0.1.4](specifications/Cyrastra_Gate_B_Frontend_Fact_Lifecycle_Owner_Resolution_Packet_v0.1.4.md). The proposed registry tuple is a conflict/lookup key, not a ProducerId. Semantic authority identity/version, ProducerId, producer implementation version, schema identity/version, subject/scope, ProducerResultId and PublicationGenerationId remain separate. D09 accepted producer fields and semantic_authority_refs control. Immutable built-in compiler-core registry is Proposed only; no API, plugin ABI or implementation is approved. Compiler remains 1/10 (10%); Gate A/B Open.
