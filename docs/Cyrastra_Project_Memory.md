@@ -681,3 +681,14 @@ Current documents:
 - Conformance Matrix v0.2.51 — 384 unique scenarios, all Blocked; P1-VER-074…077 cover the new graph-scope boundary.
 
 Gate A/B remain Open. No frontend or compiler implementation was added; progress remains 1/10 (10%). Work remains on `develop`; `main` is untouched.
+
+
+## 16. FRONT-005 / FRONT-018 closure checkpoint — 30 December 2026
+
+The non-normative [FRONT-005/018 Producer-Result and Transactional Closure Audit](audits/Cyrastra_FRONT005_FRONT018_Producer_Result_and_Transactional_Closure_Audit_2026-12-30.md) separates the remaining frontend lifecycle contracts:
+- FRONT-005: typed fact handles/query, authoritative producer registry, result schema/version, subject/scope, producer-result identity, snapshot binding, complete dependency closure, outcome/completeness and publication generation.
+- FRONT-018(a): pass-local mutation isolation after failure/cancellation/rejection.
+- FRONT-018(b): atomic publication of a complete immutable producer-result unit.
+The two FRONT-018 guarantees are independently testable and cannot substitute for one another.
+
+Conformance Matrix v0.2.52 contains 386 unique scenarios, all Blocked; P1-VER-078/079 cover pass-local mutation isolation. The owner-resolution packet remains Proposed. No frontend pass manager, producer registry, transaction mechanism or VLU host is implemented. Gate A/B remain Open; compiler progress remains 1/10 (10%).
